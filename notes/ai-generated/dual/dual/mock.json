@@ -1,0 +1,110 @@
+{
+  "all": {
+    "arms": {
+      "full": {
+        "count": 32,
+        "valid": 32,
+        "truncations": 0,
+        "points": 13.5,
+        "full": 9,
+        "mean_input": 3888.62,
+        "mean_chars": 12687.09,
+        "max_chars": 14100
+      },
+      "dual": {
+        "count": 32,
+        "valid": 32,
+        "truncations": 0,
+        "points": 14.5,
+        "full": 10,
+        "mean_input": 3905.28,
+        "mean_chars": 12753.62,
+        "max_chars": 14785
+      }
+    },
+    "changed": 22,
+    "dual_vs_full": {
+      "n": 32,
+      "delta": 1.0,
+      "wins": 1,
+      "ties": 31,
+      "losses": 0,
+      "interval_pp": [
+        0.0,
+        6.25
+      ]
+    }
+  },
+  "event_ordering": {
+    "arms": {
+      "full": {
+        "count": 16,
+        "valid": 16,
+        "truncations": 0,
+        "points": 3.0,
+        "full": 0,
+        "mean_input": 3776.81,
+        "mean_chars": 12203.81,
+        "max_chars": 14100
+      },
+      "dual": {
+        "count": 16,
+        "valid": 16,
+        "truncations": 0,
+        "points": 3.0,
+        "full": 0,
+        "mean_input": 3779.88,
+        "mean_chars": 12225.19,
+        "max_chars": 14100
+      }
+    },
+    "changed": 10,
+    "dual_vs_full": {
+      "n": 16,
+      "delta": 0.0,
+      "wins": 0,
+      "ties": 16,
+      "losses": 0,
+      "interval_pp": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "knowledge_update": {
+    "arms": {
+      "full": {
+        "count": 16,
+        "valid": 16,
+        "truncations": 0,
+        "points": 10.5,
+        "full": 9,
+        "mean_input": 4000.44,
+        "mean_chars": 13170.38,
+        "max_chars": 13962
+      },
+      "dual": {
+        "count": 16,
+        "valid": 16,
+        "truncations": 0,
+        "points": 11.5,
+        "full": 10,
+        "mean_input": 4030.69,
+        "mean_chars": 13282.06,
+        "max_chars": 14785
+      }
+    },
+    "changed": 12,
+    "dual_vs_full": {
+      "n": 16,
+      "delta": 1.0,
+      "wins": 1,
+      "ties": 15,
+      "losses": 0,
+      "interval_pp": [
+        0.0,
+        12.5
+      ]
+    }
+  }
+}

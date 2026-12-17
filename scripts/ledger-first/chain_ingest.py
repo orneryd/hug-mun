@@ -121,7 +121,7 @@ def build(scope, msgs, records, tracks=None):
     )
 
 
-def run(root, work, meta, policy=None):
+def run(root, work, meta, policy=None, enrich=None):
     scope = meta["key"]
     folder = work / "stores" / scope
     folder.mkdir(exist_ok=True)
@@ -144,6 +144,7 @@ def run(root, work, meta, policy=None):
     assert len(msgs) == int(meta["sources"]) and len(records) == int(meta["rows"])
     tracks = policy(scope, msgs, records, folder) if policy else None
     graph, lookup, expected = build(scope, msgs, records, tracks)
+    probes = enrich(scope, graph, lookup, expected) if enrich else set()
     del records
     with (
         (folder / "db.log").open("w") as log,
@@ -190,7 +191,9 @@ def run(root, work, meta, policy=None):
             - set(seeds)
         )
         paths.update(exchange(others))
-        assert set(paths) == set(seeds + others)
+        if probes:
+            paths.update(exchange(sorted(probes)))
+        assert set(paths) == set(seeds + others) | probes
         for ident, row in paths.items():
             assert lookup[ident] == row, (scope, ident)
         proc.stdin.close()

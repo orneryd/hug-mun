@@ -1,0 +1,11 @@
+key,index,group,additional_context,inspection
+100K-04,5,0,comparison intent,still missing the specific methods
+500K-07,4,4,induction step and equation,adds mathematical detail
+500K-07,5,16,short thinking fragment,no clear gain
+500K-07,5,20,short thinking fragment,same source and quote as group 16
+500K-09,4,1,sequence type and number of terms,identifies the task
+500K-18,5,7,booking and price,adds event detail
+500K-25,5,9,quantity price and date,identifies the sale
+500K-31,4,0,uncertainty about starting,no clear gain
+1M-09,4,3,theorem name,clearer topic with possible reference mismatch
+10M-05,5,18,quiz score,adds background only

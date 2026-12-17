@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hug-Mun · How a report becomes evidence</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;padding:24px 16px 45px;max-width:570px;background:#f5f3ec;color:#152e37;font:16px/1.4 system-ui,sans-serif}
+h1{font-size:1.75rem;line-height:1.1;letter-spacing:-.04em;margin:.45em 0 .6em}
+h2,small{font-size:.72rem;font-weight:750;text-transform:uppercase;letter-spacing:.09em}
+h2{margin:20px 0 10px;border-top:1px solid #94aaa6;padding-top:12px}
+p{margin:.25em 0}b{display:block;font-size:1.05rem}
+ol{list-style:none;margin:0;padding:0}
+li{padding:.75rem 1rem;border:1px solid #c5d2cb;border-left:5px solid #16685c;background:white;border-radius:8px;position:relative;margin-bottom:27px}
+li:not(:last-child)::after{content:"↓";position:absolute;left:48%;bottom:-26px;font-size:19px;color:#31565b}
+small{color:#146455;display:block;margin-bottom:3px}
+.model{border-color:#b97b2d;background:#fff6e2}.model small{color:#884805}
+.check{border-color:#57539c;background:#f4f3ff}.check small{color:#4f458b}
+aside{font-size:.86rem;padding:.5rem .8rem;border-left:3px solid #78928b;background:#ebeee9}
+footer{font-size:.8rem;color:#3b5155;margin-top:24px}a{color:#0a6058}
+@media print{li{break-inside:avoid}body{font-size:12px}}
+</style>
+<header><small>Hug-Mun · BEAM experiment</small>
+<h1>How a report becomes evidence</h1>
+<p>Rules build the timeline. Qwen can suggest connections. A suggestion never changes a trusted fact.</p></header>
+<h2>01 &nbsp; Ingestion</h2>
+<ol>
+<li><small>Source · user turn</small><b>“I tried to fix the bike, but it didn’t work.”</b>Keep the original words, conversation, turn and text positions.</li>
+<li><small>Parser and rules</small><b>Separate the clauses</b>Identify the attempted repair and the reported failure. Keep both tied to their source.</li>
+<li class="check"><small>Lean-checked rules</small><b>Record what was reported</b>An attempt happened. A failure can still have side effects. The bike’s resulting state is unknown.</li>
+<li><small>Rules · two timelines</small><b>Track discussion and reported actions separately</b>A request belongs on the discussion timeline. An actual attempt can also enter the action timeline.</li>
+<li><small>Follow-up simulation · rules only</small><b>Look back before updating</b>For a matching participant phrase, find the most recent reported action from an earlier turn. Keep that as a possible connection. A name match alone cannot establish identity.</li>
+<li class="model"><small>Optional comparison · Qwen 35B</small><b>Does the second clause describe the first?</b>Propose a goal, result, effect or no link. Qwen sees the pair. It does not see the earlier chain in this experiment.</li>
+<li class="check"><small>Lean-checked rules</small><b>Accept a suggestion or abstain</b>Require valid references, an occurrence, compatible cues and no known identity conflict. Keep accepted links provisional.</li>
+<li><small>Embedded NornicDB</small><b>Keep evidence and links</b>Store the two timelines and admitted suggestions. The past-only and nearby-context tests run separately in Hug-Mun. No trusted state writes from these BEAM suggestions.</li>
+</ol>
+<aside>This is a conceptual flow. The two optional tests ran separately. The classifier proposed links in batches and the history replay used only earlier turns.</aside>
+<h2>02 &nbsp; When a question arrives</h2>
+<ol>
+<li><small>Fixed retrieval and rules</small><b>Collect supporting quotes</b>Start with the same 96 search positions. Expand one hop, remove repeated positions and fit the evidence budget.</li>
+<li class="model"><small>Qwen 35B · direct llama-server</small><b>Write the answer</b>Read the question and the selected quotes. No reference answer is provided.</li>
+<li class="model"><small>Gemma 4 26B A4B · local mock</small><b>Grade the answer</b>Compare the answer with the benchmark reference and rubric. The grade cannot feed back into ingestion.</li>
+</ol>
+<footer>AI-generated illustration · Codex · 17 December 2026 · Independent review pending. The bike is an example. The 32 reader questions cover the dual and inferred-link comparisons. <a href="README.md">Study</a> · <a href="methods.md">Methods</a></footer>
+</html>

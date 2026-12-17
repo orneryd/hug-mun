@@ -19,6 +19,7 @@ import (
 )
 
 type mention struct {
+	Occurred, Relation                                 string
 	Offset, Stop                                       int
 	Quote, Actor, Action, Target, Mode, Numbers, Topic string
 }
@@ -40,6 +41,10 @@ type graph struct {
 	stamp  time.Time
 }
 type row struct {
+	OccurredBefore                 string `json:",omitempty"`
+	OccurredAfter                  string `json:",omitempty"`
+	From                           string `json:",omitempty"`
+	To                             string `json:",omitempty"`
 	ID                             string
 	Turn, Offset                   int
 	Quote                          string
@@ -82,6 +87,7 @@ func ingest(ctx context.Context, s storage.Engine, c corpus) (*graph, error) {
 	}
 	g := &graph{store: s, scope: c.Scope, counts: map[string]int{}, stamp: time.Now()}
 	topics := map[string]string{}
+	occurrences := map[string]string{}
 	lastTurn := 0
 	prior := ""
 	for _, m := range c.Messages {
@@ -93,7 +99,7 @@ func ingest(ctx context.Context, s storage.Engine, c corpus) (*graph, error) {
 		g.node(mid, "Message", map[string]any{"turn": int64(m.Turn)})
 		g.link(prior, "NEXT_REPORT", mid)
 		prior, lastTurn = mid, m.Turn
-		prev, end := "", 0
+		prev, priorEvent, end := "", "", 0
 		for _, e := range m.Events {
 			if e.Offset < end || e.Stop <= e.Offset || strings.TrimSpace(e.Quote) == "" || len([]rune(e.Quote)) != e.Stop-e.Offset {
 				return nil, fmt.Errorf("invalid or overlapping span in %s", mid)
@@ -105,7 +111,17 @@ func ingest(ctx context.Context, s storage.Engine, c corpus) (*graph, error) {
 			g.link(eid, "SUPPORTED_BY", cid)
 			g.link(cid, "PART_OF", mid)
 			g.link(prev, "NEXT", cid)
-			prev, end = cid, e.Stop
+			if e.Relation != "" {
+				if priorEvent == "" || !eventRelation(e.Relation) {
+					return nil, fmt.Errorf("invalid event relation at %s", eid)
+				}
+				g.link(priorEvent, e.Relation, eid)
+			}
+			if e.Occurred != "" {
+				g.link(occurrences[e.Occurred], "NEXT_OCCURRED", eid)
+				occurrences[e.Occurred] = eid
+			}
+			prev, priorEvent, end = cid, eid, e.Stop
 			if e.Topic != "" {
 				g.link(topics[e.Topic], "NEXT_MENTION", eid)
 				topics[e.Topic] = eid
@@ -153,6 +169,12 @@ func (g *graph) adjacent(ctx context.Context, id string) (map[string]string, err
 	}
 	return result, nil
 }
+
+// eventRelation restricts optional suggestions to neighboring observations.
+func eventRelation(kind string) bool {
+	return kind == "ATTEMPTED" || kind == "RESULTED_IN" || kind == "CAUSED"
+}
+
 func (g *graph) read(ctx context.Context, id string) (row, error) {
 	var r row
 	if !strings.HasPrefix(id, "e") {
@@ -193,6 +215,21 @@ func (g *graph) read(ctx context.Context, id string) (row, error) {
 			}
 			*field = back["<SUPPORTED_BY"]
 		}
+	}
+	r.OccurredBefore, r.OccurredAfter = e["<NEXT_OCCURRED"], e["NEXT_OCCURRED"]
+	for raw, peer := range e {
+		kind := strings.TrimPrefix(raw, "<")
+		if !eventRelation(kind) {
+			continue
+		}
+		want, target := r.Next, &r.To
+		if kind != raw {
+			want, target = r.Previous, &r.From
+		}
+		if peer != want || *target != "" {
+			return r, fmt.Errorf("invalid event adjacency at %s", id)
+		}
+		*target = kind
 	}
 	return r, nil
 }

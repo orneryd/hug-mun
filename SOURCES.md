@@ -53,3 +53,5 @@ The [original BibTeX](archive/nornicdb/docs/research/papers/persistence-semantic
 [Event classification beyond possession](notes/ai-generated/event-frames/README.md) · [Methods and sources](notes/ai-generated/event-frames/methods.md) · [Protocol](notes/ai-generated/event-frames/protocol.md) · 17 December 2026.
 
 [Intent, occurrence, outcome and effects](notes/ai-generated/occurrence/README.md) · [Methods and sources](notes/ai-generated/occurrence/methods.md) · [Interactive example](notes/ai-generated/occurrence/index.html) · 17 December 2026.
+
+[Two timelines and the prior action](notes/ai-generated/dual/README.md) · [Methods and release replay](notes/ai-generated/dual/methods.md) · [Lean checks](notes/ai-generated/dual/axioms.txt) · 17 December 2026.

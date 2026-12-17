@@ -1,0 +1,752 @@
+{
+  "dual_primary": {
+    "count": 368,
+    "changed": 317,
+    "changed_vs_dual": 0,
+    "eligible": 0,
+    "added": 0,
+    "included": 0,
+    "displaced": 0,
+    "ordering": {
+      "n": 175,
+      "denominator": 2311,
+      "before": 846,
+      "after": 869,
+      "wins": 21,
+      "losses": 0,
+      "interval_pp": [
+        0.63,
+        1.41
+      ]
+    },
+    "numbers": {
+      "n": 151,
+      "denominator": 151,
+      "before": 133,
+      "after": 133,
+      "wins": 0,
+      "losses": 0,
+      "interval_pp": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "dual_all": {
+    "count": 400,
+    "changed": 344,
+    "changed_vs_dual": 0,
+    "eligible": 0,
+    "added": 0,
+    "included": 0,
+    "displaced": 0,
+    "ordering": {
+      "n": 191,
+      "denominator": 2590,
+      "before": 912,
+      "after": 937,
+      "wins": 23,
+      "losses": 0,
+      "interval_pp": [
+        0.61,
+        1.37
+      ]
+    },
+    "numbers": {
+      "n": 164,
+      "denominator": 164,
+      "before": 143,
+      "after": 143,
+      "wins": 0,
+      "losses": 0,
+      "interval_pp": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "near_primary": {
+    "count": 368,
+    "changed": 336,
+    "changed_vs_dual": 121,
+    "eligible": 123,
+    "added": 184,
+    "included": 175,
+    "displaced": 5,
+    "ordering": {
+      "n": 175,
+      "denominator": 2311,
+      "before": 846,
+      "after": 869,
+      "wins": 21,
+      "losses": 0,
+      "interval_pp": [
+        0.63,
+        1.41
+      ]
+    },
+    "numbers": {
+      "n": 151,
+      "denominator": 151,
+      "before": 133,
+      "after": 134,
+      "wins": 1,
+      "losses": 0,
+      "interval_pp": [
+        0.0,
+        2.04
+      ]
+    },
+    "ordering_vs_dual": {
+      "n": 175,
+      "denominator": 2311,
+      "before": 869,
+      "after": 869,
+      "wins": 0,
+      "losses": 0,
+      "interval_pp": [
+        0.0,
+        0.0
+      ]
+    },
+    "numbers_vs_dual": {
+      "n": 151,
+      "denominator": 151,
+      "before": 133,
+      "after": 134,
+      "wins": 1,
+      "losses": 0,
+      "interval_pp": [
+        0.0,
+        2.04
+      ]
+    }
+  },
+  "near_all": {
+    "count": 400,
+    "changed": 363,
+    "changed_vs_dual": 126,
+    "eligible": 128,
+    "added": 190,
+    "included": 181,
+    "displaced": 6,
+    "ordering": {
+      "n": 191,
+      "denominator": 2590,
+      "before": 912,
+      "after": 937,
+      "wins": 23,
+      "losses": 0,
+      "interval_pp": [
+        0.61,
+        1.37
+      ]
+    },
+    "numbers": {
+      "n": 164,
+      "denominator": 164,
+      "before": 143,
+      "after": 144,
+      "wins": 1,
+      "losses": 0,
+      "interval_pp": [
+        0.0,
+        1.88
+      ]
+    },
+    "ordering_vs_dual": {
+      "n": 191,
+      "denominator": 2590,
+      "before": 937,
+      "after": 937,
+      "wins": 0,
+      "losses": 0,
+      "interval_pp": [
+        0.0,
+        0.0
+      ]
+    },
+    "numbers_vs_dual": {
+      "n": 164,
+      "denominator": 164,
+      "before": 143,
+      "after": 144,
+      "wins": 1,
+      "losses": 0,
+      "interval_pp": [
+        0.0,
+        1.88
+      ]
+    }
+  },
+  "rule_primary": {
+    "count": 368,
+    "changed": 335,
+    "changed_vs_dual": 101,
+    "eligible": 102,
+    "added": 144,
+    "included": 142,
+    "displaced": 3,
+    "ordering": {
+      "n": 175,
+      "denominator": 2311,
+      "before": 846,
+      "after": 869,
+      "wins": 21,
+      "losses": 0,
+      "interval_pp": [
+        0.63,
+        1.41
+      ]
+    },
+    "numbers": {
+      "n": 151,
+      "denominator": 151,
+      "before": 133,
+      "after": 134,
+      "wins": 1,
+      "losses": 0,
+      "interval_pp": [
+        0.0,
+        2.04
+      ]
+    },
+    "ordering_vs_dual": {
+      "n": 175,
+      "denominator": 2311,
+      "before": 869,
+      "after": 869,
+      "wins": 0,
+      "losses": 0,
+      "interval_pp": [
+        0.0,
+        0.0
+      ]
+    },
+    "numbers_vs_dual": {
+      "n": 151,
+      "denominator": 151,
+      "before": 133,
+      "after": 134,
+      "wins": 1,
+      "losses": 0,
+      "interval_pp": [
+        0.0,
+        2.04
+      ]
+    }
+  },
+  "rule_all": {
+    "count": 400,
+    "changed": 362,
+    "changed_vs_dual": 104,
+    "eligible": 105,
+    "added": 147,
+    "included": 145,
+    "displaced": 3,
+    "ordering": {
+      "n": 191,
+      "denominator": 2590,
+      "before": 912,
+      "after": 937,
+      "wins": 23,
+      "losses": 0,
+      "interval_pp": [
+        0.61,
+        1.37
+      ]
+    },
+    "numbers": {
+      "n": 164,
+      "denominator": 164,
+      "before": 143,
+      "after": 144,
+      "wins": 1,
+      "losses": 0,
+      "interval_pp": [
+        0.0,
+        1.88
+      ]
+    },
+    "ordering_vs_dual": {
+      "n": 191,
+      "denominator": 2590,
+      "before": 937,
+      "after": 937,
+      "wins": 0,
+      "losses": 0,
+      "interval_pp": [
+        0.0,
+        0.0
+      ]
+    },
+    "numbers_vs_dual": {
+      "n": 164,
+      "denominator": 164,
+      "before": 143,
+      "after": 144,
+      "wins": 1,
+      "losses": 0,
+      "interval_pp": [
+        0.0,
+        1.88
+      ]
+    }
+  },
+  "linked_primary": {
+    "count": 368,
+    "changed": 324,
+    "changed_vs_dual": 25,
+    "eligible": 26,
+    "added": 29,
+    "included": 28,
+    "displaced": 0,
+    "ordering": {
+      "n": 175,
+      "denominator": 2311,
+      "before": 846,
+      "after": 869,
+      "wins": 21,
+      "losses": 0,
+      "interval_pp": [
+        0.63,
+        1.41
+      ]
+    },
+    "numbers": {
+      "n": 151,
+      "denominator": 151,
+      "before": 133,
+      "after": 133,
+      "wins": 0,
+      "losses": 0,
+      "interval_pp": [
+        0.0,
+        0.0
+      ]
+    },
+    "ordering_vs_dual": {
+      "n": 175,
+      "denominator": 2311,
+      "before": 869,
+      "after": 869,
+      "wins": 0,
+      "losses": 0,
+      "interval_pp": [
+        0.0,
+        0.0
+      ]
+    },
+    "numbers_vs_dual": {
+      "n": 151,
+      "denominator": 151,
+      "before": 133,
+      "after": 133,
+      "wins": 0,
+      "losses": 0,
+      "interval_pp": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "linked_all": {
+    "count": 400,
+    "changed": 351,
+    "changed_vs_dual": 25,
+    "eligible": 26,
+    "added": 29,
+    "included": 28,
+    "displaced": 0,
+    "ordering": {
+      "n": 191,
+      "denominator": 2590,
+      "before": 912,
+      "after": 937,
+      "wins": 23,
+      "losses": 0,
+      "interval_pp": [
+        0.61,
+        1.37
+      ]
+    },
+    "numbers": {
+      "n": 164,
+      "denominator": 164,
+      "before": 143,
+      "after": 143,
+      "wins": 0,
+      "losses": 0,
+      "interval_pp": [
+        0.0,
+        0.0
+      ]
+    },
+    "ordering_vs_dual": {
+      "n": 191,
+      "denominator": 2590,
+      "before": 937,
+      "after": 937,
+      "wins": 0,
+      "losses": 0,
+      "interval_pp": [
+        0.0,
+        0.0
+      ]
+    },
+    "numbers_vs_dual": {
+      "n": 164,
+      "denominator": 164,
+      "before": 143,
+      "after": 143,
+      "wins": 0,
+      "losses": 0,
+      "interval_pp": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "history_primary": {
+    "count": 368,
+    "changed": 349,
+    "changed_vs_dual": 318,
+    "eligible": 324,
+    "added": 1278,
+    "included": 1181,
+    "displaced": 222,
+    "ordering": {
+      "n": 175,
+      "denominator": 2311,
+      "before": 846,
+      "after": 879,
+      "wins": 30,
+      "losses": 0,
+      "interval_pp": [
+        0.98,
+        1.91
+      ]
+    },
+    "numbers": {
+      "n": 151,
+      "denominator": 151,
+      "before": 133,
+      "after": 133,
+      "wins": 0,
+      "losses": 0,
+      "interval_pp": [
+        0.0,
+        0.0
+      ]
+    },
+    "ordering_vs_dual": {
+      "n": 175,
+      "denominator": 2311,
+      "before": 869,
+      "after": 879,
+      "wins": 9,
+      "losses": 0,
+      "interval_pp": [
+        0.16,
+        0.78
+      ]
+    },
+    "numbers_vs_dual": {
+      "n": 151,
+      "denominator": 151,
+      "before": 133,
+      "after": 133,
+      "wins": 0,
+      "losses": 0,
+      "interval_pp": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "history_all": {
+    "count": 400,
+    "changed": 379,
+    "changed_vs_dual": 344,
+    "eligible": 352,
+    "added": 1431,
+    "included": 1287,
+    "displaced": 268,
+    "ordering": {
+      "n": 191,
+      "denominator": 2590,
+      "before": 912,
+      "after": 947,
+      "wins": 32,
+      "losses": 0,
+      "interval_pp": [
+        0.92,
+        1.83
+      ]
+    },
+    "numbers": {
+      "n": 164,
+      "denominator": 164,
+      "before": 143,
+      "after": 143,
+      "wins": 0,
+      "losses": 0,
+      "interval_pp": [
+        0.0,
+        0.0
+      ]
+    },
+    "ordering_vs_dual": {
+      "n": 191,
+      "denominator": 2590,
+      "before": 937,
+      "after": 947,
+      "wins": 9,
+      "losses": 0,
+      "interval_pp": [
+        0.13,
+        0.71
+      ]
+    },
+    "numbers_vs_dual": {
+      "n": 164,
+      "denominator": 164,
+      "before": 143,
+      "after": 143,
+      "wins": 0,
+      "losses": 0,
+      "interval_pp": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "cued_primary": {
+    "count": 368,
+    "changed": 320,
+    "changed_vs_dual": 65,
+    "eligible": 67,
+    "added": 98,
+    "included": 94,
+    "displaced": 28,
+    "ordering": {
+      "n": 175,
+      "denominator": 2311,
+      "before": 846,
+      "after": 869,
+      "wins": 21,
+      "losses": 0,
+      "interval_pp": [
+        0.63,
+        1.41
+      ]
+    },
+    "numbers": {
+      "n": 151,
+      "denominator": 151,
+      "before": 133,
+      "after": 133,
+      "wins": 0,
+      "losses": 0,
+      "interval_pp": [
+        0.0,
+        0.0
+      ]
+    },
+    "ordering_vs_dual": {
+      "n": 175,
+      "denominator": 2311,
+      "before": 869,
+      "after": 869,
+      "wins": 0,
+      "losses": 0,
+      "interval_pp": [
+        0.0,
+        0.0
+      ]
+    },
+    "numbers_vs_dual": {
+      "n": 151,
+      "denominator": 151,
+      "before": 133,
+      "after": 133,
+      "wins": 0,
+      "losses": 0,
+      "interval_pp": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "cued_all": {
+    "count": 400,
+    "changed": 348,
+    "changed_vs_dual": 73,
+    "eligible": 75,
+    "added": 108,
+    "included": 102,
+    "displaced": 30,
+    "ordering": {
+      "n": 191,
+      "denominator": 2590,
+      "before": 912,
+      "after": 937,
+      "wins": 23,
+      "losses": 0,
+      "interval_pp": [
+        0.61,
+        1.37
+      ]
+    },
+    "numbers": {
+      "n": 164,
+      "denominator": 164,
+      "before": 143,
+      "after": 143,
+      "wins": 0,
+      "losses": 0,
+      "interval_pp": [
+        0.0,
+        0.0
+      ]
+    },
+    "ordering_vs_dual": {
+      "n": 191,
+      "denominator": 2590,
+      "before": 937,
+      "after": 937,
+      "wins": 0,
+      "losses": 0,
+      "interval_pp": [
+        0.0,
+        0.0
+      ]
+    },
+    "numbers_vs_dual": {
+      "n": 164,
+      "denominator": 164,
+      "before": 143,
+      "after": 143,
+      "wins": 0,
+      "losses": 0,
+      "interval_pp": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "support_primary": {
+    "count": 368,
+    "changed": 349,
+    "changed_vs_dual": 318,
+    "eligible": 324,
+    "added": 3062,
+    "included": 2723,
+    "displaced": 435,
+    "ordering": {
+      "n": 175,
+      "denominator": 2311,
+      "before": 846,
+      "after": 879,
+      "wins": 30,
+      "losses": 0,
+      "interval_pp": [
+        0.98,
+        1.91
+      ]
+    },
+    "numbers": {
+      "n": 151,
+      "denominator": 151,
+      "before": 133,
+      "after": 133,
+      "wins": 0,
+      "losses": 0,
+      "interval_pp": [
+        0.0,
+        0.0
+      ]
+    },
+    "ordering_vs_dual": {
+      "n": 175,
+      "denominator": 2311,
+      "before": 869,
+      "after": 879,
+      "wins": 9,
+      "losses": 0,
+      "interval_pp": [
+        0.16,
+        0.78
+      ]
+    },
+    "numbers_vs_dual": {
+      "n": 151,
+      "denominator": 151,
+      "before": 133,
+      "after": 133,
+      "wins": 0,
+      "losses": 0,
+      "interval_pp": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "support_all": {
+    "count": 400,
+    "changed": 379,
+    "changed_vs_dual": 344,
+    "eligible": 352,
+    "added": 3456,
+    "included": 2983,
+    "displaced": 542,
+    "ordering": {
+      "n": 191,
+      "denominator": 2590,
+      "before": 912,
+      "after": 947,
+      "wins": 32,
+      "losses": 0,
+      "interval_pp": [
+        0.92,
+        1.83
+      ]
+    },
+    "numbers": {
+      "n": 164,
+      "denominator": 164,
+      "before": 143,
+      "after": 143,
+      "wins": 0,
+      "losses": 0,
+      "interval_pp": [
+        0.0,
+        0.0
+      ]
+    },
+    "ordering_vs_dual": {
+      "n": 191,
+      "denominator": 2590,
+      "before": 937,
+      "after": 947,
+      "wins": 9,
+      "losses": 0,
+      "interval_pp": [
+        0.13,
+        0.71
+      ]
+    },
+    "numbers_vs_dual": {
+      "n": 164,
+      "denominator": 164,
+      "before": 143,
+      "after": 143,
+      "wins": 0,
+      "losses": 0,
+      "interval_pp": [
+        0.0,
+        0.0
+      ]
+    }
+  }
+}
