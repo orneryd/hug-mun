@@ -127,7 +127,7 @@ def fixtures(work, out, apply):
     )
 
 
-def build(work, root, oc, out, *, provider=None):
+def build(work, root, oc, out, *, provider=None, projector=None):
     dest = work / "db"
     (dest / "stores").mkdir(parents=True, exist_ok=True)
     if not (dest / "chain").exists():
@@ -153,7 +153,11 @@ def build(work, root, oc, out, *, provider=None):
                     )
                     assert msgs[r["src"]][r["start"] : r["stop"]] == endpoint["text"]
                 assert p["support"] == evidence(p["b"]["text"])
-            accepted = list(decisions(proposals, apply))
+            accepted = (
+                list(decisions(proposals, apply))
+                if projector is None
+                else projector(proposals)
+            )
             (folder / "links.json").write_text(json.dumps(accepted))
             talk = {}
             for r in records:
@@ -191,11 +195,14 @@ def build(work, root, oc, out, *, provider=None):
                         pair = rel[pos]
                         prev = pair["left"]
                         assert lookup[prev]["Next"] == pos
-                        kind = KINDS[pair["linked"]]
+                        kind = (
+                            pair["types"] if "types" in pair else KINDS[pair["linked"]]
+                        )
                         ev["relation"] = kind
                         lookup[prev]["To"] = kind
                         lookup[pos]["From"] = kind
-                        expected[kind] += 1
+                        for label in kind.split("|"):
+                            expected[label] += 1
             return {x[k] for x in pairs for k in ("left", "right")}
 
         rows = csv_rows(NOTES / "ledger-query" / "datasets.csv")

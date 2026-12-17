@@ -65,7 +65,19 @@ def client():
     )
 
 
-def capped(work, root, dual, chain, alias, prior, frames, oc):
+def capped(
+    work,
+    root,
+    dual,
+    chain,
+    alias,
+    prior,
+    frames,
+    oc,
+    *,
+    load_graph=graph_inputs,
+    select_arms=select,
+):
     cases = [
         r for r in load(dual / "dual" / "blind.json") if r["name"].endswith("-dual")
     ]
@@ -77,12 +89,12 @@ def capped(work, root, dual, chain, alias, prior, frames, oc):
         for c in cases:
             key, i, _ = c["name"].rsplit("-", 2)
             if key not in cache:
-                cache[key] = graph_inputs(
+                cache[key] = load_graph(
                     key, root, work, dual, chain, alias, prior, frames, oc
                 )
             hits = load(root / "runs" / key / "result.json")[int(i)]["96"]
             question = c["question"]
-            paths, arms = select(cache[key], hits, question)
+            paths, arms = select_arms(cache[key], hits, question)
             memo = {c["evidence"]: c["measured"]}
 
             def measure(text, q=question, sizes=memo):
@@ -113,5 +125,5 @@ def capped(work, root, dual, chain, alias, prior, frames, oc):
                     }
                 )
             print(c["name"], flush=True)
-    assert len(result) == 320
+    assert len(cases) == 32 and len(result) == 32 * len(arms)
     (work / "packets.json").write_text(json.dumps(result))

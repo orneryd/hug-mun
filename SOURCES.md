@@ -57,3 +57,5 @@ The [original BibTeX](archive/nornicdb/docs/research/papers/persistence-semantic
 [Two timelines and the prior action](notes/ai-generated/dual/README.md) · [Methods and release replay](notes/ai-generated/dual/methods.md) · [Lean checks](notes/ai-generated/dual/axioms.txt) · 17 December 2026.
 
 [Earlier reports in single-pair ingestion](notes/ai-generated/chain-context/README.md) · [Methods and sources](notes/ai-generated/chain-context/methods.md) · [Lean checks](notes/ai-generated/chain-context/axioms.txt) · 17 December 2026.
+
+[Co-reporting, order, outcomes and causes](notes/ai-generated/relations/README.md) · [Methods and sources](notes/ai-generated/relations/methods.md) · [Proof inventory](notes/ai-generated/relations/axioms.txt) · 17 December 2026.

@@ -1,0 +1,44 @@
+{
+  "matched": {
+    "pairs": 699,
+    "veto": 0,
+    "CO_MORBID": 699,
+    "PRECEDES": 2,
+    "RESULTED_IN": 21,
+    "CAUSED": 3
+  },
+  "additional": {
+    "pairs": 3064,
+    "veto": 0,
+    "CO_MORBID": 3064,
+    "PRECEDES": 49,
+    "RESULTED_IN": 28,
+    "CAUSED": 39
+  },
+  "all": {
+    "pairs": 3763,
+    "veto": 0,
+    "CO_MORBID": 3763,
+    "PRECEDES": 51,
+    "RESULTED_IN": 49,
+    "CAUSED": 42
+  },
+  "distinct_exact_text_pairs": {
+    "CO_MORBID": 3438,
+    "RESULTED_IN": 43,
+    "CAUSED": 37,
+    "PRECEDES": 51,
+    "retained_cause": 1
+  },
+  "prior_cause": {
+    "n": 16,
+    "retained": 2,
+    "co_only": 14
+  },
+  "prior_outcome": {
+    "S": 1,
+    "F": 4,
+    "P": 0,
+    "Z": 0
+  }
+}

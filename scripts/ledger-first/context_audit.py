@@ -30,9 +30,9 @@ COMPARISONS = (
 )
 
 
-def compare(paired):
+def compare(paired, comparisons=COMPARISONS):
     stats = {}
-    for new, control in COMPARISONS:
+    for new, control in comparisons:
         for name, subset in (
             ("all", paired),
             ("primary", [p for p in paired if p[new]["primary"]]),
@@ -56,7 +56,23 @@ def compare(paired):
     return stats
 
 
-def audit(work, root, dual, chain, alias, prior, frames, oc, beam, out, mode):
+def audit(
+    work,
+    root,
+    dual,
+    chain,
+    alias,
+    prior,
+    frames,
+    oc,
+    beam,
+    out,
+    mode,
+    *,
+    load_graph=graph_inputs,
+    select_arms=select,
+    comparisons=COMPARISONS,
+):
     caps = mode == "capped"
     originals = {
         (x["key"], int(x["index"]), x["arm"]): x
@@ -87,7 +103,7 @@ def audit(work, root, dual, chain, alias, prior, frames, oc, beam, out, mode):
             key = f"{split}-{n:02}"
             result = root / "runs" / key / "result.json"
             assert sha(result) == expected[key]["reads_sha"]
-            data = graph_inputs(key, root, work, dual, chain, alias, prior, frames, oc)
+            data = load_graph(key, root, work, dual, chain, alias, prior, frames, oc)
             turns = list(unpack(doc["chat"]))
             labels = [
                 (cat, q)
@@ -105,7 +121,7 @@ def audit(work, root, dual, chain, alias, prior, frames, oc, beam, out, mode):
                 assert q["question"] == text
                 if (key, i, "dual") not in originals:
                     continue
-                paths, arms = select(data, hits["96"], text)
+                paths, arms = select_arms(data, hits["96"], text)
                 row = {}
                 for arm, groups in arms.items():
                     if caps:
@@ -171,7 +187,7 @@ def audit(work, root, dual, chain, alias, prior, frames, oc, beam, out, mode):
             for a in pairs[0]
         }
     else:
-        stats = compare(pairs)
+        stats = compare(pairs, comparisons)
     (out / (mode + ".json")).write_text(json.dumps(stats, indent=2) + "\n")
 
 

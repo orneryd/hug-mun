@@ -38,14 +38,11 @@ def evidence(text):
     return [k for k, rule in CUES.items() if rule.search(clean)]
 
 
-def shortlist(scope, root, prior, split, raw):
+def observations(scope, root, prior, raw):
     records = root / "parsed" / (scope + ".jsonl")
     messages = root / "inputs" / (scope + ".json")
     assert sha(records) == raw["hash"] and sha(messages) == raw["input_sha"]
     msgs = dict(load(messages))
-    groups = load(split / "stores" / scope / "groups.json")
-    pool = []
-    last = None
     with (
         gzip.open(
             prior / "occur" / "stores" / scope / "events.jsonl.gz", "rt"
@@ -71,37 +68,46 @@ def shortlist(scope, root, prior, split, raw):
                 "start": r["start"],
                 "stop": r["stop"],
             }
-            if (
-                last
-                and last["turn"] == turn
-                and last["happened"]
-                and max(len(last["text"]), len(text)) <= 360
-            ):
-                support = evidence(text)
-                if support or last["tried"]:
-                    a, b = groups.get(last["id"]), groups.get(pos)
-                    split_known = bool(a and b and a[0] == b[0] and a != b)
-                    identifier = digest([scope, last["id"], pos])
-                    priority = (
-                        0
-                        if last["tried"] and support
-                        else 1
-                        if last["tried"]
-                        else 2
-                        if any(k != "G" for k in support)
-                        else 3
-                    )
-                    pool.append(
-                        {
-                            "id": identifier,
-                            "a": last,
-                            "b": right,
-                            "support": support,
-                            "apart": split_known,
-                            "priority": priority,
-                        }
-                    )
-            last = right
+            yield right
+
+
+def shortlist(scope, root, prior, split, raw):
+    groups = load(split / "stores" / scope / "groups.json")
+    pool = []
+    last = None
+    for right in observations(scope, root, prior, raw):
+        turn, text, pos = right["turn"], right["text"], right["id"]
+        if (
+            last
+            and last["turn"] == turn
+            and last["happened"]
+            and max(len(last["text"]), len(text)) <= 360
+        ):
+            support = evidence(text)
+            if support or last["tried"]:
+                a, b = groups.get(last["id"]), groups.get(pos)
+                split_known = bool(a and b and a[0] == b[0] and a != b)
+                identifier = digest([scope, last["id"], pos])
+                priority = (
+                    0
+                    if last["tried"] and support
+                    else 1
+                    if last["tried"]
+                    else 2
+                    if any(k != "G" for k in support)
+                    else 3
+                )
+                pool.append(
+                    {
+                        "id": identifier,
+                        "a": last,
+                        "b": right,
+                        "support": support,
+                        "apart": split_known,
+                        "priority": priority,
+                    }
+                )
+        last = right
     return len(pool), sorted(pool, key=lambda r: (r["priority"], r["id"]))[:8]
 
 

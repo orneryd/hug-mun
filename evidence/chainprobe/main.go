@@ -11,6 +11,7 @@ import (
 	"fmt"
 	"io"
 	"os"
+	"slices"
 	"strconv"
 	"strings"
 	"time"
@@ -112,10 +113,15 @@ func ingest(ctx context.Context, s storage.Engine, c corpus) (*graph, error) {
 			g.link(cid, "PART_OF", mid)
 			g.link(prev, "NEXT", cid)
 			if e.Relation != "" {
-				if priorEvent == "" || !eventRelation(e.Relation) {
-					return nil, fmt.Errorf("invalid event relation at %s", eid)
+				// The input encodes a canonical set. Store each type as its own edge.
+				last := ""
+				for kind := range strings.SplitSeq(e.Relation, "|") {
+					if priorEvent == "" || !eventRelation(kind) || kind <= last {
+						return nil, fmt.Errorf("invalid event relation at %s", eid)
+					}
+					g.link(priorEvent, kind, eid)
+					last = kind
 				}
-				g.link(priorEvent, e.Relation, eid)
 			}
 			if e.Occurred != "" {
 				g.link(occurrences[e.Occurred], "NEXT_OCCURRED", eid)
@@ -140,7 +146,7 @@ func ingest(ctx context.Context, s storage.Engine, c corpus) (*graph, error) {
 	if err != nil || int(total) != g.counts["Message"]+2*g.counts["Clause"] {
 		return nil, fmt.Errorf("node count %d: %v", total, err)
 	}
-	for _, kind := range []string{"SUPPORTED_BY", "PART_OF", "NEXT", "NEXT_MENTION", "NEXT_REPORT"} {
+	for _, kind := range []string{"SUPPORTED_BY", "PART_OF", "NEXT", "NEXT_MENTION", "NEXT_REPORT", "NEXT_OCCURRED", "CO_MORBID", "PRECEDES", "CAUSED", "RESULTED_IN", "ATTEMPTED"} {
 		n, err := s.EdgeCountByType(ctx, kind)
 		if err != nil || int(n) != g.counts[kind] {
 			return nil, fmt.Errorf("%s count %d: %v", kind, n, err)
@@ -172,7 +178,7 @@ func (g *graph) adjacent(ctx context.Context, id string) (map[string]string, err
 
 // eventRelation restricts optional suggestions to neighboring observations.
 func eventRelation(kind string) bool {
-	return kind == "ATTEMPTED" || kind == "RESULTED_IN" || kind == "CAUSED"
+	return kind == "ATTEMPTED" || kind == "RESULTED_IN" || kind == "CAUSED" || kind == "CO_MORBID" || kind == "PRECEDES"
 }
 
 func (g *graph) read(ctx context.Context, id string) (row, error) {
@@ -217,20 +223,24 @@ func (g *graph) read(ctx context.Context, id string) (row, error) {
 		}
 	}
 	r.OccurredBefore, r.OccurredAfter = e["<NEXT_OCCURRED"], e["NEXT_OCCURRED"]
+	var incoming, outgoing []string
 	for raw, peer := range e {
 		kind := strings.TrimPrefix(raw, "<")
 		if !eventRelation(kind) {
 			continue
 		}
-		want, target := r.Next, &r.To
+		want, target := r.Next, &outgoing
 		if kind != raw {
-			want, target = r.Previous, &r.From
+			want, target = r.Previous, &incoming
 		}
-		if peer != want || *target != "" {
+		if peer != want {
 			return r, fmt.Errorf("invalid event adjacency at %s", id)
 		}
-		*target = kind
+		*target = append(*target, kind)
 	}
+	slices.Sort(incoming)
+	slices.Sort(outgoing)
+	r.From, r.To = strings.Join(incoming, "|"), strings.Join(outgoing, "|")
 	return r, nil
 }
 func run(ctx context.Context, in io.Reader, out io.Writer) error {
