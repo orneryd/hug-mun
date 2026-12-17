@@ -1,0 +1,5 @@
+# AI-generated follow-up · Does the adjacent clause help?
+
+Codex · 17 December 2026 · Post hoc · Independent review pending
+
+After seeing the ten incremental cited-group hits and their text, test whether carrying neighboring context with a prior occurrence makes it easier to interpret. Freeze the history request and ranking. At ingestion, retain pointers to both adjacent clauses from the same user turn. In the offline simulation add these siblings immediately after each history-only neighbor, deduplicating by source position. Keep direct quotes, the 16,000-character budget and 400-question sample. Predict improved context for fragments, potentially at a cost to later neighbors. Check all ten incremental hits manually for local context. Do not infer correctness from a turn ID. Compare the original ordering diagnostic and a sensitivity collapsing identical source-ID option sets within valid questions. Count repeated groups and duplicate positions separately. No new model calls. No rescoring against rewritten rubrics.
