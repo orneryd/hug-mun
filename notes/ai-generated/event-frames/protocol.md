@@ -1,0 +1,11 @@
+# AI-generated protocol · Event frames beyond possession
+
+Codex · 17 December 2026 · Exploratory · Independent review pending
+
+Start at e22934d. Predict that adding event neighbors to the [split-aware graph](../provisional/README.md) increases cited ordering group coverage on the primary subset (conversations numbered above two within each split). Also count how many missed groups contain a report sharing a new event key with a direct hit, without a budget. More reachable reports alone cannot establish better answers.
+
+Use frozen release parsing, all 100 conversations and the original 96 search positions. During ingestion inspect only source text and parse fields. Retain every clause. Restrict new links to affirmative reports with a concrete participant phrase grounded in that clause. Classify actions into generic event families, retaining the lemma for other actions. For quantitative claims require one measurement, a property, a subject distinct from that property, and a unit. Hold ambiguous quantities apart. Preserve spans, original roles, value and local scope. Treat links as retrieval suggestions only. Test admission, separation, value changes and provenance in Lean. Challenge scope, role, mode, ambiguity and contradictory examples on synthetic inputs. Audit a deterministic sample of real added hops for clear errors before interpreting them.
+
+Compare unchanged split-aware retrieval against its union with immediate cross-report event neighbors. Secondary ablation uses the same admitted mentions grouped only by participant. Do not override a known split for a new direct hop. Keep ranking, direct hits, rendering and 16,000-character limit fixed. Match all 400 previous evidence hashes. Use prior exclusions and paired 95% conversation bootstrap within split (10,000 draws, seed 20261217). Preserve ties and losses. No labels or question inputs to graph building.
+
+For the same 32 previously studied questions compare split and event under the prior hybrid token ceilings. Use local Qwen 35B and Gemma, matching prior prompts and builds, reusing exact requests only. No paid calls. Report changed prompts and whole-answer credit separately. Stop after these comparisons. All cases have prior exposure. No formal claim about parser truth, verified identity, engine performance or official BEAM scoring.
