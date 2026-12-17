@@ -29,3 +29,5 @@ The [original BibTeX](archive/nornicdb/docs/research/papers/persistence-semantic
 ## Model comparison
 
 [State history study bibliography and software versions](notes/ai-generated/model-matrix/methods.md) · 17 December 2026.
+
+[Offline five-model replay and interactive results](notes/ai-generated/model-matrix/replay.md)
