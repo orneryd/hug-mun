@@ -1,0 +1,2 @@
+AI-generated addition, Codex, 17 December 2026. Unreviewed.
+Add Radeon Qwen4-35B-A3B to keyed controls before Astra. Preserve all earlier cells and pre-specified three-control contrasts. Use identical shuffled text, outcome definitions, matched arms and decoding request with thinking disabled. Verify all 64 controls before extending to 100 cells. Q35 vs Qwen 9B within-family comparisons are exploratory. Actual parameter scale is confounded by different generations, active experts, runtime and quantization. No second frontier pass.

@@ -1,0 +1,101 @@
+classifier,reader,evidence,correct,total,agrees_with_stored_state,direct_correct,direct_errors_fixed,direct_correct_lost,reuse
+Qwen 9B,Qwen 9B,Report order,19,60,38,34,0,15,
+Qwen 9B,Qwen 9B,Event order,23,60,42,34,0,11,
+Qwen 9B,Qwen 9B,Known by date,29,60,51,34,0,5,
+Qwen 9B,Qwen 9B,State on date,33,60,59,34,0,1,
+Qwen 9B,Gemma 26B,Report order,23,60,42,34,0,11,
+Qwen 9B,Gemma 26B,Event order,30,60,48,34,2,6,
+Qwen 9B,Gemma 26B,Known by date,30,60,52,34,0,4,
+Qwen 9B,Gemma 26B,State on date,34,60,60,34,0,0,
+Qwen 9B,Luna,Report order,33,60,59,34,0,1,
+Qwen 9B,Luna,Event order,34,60,60,34,0,0,
+Qwen 9B,Luna,Known by date,33,60,59,34,0,1,
+Qwen 9B,Luna,State on date,34,60,60,34,0,0,
+Qwen 9B,Qwen 35B,Report order,28,60,52,34,1,7,
+Qwen 9B,Qwen 35B,Event order,25,60,42,34,0,9,
+Qwen 9B,Qwen 35B,Known by date,29,60,52,34,1,6,
+Qwen 9B,Qwen 35B,State on date,34,60,60,34,0,0,
+Qwen 9B,Astra 6.3,Report order,34,60,60,34,0,0,
+Qwen 9B,Astra 6.3,Event order,34,60,60,34,0,0,
+Qwen 9B,Astra 6.3,Known by date,34,60,60,34,0,0,
+Qwen 9B,Astra 6.3,State on date,34,60,60,34,0,0,
+Gemma 26B,Qwen 9B,Report order,23,60,23,59,0,36,
+Gemma 26B,Qwen 9B,Event order,36,60,37,59,0,23,
+Gemma 26B,Qwen 9B,Known by date,35,60,36,59,0,24,
+Gemma 26B,Qwen 9B,State on date,59,60,60,59,0,0,
+Gemma 26B,Gemma 26B,Report order,25,60,25,59,0,34,
+Gemma 26B,Gemma 26B,Event order,34,60,35,59,0,25,
+Gemma 26B,Gemma 26B,Known by date,50,60,50,59,0,9,
+Gemma 26B,Gemma 26B,State on date,59,60,60,59,0,0,
+Gemma 26B,Luna,Report order,59,60,60,59,0,0,
+Gemma 26B,Luna,Event order,54,60,55,59,0,5,
+Gemma 26B,Luna,Known by date,59,60,60,59,0,0,
+Gemma 26B,Luna,State on date,59,60,60,59,0,0,
+Gemma 26B,Qwen 35B,Report order,23,60,24,59,0,36,
+Gemma 26B,Qwen 35B,Event order,45,60,46,59,0,14,
+Gemma 26B,Qwen 35B,Known by date,46,60,47,59,0,13,
+Gemma 26B,Qwen 35B,State on date,59,60,60,59,0,0,
+Gemma 26B,Astra 6.3,Report order,59,60,60,59,0,0,
+Gemma 26B,Astra 6.3,Event order,59,60,60,59,0,0,
+Gemma 26B,Astra 6.3,Known by date,59,60,60,59,0,0,
+Gemma 26B,Astra 6.3,State on date,59,60,60,59,0,0,
+Luna,Qwen 9B,Report order,27,60,27,60,0,33,
+Luna,Qwen 9B,Event order,37,60,37,60,0,23,
+Luna,Qwen 9B,Known by date,37,60,37,60,0,23,
+Luna,Qwen 9B,State on date,60,60,60,60,0,0,
+Luna,Gemma 26B,Report order,30,60,30,60,0,30,
+Luna,Gemma 26B,Event order,33,60,33,60,0,27,
+Luna,Gemma 26B,Known by date,49,60,49,60,0,11,
+Luna,Gemma 26B,State on date,60,60,60,60,0,0,
+Luna,Luna,Report order,59,60,59,60,0,1,
+Luna,Luna,Event order,54,60,54,60,0,6,
+Luna,Luna,Known by date,60,60,60,60,0,0,
+Luna,Luna,State on date,60,60,60,60,0,0,
+Luna,Qwen 35B,Report order,26,60,26,60,0,34,
+Luna,Qwen 35B,Event order,42,60,42,60,0,18,
+Luna,Qwen 35B,Known by date,49,60,49,60,0,11,
+Luna,Qwen 35B,State on date,60,60,60,60,0,0,
+Luna,Astra 6.3,Report order,60,60,60,60,0,0,
+Luna,Astra 6.3,Event order,60,60,60,60,0,0,
+Luna,Astra 6.3,Known by date,60,60,60,60,0,0,
+Luna,Astra 6.3,State on date,60,60,60,60,0,0,
+Qwen 35B,Qwen 9B,Report order,23,60,23,59,0,36,qwen-gemma-raw.json
+Qwen 35B,Qwen 9B,Event order,36,60,37,59,0,23,qwen-gemma-sorted.json
+Qwen 35B,Qwen 9B,Known by date,35,60,36,59,0,24,qwen-gemma-asof.json
+Qwen 35B,Qwen 9B,State on date,59,60,60,59,0,0,qwen-gemma-point.json
+Qwen 35B,Gemma 26B,Report order,25,60,25,59,0,34,gemma-gemma-raw.json
+Qwen 35B,Gemma 26B,Event order,34,60,35,59,0,25,gemma-gemma-sorted.json
+Qwen 35B,Gemma 26B,Known by date,50,60,50,59,0,9,gemma-gemma-asof.json
+Qwen 35B,Gemma 26B,State on date,59,60,60,59,0,0,gemma-gemma-point.json
+Qwen 35B,Luna,Report order,59,60,60,59,0,0,luna-gemma-raw.json
+Qwen 35B,Luna,Event order,54,60,55,59,0,5,luna-gemma-sorted.json
+Qwen 35B,Luna,Known by date,59,60,60,59,0,0,luna-gemma-asof.json
+Qwen 35B,Luna,State on date,59,60,60,59,0,0,luna-gemma-point.json
+Qwen 35B,Qwen 35B,Report order,23,60,24,59,0,36,q35-gemma-raw.json
+Qwen 35B,Qwen 35B,Event order,45,60,46,59,0,14,q35-gemma-sorted.json
+Qwen 35B,Qwen 35B,Known by date,46,60,47,59,0,13,q35-gemma-asof.json
+Qwen 35B,Qwen 35B,State on date,59,60,60,59,0,0,q35-gemma-point.json
+Qwen 35B,Astra 6.3,Report order,59,60,60,59,0,0,astra-gemma-raw.json
+Qwen 35B,Astra 6.3,Event order,59,60,60,59,0,0,astra-gemma-sorted.json
+Qwen 35B,Astra 6.3,Known by date,59,60,60,59,0,0,astra-gemma-asof.json
+Qwen 35B,Astra 6.3,State on date,59,60,60,59,0,0,astra-gemma-point.json
+Astra 6.3,Qwen 9B,Report order,26,60,26,60,0,34,
+Astra 6.3,Qwen 9B,Event order,37,60,37,60,0,23,
+Astra 6.3,Qwen 9B,Known by date,36,60,36,60,0,24,
+Astra 6.3,Qwen 9B,State on date,60,60,60,60,0,0,qwen-luna-point.json
+Astra 6.3,Gemma 26B,Report order,28,60,28,60,0,32,
+Astra 6.3,Gemma 26B,Event order,32,60,32,60,0,28,
+Astra 6.3,Gemma 26B,Known by date,50,60,50,60,0,10,
+Astra 6.3,Gemma 26B,State on date,60,60,60,60,0,0,gemma-luna-point.json
+Astra 6.3,Luna,Report order,58,60,58,60,0,2,
+Astra 6.3,Luna,Event order,58,60,58,60,0,2,
+Astra 6.3,Luna,Known by date,59,60,59,60,0,1,
+Astra 6.3,Luna,State on date,60,60,60,60,0,0,luna-luna-point.json
+Astra 6.3,Qwen 35B,Report order,25,60,25,60,0,35,
+Astra 6.3,Qwen 35B,Event order,44,60,44,60,0,16,
+Astra 6.3,Qwen 35B,Known by date,43,60,43,60,0,17,
+Astra 6.3,Qwen 35B,State on date,60,60,60,60,0,0,q35-luna-point.json
+Astra 6.3,Astra 6.3,Report order,60,60,60,60,0,0,
+Astra 6.3,Astra 6.3,Event order,60,60,60,60,0,0,
+Astra 6.3,Astra 6.3,Known by date,60,60,60,60,0,0,
+Astra 6.3,Astra 6.3,State on date,60,60,60,60,0,0,astra-luna-point.json

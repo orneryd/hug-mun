@@ -25,3 +25,7 @@ The [original BibTeX](archive/nornicdb/docs/research/papers/persistence-semantic
 - Yufeng Li et al., [Memory Echo in Single-Agent Long-Term Memory](https://arxiv.org/abs/2610.17763). Oleeviya Babu Poikarayil et al., [When Retrieval Is Not Enough](https://arxiv.org/abs/2610.36308).
 - Chirag Ahuja et al., [DISCERN](https://arxiv.org/abs/2611.15729). Md Aidul Islam et al., [LEDGER](https://arxiv.org/abs/2611.20927).
 - Fengrong Wan et al., [SodaMem](https://arxiv.org/abs/2608.08055). Yu Wang et al., [PolyMemDB](https://arxiv.org/abs/2608.25577). Zhenke Duan et al., [Plasmod](https://arxiv.org/abs/2612.07772).
+
+## Model comparison
+
+[State history study bibliography and software versions](notes/ai-generated/model-matrix/methods.md) · 17 December 2026.

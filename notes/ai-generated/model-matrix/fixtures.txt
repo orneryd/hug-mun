@@ -1,0 +1,89 @@
+1 1 My bike broke down.
+2 2 My lamp works just fine.
+3 4 I've taken the bike apart and I'm fixing it now.
+5 5 I hope the bike will be fixed by noon.
+6 6 I got my bike repaired.
+2 7 Actually, correction: the lamp was missing.
+3 8 Correction: my bike was still broken, nobody had started.
+4 9 The bike was under repair and the lamp had been fixed.
+
+1 1 The lamp is nowhere to be found.
+2 2 My neighbor fixed her bike. Mine might need work.
+3 3 The bike has gone missing.
+1 4 Correction: my lamp was working normally.
+5 5 Somebody's working on my broken lamp right now, fixing the wiring.
+6 7 My bike works again after a repair. My lamp was repaired too.
+3 8 Correction: my bike wasn't missing, it was in pieces and broken.
+4 9 I was fixing my bike.
+
+1 2 My bike's fine and the lamp's busted.
+3 3 No sign of my bike anywhere.
+4 4 They plan to fix the lamp.
+2 5 My lamp was on the repair bench being worked on.
+6 6 My bike turned up in working order.
+3 7 Scratch that, I was wrong: the bike was being repaired.
+5 8 I had the lamp fixed.
+4 9 My bike suffered a complete breakdown.
+
+1 1 My lamp has stopped working.
+2 3 The mechanic is halfway through repairing my bike.
+4 4 They finished mending the lamp.
+2 5 Correction: my bike was lost at that point.
+5 6 Her bike is broken and my lamp is fine.
+7 7 My bicycle is getting fixed as we speak.
+4 8 Correction: they were still fixing my lamp.
+3 9 My bike needed repairs because it was broken.
+
+1 1 My bike and my lamp both work perfectly.
+2 2 My bike needs a tune-up someday.
+4 4 My lamp was stolen.
+5 5 My bike was stolen too.
+4 6 Correction: the lamp had failed, it wasn't stolen.
+7 7 Got the lamp repaired, and my bike is now under repair.
+3 8 The bicycle was out of order.
+5 9 I take that back: my bike was already fixed.
+
+1 1 I might have lost the lamp.
+2 2 My bike is out of commission, broken beyond use.
+3 4 My lamp was in the middle of being fixed.
+5 5 The bike was fixed by my dad, but he couldn't find my lamp anywhere.
+6 6 Now my lamp's fine.
+2 7 Correction: the bike was fully functional.
+4 8 I was fixing my bike and finished the repair later that same day.
+5 9 Correction: my lamp was broken and my bike was still being repaired.
+
+1 1 My lamp has been repaired.
+2 2 We can't find the bike.
+3 3 My friend is fixing his bike, not mine.
+4 4 Lamp repairs are in progress.
+5 6 The bike is broken again and the lamp is working normally.
+4 7 Correction: my lamp had vanished.
+7 8 Just finished fixing the bicycle.
+3 9 The bike ran perfectly, but the lamp had broken down.
+
+1 1 The bike has just been repaired.
+2 2 They are repairing the lamp now.
+3 3 The bike isn't broken.
+4 4 Both my lamp and my bike are lost.
+2 5 I misspoke: my lamp had already been repaired.
+6 6 They're in the middle of fixing the bike now.
+5 7 The lamp and bike both stopped working.
+4 8 Correction: my bike was working normally and my lamp was broken.
+
+1 1 I was halfway through fixing the bike.
+2 2 Was my lamp ever fixed?
+3 3 The lamp has gone out for good. It's broken.
+4 5 The bike is running smoothly.
+6 6 No one knows where my bicycle went.
+1 7 Correction: I had finished fixing my bike.
+5 8 I had the lamp repaired, but the bike broke down.
+3 9 Correction: my lamp actually worked just fine.
+
+1 1 I lost my bike and my lamp.
+2 3 The lamp has been found in working condition.
+3 4 It's been fixed.
+4 5 The bike was being repaired while the lamp broke down.
+6 6 I managed to fix both the lamp and the bike.
+4 7 Correction: the bike was broken and the lamp was still being repaired.
+5 8 My bike was fully operational.
+1 9 Correction: the lamp was broken all along.

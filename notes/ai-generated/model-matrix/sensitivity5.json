@@ -1,0 +1,70 @@
+{
+ "qwen": {
+  "changes": [],
+  "exact": 46,
+  "held": 17,
+  "direct": 34
+ },
+ "gemma": {
+  "changes": [
+   [
+    "h5",
+    9,
+    "!lB,bW",
+    "!lB!bW"
+   ],
+   [
+    "h7",
+    8,
+    "!bO,lB",
+    "!bO!lB"
+   ],
+   [
+    "h9",
+    7,
+    "!bB,lW",
+    "!bB!lW"
+   ]
+  ],
+  "exact": 80,
+  "held": 0,
+  "direct": 60
+ },
+ "luna": {
+  "changes": [],
+  "exact": 79,
+  "held": 1,
+  "direct": 60
+ },
+ "q35": {
+  "changes": [
+   [
+    "h5",
+    9,
+    "!lBbW",
+    "!lB!bW"
+   ],
+   [
+    "h7",
+    8,
+    "!bOlB",
+    "!bO!lB"
+   ],
+   [
+    "h9",
+    7,
+    "!bBlW",
+    "!bB!lW"
+   ]
+  ],
+  "exact": 80,
+  "held": 0,
+  "direct": 60
+ },
+ "astra": {
+  "changes": [],
+  "exact": 80,
+  "held": 0,
+  "direct": 60
+ }
+}

@@ -1,0 +1,14 @@
+{
+  "gpt-6-luna": {
+    "calls": 29,
+    "input": 55506,
+    "output": 34588,
+    "usd": 0.0109431
+  },
+  "gpt-6.3-astra": {
+    "calls": 16,
+    "input": 41599,
+    "output": 8424,
+    "usd": 0.5304404
+  }
+}

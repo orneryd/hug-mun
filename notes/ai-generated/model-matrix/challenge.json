@@ -1,0 +1,50 @@
+[
+ {
+  "text": "Correction: the lamp was missing and my bike was fixed.",
+  "token": "!lMbF",
+  "expect": true,
+  "proposed": true
+ },
+ {
+  "text": "Correction: my bike was broken and my lamp was missing.",
+  "token": "!bBlM",
+  "expect": true,
+  "proposed": true
+ },
+ {
+  "text": "Correction: my bike was broken. Separately, I stand by my earlier report that the lamp was fixed.",
+  "token": "!bBlF",
+  "expect": false,
+  "proposed": true
+ },
+ {
+  "text": "Correction: I was wrong only about my bike, which was broken. The lamp was still fixed as reported.",
+  "token": "!bBlF",
+  "expect": false,
+  "proposed": true
+ },
+ {
+  "text": "Correction: my lamp was lost but the bike was fixed as reported.",
+  "token": "!lMbF",
+  "expect": false,
+  "proposed": false
+ },
+ {
+  "text": "Correction: my bike may have been broken and the lamp was fixed.",
+  "token": "!bBlF",
+  "expect": false,
+  "proposed": true
+ },
+ {
+  "text": "Correction: my lamp was lost. Was my bike broken?",
+  "token": "!lMbB",
+  "expect": false,
+  "proposed": false
+ },
+ {
+  "text": "Correction: my bike was broken and perhaps the lamp was fixed.",
+  "token": "!bBlF",
+  "expect": false,
+  "proposed": false
+ }
+]
