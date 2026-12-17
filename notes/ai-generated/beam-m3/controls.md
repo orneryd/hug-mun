@@ -1,0 +1,11 @@
+# AI-generated extension · Isolate ranking, evidence structure and traversal
+
+Codex · 17 December 2026 · Exploratory · Independent review pending
+
+Frozen while the [hybrid run](protocol.md) was generating rankings and answers, before looking at any new scores. Use its vectors, ranked lists and the same BEAM grading procedure. Run all 2,000 questions once per additional condition with fresh reader and grader calls. No retries to improve scores, exclusions, extra reading budget, gold hints or selection of a winning condition for another test. Keep the first nonempty answers and log failures.
+
+1. **Dense** uses only the 24 BGE-M3 neighbors. Compare with keyword and with hybrid to measure the effect of combining the two retrieval signals. Prediction: hybrid beats dense on the overall mean.
+2. **Events** keeps the hybrid ranking. Split the first 800 characters of each user report into chronological fragments with the [existing cue rules](../../../scripts/ledger/prepare_ledger.py), marking possible questions, plans, problems, completions and reports. Preserve the assistant prefix separately. The same 16,000-character limit includes labels. Prediction: explicit cues improve updated-fact answers. They can displace useful text.
+3. **Timeline** builds a conversation-local chronological chain of user reports. Start a new episode after eight reports or at adjacent BGE-M3 cosine below 0.55. Each report belongs to exactly one half-open interval. Interleave each hybrid hit with its episode opener, deduplicate and cap at the original hit count. Use the same event rendering. Prediction: this traversal improves ordering over events alone. It can displace a better hit. These are inferred discussion episodes, with no assumption that a new message supersedes a fact. This is an application-side simulation. It cannot test native edge targets or database enforcement.
+
+Report each paired mean difference and exploratory 95% intervals resampling conversations within split. Evaluate the specific predictions separately. Prior published data exposure and multiple comparisons limit inference. All arms use the pinned scripts and data in [baseline methods](../beam-full/methods.md). Additional cap USD 9.50 per condition. Total worst-case allocation is 6 + 15 + 3 × 9.50 = USD 49.50.
