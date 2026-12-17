@@ -1,0 +1,5 @@
+# AI-generated follow-up · Ingest against the existing chain
+
+Codex · 17 December 2026 · Exploratory · Independent review pending
+
+Separate from the frozen dual comparison. Predict that consulting the latest earlier reported action for a repeated participant during ingestion adds cited ordering groups over dual alone. Replay the source stream in recorded order. For each discussion mention, consider the last occurrence for its literal participant from an earlier user turn, before updating the chain. No lookahead, inference about real-world dates, or automatic state changes. Compare this deterministic predecessor with the subset where the new clause has a goal, outcome, effect or attempt cue. Keep the separation veto on retrieval. Compare identical first-hop budgets and metrics on the same 400 questions and primary split as the [protocol](protocol.md). Stop after evidence coverage. This is an offline ingestion simulation, separate from the Qwen pair classifier. No new reader trial or classifier tuning.
