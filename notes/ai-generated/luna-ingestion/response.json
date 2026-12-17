@@ -1,0 +1,328 @@
+[
+  {
+    "index": 0,
+    "facts": [
+      {
+        "item": "bike",
+        "state": "broken",
+        "correction": false,
+        "quote": "My bike is broken."
+      }
+    ]
+  },
+  {
+    "index": 1,
+    "facts": [
+      {
+        "item": "lamp",
+        "state": "fixed",
+        "correction": false,
+        "quote": "The lamp is fixed."
+      }
+    ]
+  },
+  {
+    "index": 2,
+    "facts": [
+      {
+        "item": "bike",
+        "state": "used",
+        "correction": false,
+        "quote": "My bike is used and the lamp is broken."
+      },
+      {
+        "item": "lamp",
+        "state": "broken",
+        "correction": false,
+        "quote": "My bike is used and the lamp is broken."
+      }
+    ]
+  },
+  {
+    "index": 3,
+    "facts": [
+      {
+        "item": "bike",
+        "state": "being fixed",
+        "correction": false,
+        "quote": "The bike was being fixed."
+      }
+    ]
+  },
+  {
+    "index": 4,
+    "facts": [
+      {
+        "item": "bike",
+        "state": "repaired",
+        "correction": false,
+        "quote": "The mechanic repaired my bike."
+      }
+    ]
+  },
+  {
+    "index": 5,
+    "facts": [
+      {
+        "item": "lamp",
+        "state": "broken",
+        "correction": false,
+        "quote": "My lamp broke this morning."
+      }
+    ]
+  },
+  {
+    "index": 6,
+    "facts": []
+  },
+  {
+    "index": 7,
+    "facts": [
+      {
+        "item": "bike",
+        "state": "used",
+        "correction": false,
+        "quote": "My bike is secondhand."
+      }
+    ]
+  },
+  {
+    "index": 8,
+    "facts": [
+      {
+        "item": "lamp",
+        "state": "repaired",
+        "correction": false,
+        "quote": "The lamp has been repaired."
+      }
+    ]
+  },
+  {
+    "index": 9,
+    "facts": [
+      {
+        "item": "bike",
+        "state": "broken",
+        "correction": false,
+        "quote": "Both my bike and my lamp are broken."
+      },
+      {
+        "item": "lamp",
+        "state": "broken",
+        "correction": false,
+        "quote": "Both my bike and my lamp are broken."
+      }
+    ]
+  },
+  {
+    "index": 10,
+    "facts": [
+      {
+        "item": "bike",
+        "state": "broken",
+        "correction": false,
+        "quote": "My bike is broken, but my lamp is fixed."
+      },
+      {
+        "item": "lamp",
+        "state": "fixed",
+        "correction": false,
+        "quote": "My bike is broken, but my lamp is fixed."
+      }
+    ]
+  },
+  {
+    "index": 11,
+    "facts": [
+      {
+        "item": "bike",
+        "state": "new",
+        "correction": false,
+        "quote": "The bike is new, and it's already broken."
+      },
+      {
+        "item": "bike",
+        "state": "broken",
+        "correction": false,
+        "quote": "The bike is new, and it's already broken."
+      }
+    ]
+  },
+  {
+    "index": 12,
+    "facts": []
+  },
+  {
+    "index": 13,
+    "facts": []
+  },
+  {
+    "index": 14,
+    "facts": []
+  },
+  {
+    "index": 15,
+    "facts": []
+  },
+  {
+    "index": 16,
+    "facts": []
+  },
+  {
+    "index": 17,
+    "facts": []
+  },
+  {
+    "index": 18,
+    "facts": []
+  },
+  {
+    "index": 19,
+    "facts": []
+  },
+  {
+    "index": 20,
+    "facts": [
+      {
+        "item": "bike",
+        "state": "fixed",
+        "correction": false,
+        "quote": "The bike was broken, but it's fixed now."
+      }
+    ]
+  },
+  {
+    "index": 21,
+    "facts": [
+      {
+        "item": "lamp",
+        "state": "broken",
+        "correction": false,
+        "quote": "My lamp is broken and I might repair my bike."
+      }
+    ]
+  },
+  {
+    "index": 22,
+    "facts": [
+      {
+        "item": "bike",
+        "state": "being fixed",
+        "correction": true,
+        "quote": "Correction: my bike was being fixed."
+      }
+    ]
+  },
+  {
+    "index": 23,
+    "facts": []
+  },
+  {
+    "index": 24,
+    "facts": [
+      {
+        "item": "bike",
+        "state": "broken",
+        "correction": false,
+        "quote": "My bike broke."
+      },
+      {
+        "item": "lamp",
+        "state": "fixed",
+        "correction": false,
+        "quote": "The lamp is fixed."
+      },
+      {
+        "item": "bike",
+        "state": "used",
+        "correction": false,
+        "quote": "The bike is secondhand."
+      }
+    ]
+  },
+  {
+    "index": 25,
+    "facts": [
+      {
+        "item": "bike",
+        "state": "fixed",
+        "correction": false,
+        "quote": "It is fixed."
+      }
+    ]
+  },
+  {
+    "index": 26,
+    "facts": []
+  },
+  {
+    "index": 27,
+    "facts": [
+      {
+        "item": "bike",
+        "state": "fixed",
+        "correction": false,
+        "quote": "The mechanic fixed my bike."
+      }
+    ]
+  },
+  {
+    "index": 28,
+    "facts": [
+      {
+        "item": "bike",
+        "state": "fixed",
+        "correction": false,
+        "quote": "The bike was fixed."
+      }
+    ]
+  },
+  {
+    "index": 29,
+    "facts": [
+      {
+        "item": "bike",
+        "state": "new",
+        "correction": false,
+        "quote": "My bike is brand new."
+      }
+    ]
+  },
+  {
+    "index": 30,
+    "facts": [
+      {
+        "item": "bike",
+        "state": "being fixed",
+        "correction": true,
+        "quote": "Correction: the bike was still undergoing repairs."
+      }
+    ]
+  },
+  {
+    "index": 31,
+    "facts": [
+      {
+        "item": "bike",
+        "state": "broken",
+        "correction": false,
+        "quote": "The bike was broken."
+      }
+    ]
+  },
+  {
+    "index": 32,
+    "facts": [
+      {
+        "item": "lamp",
+        "state": "broken",
+        "correction": true,
+        "quote": "Correction: the lamp was broken."
+      }
+    ]
+  },
+  {
+    "index": 33,
+    "facts": []
+  }
+]

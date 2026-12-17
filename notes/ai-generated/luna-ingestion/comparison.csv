@@ -1,0 +1,97 @@
+index,method,expected,observed,exact,correct,extra,missed
+0,rules,bike:broken,bike:broken,1,1,0,0
+1,rules,lamp:fixed,lamp:fixed,1,1,0,0
+2,rules,bike:used|lamp:broken,bike:used|lamp:broken,1,2,0,0
+3,rules,bike:being fixed,bike:being fixed,1,1,0,0
+4,rules,bike:repaired,,0,0,0,1
+5,rules,lamp:broken,,0,0,0,1
+6,rules,bike:being fixed,,0,0,0,1
+7,rules,bike:used,,0,0,0,1
+8,rules,lamp:repaired,,0,0,0,1
+9,rules,bike:broken|lamp:broken,,0,0,0,2
+10,rules,bike:broken|lamp:fixed,,0,0,0,2
+11,rules,bike:new|bike:broken,,0,0,0,2
+12,rules,,,1,0,0,0
+13,rules,,,1,0,0,0
+14,rules,,,1,0,0,0
+15,rules,,,1,0,0,0
+16,rules,,,1,0,0,0
+17,rules,,,1,0,0,0
+18,rules,,,1,0,0,0
+19,rules,,,1,0,0,0
+20,rules,bike:fixed,,0,0,0,1
+21,rules,lamp:broken,lamp:broken,1,1,0,0
+22,rules,bike:being fixed:correction,bike:being fixed:correction,1,1,0,0
+23,rules,,,1,0,0,0
+0,model,bike:broken,bike:broken,1,1,0,0
+1,model,lamp:fixed,lamp:fixed,1,1,0,0
+2,model,bike:used|lamp:broken,bike:used|lamp:broken,1,2,0,0
+3,model,bike:being fixed,bike:being fixed,1,1,0,0
+4,model,bike:repaired,bike:repaired,1,1,0,0
+5,model,lamp:broken,lamp:broken,1,1,0,0
+6,model,bike:being fixed,,0,0,0,1
+7,model,bike:used,bike:used,1,1,0,0
+8,model,lamp:repaired,lamp:repaired,1,1,0,0
+9,model,bike:broken|lamp:broken,bike:broken|lamp:broken,1,2,0,0
+10,model,bike:broken|lamp:fixed,bike:broken|lamp:fixed,1,2,0,0
+11,model,bike:new|bike:broken,bike:new|bike:broken,1,2,0,0
+12,model,,,1,0,0,0
+13,model,,,1,0,0,0
+14,model,,,1,0,0,0
+15,model,,,1,0,0,0
+16,model,,,1,0,0,0
+17,model,,,1,0,0,0
+18,model,,,1,0,0,0
+19,model,,,1,0,0,0
+20,model,bike:fixed,bike:fixed,1,1,0,0
+21,model,lamp:broken,lamp:broken,1,1,0,0
+22,model,bike:being fixed:correction,bike:being fixed:correction,1,1,0,0
+23,model,,,1,0,0,0
+0,supported,bike:broken,bike:broken,1,1,0,0
+1,supported,lamp:fixed,lamp:fixed,1,1,0,0
+2,supported,bike:used|lamp:broken,bike:used|lamp:broken,1,2,0,0
+3,supported,bike:being fixed,bike:being fixed,1,1,0,0
+4,supported,bike:repaired,bike:repaired,1,1,0,0
+5,supported,lamp:broken,lamp:broken,1,1,0,0
+6,supported,bike:being fixed,,0,0,0,1
+7,supported,bike:used,bike:used,1,1,0,0
+8,supported,lamp:repaired,lamp:repaired,1,1,0,0
+9,supported,bike:broken|lamp:broken,bike:broken|lamp:broken,1,2,0,0
+10,supported,bike:broken|lamp:fixed,bike:broken|lamp:fixed,1,2,0,0
+11,supported,bike:new|bike:broken,bike:new|bike:broken,1,2,0,0
+12,supported,,,1,0,0,0
+13,supported,,,1,0,0,0
+14,supported,,,1,0,0,0
+15,supported,,,1,0,0,0
+16,supported,,,1,0,0,0
+17,supported,,,1,0,0,0
+18,supported,,,1,0,0,0
+19,supported,,,1,0,0,0
+20,supported,bike:fixed,bike:fixed,1,1,0,0
+21,supported,lamp:broken,lamp:broken,1,1,0,0
+22,supported,bike:being fixed:correction,bike:being fixed:correction,1,1,0,0
+23,supported,,,1,0,0,0
+0,combined,bike:broken,bike:broken,1,1,0,0
+1,combined,lamp:fixed,lamp:fixed,1,1,0,0
+2,combined,bike:used|lamp:broken,bike:used|lamp:broken,1,2,0,0
+3,combined,bike:being fixed,bike:being fixed,1,1,0,0
+4,combined,bike:repaired,bike:repaired,1,1,0,0
+5,combined,lamp:broken,lamp:broken,1,1,0,0
+6,combined,bike:being fixed,,0,0,0,1
+7,combined,bike:used,bike:used,1,1,0,0
+8,combined,lamp:repaired,lamp:repaired,1,1,0,0
+9,combined,bike:broken|lamp:broken,bike:broken|lamp:broken,1,2,0,0
+10,combined,bike:broken|lamp:fixed,bike:broken|lamp:fixed,1,2,0,0
+11,combined,bike:new|bike:broken,bike:new|bike:broken,1,2,0,0
+12,combined,,,1,0,0,0
+13,combined,,,1,0,0,0
+14,combined,,,1,0,0,0
+15,combined,,,1,0,0,0
+16,combined,,,1,0,0,0
+17,combined,,,1,0,0,0
+18,combined,,,1,0,0,0
+19,combined,,,1,0,0,0
+20,combined,bike:fixed,bike:fixed,1,1,0,0
+21,combined,lamp:broken,lamp:broken,1,1,0,0
+22,combined,bike:being fixed:correction,bike:being fixed:correction,1,1,0,0
+23,combined,,,1,0,0,0

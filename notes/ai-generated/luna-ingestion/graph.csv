@@ -1,0 +1,37 @@
+method,query,expected,received,state_match,evidence_match
+rules,1,"[['broken', 'r1-1']]",[],0,0
+rules,2,"[['broken', 'r1-1']]",[],0,0
+rules,3,"[['fixed', 'r5-1']]","[['fixed', 'r5-1']]",1,1
+rules,4,"[['being fixed', 'r7-1']]","[['fixed', 'r5-1']]",0,0
+rules,5,"[['being fixed', 'r7-1']]","[['fixed', 'r5-1']]",0,0
+rules,6,"[['fixed', 'r4-1']]","[['fixed', 'r5-1']]",1,0
+rules,7,"[['used', 'r1-3']]",[],0,0
+rules,8,"[['fixed', 'r1-2']]","[['fixed', 'r1-2']]",1,1
+rules,9,"[['new', 'r6-1']]",[],0,0
+supported,1,"[['broken', 'r1-1']]","[['broken', 'r1-1']]",1,1
+supported,2,"[['broken', 'r1-1']]","[['broken', 'r1-1']]",1,1
+supported,3,"[['fixed', 'r5-1']]","[['fixed', 'r5-1']]",1,1
+supported,4,"[['being fixed', 'r7-1']]","[['being fixed', 'r7-1']]",1,1
+supported,5,"[['being fixed', 'r7-1']]","[['being fixed', 'r7-1']]",1,1
+supported,6,"[['fixed', 'r4-1']]","[['fixed', 'r4-1']]",1,1
+supported,7,"[['used', 'r1-3']]","[['used', 'r1-3']]",1,1
+supported,8,"[['fixed', 'r1-2']]","[['fixed', 'r1-2']]",1,1
+supported,9,"[['new', 'r6-1']]","[['new', 'r6-1']]",1,1
+combined,1,"[['broken', 'r1-1']]","[['broken', 'r1-2']]",1,0
+combined,2,"[['broken', 'r1-1']]","[['broken', 'r1-2']]",1,0
+combined,3,"[['fixed', 'r5-1']]","[['fixed', 'r5-1']]",1,1
+combined,4,"[['being fixed', 'r7-1']]","[['being fixed', 'r7-1']]",1,1
+combined,5,"[['being fixed', 'r7-1']]","[['being fixed', 'r7-1']]",1,1
+combined,6,"[['fixed', 'r4-1']]","[['fixed', 'r4-1']]",1,1
+combined,7,"[['used', 'r1-3']]","[['used', 'r1-3']]",1,1
+combined,8,"[['fixed', 'r1-2']]","[['fixed', 'r1-1']]",1,0
+combined,9,"[['new', 'r6-1']]","[['new', 'r6-1']]",1,1
+source_bound,1,"[['broken', 'r1-1']]","[['broken', 'r1-1']]",1,1
+source_bound,2,"[['broken', 'r1-1']]","[['broken', 'r1-1']]",1,1
+source_bound,3,"[['fixed', 'r5-1']]","[['fixed', 'r5-1']]",1,1
+source_bound,4,"[['being fixed', 'r7-1']]","[['being fixed', 'r7-1']]",1,1
+source_bound,5,"[['being fixed', 'r7-1']]","[['being fixed', 'r7-1']]",1,1
+source_bound,6,"[['fixed', 'r4-1']]","[['fixed', 'r4-1']]",1,1
+source_bound,7,"[['used', 'r1-3']]","[['used', 'r1-3']]",1,1
+source_bound,8,"[['fixed', 'r1-2']]","[['fixed', 'r1-2']]",1,1
+source_bound,9,"[['new', 'r6-1']]","[['new', 'r6-1']]",1,1

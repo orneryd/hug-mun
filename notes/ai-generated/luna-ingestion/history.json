@@ -1,0 +1,12 @@
+[
+["a",1,1,"My bike broke. The lamp is fixed. The bike is secondhand."],
+["a",2,2,"Will the bike be fixed? It is fixed."],
+["a",3,3,"The bike is not fixed. I might get the bike fixed."],
+["a",7,7,"The mechanic fixed my bike."],
+["a",4,8,"The bike was fixed."],
+["b",1,1,"My bike is brand new."],
+["a",4,9,"Correction: the bike was still undergoing repairs."],
+["a",4,10,"The bike was broken."],
+["a",2,11,"Correction: the lamp was broken."],
+["a",6,12,"I wish my bike was fixed."]
+]
