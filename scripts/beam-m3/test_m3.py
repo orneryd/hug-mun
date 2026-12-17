@@ -132,3 +132,10 @@ class Tests(unittest.TestCase):
             worker.run(Path(d), Path(d), "dense", "answer")
             call.assert_called_once_with(Path(d) / "dense", 12)
             self.assertEqual(worker.api.CAP, 9_500_000)
+
+    def test_source_capacity_certificate(self):
+        from depth import disjoint
+
+        # Duplicate and missing IDs cannot certify extra distinct messages.
+        self.assertEqual(disjoint([[["a", "b"]], [["b"]], [["c"], ["d"]], [[]]]), 2)
+        self.assertEqual(disjoint([[[str(i)]] for i in range(25)]), 25)

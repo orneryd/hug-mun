@@ -1,0 +1,231 @@
+{
+  "100K": {
+    "questions": 400,
+    "full_credit": 188,
+    "capped": 1,
+    "percent": 65.3089,
+    "low": 61.64,
+    "high": 68.79,
+    "categories": {
+      "abstention": 93.75,
+      "contradiction_resolution": 65.0,
+      "event_ordering": 21.6972,
+      "information_extraction": 78.8021,
+      "instruction_following": 65.625,
+      "knowledge_update": 75.0,
+      "multi_session_reasoning": 62.5536,
+      "preference_following": 85.0,
+      "summarization": 49.4107,
+      "temporal_reasoning": 56.25
+    },
+    "events": {
+      "event_precision": 13.8909,
+      "event_recall": 13.8909,
+      "event_f1": 13.8909,
+      "no_matches": 19,
+      "auxiliary_rubric_percent": 70.3889,
+      "full_rubric_zero_matches": [
+        [
+          "100K",
+          4,
+          1
+        ],
+        [
+          "100K",
+          9,
+          1
+        ],
+        [
+          "100K",
+          10,
+          2
+        ],
+        [
+          "100K",
+          14,
+          2
+        ],
+        [
+          "100K",
+          17,
+          1
+        ]
+      ]
+    },
+    "maximum_gain_fixing_capped_pp": 0.0
+  },
+  "500K": {
+    "questions": 700,
+    "full_credit": 339,
+    "capped": 8,
+    "percent": 63.8667,
+    "low": 61.28,
+    "high": 66.48,
+    "categories": {
+      "abstention": 98.5714,
+      "contradiction_resolution": 51.0714,
+      "event_ordering": 27.2783,
+      "information_extraction": 75.6939,
+      "instruction_following": 60.2976,
+      "knowledge_update": 66.6667,
+      "multi_session_reasoning": 64.5238,
+      "preference_following": 89.7024,
+      "summarization": 53.9089,
+      "temporal_reasoning": 50.9524
+    },
+    "events": {
+      "event_precision": 19.96,
+      "event_recall": 20.817,
+      "event_f1": 20.1295,
+      "no_matches": 18,
+      "auxiliary_rubric_percent": 42.0426,
+      "full_rubric_zero_matches": [
+        [
+          "500K",
+          16,
+          2
+        ]
+      ]
+    },
+    "maximum_gain_fixing_capped_pp": 0.5652
+  },
+  "1M": {
+    "questions": 700,
+    "full_credit": 294,
+    "capped": 4,
+    "percent": 61.8705,
+    "low": 58.99,
+    "high": 64.63,
+    "categories": {
+      "abstention": 92.1429,
+      "contradiction_resolution": 50.3571,
+      "event_ordering": 23.6637,
+      "information_extraction": 64.8333,
+      "instruction_following": 70.2976,
+      "knowledge_update": 80.7143,
+      "multi_session_reasoning": 59.369,
+      "preference_following": 82.8571,
+      "summarization": 43.3986,
+      "temporal_reasoning": 51.0714
+    },
+    "events": {
+      "event_precision": 15.2075,
+      "event_recall": 15.2075,
+      "event_f1": 15.2075,
+      "no_matches": 24,
+      "auxiliary_rubric_percent": 55.3331,
+      "full_rubric_zero_matches": [
+        [
+          "1M",
+          26,
+          2
+        ],
+        [
+          "1M",
+          33,
+          2
+        ]
+      ]
+    },
+    "maximum_gain_fixing_capped_pp": 0.3109
+  },
+  "10M": {
+    "questions": 200,
+    "full_credit": 76,
+    "capped": 0,
+    "percent": 51.7785,
+    "low": 48.91,
+    "high": 54.62,
+    "categories": {
+      "abstention": 92.5,
+      "contradiction_resolution": 51.25,
+      "event_ordering": 22.716,
+      "information_extraction": 67.5,
+      "instruction_following": 71.25,
+      "knowledge_update": 75.0,
+      "multi_session_reasoning": 29.75,
+      "preference_following": 63.75,
+      "summarization": 29.0694,
+      "temporal_reasoning": 15.0
+    },
+    "events": {
+      "event_precision": 10.7307,
+      "event_recall": 7.564,
+      "event_f1": 8.314,
+      "no_matches": 10,
+      "auxiliary_rubric_percent": 34.6279,
+      "full_rubric_zero_matches": []
+    },
+    "maximum_gain_fixing_capped_pp": 0.0
+  },
+  "combined": {
+    "questions": 2000,
+    "full_credit": 897,
+    "capped": 13,
+    "percent": 62.2476,
+    "low": 60.67,
+    "high": 63.76,
+    "categories": {
+      "abstention": 94.75,
+      "contradiction_resolution": 53.625,
+      "event_ordering": 24.4407,
+      "information_extraction": 71.6949,
+      "instruction_following": 65.9583,
+      "knowledge_update": 74.0833,
+      "multi_session_reasoning": 58.8482,
+      "preference_following": 83.7708,
+      "summarization": 46.8467,
+      "temporal_reasoning": 48.4583
+    },
+    "events": {
+      "event_precision": 16.1598,
+      "event_recall": 16.1432,
+      "event_f1": 15.9775,
+      "no_matches": 71,
+      "auxiliary_rubric_percent": 51.6221,
+      "full_rubric_zero_matches": [
+        [
+          "100K",
+          4,
+          1
+        ],
+        [
+          "100K",
+          9,
+          1
+        ],
+        [
+          "100K",
+          10,
+          2
+        ],
+        [
+          "100K",
+          14,
+          2
+        ],
+        [
+          "100K",
+          17,
+          1
+        ],
+        [
+          "500K",
+          16,
+          2
+        ],
+        [
+          "1M",
+          26,
+          2
+        ],
+        [
+          "1M",
+          33,
+          2
+        ]
+      ]
+    },
+    "maximum_gain_fixing_capped_pp": 0.3066
+  }
+}

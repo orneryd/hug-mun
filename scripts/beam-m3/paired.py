@@ -17,6 +17,7 @@ PAIRS = [
     ("dense", "hybrid"),
     ("hybrid", "events"),
     ("events", "timeline"),
+    ("keyword", "events"),
     ("keyword", "timeline"),
     ("hybrid", "timeline"),
 ]

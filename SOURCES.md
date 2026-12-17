@@ -35,3 +35,5 @@ The [original BibTeX](archive/nornicdb/docs/research/papers/persistence-semantic
 [BEAM source selection, published results and annotation audit](notes/ai-generated/update-choice/README.md) · [Scoring code and public run references](notes/ai-generated/update-choice/published.md)
 
 [Full BEAM run and scoring](notes/ai-generated/beam-full/README.md) · [Data, evaluator and reproduction](notes/ai-generated/beam-full/methods.md) · 17 December 2026.
+
+[Full BEAM comparisons with BGE-M3](notes/ai-generated/beam-m3/README.md) · [Models, data and scoring](notes/ai-generated/beam-m3/methods.md) · 17 December 2026.

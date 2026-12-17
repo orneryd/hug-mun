@@ -1,0 +1,38 @@
+{
+  "cap_usd": 50,
+  "new_usage_usd": 19.356618,
+  "new_meter_usd": 19.4275892,
+  "prior_meter_and_pilots_usd": 5.3670024,
+  "cumulative_meter_usd": 24.7945916,
+  "unallocated_usd": 25.2054084,
+  "conditions": {
+    "dense": {
+      "completed_or_capped": 18385,
+      "grader_transport_retries": 5,
+      "transport_reserved_usd": 0.0156356,
+      "returned_usage_usd": 4.800964,
+      "meter_usd_including_reservations": 4.8178221
+    },
+    "hybrid": {
+      "completed_or_capped": 18765,
+      "grader_transport_retries": 9,
+      "transport_reserved_usd": 0.0244816,
+      "returned_usage_usd": 4.817764,
+      "meter_usd_including_reservations": 4.843574625
+    },
+    "events": {
+      "completed_or_capped": 19051,
+      "grader_transport_retries": 7,
+      "transport_reserved_usd": 0.0221604,
+      "returned_usage_usd": 4.877686,
+      "meter_usd_including_reservations": 4.901846875
+    },
+    "timeline": {
+      "completed_or_capped": 18561,
+      "grader_transport_retries": 1,
+      "transport_reserved_usd": 0.003064,
+      "returned_usage_usd": 4.860204,
+      "meter_usd_including_reservations": 4.8643456
+    }
+  }
+}

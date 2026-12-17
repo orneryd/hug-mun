@@ -1,0 +1,25 @@
+{
+  "status": {
+    "incomplete": 8,
+    "ok": 18377,
+    "transport": 5
+  },
+  "models": {
+    "gpt-6-luna": {
+      "requests": 2000,
+      "capped": 8,
+      "input_tokens": 6421028,
+      "output_tokens": 290088,
+      "conservative_usd": 0.947672,
+      "estimated_usd": 0.946757
+    },
+    "gpt-4.1-mini-2025-04-14": {
+      "requests": 16385,
+      "capped": 0,
+      "input_tokens": 7515385,
+      "output_tokens": 530225,
+      "conservative_usd": 3.854514,
+      "estimated_usd": 3.854207
+    }
+  }
+}
