@@ -1,0 +1,25 @@
+left,right,expected
+I tried to repair my bike,but it didn't work.,F
+I serviced the brake,and it worked again.,S
+I tried to restart it,but nothing changed.,Z
+The repair failed,and damaged the frame.,C
+I adjusted the tension,to stop the chain slipping.,G
+I replaced the seal,but it only partly worked.,P
+I tested my bike,and my neighbour's bike broke.,N
+Please repair the bike,so I can go home.,N
+I tried to update the system,but nothing changed.,Z
+I ran the checks,and they passed.,S
+I patched the leak,but the repair failed.,F
+I adjusted the brakes,which caused the lever to jam.,C
+I reset the router,in order to restore access.,G
+I attempted the migration,with mixed results.,P
+I studied calculus,and learned partial derivatives.,N
+If I ran the script,it would have worked.,N
+I attempted the climb,but I couldn't reach the top.,F
+I applied the fix,and it succeeded.,S
+I ran diagnostics,and the fault remained unchanged.,Z
+I moved the lamp,which caused the shade to break.,C
+I started the backup,to protect the files.,G
+I tried a workaround,and it partially succeeded.,P
+I bought a bicycle,and the next week the office closed.,N
+I will run a test,to verify the results.,N
