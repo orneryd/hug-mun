@@ -1,0 +1,114 @@
+{
+  "split_all": {
+    "questions": 400,
+    "changed": 42,
+    "ordering": {
+      "n": 191,
+      "denominator": 2590,
+      "before": 909,
+      "after": 909,
+      "wins": 0,
+      "losses": 0,
+      "interval_pp": [
+        0.0,
+        0.0
+      ]
+    },
+    "numbers": {
+      "n": 164,
+      "denominator": 164,
+      "before": 143,
+      "after": 143,
+      "wins": 0,
+      "losses": 0,
+      "interval_pp": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "split_primary": {
+    "questions": 368,
+    "changed": 30,
+    "ordering": {
+      "n": 175,
+      "denominator": 2311,
+      "before": 844,
+      "after": 844,
+      "wins": 0,
+      "losses": 0,
+      "interval_pp": [
+        0.0,
+        0.0
+      ]
+    },
+    "numbers": {
+      "n": 151,
+      "denominator": 151,
+      "before": 133,
+      "after": 133,
+      "wins": 0,
+      "losses": 0,
+      "interval_pp": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "open_all": {
+    "questions": 400,
+    "changed": 35,
+    "ordering": {
+      "n": 191,
+      "denominator": 2590,
+      "before": 909,
+      "after": 909,
+      "wins": 0,
+      "losses": 0,
+      "interval_pp": [
+        0.0,
+        0.0
+      ]
+    },
+    "numbers": {
+      "n": 164,
+      "denominator": 164,
+      "before": 143,
+      "after": 143,
+      "wins": 0,
+      "losses": 0,
+      "interval_pp": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "open_primary": {
+    "questions": 368,
+    "changed": 23,
+    "ordering": {
+      "n": 175,
+      "denominator": 2311,
+      "before": 844,
+      "after": 844,
+      "wins": 0,
+      "losses": 0,
+      "interval_pp": [
+        0.0,
+        0.0
+      ]
+    },
+    "numbers": {
+      "n": 151,
+      "denominator": 151,
+      "before": 133,
+      "after": 133,
+      "wins": 0,
+      "losses": 0,
+      "interval_pp": [
+        0.0,
+        0.0
+      ]
+    }
+  }
+}

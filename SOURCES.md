@@ -47,3 +47,5 @@ The [original BibTeX](archive/nornicdb/docs/research/papers/persistence-semantic
 [Identity admission and Lean proofs](notes/ai-generated/ledger-identity/README.md) · [Method and sources](notes/ai-generated/ledger-identity/methods.md) · [Synthetic examples](notes/ai-generated/ledger-identity/index.html) · 17 December 2026.
 
 [Minimum identity evidence](notes/ai-generated/identity-minimum/README.md) · [Proofs and reproduction](notes/ai-generated/identity-minimum/methods.md) · [Interactive bike inventory](notes/ai-generated/identity-minimum/index.html) · 17 December 2026.
+
+[Provisional identity through time](notes/ai-generated/provisional/README.md) · [Methods and sources](notes/ai-generated/provisional/methods.md) · [Protocol](notes/ai-generated/provisional/protocol.md)
