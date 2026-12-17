@@ -1,0 +1,8 @@
+step,report,intent,outcome,occurrence,impact,writes,status,frame,chain
+1,The bicycle broke.,report,unknown,happened,changed,1,broken,,
+2,Please repair it.,request,unknown,unknown,unknown,0,broken,,
+3,I tried. The repair failed and nothing changed.,report,failure,happened,unchanged,0,broken,,
+4,I ordered a replacement successfully.,report,success,happened,unknown,0,broken,,
+5,The second attempt failed and damaged the frame.,report,failure,happened,changed,1,broken,damaged,
+6,The frame was partly repaired. The chain was replaced.,report,mixed,happened,changed,2,broken,patched,replaced
+7,I tested it successfully. It works now.,report,success,happened,changed,1,working,patched,replaced

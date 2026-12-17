@@ -1,0 +1,234 @@
+{
+  "intent_primary": {
+    "count": 368,
+    "changed": 163,
+    "changed_step": 163,
+    "ordering": {
+      "n": 175,
+      "denominator": 2311,
+      "before": 847,
+      "after": 846,
+      "wins": 0,
+      "losses": 1,
+      "interval_pp": [
+        -0.14,
+        0.0
+      ]
+    },
+    "numbers": {
+      "n": 151,
+      "denominator": 151,
+      "before": 133,
+      "after": 133,
+      "wins": 0,
+      "losses": 0,
+      "interval_pp": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "intent_all": {
+    "count": 400,
+    "changed": 184,
+    "changed_step": 184,
+    "ordering": {
+      "n": 191,
+      "denominator": 2590,
+      "before": 913,
+      "after": 912,
+      "wins": 0,
+      "losses": 1,
+      "interval_pp": [
+        -0.13,
+        0.0
+      ]
+    },
+    "numbers": {
+      "n": 164,
+      "denominator": 164,
+      "before": 143,
+      "after": 143,
+      "wins": 0,
+      "losses": 0,
+      "interval_pp": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "occur_primary": {
+    "count": 368,
+    "changed": 182,
+    "changed_step": 73,
+    "ordering": {
+      "n": 175,
+      "denominator": 2311,
+      "before": 847,
+      "after": 846,
+      "wins": 0,
+      "losses": 1,
+      "interval_pp": [
+        -0.14,
+        0.0
+      ]
+    },
+    "numbers": {
+      "n": 151,
+      "denominator": 151,
+      "before": 133,
+      "after": 133,
+      "wins": 0,
+      "losses": 0,
+      "interval_pp": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "occur_all": {
+    "count": 400,
+    "changed": 204,
+    "changed_step": 82,
+    "ordering": {
+      "n": 191,
+      "denominator": 2590,
+      "before": 913,
+      "after": 912,
+      "wins": 0,
+      "losses": 1,
+      "interval_pp": [
+        -0.13,
+        0.0
+      ]
+    },
+    "numbers": {
+      "n": 164,
+      "denominator": 164,
+      "before": 143,
+      "after": 143,
+      "wins": 0,
+      "losses": 0,
+      "interval_pp": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "outcome_primary": {
+    "count": 368,
+    "changed": 183,
+    "changed_step": 1,
+    "ordering": {
+      "n": 175,
+      "denominator": 2311,
+      "before": 847,
+      "after": 846,
+      "wins": 0,
+      "losses": 1,
+      "interval_pp": [
+        -0.14,
+        0.0
+      ]
+    },
+    "numbers": {
+      "n": 151,
+      "denominator": 151,
+      "before": 133,
+      "after": 133,
+      "wins": 0,
+      "losses": 0,
+      "interval_pp": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "outcome_all": {
+    "count": 400,
+    "changed": 205,
+    "changed_step": 1,
+    "ordering": {
+      "n": 191,
+      "denominator": 2590,
+      "before": 913,
+      "after": 912,
+      "wins": 0,
+      "losses": 1,
+      "interval_pp": [
+        -0.13,
+        0.0
+      ]
+    },
+    "numbers": {
+      "n": 164,
+      "denominator": 164,
+      "before": 143,
+      "after": 143,
+      "wins": 0,
+      "losses": 0,
+      "interval_pp": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "full_primary": {
+    "count": 368,
+    "changed": 183,
+    "changed_step": 1,
+    "ordering": {
+      "n": 175,
+      "denominator": 2311,
+      "before": 847,
+      "after": 846,
+      "wins": 0,
+      "losses": 1,
+      "interval_pp": [
+        -0.14,
+        0.0
+      ]
+    },
+    "numbers": {
+      "n": 151,
+      "denominator": 151,
+      "before": 133,
+      "after": 133,
+      "wins": 0,
+      "losses": 0,
+      "interval_pp": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "full_all": {
+    "count": 400,
+    "changed": 205,
+    "changed_step": 1,
+    "ordering": {
+      "n": 191,
+      "denominator": 2590,
+      "before": 913,
+      "after": 912,
+      "wins": 0,
+      "losses": 1,
+      "interval_pp": [
+        -0.13,
+        0.0
+      ]
+    },
+    "numbers": {
+      "n": 164,
+      "denominator": 164,
+      "before": 143,
+      "after": 143,
+      "wins": 0,
+      "losses": 0,
+      "interval_pp": [
+        0.0,
+        0.0
+      ]
+    }
+  }
+}

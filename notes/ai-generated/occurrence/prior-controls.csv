@@ -1,0 +1,25 @@
+example,expected,frame,occur
+Coverage for the payment service is 78%.,1,1,1
+Coverage for the payment service is 82%.,1,1,1
+Coverage for the core services is 85%.,1,1,1
+Accuracy for the payment service is 78%.,1,1,1
+Is coverage for the payment service 82%?,0,0,0
+Coverage for the payment service might reach 82%.,0,0,0
+Coverage for the payment service is not 82%.,0,0,0
+Coverage for the payment service went from 78% to 82%.,0,0,0
+My goal for the payment service is 90% coverage.,0,1,0
+Coverage is now 88%.,0,0,0
+Weight of the parcel is 4 kg.,1,1,1
+Weight of the parcel is 6 kg.,1,1,1
+Weight of the parcel is 6 lb.,1,1,1
+Weight of the suitcase is 6 kg.,1,1,1
+I repaired my mountain bike.,1,1,1
+I fixed my mountain bike.,1,1,1
+I fixed my road bike.,1,1,1
+I bought my mountain bike.,1,1,1
+They repaired it.,0,0,0
+I plan to repair my mountain bike.,0,0,0
+I did not repair my mountain bike.,0,0,0
+Did I repair my mountain bike?,0,0,0
+"If I repaired my mountain bike, I could ride it.",0,0,0
+Repair my mountain bike.,0,1,0

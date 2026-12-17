@@ -36,6 +36,15 @@ def compare(base, extra, hits, text):
 
 
 def prepare(work, chain, alias, prior, root):
+    def select(scope, hits, text):
+        return compare(
+            *graphs(scope, chain, alias, prior, work, ("event",)), hits, text
+        )
+
+    prepare_pairs(work, prior, root, ("split", "event"), select)
+
+
+def prepare_pairs(work, prior, root, pair, select):
     auth = Path(os.environ["LEDGER_READER_KEY_FILE"]).read_text().strip()
     port = int(os.environ["LEDGER_READER_PORT"])
     items = []
@@ -49,13 +58,11 @@ def prepare(work, chain, alias, prior, root):
         assert (Path(props["model_path"]).name, props["build_info"]) == MODELS["reader"]
         for old in load(prior / "blind.json"):
             scope, num, kind = old["name"].rsplit("-", 2)
-            if kind != "split":
+            if kind != pair[0]:
                 continue
             text = old["question"]
             hits = load(root / "runs" / scope / "result.json")[int(num)]["96"]
-            paths, arms = compare(
-                *graphs(scope, chain, alias, prior, work, ("event",)), hits, text
-            )
+            paths, arms = select(scope, hits, text)
             memo = {}
 
             def measure(body, cache=memo, question=text):
@@ -63,9 +70,7 @@ def prepare(work, chain, alias, prior, root):
                     cache[body] = estimate(cli, question, body)
                 return cache[body]
 
-            for arm in (
-                ("split", "event") if len(items) % 4 == 0 else ("event", "split")
-            ):
+            for arm in pair if len(items) % 4 == 0 else pair[::-1]:
                 body, chosen, sizes, n = fit(paths, arms[arm], measure, old["budget"])
                 assert chosen[: sizes[0]] == old["positions"][: old["sizes"][0]]
                 case = {
@@ -77,7 +82,7 @@ def prepare(work, chain, alias, prior, root):
                     "measured": n,
                     "budget": old["budget"],
                 }
-                if arm == "split":
+                if arm == pair[0]:
                     assert case == old
                 items.append(case)
             print(
@@ -91,12 +96,12 @@ def prepare(work, chain, alias, prior, root):
         path.write_text(json.dumps(items, ensure_ascii=False))
 
 
-def reuse(role, work, prior, base):
+def reuse(role, work, prior, base, control="split"):
     (work / role).mkdir(exist_ok=True)
     old = {i["name"]: i for i in load(prior / "blind.json")}
     for case in load(work / "blind.json"):
         name = case["name"]
-        k = name.rsplit("-", 1)[0] + "-split"
+        k = name.rsplit("-", 1)[0] + "-" + control
         if any(old[k][f] != case[f] for f in ("evidence", "question")):
             continue
         dest = work / role / (name + ".json")

@@ -12,21 +12,31 @@ from measure import save
 from reader import digest, load
 
 
-def summarize(pairs):
+def summarize(pairs, control, variant):
     return {
-        "arms": {arm: by_arm(pairs, arm) for arm in ("split", "event")},
+        "arms": {arm: by_arm(pairs, arm) for arm in (control, variant)},
         "changed": sum(
-            v["split"]["reader_id"] != v["event"]["reader_id"] for v in pairs.values()
+            v[control]["reader_id"] != v[variant]["reader_id"] for v in pairs.values()
         ),
-        "event_vs_split": contrast(pairs, "event", "split"),
+        f"{variant}_vs_{control}": contrast(pairs, variant, control),
     }
 
 
 def run(work, chain, alias, prior, out):
+    def lookup(scope):
+        (literal, previous, latest, _), extra = graphs(
+            scope, chain, alias, prior, work, ("event",)
+        )
+        return extra["event"] | latest | previous | literal
+
+    score_pairs(work, out, "provisional", "split", "event", lookup)
+
+
+def score_pairs(work, out, study, control, variant, lookup):
     archived = {
         r["name"]: r
-        for r in csv_rows(NOTES / "provisional" / "mock.csv")
-        if r["arm"] == "split"
+        for r in csv_rows(NOTES / study / "mock.csv")
+        if r["arm"] == control
     }
     rows = []
     pairs = {}
@@ -34,14 +44,9 @@ def run(work, chain, alias, prior, out):
         name = item["name"]
         stem, arm = name.rsplit("-", 1)
         scope = stem.rsplit("-", 1)[0]
-        old = archived[stem + "-split"]
-        (literal, previous, latest, _), extra = graphs(
-            scope, chain, alias, prior, work, ("event",)
-        )
-        assert (
-            render(extra["event"] | latest | previous | literal, item["positions"])
-            == item["evidence"]
-        )
+        old = archived[stem + "-" + control]
+        assert arm in (control, variant)
+        assert render(lookup(scope), item["positions"]) == item["evidence"]
         answer, grade = [
             load(work / role / (name + ".json")) for role in ("reader", "judge")
         ]
@@ -69,7 +74,7 @@ def run(work, chain, alias, prior, out):
             "judge_stop": grade["finish"],
             "credit": grade["credit"],
         }
-        if arm == "split":
+        if arm == control:
             assert {k: str(v) for k, v in row.items()} == old
         if row["evidence_sha"] == old["evidence_sha"]:
             assert all(
@@ -79,11 +84,11 @@ def run(work, chain, alias, prior, out):
         rows.append(row)
     assert len(rows) == 64 and len(pairs) == 32
     save(out / "mock.csv", rows)
-    stats = {"all": summarize(pairs)}
+    stats = {"all": summarize(pairs, control, variant)}
     for cat in ("event_ordering", "knowledge_update"):
-        sample = {k: v for k, v in pairs.items() if v["split"]["category"] == cat}
+        sample = {k: v for k, v in pairs.items() if v[control]["category"] == cat}
         assert len(sample) == 16
-        stats[cat] = summarize(sample)
+        stats[cat] = summarize(sample, control, variant)
     (out / "mock.json").write_text(json.dumps(stats, indent=2) + "\n")
 
 

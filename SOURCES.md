@@ -51,3 +51,5 @@ The [original BibTeX](archive/nornicdb/docs/research/papers/persistence-semantic
 [Provisional identity through time](notes/ai-generated/provisional/README.md) · [Methods and sources](notes/ai-generated/provisional/methods.md) · [Protocol](notes/ai-generated/provisional/protocol.md)
 
 [Event classification beyond possession](notes/ai-generated/event-frames/README.md) · [Methods and sources](notes/ai-generated/event-frames/methods.md) · [Protocol](notes/ai-generated/event-frames/protocol.md) · 17 December 2026.
+
+[Intent, occurrence, outcome and effects](notes/ai-generated/occurrence/README.md) · [Methods and sources](notes/ai-generated/occurrence/methods.md) · [Interactive example](notes/ai-generated/occurrence/index.html) · 17 December 2026.

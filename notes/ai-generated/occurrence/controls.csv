@@ -1,0 +1,25 @@
+example,spans,exact,all_spans,intent_expected,intent,occurrence_expected,occurrence,outcome_expected,outcome,impact_expected,impact
+Please repair my bike.,1,1,"[[""request"", ""unknown"", ""unknown"", ""unknown""]]",request,request,unknown,unknown,unknown,unknown,unknown,unknown
+I plan to repair my bike.,1,1,"[[""plan"", ""unknown"", ""unknown"", ""unknown""]]",plan,plan,unknown,unknown,unknown,unknown,unknown,unknown
+Did you repair my bike?,1,1,"[[""question"", ""unknown"", ""unknown"", ""unknown""]]",question,question,unknown,unknown,unknown,unknown,unknown,unknown
+"If I repaired my bike, I could ride it.",2,1,"[[""conditional"", ""unknown"", ""unknown"", ""unknown""], [""conditional"", ""unknown"", ""unknown"", ""unknown""]]",conditional,conditional,unknown,unknown,unknown,unknown,unknown,unknown
+I might repair my bike.,1,1,"[[""uncertain"", ""unknown"", ""unknown"", ""unknown""]]",uncertain,uncertain,unknown,unknown,unknown,unknown,unknown,unknown
+Example: I repaired my bike.,1,1,"[[""example"", ""unknown"", ""unknown"", ""unknown""]]",example,example,unknown,unknown,unknown,unknown,unknown,unknown
+I never attempted the repair.,1,1,"[[""report"", ""denied"", ""unknown"", ""unknown""]]",report,report,denied,denied,unknown,unknown,unknown,unknown
+I did not repair my bike.,1,1,"[[""report"", ""denied"", ""unknown"", ""unknown""]]",report,report,denied,denied,unknown,unknown,unknown,unknown
+I tried to repair my bike.,1,1,"[[""report"", ""happened"", ""unknown"", ""unknown""]]",report,report,happened,happened,unknown,unknown,unknown,unknown
+I attempted the repair unsuccessfully.,1,1,"[[""report"", ""happened"", ""failure"", ""unknown""]]",report,report,happened,happened,failure,failure,unknown,unknown
+My repair attempt failed.,1,1,"[[""report"", ""happened"", ""failure"", ""unknown""]]",report,report,happened,happened,failure,failure,unknown,unknown
+The repair was partially successful.,1,1,"[[""report"", ""happened"", ""mixed"", ""unknown""]]",report,report,happened,happened,mixed,mixed,unknown,unknown
+The repair succeeded.,1,1,"[[""report"", ""happened"", ""success"", ""unknown""]]",report,report,happened,happened,success,success,unknown,unknown
+I successfully inspected my bike.,1,1,"[[""report"", ""happened"", ""success"", ""unknown""]]",report,report,happened,happened,success,success,unknown,unknown
+The intervention had no effect.,1,1,"[[""report"", ""happened"", ""unknown"", ""unchanged""]]",report,report,happened,happened,unknown,unknown,unchanged,unchanged
+The repair attempt failed and the bike remained unchanged.,2,0,"[[""report"", ""happened"", ""failure"", ""unknown""], [""report"", ""happened"", ""unknown"", ""unchanged""]]",report,report,happened,happened,failure,failure,unchanged,unknown
+The repair failed and damaged the frame.,2,0,"[[""report"", ""happened"", ""failure"", ""unknown""], [""report"", ""happened"", ""unknown"", ""changed""]]",report,report,happened,happened,failure,failure,changed,unknown
+The repair succeeded and restored braking.,2,0,"[[""report"", ""happened"", ""success"", ""unknown""], [""report"", ""happened"", ""unknown"", ""changed""]]",report,report,happened,happened,success,success,changed,unknown
+I tried to repair my bike but it didn't work.,2,0,"[[""report"", ""happened"", ""unknown"", ""unknown""], [""report"", ""unknown"", ""unknown"", ""unknown""]]",report,report,happened,happened,failure,unknown,unknown,unknown
+The measurement increased from 20 to 25.,1,1,"[[""report"", ""happened"", ""unknown"", ""changed""]]",report,report,happened,happened,unknown,unknown,changed,changed
+I will try to fix my bike tomorrow.,1,1,"[[""plan"", ""unknown"", ""unknown"", ""unknown""]]",plan,plan,unknown,unknown,unknown,unknown,unknown,unknown
+I didn't try to repair it.,1,1,"[[""report"", ""denied"", ""unknown"", ""unknown""]]",report,report,denied,denied,unknown,unknown,unknown,unknown
+The test was not successful.,1,0,"[[""report"", ""denied"", ""unknown"", ""unknown""]]",report,report,happened,denied,failure,unknown,unknown,unknown
+I tried to update the system but nothing changed.,2,0,"[[""report"", ""happened"", ""unknown"", ""unknown""], [""report"", ""happened"", ""unknown"", ""unchanged""]]",report,report,happened,happened,unknown,unknown,unchanged,unknown
