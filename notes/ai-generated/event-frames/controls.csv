@@ -1,0 +1,25 @@
+example,intended,classified,modes,subject,category,unit
+Coverage for the payment service is 78%.,A,1,report,the payment service,coverage,%
+Coverage for the payment service is 82%.,A,1,report,the payment service,coverage,%
+Coverage for the core services is 85%.,B,2,report,the core services,coverage,%
+Accuracy for the payment service is 78%.,C,3,report,the payment service,accuracy,%
+Is coverage for the payment service 82%?,,,question,,,
+Coverage for the payment service might reach 82%.,,,modal,,,
+Coverage for the payment service is not 82%.,,,negative,,,
+Coverage for the payment service went from 78% to 82%.,,,report,,,
+My goal for the payment service is 90% coverage.,,4,report,payment service,coverage,%
+Coverage is now 88%.,,,report,,,
+Weight of the parcel is 4 kg.,D,5,report,the parcel,weight,kg
+Weight of the parcel is 6 kg.,D,5,report,the parcel,weight,kg
+Weight of the parcel is 6 lb.,E,6,report,the parcel,weight,lb
+Weight of the suitcase is 6 kg.,F,7,report,the suitcase,weight,kg
+I repaired my mountain bike.,G,8,report,my mountain bike,repair,
+I fixed my mountain bike.,G,8,report,my mountain bike,repair,
+I fixed my road bike.,H,9,report,my road bike,repair,
+I bought my mountain bike.,I,10,report,my mountain bike,acquire,
+They repaired it.,,,report,,,
+I plan to repair my mountain bike.,,,modal,,,
+I did not repair my mountain bike.,,,negative,,,
+Did I repair my mountain bike?,,,question,,,
+"If I repaired my mountain bike, I could ride it.",,,report modal,,,
+Repair my mountain bike.,,8,report,my mountain bike,repair,

@@ -1,0 +1,118 @@
+{
+  "review_pool": {
+    "links": 620,
+    "metrics": 2359
+  },
+  "event_all": {
+    "questions": 400,
+    "changed": 241,
+    "ordering": {
+      "n": 191,
+      "denominator": 2590,
+      "before": 909,
+      "after": 913,
+      "wins": 4,
+      "losses": 0,
+      "interval_pp": [
+        0.04,
+        0.31
+      ]
+    },
+    "numbers": {
+      "n": 164,
+      "denominator": 164,
+      "before": 143,
+      "after": 143,
+      "wins": 0,
+      "losses": 0,
+      "interval_pp": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "event_primary": {
+    "questions": 368,
+    "changed": 215,
+    "ordering": {
+      "n": 175,
+      "denominator": 2311,
+      "before": 844,
+      "after": 847,
+      "wins": 3,
+      "losses": 0,
+      "interval_pp": [
+        0.0,
+        0.29
+      ]
+    },
+    "numbers": {
+      "n": 151,
+      "denominator": 151,
+      "before": 133,
+      "after": 133,
+      "wins": 0,
+      "losses": 0,
+      "interval_pp": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "participant_all": {
+    "questions": 400,
+    "changed": 324,
+    "ordering": {
+      "n": 191,
+      "denominator": 2590,
+      "before": 909,
+      "after": 921,
+      "wins": 10,
+      "losses": 0,
+      "interval_pp": [
+        0.2,
+        0.77
+      ]
+    },
+    "numbers": {
+      "n": 164,
+      "denominator": 164,
+      "before": 143,
+      "after": 143,
+      "wins": 0,
+      "losses": 0,
+      "interval_pp": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "participant_primary": {
+    "questions": 368,
+    "changed": 296,
+    "ordering": {
+      "n": 175,
+      "denominator": 2311,
+      "before": 844,
+      "after": 854,
+      "wins": 8,
+      "losses": 0,
+      "interval_pp": [
+        0.17,
+        0.75
+      ]
+    },
+    "numbers": {
+      "n": 151,
+      "denominator": 151,
+      "before": 133,
+      "after": 133,
+      "wins": 0,
+      "losses": 0,
+      "interval_pp": [
+        0.0,
+        0.0
+      ]
+    }
+  }
+}

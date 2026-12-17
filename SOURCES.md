@@ -49,3 +49,5 @@ The [original BibTeX](archive/nornicdb/docs/research/papers/persistence-semantic
 [Minimum identity evidence](notes/ai-generated/identity-minimum/README.md) · [Proofs and reproduction](notes/ai-generated/identity-minimum/methods.md) · [Interactive bike inventory](notes/ai-generated/identity-minimum/index.html) · 17 December 2026.
 
 [Provisional identity through time](notes/ai-generated/provisional/README.md) · [Methods and sources](notes/ai-generated/provisional/methods.md) · [Protocol](notes/ai-generated/provisional/protocol.md)
+
+[Event classification beyond possession](notes/ai-generated/event-frames/README.md) · [Methods and sources](notes/ai-generated/event-frames/methods.md) · [Protocol](notes/ai-generated/event-frames/protocol.md) · 17 December 2026.
