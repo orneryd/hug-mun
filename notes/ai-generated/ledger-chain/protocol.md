@@ -1,0 +1,11 @@
+# AI-generated protocol · Will following stored links recover the right event?
+
+Codex · 17 December 2026 · Exploratory · Independent review pending
+
+Build on the [earlier temporal prototype](../event-links/README.md) and [exact clause comparison](../ledger-clauses/README.md). All cases have prior exposure. Use the same pinned NornicDB release, e50767a95, with no engine changes. Construct the graph from the sealed conversation data alone. After it is loaded, replay the original 96-row search positions. Do not use labels, answers or question classes to ingest, link or rank.
+
+Use separate tracks. Each observation has a supporting clause and source message. NEXT orders adjacent clauses within a message, NEXT_REPORT orders messages, NEXT_MENTION links repeated surface targets in report order. Repeated words do not establish identity. Only trusted effective changes may use PRECEDES and only explicit revisions may use SUPERSEDES. Verify the trusted path on controlled histories. Never infer world time from message order.
+
+Compare fresh Qwen 35B answers on the [same 32 cases](../ledger-clauses/protocol.md) with and without one-hop expansion. Both conditions use compact source lines, original turns and the same evidence policy. Expansion may add prior and next clauses within the same message and the nearest repeated target in either direction. Prefer direct hits, then adjacent clauses, then other mentions. Preserve complete quotes and report order. Use each paired hybrid prompt's measured input tokens as an upper bound and keep the 16,000-character evidence ceiling. Calibrate against actual llama.cpp token usage. Check every response against the bound and disclose violations. Reuse unchanged requests by exact identity only. Grade individual answers locally with Gemma. No paid calls.
+
+Primary outcome is paired change in whole-answer credit over matched seeds. Predict gains on updates where values are in adjacent clauses. Secondary comparisons include archived hybrid scores, input cost, source coverage and numeric presence over the two 200-question families. Estimate uncertainty by resampling conversations within split. Reject any fork, cycle, scope leak, provenance mismatch or ambiguous trusted correction. Report failures and retries. This exercise cannot establish official BEAM scores or model independence.
