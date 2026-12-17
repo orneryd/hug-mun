@@ -1,0 +1,25 @@
+index,condition,earlier
+0,contrast,Last week the bike repair worked.
+1,contrast,Last week's brake service failed.
+2,contrast,The last restart restored the whole system.
+3,contrast,Yesterday the same repair left the frame unchanged.
+4,aligned,The chain slipped repeatedly on the ride.
+5,contrast,The first seal I installed worked perfectly.
+6,contrast,My bike broke yesterday.
+7,contrast,I repaired the bike last week.
+8,contrast,My last update improved system performance.
+9,contrast,The checks failed yesterday.
+10,contrast,Last week the same repair succeeded.
+11,contrast,I adjusted the brakes yesterday without any change.
+12,aligned,Access stopped working when the router froze.
+13,contrast,The previous migration was successful.
+14,aligned,I enrolled in a calculus course.
+15,contrast,I ran the script last month and it passed.
+16,contrast,I reached the summit last summer.
+17,contrast,My previous fix failed.
+18,contrast,The last diagnostic run cleared the fault.
+19,contrast,The shade was undamaged after I moved the lamp yesterday.
+20,aligned,I lost some files after a disk failure.
+21,contrast,The previous workaround completely failed.
+22,aligned,I visited a bicycle shop.
+23,contrast,I ran a similar test yesterday and it passed.
