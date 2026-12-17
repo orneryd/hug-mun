@@ -1,0 +1,9 @@
+# AI-generated protocol · Does attaching source clauses improve answers?
+
+Codex · 17 December 2026 · Exploratory local mock · Independent review pending
+
+Freeze the same [32 previously studied questions](../ledger-first/local.md). Run fresh Qwen 35B answers and blind Gemma grades on both hybrid excerpts and compact events with supporting clauses. Alternate the two conditions within question pairs. The first pair starts with hybrid. Use the previous reader and judge prompts, model builds, sampling and output limits. Do not use a hosted service. Stop on identity mismatch, missing records, or any evidence over 16,000 characters including the legend. Report any truncation or invalid grades. Preserve failures.
+
+Use the [release replay](../ledger-query/methods.md) at e50767a95, original question terms and frozen 96-row results. Preserve every delivered tuple in source order. Use remaining space for exact, complete user clauses from the same turn and span. Give priority to explicit numbers, possible change or qualification, and missing actor, verb or object. Break ties by lexical overlap with the plain question and then position. Never use an answer, task type, annotation or source hint to choose support. Do not shorten quotes or append adjacent conversation. No new retrieval, reranking or model at ingestion.
+
+Primary comparison is paired whole-answer Gemma credit against fresh hybrid. Secondary comparison against the archived compact-only answers estimates whether supporting text helps. Predict more credit than fields alone, with a smaller gap to hybrid. Report two task families, paired wins and losses, conversation bootstrap uncertainty, characters and actual reader input tokens. Compare hybrid repeatability. This is a reader experiment on eight previously seen conversations. It cannot establish model independence or official BEAM performance.
