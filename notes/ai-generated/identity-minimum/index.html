@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Which bike was fixed? · Hug-Mun</title>
+<style>
+*{box-sizing:border-box}body{max-width:820px;padding:clamp(16px,5vw,54px);margin:auto;color:#1b3441;background:#f8f8f3;font:16px/1.5 system-ui,sans-serif}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.1;letter-spacing:-.04em;margin:20px 0 6px}
+h2{font-size:20px;margin:24px 0 10px}small,header,footer{font-size:14px;color:#47616c}
+fieldset{margin:22px 0 16px;border:1px solid #c4d2ce;background:white;border-radius:12px;padding:14px}
+legend{font-weight:650}label{display:flex;gap:10px;align-items:center;padding:7px;cursor:pointer}
+input{width:20px;height:20px;flex-shrink:0;accent-color:#006d66}.list{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px}
+article{border:2px solid #08756b;padding:10px;border-radius:10px;background:white}
+article b,article span{display:block}article.off{border-color:#dedfdc;background:#eee; color:#53636b}
+article span{font-size:14px}article small{font-weight:650}
+#result{background:#e0f0e9;margin:18px 0;padding:16px;border-left:4px solid #00766a}
+#result.wait{background:#fcf0d8;border-color:#ae6828}
+#result b{font-size:20px}#result p{margin:6px 0}
+footer{margin-top:26px;border-top:1px solid #c9d0c8;padding-top:14px}a{color:#075b55}
+</style>
+<header>HUG-MUN · AI-generated · Codex · 17 December 2026 · Review pending</header>
+<h1>Which bike was fixed?</h1>
+<p>One owner, one day, three bikes. Start with “the red bike.” Then check the frame type. Try adding an identical bike or allowing for one we might have missed.</p>
+<fieldset><legend>What do we know for sure?</legend>
+<label><input type="checkbox" checked value="1">The bike was red</label>
+<label><input type="checkbox" value="2">It was a mountain bike</label>
+<label><input type="checkbox" value="4">A checked registry key identifies bike A</label>
+<label><input type="checkbox" checked value="8">The inventory is complete</label>
+<label><input type="checkbox" value="16">Add a second red mountain bike</label>
+</fieldset>
+<div class="list" id="list"></div>
+<div aria-live="polite" id="result"><b id="which"></b><p id="why"></p><small id="minimum"></small></div>
+<h2>Same bike, unknown name</h2>
+<p>A trusted handoff could establish that the same bicycle came in and went out. Both bikes A and D might fit. We can connect the two reports while leaving the bike’s identity open.</p>
+<small>The verdicts and minimum counts come from 32 synthetic runs of the Lean resolver. The suggested follow-up questions are illustrative. A separate approval is required to change history.</small>
+<footer><a href="README.md">Study</a> · <a href="methods.md">Methods</a> · <a href="../../../evidence/identity/Minimum.lean">Lean proofs</a> · <a href="readback.csv">Database checks</a></footer>
+<script>
+const records=[{"minimum":null,"key":null},{"minimum":null,"key":null},{"minimum":null,"key":null},{"minimum":null,"key":null},{"minimum":1,"key":"A"},{"minimum":1,"key":"A"},{"minimum":1,"key":"A"},{"minimum":1,"key":"A"},{"minimum":null,"key":null},{"minimum":null,"key":null},{"minimum":null,"key":null},{"minimum":2,"key":"A"},{"minimum":1,"key":"A"},{"minimum":1,"key":"A"},{"minimum":1,"key":"A"},{"minimum":1,"key":"A"},{"minimum":null,"key":null},{"minimum":null,"key":null},{"minimum":null,"key":null},{"minimum":null,"key":null},{"minimum":1,"key":"A"},{"minimum":1,"key":"A"},{"minimum":1,"key":"A"},{"minimum":1,"key":"A"},{"minimum":null,"key":null},{"minimum":null,"key":null},{"minimum":null,"key":null},{"minimum":null,"key":null},{"minimum":1,"key":"A"},{"minimum":1,"key":"A"},{"minimum":1,"key":"A"},{"minimum":1,"key":"A"}],el=id=>document.getElementById(id),inputs=[...document.querySelectorAll("input")];
+function update(){
+ const mask=inputs.reduce((n,x)=>n+(x.checked?Number(x.value):0),0),r=records[mask];
+ const bikes=[["A","Red mountain",3],["B","Red road",1],["C","Blue mountain",2],["D","Red mountain",3]].slice(0,mask&16?4:3);
+ el("list").innerHTML=bikes.map(([k,text,features])=>{
+ const match=(mask&3&~features)===0&&(!(mask&4)||k==="A");
+ return '<article class="'+(match?'':'off')+'"><b>Bike '+k+'</b><span>'+text+'</span><small>'+(match?'Fits':'Ruled out')+'</small></article>';
+ }).join("");
+ el("result").className=r.key?"":"wait";
+ el("which").textContent=r.key?"Bike "+r.key+" identified":"Keep the identity open";
+ el("why").textContent=mask&4?"The checked key points to bike A.":!(mask&8)?"Another bike could fit outside this list. Check a registry key or confirm the list is complete.":mask&16?"Two red mountain bikes fit. Ask for a distinguishing mark or a checked key.":r.key?"Only one bike fits both details.":mask&1?"Ask whether it was a road bike or a mountain bike.":mask&2?"Ask whether it was red or blue.":"Ask about its color or frame type.";
+ el("minimum").textContent=r.key?"Minimum extra facts needed in this inventory · "+r.minimum:"No sufficient subset of the current facts.";
+}
+inputs.forEach(x=>x.addEventListener("change",update));update();
+</script></html>

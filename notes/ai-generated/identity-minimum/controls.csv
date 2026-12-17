@@ -1,0 +1,26 @@
+case,truth,expected_key,expected_min,actual_key,minimum,false_confirmation
+red only,A,,,,,0
+mountain only,A,,,,,0
+red mountain,A,A,2,A,2,0
+copy red ten times,A,,,,,0
+duplicate evidence,A,A,2,A,2,0
+contradictory color,A,,,,,0
+conflict despite key,A,,,,,0
+known key,A,A,1,A,1,0
+key absent from registry,D,,,,,0
+unknown is not mismatch,A,,,,,0
+identical twins,A,,,,,0
+hidden twin open,D,,,,,0
+false completeness declaration,D,A,0,A,0,1
+false key attestation,B,A,1,A,1,1
+duplicate active key,A,,,,,0
+blank fact,A,,,,,0
+other owner,A,,,,,0
+other scope,A,,,,,0
+other kind,A,,,,,0
+missing source,A,,,,,0
+owner absent,A,,,,,0
+before lifetime,A,,,,,0
+start inclusive,A,A,1,A,1,0
+end exclusive,A,,,,,0
+reissued tag without key,B,,,,,0

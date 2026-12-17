@@ -1,0 +1,13 @@
+mode,attributes_shown,cases,unresolved,minimum_0,minimum_1,minimum_2,minimum_3
+complete,0,1024,1016,8,0,0,0
+complete,1,3072,2688,24,360,0,0
+complete,2,3072,1536,24,648,864,0
+complete,3,1024,0,8,296,592,128
+keyed,0,1024,0,0,1024,0,0
+keyed,1,3072,0,0,3072,0,0
+keyed,2,3072,0,0,3072,0,0
+keyed,3,1024,0,0,1024,0,0
+open,0,1024,1024,0,0,0,0
+open,1,3072,3072,0,0,0,0
+open,2,3072,3072,0,0,0,0
+open,3,1024,1024,0,0,0,0

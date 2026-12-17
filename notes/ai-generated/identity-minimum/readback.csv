@@ -1,0 +1,10 @@
+condition,verdict,written,claims,known_day5,known_day6,other_bike_rows
+red,candidate,0,1,broken,broken,0
+mountain,candidate,0,1,broken,broken,0
+red mountain,verified,1,2,broken,fixed,0
+red mountain open,candidate,0,1,broken,broken,0
+stable key open,verified,1,2,broken,fixed,0
+different key,reject,0,1,broken,broken,0
+key without approval,verified,0,1,broken,broken,0
+key on wrong day,verified,0,1,broken,broken,0
+same key with veto,reject,0,1,broken,broken,0

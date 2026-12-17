@@ -45,3 +45,5 @@ The [original BibTeX](archive/nornicdb/docs/research/papers/persistence-semantic
 [Temporal chains in conversation ingestion](notes/ai-generated/ledger-chain/README.md) · [Methods and source links](notes/ai-generated/ledger-chain/methods.md) · [Interactive history and comparison](notes/ai-generated/ledger-chain/index.html) · 17 December 2026.
 
 [Identity admission and Lean proofs](notes/ai-generated/ledger-identity/README.md) · [Method and sources](notes/ai-generated/ledger-identity/methods.md) · [Synthetic examples](notes/ai-generated/ledger-identity/index.html) · 17 December 2026.
+
+[Minimum identity evidence](notes/ai-generated/identity-minimum/README.md) · [Proofs and reproduction](notes/ai-generated/identity-minimum/methods.md) · [Interactive bike inventory](notes/ai-generated/identity-minimum/index.html) · 17 December 2026.
