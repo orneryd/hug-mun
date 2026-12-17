@@ -1,0 +1,5 @@
+split,stage,both,global_only,sections_only,neither,uncapped_complete,n
+500K,matched,217,32,25,401,5,70
+500K,early_rounds,265,17,20,373,9,70
+1M,matched,348,54,52,901,1,62
+1M,early_rounds,456,38,35,826,4,62

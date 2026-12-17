@@ -64,3 +64,39 @@ func TestKeywordOnlyAndEmptyScope(t *testing.T) {
 	data.Queries[0].Scope = ""
 	require.PanicsWithValue(t, "bad query", func() { run(t.Context(), data, out, false) })
 }
+
+func TestSectionDepth(t *testing.T) {
+	d := corpus{
+		Items: []item{
+			{ID: "a", Scope: "A", Section: "A1", Text: "water", Stem: "water", Vec: []float32{1, 0}},
+			{ID: "b", Scope: "A", Section: "A2", Text: "water", Stem: "water", Vec: []float32{0, 1}},
+			{ID: "c", Scope: "B", Section: "B1", Text: "water", Stem: "water", Vec: []float32{0, 1}},
+		},
+		Queries: []item{
+			{Scope: "A", Depth: 2, Stem: "water", Vec: []float32{0, 1}},
+			{Scope: "A", Section: "A1", Depth: 1, Stem: "water", Vec: []float32{0.5, 1}},
+			{Scope: "A", Section: "A2", Depth: 1, Stem: "water", Vec: []float32{0.5, 1}},
+		},
+	}
+	var in, buf bytes.Buffer
+	require.NoError(t, json.NewEncoder(&in).Encode(d))
+	compare(t.Context(), &in, &buf)
+	var out []ranking
+	require.NoError(t, json.NewDecoder(&buf).Decode(&out))
+	require.Len(t, out, 3)
+	require.ElementsMatch(t, []string{"a", "b"}, out[0]["porter-keyword-2"])
+	for i, id := range []string{"a", "b"} {
+		require.Len(t, out[i+1], 3)
+		for _, key := range []string{"vector-1", "porter-keyword-1", "porter-hybrid-1"} {
+			require.Equal(t, []string{id}, out[i+1][key], key)
+		}
+	}
+}
+
+func TestSectionRejectsLinkedReplyAcrossSections(t *testing.T) {
+	d := corpus{Items: []item{
+		{ID: "a", Scope: "Thread", Section: "First", Text: "water"},
+		{ID: "b", Scope: "Thread", Section: "Second", Text: "sun", Parent: "a"},
+	}, Queries: []item{{Scope: "Thread", Section: "First", KW: "water"}}}
+	require.PanicsWithValue(t, "invalid reply", func() { run(t.Context(), d, []ranking{{}}, false) })
+}

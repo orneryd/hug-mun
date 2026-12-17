@@ -22,3 +22,9 @@ The keyword result contains u. Following HAS_REPLY also returns a. Neither path 
 Supply the same nonzero vector dimension in the optional vec array for every item and query to enable cosine and reciprocal rank fusion. Stem is a separate caller-supplied representation of the same text and must use the same analyzer as the query. The offline pilot used Porter normalization. Raw and normalized corpora are indexed separately with existing NornicDB APIs. No answer key or source references are needed for ranking.
 
 Run `go test -tags noui,nolocalllm -count=1 ./...` for scoped retrieval, source links, timelines, history and fading checks. Keep issuer identity, text visibility and evidence eligibility separate. The linked examples share no new global policy.
+
+## Paired section searches
+
+For the section experiment, add a unique section label per section across the corpus to the optional `section` field on each item. Keep `scope` as the conversation label. Direct replies must share both labels with their parents. A query without a section searches the whole scope. For a local query supply both the scope and the requested section. All results are checked against the input.
+
+A positive query `depth` requests only the original vector and normalized keyword and hybrid channels at that depth when vectors are supplied. Timings go to standard error as `search_ns` with zero-based query index, channel key and elapsed nanoseconds. The study uses a global depth of 40 and ten local queries of depth 4. Omit depth to retain the original channel comparison.

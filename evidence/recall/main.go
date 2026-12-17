@@ -17,8 +17,9 @@ import (
 )
 
 type item struct {
-	ID, Scope, Text, Stem, KW, Parent string
-	Vec                               []float32
+	ID, Scope, Text, Stem, KW, Parent, Section string
+	Depth                                      int
+	Vec                                        []float32
 }
 type corpus struct{ Items, Queries []item }
 type ranking map[string][]string
@@ -85,7 +86,11 @@ func run(ctx context.Context, d corpus, out []ranking, stem bool) {
 			v.Text = v.Stem
 		}
 		docs[v.ID] = v
-		node := &storage.Node{ID: storage.NodeID(v.ID), Labels: []string{"MemoryEpisode", v.Scope}, Properties: map[string]any{"content": v.Text}, CreatedAt: now, UpdatedAt: now}
+		labels := []string{"MemoryEpisode", v.Scope}
+		if v.Section != "" {
+			labels = append(labels, v.Section)
+		}
+		node := &storage.Node{ID: storage.NodeID(v.ID), Labels: labels, Properties: map[string]any{"content": v.Text}, CreatedAt: now, UpdatedAt: now}
 		if dims > 0 {
 			node.ChunkEmbeddings = [][]float32{v.Vec}
 		}
@@ -98,7 +103,7 @@ func run(ctx context.Context, d corpus, out []ranking, stem bool) {
 			continue
 		}
 		parent, ok := docs[v.Parent]
-		if !ok || parent.Scope != v.Scope || v.Parent == v.ID || replies[v.Parent] != "" {
+		if !ok || parent.Scope != v.Scope || parent.Section != v.Section || v.Parent == v.ID || replies[v.Parent] != "" {
 			panic("invalid reply")
 		}
 		_, err := db.CreateEdge(ctx, v.Parent, v.ID, "HAS_REPLY", nil)
@@ -137,20 +142,33 @@ func run(ctx context.Context, d corpus, out []ranking, stem bool) {
 		if q.Scope == "" || len(q.Vec) != dims {
 			panic("bad query")
 		}
-		for _, limit := range []int{10, 40} {
+		limits := []int{10, 40}
+		label := q.Scope
+		if q.Section != "" {
+			label = q.Section
+		}
+		if q.Depth > 0 {
+			limits = []int{q.Depth}
+		}
+		for _, limit := range limits {
 			for _, mode := range []string{"keyword", "vector", "hybrid"} {
 				if (stem && mode == "vector") || (dims == 0 && mode != "keyword") {
 					continue
 				}
+				// Paired depth requests consume only the three channels used by the reranker.
+				if q.Depth > 0 && !stem && mode != "vector" {
+					continue
+				}
+				started := time.Now()
 				var hits []*nd.SearchResult
 				if mode == "keyword" {
-					hits, err = db.Search(ctx, kw, []string{q.Scope}, limit)
+					hits, err = db.Search(ctx, kw, []string{label}, limit)
 				} else {
 					options := search.DefaultSearchOptions()
 					floor := 0.0
 					options.MinSimilarity = &floor
 					options.Limit = limit
-					options.Types = []string{q.Scope}
+					options.Types = []string{label}
 					text := kw
 					if mode == "vector" {
 						text = ""
@@ -159,12 +177,15 @@ func run(ctx context.Context, d corpus, out []ranking, stem bool) {
 				}
 				must(err)
 				key := fmt.Sprintf("%s%s-%d", prefix, mode, limit)
+				if q.Depth > 0 {
+					fmt.Fprintf(os.Stderr, "search_ns %d %s %d\n", i, key, time.Since(started).Nanoseconds())
+				}
 				out[i][key] = []string{}
 				seen := map[string]bool{}
 				for _, hit := range hits {
 					id := hit.Node.ID
 					v, ok := docs[id]
-					if !ok || v.Scope != q.Scope || hit.Node.Properties["content"] != v.Text || seen[id] {
+					if !ok || v.Scope != q.Scope || (q.Section != "" && v.Section != q.Section) || hit.Node.Properties["content"] != v.Text || seen[id] {
 						panic("duplicate or invalid hit " + id)
 					}
 					seen[id] = true
