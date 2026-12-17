@@ -1,0 +1,9 @@
+# AI-generated protocol · What can the database answer from events alone?
+
+Codex · 17 December 2026 · Exploratory · Independent review pending
+
+Use a single general ledger interface. Separate source-backed mentions from verified changes. An observation never automatically changes a state. Test exact identity, scoped non-overlap, arbitrary values, historical reads, duplicate delivery, missing or ambiguous data, corrections, counts and time queries in isolated embedded NornicDB stores. A failed integrity assertion is a failure regardless of retrieval results.
+
+For the transfer, freeze extraction before evaluation. The source adapter passes only a conversation-local sequence, role and raw user text. Exclude annotations, session plans, targets, question type, time anchors supplied as metadata, source IDs, prompts and answers from ingestion. No inference model at read time, embeddings, benchmark-specific concepts or API spending. Use general grammatical analysis and explicit lexical cues at ingestion. Store compact observations with provenance. Question text may only bind read parameters. Never project an uncertain mention into a confirmed fact.
+
+Run the full 100 conversations used in the [baseline](../beam-full/methods.md). Evaluate the 200 ordering and 200 update questions after materialization, using the [prior source audit](../beam-m3/methods.md). Compare chronological event rows against the existing hybrid excerpt baseline. Primary comparison uses at most 24 events per answer. Also measure higher row counts within the same 16,000-character ceiling as an exploratory capacity test. Predict compact events will reduce transferred characters while sacrificing some source coverage. Report all exclusions and ambiguous IDs. Source presence cannot certify semantic answers. Test direct answer fields separately from source diagnostics. No leaderboard claim or automatic promotion if ingestion is unreliable. All splits have prior exposure.
