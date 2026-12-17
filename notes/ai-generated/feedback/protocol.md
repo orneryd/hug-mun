@@ -1,0 +1,11 @@
+# AI-generated protocol · Can MiniLM supply useful terms for BGE-M3?
+
+Codex · 17 December 2026 · Exploratory · Independent review pending
+
+Predict that using MiniLM’s top five messages for feedback increases complete evidence coverage over BGE-M3’s own feedback with BGE-M3 prefix hybrid and dense retrieval. Test separately on 500K and 1M. Require a gain on both for consistent improvement. Compare the reverse direction and all 16 ordered pairs of [previous encodings](../embeddings/methods.md) as diagnostics. Prefix and full M3 use the same model with different inputs. Both splits were examined previously. No claim about new conversations.
+
+The primary comparison fixes the main vector list at 35, hybrid at 40 and focused keywords at 40. Reserve five positions for feedback. A separate provider supplies five dense hits for term generation only. Same-provider feedback reuses its own first five. Compare also with a standard 40-hit same-provider search and with 40 main hits plus five outside hits. Count search calls and requested slots separately. These are simulations using prefixes of saved lists, with no latency claim.
+
+Before viewing results we inspected list sizes and cache coverage. Interleave hybrid, provider keyword and main dense by rank. For each question cap every pairing and depth to the smaller of the previous cap and the shortest distinct union here. Reuse exact question-message scores and run the same MS MARCO reranker for missing pairs. Use the original 20,000-character limit with section openings. Keep labels out of selection.
+
+The primary outcome is the number of questions with every reference group present after packing. Pair within question. Use the previous 20,000 whole-conversation resamples with seed 20261217 and a two-sided sign test. Score all 70 shorter questions and 62 unambiguous longer questions. Repeat strict and permissive checks on all 70 longer questions. Track individual group hits, losses, gains, matched candidates and reranked-only contexts. Verify the historical self-feedback selection at its original cap separately. Stop once both splits and all conditions validate. Report any failure without dropping cases. Do not tune after scoring.
