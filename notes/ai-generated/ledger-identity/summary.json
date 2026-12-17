@@ -1,0 +1,58 @@
+{
+  "primary": {
+    "questions": 368,
+    "changed": 65,
+    "ordering": {
+      "n": 175,
+      "denominator": 2311,
+      "before": 842,
+      "after": 844,
+      "wins": 2,
+      "losses": 0,
+      "interval_pp": [
+        0.0,
+        0.22
+      ]
+    },
+    "numbers": {
+      "n": 151,
+      "denominator": 151,
+      "before": 133,
+      "after": 133,
+      "wins": 0,
+      "losses": 0,
+      "interval_pp": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "all": {
+    "questions": 400,
+    "changed": 76,
+    "ordering": {
+      "n": 191,
+      "denominator": 2590,
+      "before": 907,
+      "after": 909,
+      "wins": 2,
+      "losses": 0,
+      "interval_pp": [
+        0.0,
+        0.2
+      ]
+    },
+    "numbers": {
+      "n": 164,
+      "denominator": 164,
+      "before": 143,
+      "after": 143,
+      "wins": 0,
+      "losses": 0,
+      "interval_pp": [
+        0.0,
+        0.0
+      ]
+    }
+  }
+}

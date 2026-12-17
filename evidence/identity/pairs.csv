@@ -1,0 +1,25 @@
+left,mention_a,right,mention_b,expected
+My bicycle broke.,my bicycle,My mountain bike is that same bicycle.,my mountain bike,same
+My phone died.,my phone,My smartphone is the very phone I just mentioned.,my smartphone,same
+My red car stalled.,my red car,My red automobile is back from that repair.,my red automobile,same
+My sofa is torn.,my sofa,I patched that tear in my couch.,my couch,same
+My dog is called Pip.,my dog,My dog Pip weighs 10 kg.,my dog,same
+My laptop is serial ABC.,my laptop,My laptop with serial ABC was repaired.,my laptop,same
+My blue bike was stolen.,my blue bike,The police returned my blue bike from that theft.,my blue bike,same
+My television has a cracked screen.,my television,My TV is the one with that cracked screen.,my TV,same
+My road bike broke.,my road bike,My mountain bike is a separate bike.,my mountain bike,different
+My bicycle broke.,my bicycle,Sam's bicycle is still fine.,Sam's bicycle,different
+My phone serial A was stolen.,my phone,My smartphone serial B is still here.,my smartphone,different
+My car is parked.,my car,My other automobile is at work.,my other automobile,different
+My bike is upstairs.,my bike,My bike downstairs is a separate one.,my bike,different
+My fridge stopped working.,my fridge,My replacement refrigerator just arrived.,my replacement refrigerator,different
+My office laptop stays at work.,my office laptop,My home laptop is a separate machine.,my home laptop,different
+My bike is with the mechanic.,my bike,The chain on that bike was replaced.,chain,different
+My bike and a scooter fell.,my bike,It is working again.,it,unknown
+My bicycle broke.,my bicycle,I took the mountain bike to the shop.,mountain bike,unknown
+My bike is green.,my bike,My bike has a basket.,my bike,unknown
+I own two bikes.,two bikes,My bike is at the shop.,my bike,unknown
+My phone has a cracked screen.,my phone,My smartphone is charging.,my smartphone,unknown
+My car passed inspection.,my car,My car was washed.,my car,unknown
+My vet was busy.,my vet,My veterinarian called.,my veterinarian,unknown
+My notebook is in my bag.,my notebook,My notebook needs a charger.,my notebook,unknown

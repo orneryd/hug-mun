@@ -13,7 +13,7 @@ from reader import MODELS, digest, load, original
 HEADER = "User reports in turn order. Each line starts with [Turn n]. … marks a gap within a report.\n"
 
 
-def candidates(paths, rows, question):
+def ranker(paths, question):
     words = tokens(question)
 
     def priority(i):
@@ -26,6 +26,11 @@ def candidates(paths, rows, question):
             r["Offset"],
         )
 
+    return priority
+
+
+def candidates(paths, rows, question):
+    priority = ranker(paths, question)
     direct = {key(r[0], r[1]) for r in rows}
 
     def add(fields):

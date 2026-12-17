@@ -43,3 +43,5 @@ The [original BibTeX](archive/nornicdb/docs/research/papers/persistence-semantic
 [Supporting clauses and fresh hybrid comparison](notes/ai-generated/ledger-clauses/README.md) · [Methods and source links](notes/ai-generated/ledger-clauses/methods.md) · [Interactive comparison](notes/ai-generated/ledger-clauses/index.html) · 17 December 2026.
 
 [Temporal chains in conversation ingestion](notes/ai-generated/ledger-chain/README.md) · [Methods and source links](notes/ai-generated/ledger-chain/methods.md) · [Interactive history and comparison](notes/ai-generated/ledger-chain/index.html) · 17 December 2026.
+
+[Identity admission and Lean proofs](notes/ai-generated/ledger-identity/README.md) · [Method and sources](notes/ai-generated/ledger-identity/methods.md) · [Synthetic examples](notes/ai-generated/ledger-identity/index.html) · 17 December 2026.

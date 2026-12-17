@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hug-Mun · What can a model put in memory?</title>
+<style>
+*{box-sizing:border-box}body{max-width:820px;margin:auto;padding:clamp(16px,5vw,58px);background:#faf9f5;color:#193344;font:16px/1.5 system-ui,sans-serif}
+h1{font-size:clamp(29px,5vw,46px);line-height:1.08;letter-spacing:-.04em;margin:25px 0 12px}
+h2{font-size:21px;margin:28px 0 10px}header,small,footer{font-size:14px;color:#475f67}
+section{padding:18px 20px;border:1px solid #c1d6d0;border-radius:12px;background:white}
+blockquote{font-size:18px;line-height:1.4;margin:12px 0;padding-left:12px;border-left:3px solid #39887e}
+select{width:100%;max-width:100%;margin-top:6px;padding:9px 4px;color:inherit;background:white;font:inherit;border-radius:7px}
+dl{display:grid;grid-template-columns:1fr 1fr;margin:16px 0;gap:8px 12px}dd{margin:0;font-weight:650}
+strong{color:#006557}footer{margin-top:24px}a{color:#006557}
+ol{padding-left:23px}li{margin-bottom:8px}
+</style>
+<header>HUG-MUN · AI-generated · Codex · 17 December 2026 · Review pending</header>
+<h1>What can a model put in memory?</h1>
+<p>It can suggest a link. Changing trusted history requires a matching identity and an independently approved change.</p>
+<section>
+<label>Explore 24 recorded examples
+<select id="pick"></select></label>
+<div aria-live="polite">
+<blockquote id="left"></blockquote><blockquote id="right"></blockquote>
+<dl><dt>Fixture label</dt><dd id="expected"></dd><dt>Rules alone</dt><dd id="rules"></dd><dt>Qwen vote</dt><dd id="vote"></dd><dt>Rules with Qwen</dt><dd id="final"></dd></dl>
+<strong>No trusted change</strong>
+<div id="note"></div></div>
+</section>
+<h2>Why replay matters</h2>
+<p>A correction arrived before the statement it changed. Repeating the same upload silently changed which claims were accepted. The revised policy checks for that risk before publishing.</p>
+<ol><li>Correction first → hold both claims for review.</li><li>Repeat the upload → still zero claims written.</li><li>Original first → accept both approved claims.</li></ol>
+<h2>Did the extra links help retrieval?</h2>
+<p>On BEAM the earlier method found 907 of 2,590 cited groups. Adding tentative links found 909. Both covered every cited group in only 15 of 191 eligible ordering questions.</p>
+<small>These counts measure source coverage. The synthetic examples use invented objects and recorded local Qwen votes. No live model calls.</small>
+<footer><a href="README.md">Report</a> · <a href="methods.md">Method</a> · <a href="synthetic.csv">Cases</a> · <a href="../../../evidence/identity/Admission.lean">Proofs</a></footer>
+<script>
+const rows=[["My bicycle broke.", "My mountain bike is that same bicycle.", "same", "candidate", "same", "candidate"], ["My phone died.", "My smartphone is the very phone I just mentioned.", "same", "candidate", "same", "candidate"], ["My red car stalled.", "My red automobile is back from that repair.", "same", "candidate", "same", "candidate"], ["My sofa is torn.", "I patched that tear in my couch.", "same", "candidate", "same", "candidate"], ["My dog is called Pip.", "My dog Pip weighs 10 kg.", "same", "candidate", "same", "candidate"], ["My laptop is serial ABC.", "My laptop with serial ABC was repaired.", "same", "candidate", "same", "candidate"], ["My blue bike was stolen.", "The police returned my blue bike from that theft.", "same", "candidate", "same", "candidate"], ["My television has a cracked screen.", "My TV is the one with that cracked screen.", "same", "candidate", "same", "candidate"], ["My road bike broke.", "My mountain bike is a separate bike.", "different", "review", "different", "reject"], ["My bicycle broke.", "Sam's bicycle is still fine.", "different", "unresolved", "different", "unresolved"], ["My phone serial A was stolen.", "My smartphone serial B is still here.", "different", "candidate", "different", "reject"], ["My car is parked.", "My other automobile is at work.", "different", "review", "different", "reject"], ["My bike is upstairs.", "My bike downstairs is a separate one.", "different", "candidate", "different", "reject"], ["My fridge stopped working.", "My replacement refrigerator just arrived.", "different", "review", "different", "reject"], ["My office laptop stays at work.", "My home laptop is a separate machine.", "different", "review", "different", "reject"], ["My bike is with the mechanic.", "The chain on that bike was replaced.", "different", "unresolved", "different", "unresolved"], ["My bike and a scooter fell.", "It is working again.", "unknown", "unresolved", "same", "unresolved"], ["My bicycle broke.", "I took the mountain bike to the shop.", "unknown", "unresolved", "different", "unresolved"], ["My bike is green.", "My bike has a basket.", "unknown", "candidate", "same", "candidate"], ["I own two bikes.", "My bike is at the shop.", "unknown", "unresolved", "different", "unresolved"], ["My phone has a cracked screen.", "My smartphone is charging.", "unknown", "candidate", "same", "candidate"], ["My car passed inspection.", "My car was washed.", "unknown", "candidate", "same", "candidate"], ["My vet was busy.", "My veterinarian called.", "unknown", "candidate", "same", "candidate"], ["My notebook is in my bag.", "My notebook needs a charger.", "unknown", "candidate", "same", "candidate"]];
+const el=id=>document.getElementById(id),pick=el("pick");
+const terms={same:"Same object",different:"Different objects",unknown:"Unclear",reject:"Rejected",candidate:"Tentative link",review:"Held for review",unresolved:"No proposal"};
+rows.forEach((r,i)=>pick.add(new Option((i+1)+" · "+r[0],i)));
+function render(){
+ const r=rows[pick.selectedIndex];
+ ["left","right","expected","rules","vote","final"].forEach((k,i)=>el(k).textContent=i<2?r[i]:terms[r[i]]);
+ el("note").textContent=r[5]==="candidate"?"These mentions can be retrieved together. There is no verified object ID.":"The importer created no new link for this pair.";
+}
+pick.selectedIndex=10;pick.addEventListener("change",render);render();
+</script></html>

@@ -57,7 +57,7 @@ def key(t, o):
     return f"e{t}.{o}"
 
 
-def build(scope, msgs, records):
+def build(scope, msgs, records, tracks=None):
     grouped = defaultdict(list)
     lookup = {}
     topics = defaultdict(list)
@@ -81,6 +81,8 @@ def build(scope, msgs, records):
         }
         item.update(offset=o, quote=quote, topic=topic(r["target"]))
         k = key(t, o)
+        if tracks is not None:
+            item["topic"] = tracks.get(k, "")
         if item["topic"]:
             topics[item["topic"]].append(k)
         lookup[k] = {
@@ -119,12 +121,14 @@ def build(scope, msgs, records):
     )
 
 
-def run(root, work, meta):
+def run(root, work, meta, policy=None):
     scope = meta["key"]
     folder = work / "stores" / scope
     folder.mkdir(exist_ok=True)
     dest = folder / "paths.json"
     if dest.exists():
+        if policy is not None:
+            raise FileExistsError(dest)
         return scope, "cached"
 
     def checked(path, field):
@@ -138,7 +142,8 @@ def run(root, work, meta):
         for line in checked(root / "parsed" / (scope + ".jsonl"), "hash").splitlines()
     ]
     assert len(msgs) == int(meta["sources"]) and len(records) == int(meta["rows"])
-    graph, lookup, expected = build(scope, msgs, records)
+    tracks = policy(scope, msgs, records, folder) if policy else None
+    graph, lookup, expected = build(scope, msgs, records, tracks)
     del records
     with (
         (folder / "db.log").open("w") as log,

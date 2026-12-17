@@ -1,0 +1,96 @@
+{
+  "queries": [
+    {
+      "subject": "bike",
+      "field": "status",
+      "day": 5,
+      "known": 7
+    },
+    {
+      "subject": "bike",
+      "field": "status",
+      "day": 5,
+      "known": 8
+    },
+    {
+      "subject": "bike",
+      "field": "status",
+      "day": 5,
+      "known": 9
+    },
+    {
+      "subject": "bike",
+      "field": "status",
+      "day": 7,
+      "known": 10
+    }
+  ],
+  "approved": [
+    [
+      [
+        1,
+        "broken",
+        "v/1",
+        "broken"
+      ]
+    ],
+    [
+      [
+        4,
+        "fixed",
+        "v/3",
+        "fixed"
+      ]
+    ],
+    [
+      [
+        4,
+        "under repair",
+        "v/4",
+        "under repair"
+      ]
+    ],
+    [
+      [
+        7,
+        "fixed later",
+        "v/2",
+        "fixed later"
+      ]
+    ]
+  ],
+  "without_revision": [
+    [
+      [
+        1,
+        "broken",
+        "v/1",
+        "broken"
+      ]
+    ],
+    [
+      [
+        4,
+        "fixed",
+        "v/3",
+        "fixed"
+      ]
+    ],
+    [
+      [
+        4,
+        "fixed",
+        "v/3",
+        "fixed"
+      ]
+    ],
+    [
+      [
+        7,
+        "fixed later",
+        "v/2",
+        "fixed later"
+      ]
+    ]
+  ]
+}
