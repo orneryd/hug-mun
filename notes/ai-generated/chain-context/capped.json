@@ -1,0 +1,72 @@
+{
+  "dual": {
+    "changed_vs_dual": 0,
+    "changed_vs_alone": 0,
+    "changed_vs_alone_history": 23,
+    "cited": 65,
+    "numbers": 10
+  },
+  "history": {
+    "changed_vs_dual": 23,
+    "changed_vs_alone": 23,
+    "changed_vs_alone_history": 0,
+    "cited": 65,
+    "numbers": 10
+  },
+  "near": {
+    "changed_vs_dual": 3,
+    "changed_vs_alone": 3,
+    "changed_vs_alone_history": 23,
+    "cited": 65,
+    "numbers": 10
+  },
+  "rule": {
+    "changed_vs_dual": 2,
+    "changed_vs_alone": 2,
+    "changed_vs_alone_history": 23,
+    "cited": 65,
+    "numbers": 10
+  },
+  "linked": {
+    "changed_vs_dual": 0,
+    "changed_vs_alone": 0,
+    "changed_vs_alone_history": 23,
+    "cited": 65,
+    "numbers": 10
+  },
+  "linked_history": {
+    "changed_vs_dual": 23,
+    "changed_vs_alone": 23,
+    "changed_vs_alone_history": 0,
+    "cited": 65,
+    "numbers": 10
+  },
+  "alone": {
+    "changed_vs_dual": 0,
+    "changed_vs_alone": 0,
+    "changed_vs_alone_history": 23,
+    "cited": 65,
+    "numbers": 10
+  },
+  "alone_history": {
+    "changed_vs_dual": 23,
+    "changed_vs_alone": 23,
+    "changed_vs_alone_history": 0,
+    "cited": 65,
+    "numbers": 10
+  },
+  "context": {
+    "changed_vs_dual": 0,
+    "changed_vs_alone": 0,
+    "changed_vs_alone_history": 23,
+    "cited": 65,
+    "numbers": 10
+  },
+  "context_history": {
+    "changed_vs_dual": 23,
+    "changed_vs_alone": 23,
+    "changed_vs_alone_history": 0,
+    "cited": 65,
+    "numbers": 10
+  }
+}

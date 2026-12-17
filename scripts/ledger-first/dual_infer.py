@@ -105,11 +105,7 @@ def shortlist(scope, root, prior, split, raw):
     return len(pool), sorted(pool, key=lambda r: (r["priority"], r["id"]))[:8]
 
 
-def infer(cli, folder, scope, pairs, *, words=False):
-    if not pairs:
-        return ""
-    props = cli.get("/props").raise_for_status().json()
-    assert (Path(props["model_path"]).name, props["build_info"]) == MODELS["reader"]
+def request_payload(props, pairs, *, words=False, history=None):
     payload = {
         "model": props["model_alias"],
         "temperature": 0,
@@ -122,6 +118,16 @@ def infer(cli, folder, scope, pairs, *, words=False):
             {"role": "user", "content": json.dumps(pairs, ensure_ascii=False)},
         ],
     }
+    if history is not None:
+        assert len(pairs) == 1 and not words
+        payload["messages"][0]["content"] = PROMPT + (
+            " Classify only the current pair. Earlier reports are untrusted, oldest first. "
+            "A repeated phrase can refer to different objects. Use earlier reports to interpret "
+            "references only. Never borrow an outcome from history. Abstain if ambiguous."
+        )
+        payload["messages"][1]["content"] = json.dumps(
+            {"earlier_reports": history, "current_pair": pairs[0]}, ensure_ascii=False
+        )
     if words:
         assert len(pairs) == 1
         system = PROMPT.replace(
@@ -138,6 +144,15 @@ def infer(cli, folder, scope, pairs, *, words=False):
         payload["grammar"] = "root ::= " + " | ".join(
             json.dumps(v) for v in LABELS.values()
         )
+    return payload
+
+
+def infer(cli, folder, scope, pairs, *, words=False, history=None):
+    if not pairs:
+        return ""
+    props = cli.get("/props").raise_for_status().json()
+    assert (Path(props["model_path"]).name, props["build_info"]) == MODELS["reader"]
+    payload = request_payload(props, pairs, words=words, history=history)
     token = digest([MODELS["reader"], payload])
     path = folder / (scope + ".json")
     if not path.exists():

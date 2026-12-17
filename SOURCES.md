@@ -55,3 +55,5 @@ The [original BibTeX](archive/nornicdb/docs/research/papers/persistence-semantic
 [Intent, occurrence, outcome and effects](notes/ai-generated/occurrence/README.md) · [Methods and sources](notes/ai-generated/occurrence/methods.md) · [Interactive example](notes/ai-generated/occurrence/index.html) · 17 December 2026.
 
 [Two timelines and the prior action](notes/ai-generated/dual/README.md) · [Methods and release replay](notes/ai-generated/dual/methods.md) · [Lean checks](notes/ai-generated/dual/axioms.txt) · 17 December 2026.
+
+[Earlier reports in single-pair ingestion](notes/ai-generated/chain-context/README.md) · [Methods and sources](notes/ai-generated/chain-context/methods.md) · [Lean checks](notes/ai-generated/chain-context/axioms.txt) · 17 December 2026.

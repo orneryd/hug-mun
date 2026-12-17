@@ -25,9 +25,9 @@ KINDS = {
 
 
 @contextmanager
-def gate():
+def gate(program="dual"):
     with subprocess.Popen(
-        [str(Path(os.environ["LEAN_PATH"]) / "dual")],
+        [str(Path(os.environ["LEAN_PATH"]) / program)],
         text=True,
         stdin=subprocess.PIPE,
         stdout=subprocess.PIPE,
@@ -79,6 +79,35 @@ def decisions(items, apply):
         }
 
 
+def fixture(i, row):
+    def ref(j, text):
+        intent = (
+            {7: "request", 15: "conditional", 23: "plan"}.get(i, "report")
+            if j == 1
+            else "report"
+        )
+        return {
+            "scope": "demo",
+            "seq": j,
+            "turn": i + 1,
+            "id": str(j),
+            "text": text,
+            "intent": intent,
+            "happened": intent == "report",
+            "tried": False,
+            "start": j * 100,
+            "stop": j * 100 + len(text),
+        }
+
+    return {
+        "id": str(i),
+        "a": ref(1, row["left"]),
+        "b": ref(2, row["right"]),
+        "apart": i == 6,
+        "support": evidence(row["right"]),
+    }
+
+
 def fixtures(work, out, apply):
     table = csv_rows(out / "fixtures.csv")
     assert load(work / "synthetic.json") == [[r["left"], r["right"]] for r in table]
@@ -88,36 +117,7 @@ def fixtures(work, out, apply):
     )
     items = []
     for i, (row, vote) in enumerate(zip(table, votes, strict=True)):
-
-        def ref(j, text, i=i):
-            intent = (
-                {7: "request", 15: "conditional", 23: "plan"}.get(i, "report")
-                if j == 1
-                else "report"
-            )
-            return {
-                "scope": "demo",
-                "seq": j,
-                "turn": i + 1,
-                "id": str(j),
-                "text": text,
-                "intent": intent,
-                "happened": intent == "report",
-                "tried": False,
-                "start": j * 100,
-                "stop": j * 100 + len(text),
-            }
-
-        items.append(
-            {
-                "id": str(i),
-                "a": ref(1, row["left"]),
-                "b": ref(2, row["right"]),
-                "apart": i == 6,
-                "support": evidence(row["right"]),
-                "vote": vote,
-            }
-        )
+        items.append({**fixture(i, row), "vote": vote})
     save(
         out / "controlled.csv",
         [
@@ -127,17 +127,22 @@ def fixtures(work, out, apply):
     )
 
 
-def build(work, root, oc, out):
+def build(work, root, oc, out, *, provider=None):
     dest = work / "db"
     (dest / "stores").mkdir(parents=True, exist_ok=True)
     if not (dest / "chain").exists():
         (dest / "chain").symlink_to(work / "dualprobe")
     previous = {r["key"]: r for r in csv_rows(NOTES / "occurrence" / "ingest.csv")}
     with gate() as apply:
-        fixtures(work, out, apply)
+        if provider is None:
+            fixtures(work, out, apply)
 
         def policy(scope, msgs, records, folder):
-            proposals = load(work / "pairs" / (scope + ".json"))["items"]
+            proposals = (
+                provider(scope)
+                if provider is not None
+                else load(work / "pairs" / (scope + ".json"))["items"]
+            )
             for p in proposals:
                 for endpoint in (p["a"], p["b"]):
                     r = records[endpoint["seq"] - 1]
@@ -194,9 +199,9 @@ def build(work, root, oc, out):
             return {x[k] for x in pairs for k in ("left", "right")}
 
         rows = csv_rows(NOTES / "ledger-query" / "datasets.csv")
-        for m in sorted(
-            rows, key=lambda r: (int(r["key"].split("-")[1]) > 2, int(r["rows"]))
-        ):
+        if provider is None:
+            rows.sort(key=lambda r: (int(r["key"].split("-")[1]) > 2, int(r["rows"])))
+        for m in rows:
             print(*run(root, dest, m, policy, enrich), flush=True)
 
 
