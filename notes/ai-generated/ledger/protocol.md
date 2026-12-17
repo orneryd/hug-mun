@@ -1,0 +1,11 @@
+# AI-generated protocol · Conversation histories in NornicDB
+
+Codex · 17 December 2026 · Previously examined data · Independent review pending
+
+Will following the history of a subject from a retrieved message recover otherwise missing evidence? Predict an increase in complete questions on both splits against the previous BGE-M3 prefix search with MiniLM feedback, 35 dense results. Compare the same ranked messages and the same 20,000 characters of original user text, counting separators. No answer labels in subject construction, retrieval or packing. Use all 70 shorter questions and 62 unambiguous longer questions. Repeat strict and permissive views on all 70 longer questions. Use the prior paired conversation bootstrap and sign test.
+
+In an isolated store per conversation, model a discussion as an item. Each inferred topic is a separate track. Assign each message to its closest earlier topic opener by normalized MiniLM dot product if at least 0.50, otherwise create a topic. A report describes the kind of message observed, never a verified real-world state. Use simple lexical cues. Keep each report until the next report about the topic, using one-based user turn order. Read the histories from the graph and verify them. Probe overlapping intervals and a retained read independently.
+
+Keep section openings. For the main test interleave ranked messages with the first report of each ranked topic, then earlier and later state changes. Compare with immediate transcript neighbors and all topic reports regardless of state. As a separate retrieval control combine the prior MiniLM and BGE-M3 ranked lists in alternating order, deduplicate, and keep the original candidate count. Test it with and without the timeline. It requires additional search and scoring work. Report these as exploratory. Stop after the two splits pass integrity checks. Do not tune on these outcomes.
+
+Pilot answer ordering separately on the first two questions of each split, without selecting by score. Compare baseline and main timeline using the same Qwen reader if available. Keep reference events out of generation. Record missing events and ordering separately. Treat any manual or automated alignments as provisional. No claim of an official BEAM score.
