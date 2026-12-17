@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hug-Mun · Event evidence on BEAM</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:920px;background:#faf9f5;color:#152938;font:16px/1.52 system-ui,sans-serif;padding:clamp(16px,4vw,44px);font-variant-numeric:tabular-nums}
+header,footer,small{font-size:14px;color:#465d68}header{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between}h1{max-width:700px;font-size:clamp(28px,5vw,43px);line-height:1.08;letter-spacing:-.04em;margin:.65em 0 .32em}h2{font-size:19px;letter-spacing:-.025em;margin:1.35em 0 .5em}p{max-width:70ch;margin:8px 0 17px}nav{display:flex;align-items:center;flex-wrap:wrap;gap:6px;border-top:1px solid #c7d1ce;padding-top:21px}
+button,select{padding:8px 11px;border:1px solid #a5b7b2;border-radius:7px;background:white;color:#243c49;font:inherit;font-weight:540;cursor:pointer;font-size:14px}
+button[aria-pressed=true]{color:white;background:#0d5a58;border-color:#0d5a58}label{margin-left:auto;font-size:14px}select{margin-left:5px}
+.line{display:grid;grid-template-columns:minmax(108px,24%) 1fr minmax(68px,15%);align-items:center;gap:10px;margin:11px 0;font-size:15px}
+.rail{height:19px;background:#e6ebe9;border-radius:4px;overflow:hidden}.fill{height:100%;background:var(--c);border-radius:4px}.num{text-align:right}
+#detail{background:#e6f3ed;border-left:4px solid #147568;padding:14px 18px;border-radius:2px;margin-top:22px}
+#detail p{margin:0}details{margin:25px 0}summary{cursor:pointer;color:#165856;font-weight:650}table{border-collapse:collapse;width:100%;font-size:14px;margin-top:10px}td,th{border-bottom:1px solid #cfd8d5;text-align:right;padding:6px}th:first-child,td:first-child{text-align:left}th{font-size:13px}
+footer{border-top:1px solid #c7d1ce;padding-top:15px}a{color:#0d5a58}b{font-weight:680}
+@media(max-width:540px){label{margin:4px 0}td,th{padding:5px 1px;font-size:12px}.line{font-size:13px;gap:6px}}
+</style>
+<header><b>HUG-MUN &nbsp; / &nbsp; BEAM</b> <span>AI-generated · Codex · 17 Dec 2026 · Review pending</span></header>
+<h1>Do the original words help?</h1>
+<p>Qwen 35B answered the same questions with a 16,000-character evidence limit. Local Gemma awarded 0, ½ or 1 point per answer.</p>
+<nav aria-label="Question group"><button data-filter="all" aria-pressed="true">All questions</button><button data-filter="order" aria-pressed="false">Event order</button><button data-filter="update" aria-pressed="false">Updates</button>
+<label>Conversation size <select id="scale"><option value="">All sizes</option><option>100K</option><option>500K</option><option>1M</option><option>10M</option></select></label></nav>
+<main aria-live="polite">
+<h2>Mock points earned</h2><div id="points"></div>
+<small>Hybrid uses conversation excerpts. The clause version adds exact words to the event fields. The fields-only scores come from an earlier run.</small>
+<div id="detail"></div>
+<h2>Average input tokens</h2><div id="tokens"></div>
+<small>Shorter text can tokenize into more pieces. This includes the instructions and question.</small>
+</main>
+<details><summary>Compare individual questions</summary>
+<table><thead><tr><th>Sample · item</th><th>Hybrid</th><th>Clauses</th><th>Fields</th></tr></thead><tbody id="cases"></tbody></table></details>
+<footer>Eight previously studied conversations. This is an exploratory local mock. No official BEAM score. <a href="README.md">Report</a> · <a href="mock.csv">Paired data</a> · <a href="methods.md">Method</a></footer>
+<script>
+const rows=[["100K-01-04","order",0.0,0.0,0.0,4136,3575,1382],["100K-01-05","order",0.5,0.0,0.5,4003,5082,2673],["100K-01-10","update",1.0,1.0,1.0,4026,4744,1902],["100K-01-11","update",1.0,1.0,0.0,3974,5035,2033],["100K-02-04","order",0.0,0.0,0.0,4007,5398,2572],["100K-02-05","order",0.5,0.0,0.5,4087,5568,2508],["100K-02-10","update",1.0,1.0,1.0,4095,5622,2595],["100K-02-11","update",0.5,1.0,0.0,4163,5268,2504],["500K-01-04","order",0.0,0.0,0.0,4140,5456,2422],["500K-01-05","order",0.0,0.5,0.0,4180,5145,2410],["500K-01-10","update",1.0,1.0,1.0,4056,5127,2600],["500K-01-11","update",1.0,1.0,1.0,4309,5483,2646],["500K-02-04","order",0.5,0.0,0.5,4098,3967,2367],["500K-02-05","order",0.0,0.5,0.0,4022,3959,2389],["500K-02-10","update",1.0,1.0,0.5,4205,5387,2544],["500K-02-11","update",1.0,1.0,1.0,4087,5396,2559],["1M-01-04","order",0.5,0.5,0.5,3921,4726,2453],["1M-01-05","order",0.0,0.0,0.0,3981,4205,2371],["1M-01-10","update",1.0,1.0,0.0,4292,4446,2426],["1M-01-11","update",1.0,0.0,0.0,4080,5480,2680],["1M-02-04","order",0.5,0.0,0.0,3796,4116,2396],["1M-02-05","order",0.0,0.0,0.0,3866,5536,2599],["1M-02-10","update",1.0,1.0,0.5,4014,4867,2492],["1M-02-11","update",1.0,0.0,0.0,4090,5356,2451],["10M-01-04","order",0.0,0.0,0.0,4263,4723,2622],["10M-01-05","order",0.0,0.0,0.0,4312,4799,2669],["10M-01-10","update",0.0,0.0,0.5,4494,5676,2932],["10M-01-11","update",0.0,0.0,0.0,4505,5669,2925],["10M-02-04","order",0.0,0.0,0.0,4512,5259,2678],["10M-02-05","order",0.0,0.0,0.0,3796,3851,2483],["10M-02-10","update",0.5,0.5,0.0,4218,5672,2849],["10M-02-11","update",1.0,0.5,0.0,4005,5147,2703]];
+let filter='all';
+const $=id=>document.getElementById(id);
+const names=['Hybrid','Clauses','Fields alone'], colors=['#465f77','#08776a','#93602f'];
+function bars(id,values,max,suffix){
+ $(id).innerHTML=values.map((x,i)=>'<div class="line"><strong>'+names[i]+'</strong><div class="rail"><div class="fill" style="--c:'+colors[i]+';width:'+100*x/max+'%"></div></div><b class="num">'+x.toLocaleString("en-US")+suffix+'</b></div>').join('');
+}
+function draw(){
+ const data=rows.filter(r=>(filter==='all'||r[1]===filter)&&r[0].startsWith($('scale').value));
+ const n=data.length, total=k=>data.reduce((x,r)=>x+r[k],0);
+ const points=[2,3,4].map(total), tokens=[5,6,7].map(i=>Math.round(total(i)/n));
+ bars('points',points,n,' / '+n);
+ bars('tokens',tokens,Math.max(...tokens),'');
+ const wins=data.filter(r=>r[3]>r[2]).length, losses=data.filter(r=>r[3]<r[2]).length;
+ $('detail').innerHTML='<b>Clauses compared with hybrid</b><p>Higher on '+wins+' · Tied on '+(n-wins-losses)+' · Lower on '+losses+'</p>';
+ $('cases').innerHTML=data.map(r=>'<tr><td>'+r[0]+' · '+r[1]+'</td>'+r.slice(2,5).map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('');
+}
+const buttons=document.querySelectorAll('button');
+buttons.forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.filter;buttons.forEach(v=>v.setAttribute('aria-pressed',v===b));draw()}));
+$('scale').addEventListener('change',draw);
+draw();
+</script>
+</html>
