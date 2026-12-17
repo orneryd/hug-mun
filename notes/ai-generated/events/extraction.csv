@@ -1,0 +1,3 @@
+split,seconds,action,detail,event_terms,fallback,identical_terms,index_chars,linked_spans,messages,modifier,object,source_chars,source_terms,subject,when,where
+500K,156.208,19015,18221,451586,14,14,2618169,442281,19029,18056,18853,5213899,920816,18876,9057,1654
+1M,245.497,37262,36102,724599,53,53,4318183,712635,37315,34955,37053,8048544,1400455,36658,12915,3950

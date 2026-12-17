@@ -1,0 +1,5 @@
+split,arm,calls,median_ms,total_ms,returned,matched
+500K,full,70,4.946,477.438,2795,4953
+500K,event,70,2.888,405.353,2791,4953
+1M,full,70,10.841,1004.814,2800,4965
+1M,event,70,8.841,823.976,2800,4965

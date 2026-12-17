@@ -1,0 +1,29 @@
+diff --git a/evidence/recall/main.go b/evidence/recall/main.go
+index 96ddb61..9f84954 100644
+--- a/evidence/recall/main.go
++++ b/evidence/recall/main.go
+@@ -158,2 +158,3 @@ func run(ctx context.Context, d corpus, out []ranking, stem bool) {
+-				// Paired depth requests consume only the three channels used by the reranker.
+-				if q.Depth > 0 && !stem && mode != "vector" {
++				// With vectors, the first pass supplies only vector hits. Without
++				// vectors, compare the two supplied keyword representations.
++				if dims > 0 && q.Depth > 0 && !stem && mode != "vector" {
+diff --git a/evidence/recall/main_test.go b/evidence/recall/main_test.go
+index 515fa4f..09ca11f 100644
+--- a/evidence/recall/main_test.go
++++ b/evidence/recall/main_test.go
+@@ -102,0 +103,14 @@ func TestSectionRejectsLinkedReplyAcrossSections(t *testing.T) {
++
++func TestVectorlessDepthComparesBothKeywordRepresentations(t *testing.T) {
++	d := corpus{Items: []item{
++		{ID: "a", Scope: "A", Text: "arrive", Stem: "leave"},
++		{ID: "b", Scope: "A", Text: "leave", Stem: "arrive"},
++		{ID: "c", Scope: "B", Text: "arrive", Stem: "arrive"},
++	}, Queries: []item{{Scope: "A", KW: "arrive", Stem: "arrive", Depth: 1}}}
++	var input, output bytes.Buffer
++	require.NoError(t, json.NewEncoder(&input).Encode(d))
++	compare(t.Context(), &input, &output)
++	var results []ranking
++	require.NoError(t, json.NewDecoder(&output).Decode(&results))
++	require.Equal(t, []ranking{{"keyword-1": {"a"}, "porter-keyword-1": {"b"}}}, results)
++}
