@@ -1,0 +1,3 @@
+split,mode,n,pool_hits,pool_complete,witness_fits,largest_witness_chars,missing_ids,baseline_groups_outside_pool,early_rounds_groups_outside_pool,early_rounds_delta_pp,lo_pp,hi_pp
+500K,all,70,249,4,70,16001,0,75,88,2.857,-4.286,10.0
+1M,unique,62,408,1,62,12131,0,85,125,4.839,0.0,12.903
