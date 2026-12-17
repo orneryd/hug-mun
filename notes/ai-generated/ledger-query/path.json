@@ -1,0 +1,262 @@
+[
+  {
+    "kind": "identifier",
+    "target": "rx99",
+    "terms": [
+      "repair rx99 yesterday"
+    ],
+    "queries": {
+      "control": "happen",
+      "names": "happen rx99",
+      "dates": "happen",
+      "numbers": "happen rx99",
+      "preserve": "happen rx99",
+      "expand": "happen hap",
+      "combined": "happen rx99 hap"
+    },
+    "direct": true,
+    "hits": {
+      "control": false,
+      "names": true,
+      "dates": false,
+      "numbers": true,
+      "preserve": true,
+      "expand": false,
+      "combined": true
+    }
+  },
+  {
+    "kind": "year",
+    "target": "2024",
+    "terms": [
+      "renewal occur 2024"
+    ],
+    "queries": {
+      "control": "",
+      "names": "",
+      "dates": "2024",
+      "numbers": "2024",
+      "preserve": "2024",
+      "expand": "",
+      "combined": "2024"
+    },
+    "direct": true,
+    "hits": {
+      "control": false,
+      "names": false,
+      "dates": true,
+      "numbers": true,
+      "preserve": true,
+      "expand": false,
+      "combined": true
+    }
+  },
+  {
+    "kind": "quantity",
+    "target": "7812",
+    "terms": [
+      "order 7812 unit"
+    ],
+    "queries": {
+      "control": "",
+      "names": "",
+      "dates": "7812",
+      "numbers": "7812",
+      "preserve": "7812",
+      "expand": "",
+      "combined": "7812"
+    },
+    "direct": true,
+    "hits": {
+      "control": false,
+      "names": false,
+      "dates": true,
+      "numbers": true,
+      "preserve": true,
+      "expand": false,
+      "combined": true
+    }
+  },
+  {
+    "kind": "name",
+    "target": "phoenix",
+    "terms": [
+      "move phoenix"
+    ],
+    "queries": {
+      "control": "phoenix",
+      "names": "phoenix",
+      "dates": "phoenix",
+      "numbers": "phoenix",
+      "preserve": "phoenix",
+      "expand": "phoenix",
+      "combined": "phoenix"
+    },
+    "direct": true,
+    "hits": {
+      "control": true,
+      "names": true,
+      "dates": true,
+      "numbers": true,
+      "preserve": true,
+      "expand": true,
+      "combined": true
+    }
+  },
+  {
+    "kind": "calendar",
+    "target": "17",
+    "terms": [
+      "arrive march 17"
+    ],
+    "queries": {
+      "control": "happen march",
+      "names": "happen march",
+      "dates": "happen march 17",
+      "numbers": "happen march 17",
+      "preserve": "happen march 17",
+      "expand": "happen march hap",
+      "combined": "happen march 17 hap"
+    },
+    "direct": true,
+    "hits": {
+      "control": true,
+      "names": true,
+      "dates": true,
+      "numbers": true,
+      "preserve": true,
+      "expand": true,
+      "combined": true
+    }
+  },
+  {
+    "kind": "abbreviation",
+    "target": "a7",
+    "terms": [
+      "contact a7"
+    ],
+    "queries": {
+      "control": "happen",
+      "names": "happen a7",
+      "dates": "happen",
+      "numbers": "happen a7",
+      "preserve": "happen a7",
+      "expand": "happen hap",
+      "combined": "happen a7 hap"
+    },
+    "direct": true,
+    "hits": {
+      "control": false,
+      "names": true,
+      "dates": false,
+      "numbers": true,
+      "preserve": true,
+      "expand": false,
+      "combined": true
+    }
+  },
+  {
+    "kind": "compound",
+    "target": "205",
+    "terms": [
+      "lease zx-205"
+    ],
+    "queries": {
+      "control": "",
+      "names": "zx",
+      "dates": "",
+      "numbers": "205",
+      "preserve": "zx 205",
+      "expand": "",
+      "combined": "zx 205"
+    },
+    "direct": true,
+    "hits": {
+      "control": false,
+      "names": true,
+      "dates": false,
+      "numbers": true,
+      "preserve": true,
+      "expand": false,
+      "combined": true
+    }
+  },
+  {
+    "kind": "synonym",
+    "target": "automobile",
+    "terms": [
+      "purchase automobile"
+    ],
+    "queries": {
+      "control": "car",
+      "names": "car",
+      "dates": "car",
+      "numbers": "car",
+      "preserve": "car",
+      "expand": "car auto",
+      "combined": "car auto"
+    },
+    "direct": true,
+    "hits": {
+      "control": false,
+      "names": false,
+      "dates": false,
+      "numbers": false,
+      "preserve": false,
+      "expand": true,
+      "combined": true
+    }
+  },
+  {
+    "kind": "question_word",
+    "target": "who",
+    "terms": [
+      "play"
+    ],
+    "queries": {
+      "control": "perform",
+      "names": "perform",
+      "dates": "perform",
+      "numbers": "perform",
+      "preserve": "perform",
+      "expand": "perform execute",
+      "combined": "perform execute"
+    },
+    "direct": false,
+    "hits": {
+      "control": false,
+      "names": false,
+      "dates": false,
+      "numbers": false,
+      "preserve": false,
+      "expand": false,
+      "combined": false
+    }
+  },
+  {
+    "kind": "price",
+    "target": "59",
+    "terms": [
+      "pay 59.75"
+    ],
+    "queries": {
+      "control": "cost",
+      "names": "cost",
+      "dates": "cost",
+      "numbers": "cost 59 75",
+      "preserve": "cost 59 75",
+      "expand": "cost",
+      "combined": "cost 59 75"
+    },
+    "direct": true,
+    "hits": {
+      "control": false,
+      "names": false,
+      "dates": false,
+      "numbers": true,
+      "preserve": true,
+      "expand": false,
+      "combined": true
+    }
+  }
+]

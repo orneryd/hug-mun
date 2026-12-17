@@ -1,0 +1,105 @@
+{
+  "mock": {
+    "pairs": 32,
+    "wins": 1,
+    "losses": 10,
+    "interval_pp": [
+      -29.69,
+      -14.06
+    ]
+  },
+  "event_ordering": {
+    "hybrid": {
+      "questions": 191,
+      "groups": 2590,
+      "hit": 432,
+      "complete": 4,
+      "changed": 0,
+      "better": 0,
+      "worse": 0,
+      "change": 0,
+      "interval_pp": [
+        0.0,
+        0.0
+      ],
+      "mean_chars": 13369.5
+    },
+    "24": {
+      "questions": 191,
+      "groups": 2590,
+      "hit": 313,
+      "complete": 3,
+      "changed": 191,
+      "better": 46,
+      "worse": 83,
+      "change": -119,
+      "interval_pp": [
+        -6.51,
+        -2.76
+      ],
+      "mean_chars": 1338.6
+    },
+    "96": {
+      "questions": 191,
+      "groups": 2590,
+      "hit": 766,
+      "complete": 11,
+      "changed": 191,
+      "better": 137,
+      "worse": 18,
+      "change": 334,
+      "interval_pp": [
+        10.48,
+        15.54
+      ],
+      "mean_chars": 4814.0
+    }
+  },
+  "knowledge_update": {
+    "hybrid": {
+      "questions": 180,
+      "groups": 180,
+      "hit": 170,
+      "complete": 170,
+      "changed": 0,
+      "better": 0,
+      "worse": 0,
+      "change": 0,
+      "interval_pp": [
+        0.0,
+        0.0
+      ],
+      "mean_chars": 12955.6
+    },
+    "24": {
+      "questions": 180,
+      "groups": 180,
+      "hit": 164,
+      "complete": 164,
+      "changed": 180,
+      "better": 2,
+      "worse": 8,
+      "change": -6,
+      "interval_pp": [
+        -7.14,
+        0.0
+      ],
+      "mean_chars": 1431.7
+    },
+    "96": {
+      "questions": 180,
+      "groups": 180,
+      "hit": 175,
+      "complete": 175,
+      "changed": 180,
+      "better": 6,
+      "worse": 1,
+      "change": 5,
+      "interval_pp": [
+        0.0,
+        5.65
+      ],
+      "mean_chars": 4906.6
+    }
+  }
+}

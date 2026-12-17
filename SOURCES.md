@@ -37,3 +37,5 @@ The [original BibTeX](archive/nornicdb/docs/research/papers/persistence-semantic
 [Full BEAM run and scoring](notes/ai-generated/beam-full/README.md) · [Data, evaluator and reproduction](notes/ai-generated/beam-full/methods.md) · 17 December 2026.
 
 [Full BEAM comparisons with BGE-M3](notes/ai-generated/beam-m3/README.md) · [Models, data and scoring](notes/ai-generated/beam-m3/methods.md) · 17 December 2026.
+
+[Temporal ledger, source loss and local Qwen/Gemma mock](notes/ai-generated/ledger-first/README.md) · [Release replay and query term tests](notes/ai-generated/ledger-query/README.md) · [Reproduction](notes/ai-generated/ledger-query/reproduce.md) · 17 December 2026.

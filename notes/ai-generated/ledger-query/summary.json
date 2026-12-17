@@ -1,0 +1,318 @@
+{
+  "event_ordering": {
+    "control": {
+      "questions": 191,
+      "groups": 2590,
+      "hit": 766,
+      "complete": 11,
+      "changed": 0,
+      "better": 0,
+      "worse": 0,
+      "change": 0,
+      "interval_pp": [
+        0.0,
+        0.0
+      ],
+      "mean_chars": 4814.0
+    },
+    "names": {
+      "questions": 191,
+      "groups": 2590,
+      "hit": 780,
+      "complete": 11,
+      "changed": 128,
+      "better": 18,
+      "worse": 10,
+      "change": 14,
+      "interval_pp": [
+        0.08,
+        1.01
+      ],
+      "mean_chars": 5082.6,
+      "affected": {
+        "extra": 179,
+        "indexed": 36,
+        "in_cited_text": 133,
+        "in_cited_index": 7
+      }
+    },
+    "dates": {
+      "questions": 191,
+      "groups": 2590,
+      "hit": 783,
+      "complete": 11,
+      "changed": 19,
+      "better": 8,
+      "worse": 5,
+      "change": 17,
+      "interval_pp": [
+        -0.16,
+        1.66
+      ],
+      "mean_chars": 4829.0,
+      "affected": {
+        "extra": 19,
+        "indexed": 19,
+        "in_cited_text": 15,
+        "in_cited_index": 14
+      }
+    },
+    "numbers": {
+      "questions": 191,
+      "groups": 2590,
+      "hit": 759,
+      "complete": 10,
+      "changed": 86,
+      "better": 19,
+      "worse": 29,
+      "change": -7,
+      "interval_pp": [
+        -1.56,
+        1.09
+      ],
+      "mean_chars": 4789.5,
+      "affected": {
+        "extra": 86,
+        "indexed": 86,
+        "in_cited_text": 74,
+        "in_cited_index": 71
+      }
+    },
+    "preserve": {
+      "questions": 191,
+      "groups": 2590,
+      "hit": 784,
+      "complete": 10,
+      "changed": 143,
+      "better": 31,
+      "worse": 27,
+      "change": 18,
+      "interval_pp": [
+        -0.58,
+        2.07
+      ],
+      "mean_chars": 5085.1,
+      "affected": {
+        "extra": 191,
+        "indexed": 95,
+        "in_cited_text": 145,
+        "in_cited_index": 71
+      }
+    },
+    "expand": {
+      "questions": 191,
+      "groups": 2590,
+      "hit": 762,
+      "complete": 12,
+      "changed": 138,
+      "better": 15,
+      "worse": 17,
+      "change": -4,
+      "interval_pp": [
+        -0.76,
+        0.43
+      ],
+      "mean_chars": 4845.8,
+      "affected": {
+        "extra": 191,
+        "indexed": 131,
+        "in_cited_text": 38,
+        "in_cited_index": 41
+      }
+    },
+    "combined": {
+      "questions": 191,
+      "groups": 2590,
+      "hit": 776,
+      "complete": 11,
+      "changed": 182,
+      "better": 41,
+      "worse": 41,
+      "change": 10,
+      "interval_pp": [
+        -0.97,
+        1.89
+      ],
+      "mean_chars": 5093.1,
+      "affected": {
+        "extra": 191,
+        "indexed": 165,
+        "in_cited_text": 157,
+        "in_cited_index": 102
+      }
+    },
+    "expansion_after_preservation": {
+      "questions": 191,
+      "groups": 2590,
+      "hit": 776,
+      "complete": 11,
+      "changed": 138,
+      "better": 16,
+      "worse": 22,
+      "change": -8,
+      "interval_pp": [
+        -0.93,
+        0.33
+      ],
+      "mean_chars": 5093.1
+    }
+  },
+  "knowledge_update": {
+    "control": {
+      "questions": 180,
+      "groups": 180,
+      "hit": 175,
+      "complete": 175,
+      "changed": 0,
+      "better": 0,
+      "worse": 0,
+      "change": 0,
+      "interval_pp": [
+        0.0,
+        0.0
+      ],
+      "mean_chars": 4906.6
+    },
+    "names": {
+      "questions": 180,
+      "groups": 180,
+      "hit": 176,
+      "complete": 176,
+      "changed": 78,
+      "better": 1,
+      "worse": 0,
+      "change": 1,
+      "interval_pp": [
+        0.0,
+        1.7
+      ],
+      "mean_chars": 5087.3,
+      "affected": {
+        "extra": 79,
+        "indexed": 28,
+        "in_cited_text": 76,
+        "in_cited_index": 3
+      }
+    },
+    "dates": {
+      "questions": 180,
+      "groups": 180,
+      "hit": 175,
+      "complete": 175,
+      "changed": 7,
+      "better": 0,
+      "worse": 0,
+      "change": 0,
+      "interval_pp": [
+        0.0,
+        0.0
+      ],
+      "mean_chars": 4929.1,
+      "affected": {
+        "extra": 9,
+        "indexed": 7,
+        "in_cited_text": 8,
+        "in_cited_index": 5
+      }
+    },
+    "numbers": {
+      "questions": 180,
+      "groups": 180,
+      "hit": 175,
+      "complete": 175,
+      "changed": 12,
+      "better": 0,
+      "worse": 0,
+      "change": 0,
+      "interval_pp": [
+        0.0,
+        0.0
+      ],
+      "mean_chars": 4917.4,
+      "affected": {
+        "extra": 14,
+        "indexed": 14,
+        "in_cited_text": 13,
+        "in_cited_index": 13
+      }
+    },
+    "preserve": {
+      "questions": 180,
+      "groups": 180,
+      "hit": 176,
+      "complete": 176,
+      "changed": 83,
+      "better": 1,
+      "worse": 0,
+      "change": 1,
+      "interval_pp": [
+        0.0,
+        1.7
+      ],
+      "mean_chars": 5106.6,
+      "affected": {
+        "extra": 84,
+        "indexed": 37,
+        "in_cited_text": 82,
+        "in_cited_index": 16
+      }
+    },
+    "expand": {
+      "questions": 180,
+      "groups": 180,
+      "hit": 174,
+      "complete": 174,
+      "changed": 116,
+      "better": 0,
+      "worse": 1,
+      "change": -1,
+      "interval_pp": [
+        -1.69,
+        0.0
+      ],
+      "mean_chars": 4916.0,
+      "affected": {
+        "extra": 174,
+        "indexed": 105,
+        "in_cited_text": 1,
+        "in_cited_index": 6
+      }
+    },
+    "combined": {
+      "questions": 180,
+      "groups": 180,
+      "hit": 175,
+      "complete": 175,
+      "changed": 142,
+      "better": 1,
+      "worse": 1,
+      "change": 0,
+      "interval_pp": [
+        -1.64,
+        1.65
+      ],
+      "mean_chars": 5109.0,
+      "affected": {
+        "extra": 176,
+        "indexed": 116,
+        "in_cited_text": 82,
+        "in_cited_index": 21
+      }
+    },
+    "expansion_after_preservation": {
+      "questions": 180,
+      "groups": 180,
+      "hit": 175,
+      "complete": 175,
+      "changed": 116,
+      "better": 0,
+      "worse": 1,
+      "change": -1,
+      "interval_pp": [
+        -1.69,
+        0.0
+      ],
+      "mean_chars": 5109.0
+    }
+  }
+}

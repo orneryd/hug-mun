@@ -1,0 +1,32 @@
+# AI-generated methods · Ledger and local reader
+
+Codex · 17 December 2026 · Exploratory · Independent review pending
+
+[Protocol](protocol.md) · [Mock plan](local.md) · [Post hoc diagnostic](loss-plan.md) · [Cypher and scripts](../../../scripts/ledger-first) · [Embedded driver](../../../evidence/ledgerprobe/main.go)
+
+## Sources and boundaries
+
+Use [Tavakoli et al., BEAM](https://arxiv.org/abs/2510.27246), the [pinned inputs, rights and task definitions](../beam-full/methods.md) and the [prior hybrid evidence and source audit](../beam-m3/methods.md). Prior exposure includes all splits. Michaël Roynard’s [typed routing pilot](https://github.com/dutiona/papers-material/tree/ffa81056b0c52b2d46943da0326ee49d519fdc93) is historical context. The schema, parsing and local rubric experiment are Hug-Mun work. Accessed 17 December 2026.
+
+The driver embeds [NornicDB 107565b9](https://github.com/orneryd/NornicDB/tree/107565b9c99006d86f0f89094585d97872577d6a). See [epoch grouping](https://github.com/orneryd/NornicDB/blob/107565b9c99006d86f0f89094585d97872577d6a/docs/user-guides/managing-constraints.md#L61-L80) and [graph ledger patterns](https://github.com/orneryd/NornicDB/blob/107565b9c99006d86f0f89094585d97872577d6a/docs/user-guides/canonical-graph-ledger.md). Each conversation has a separate temporary store. Synchronous writes, local plaintext scratch, embeddings and automatic links disabled, up to 16 retained versions. No external database service. The Go package tests also exercise the evidence module's separate dependency pin. No runtime or latency comparison.
+
+## Two different tasks
+
+1. [Trusted updates](../../../scripts/ledger-first/structured.py) use arbitrary strings and integer ticks. One serialized writer validates nonempty fields and rejects reused IDs. An expected predecessor and increasing tick guard each append. A correction changes the projection and records its prior value and source. Tests cover distinct subjects, scopes, fields, transitions, elapsed time, history as recorded and late corrections. No concurrent writer, access-control or indefinite history claim.
+2. [Conversation extraction](../../../scripts/ledger-first/observations.py) reads user text and position alone. The dependency parser supplies tentative clauses with cue priority question, negative, modal, report. Source positions count every turn. No assistant history, time anchors, gold annotations or question text enter extraction. Mention order is report order. There is no inferred world time. An uncertain observation never updates a verified state. We did not use Luna or any paid model.
+
+Each full-text read binds the lemmatized question after sealing the store. Three distinct limits apply. The original search retrieves 160 candidates, sorts by score and position, keeps 24 or 96, then returns source order. A 16,000-character cap includes the tuple legend. Only one conversation lives in each index. Filtering a shared index after a global limit would be a different experiment.
+
+[Coverage](coverage.csv) uses the prior [diagnostic](../../../scripts/beam-m3/audit.py). Each ordering group needs at least one cited user turn. Strict coverage requires every alternative position for a duplicated ID. Permissive coverage accepts any such position. Valid update questions need a distinct labeled update and at least one selected updated source. Retrieving any clause at a position counts. This can overstate recoverable evidence. A missing source can also have an uncited duplicate elsewhere.
+
+## Local mock
+
+[Reader and judge](../../../scripts/ledger-first/reader.py) use loopback llama.cpp with no hosted fallback. The existing remote model tunnel serves Qwen4 35B A3B GSQ RCO Q2_K_XL, build b13145-efa8709c5, legacy alias. The loaded filename and build were checked per request. See [prior weight identification](../model-matrix/methods.md). The remote files were not rehashed. On the Mac, [Gemma 4 26B A4B IT UD-Q4_K_M](https://huggingface.co/unsloth/gemma-4-26B-A4B-it-GGUF/blob/c099eb48e663fd284577b04978a94ffccb261841/gemma-4-26B-A4B-it-UD-Q4_K_M.gguf) matched SHA-256 f2c28b3dc4776931ac6f879e11f203dec637ea0f14267a86ec8f6165f63f293f. Build b11669-620d2225c, Metal, 12,288 context, one slot, two threads. Both use temperature zero, seed 20261217, thinking disabled. Prefix caches can be warm.
+
+Qwen sees only the previous reader instructions, question and evidence. Output cap 1,100 tokens. Gemma sees a single answer, question, reference and rubric, without evidence or system identifiers. Output cap 12 tokens. Conditions alternate first position. Grammar allows 0, 0.5 or 1. No semantic event alignment. This is a coarse uncalibrated mock grade. The hybrid comparison changes both ranking and representation. It cannot isolate ingestion quality. Eight conversations supply four questions each. The mock is too small to establish generality.
+
+## Rebuild and loss check
+
+An attempted exact full-text replay with a stored window failed for five of 100 conversations. The first observed failure was question index 0 in conversation 10M-01. The [implementation](https://github.com/orneryd/NornicDB/blob/e50767a95f96db85a4536309974d0d62d243c6d6/pkg/cypher/fulltext_documents.go#L154-L205) breaks score ties by internal ID before applying the procedure limit. New stores allocate new IDs. An outer sort cannot recover rows already left out. The [control](../../../scripts/ledger-first/ties.py) rebuilds 300 identical documents three times. Removing the inner limit and sorting by source and offset returned the first 96 positions each time. This may cost more work for high-frequency terms.
+
+We kept the failed run. A fresh [replay](../../../scripts/ledger-first/windows.py) compared all 2,000 question results at depth 96, logging changes before using [stable keys](../../../scripts/ledger-first/binding.cypher) to restore the original positions for the window test. We verified every quote against its source. Only the two prespecified families enter the primary source audit. The number diagnostic uses the [existing number parser](../../../scripts/update-choice/evaluate.py), filters out question numbers and requires the rest to occur on a cited update. The fields and windows are evaluated only at those cited positions. Any other source, even one with the right number, gets no credit. The unrestricted ceiling includes all text of selected cited turns. This is an offline diagnostic. No reference values informed retrieval.
