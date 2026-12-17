@@ -1,0 +1,22 @@
+category,method,questions,all groups,within budget,all IDs,all groups in author scope,matched groups,groups,single source
+contradiction_resolution,alternating,70,57,57,51,70,126,140,1
+contradiction_resolution,hybrid,70,56,56,51,70,125,140,1
+contradiction_resolution,keywords,70,52,52,46,70,121,140,1
+contradiction_resolution,normalized,70,57,57,51,70,126,140,1
+contradiction_resolution,reranked,70,58,58,52,70,127,140,1
+contradiction_resolution,timeline,70,57,57,51,70,126,140,1
+contradiction_resolution,vector,70,49,49,45,70,115,140,1
+event_ordering,alternating,70,0,0,0,70,72,675,0
+event_ordering,hybrid,70,0,0,0,70,70,675,0
+event_ordering,keywords,70,0,0,0,70,47,675,0
+event_ordering,normalized,70,0,0,0,70,68,675,0
+event_ordering,reranked,70,1,1,1,70,76,675,0
+event_ordering,timeline,70,0,0,0,70,72,675,0
+event_ordering,vector,70,0,0,0,70,62,675,0
+temporal_reasoning,alternating,70,57,57,52,69,126,140,6
+temporal_reasoning,hybrid,70,55,55,50,69,123,140,6
+temporal_reasoning,keywords,70,51,51,48,69,120,140,6
+temporal_reasoning,normalized,70,55,55,51,69,123,140,6
+temporal_reasoning,reranked,70,56,56,52,69,125,140,6
+temporal_reasoning,timeline,70,59,59,54,69,128,140,6
+temporal_reasoning,vector,70,35,35,32,69,101,140,6

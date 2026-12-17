@@ -1,0 +1,27 @@
+# Research sources
+
+The [original BibTeX](archive/nornicdb/docs/research/papers/persistence-semantics-nornicdb/references.bib) and [expanded notes](archive/nornicdb/docs/research/papers/persistence-semantics-nornicdb/related-work.md) belong to the manuscript. This supplementary reading list records works consulted for later research through 17 December 2026. Inclusion does not imply that a work cites or evaluates NornicDB.
+
+## Primary record
+
+- TJ Sweet, [Database-Native Persistence Semantics for Agent Memory](https://github.com/orneryd/NornicDB/blob/d6ff8296c48accf38407a7d4435673f09e9d8cf3/docs/research/papers/persistence-semantics-nornicdb/paper.md), May 2026 workshop draft. [File-level provenance](archive/nornicdb/sources.tsv).
+- Michaël Roynard, *The Missing Knowledge Layer in Cognitive Architectures for AI Agents*. [April version](https://arxiv.org/abs/2604.11364v1) · [June version](https://arxiv.org/abs/2604.11364v2) · [NornicDB discussion, April 22](https://github.com/orneryd/NornicDB/issues/100#issuecomment-4296916032).
+- Roynard, [BEAM pilot](https://github.com/dutiona/papers-material/tree/ffa81056b0c52b2d46943da0326ee49d519fdc93), especially [retrieve_typed](https://github.com/dutiona/papers-material/blob/ffa81056b0c52b2d46943da0326ee49d519fdc93/src/routing/router.py) and [retrieve_temporal](https://github.com/dutiona/papers-material/blob/ffa81056b0c52b2d46943da0326ee49d519fdc93/src/routing/me_store.py). See the [knowledge-base](https://github.com/dutiona/knowledge-base/tree/cde29e21015eabaf10ae46963444678dc4836f02) and [memory-engine](https://github.com/dutiona/memory-engine/tree/74d76dc38d18f1a65f387c88e1bc0bbcc856f1c5) repositories and [follow-up discussion](https://github.com/dutiona/memory-engine/issues/954#issuecomment-4893930980).
+- Syed Muntasir Mamun, [A Critical Anatomical Review, vol. I](https://zenodo.org/records/22991883), pp. 5, 12, 18, and [Operationalizing the Four-Layer Cognitive Architecture, vol. II](https://zenodo.org/records/22991878), pp. 7, 21.
+- [NornicDB policy bootstrap](https://github.com/orneryd/NornicDB/blob/dcabe2225b0a253e80e8c3489b4e96dc40a1c7ba/docs/user-guides/ebbinghaus-roynard-bootstrap.md), [session changes](https://github.com/orneryd/NornicDB/pull/2215), [typed results](https://github.com/orneryd/NornicDB/pull/2220) and [memory comparison](https://github.com/orneryd/NornicDB/pull/2221).
+
+## Experiments and assessment
+
+- Mohammad Tavakoli et al., [Beyond a Million Tokens](https://arxiv.org/abs/2510.27246). [BEAM dataset revision](https://huggingface.co/datasets/Mohammadta/BEAM/tree/3205395e897e7318c7b094ef4e6047b9b82dbb03/data). The 500K Parquet file used for transfer had SHA-256 `af05921c979355038e1761b7cde3d2dd713200dd3071b278de0200f6c7f30122`.
+- [MiniLM embeddings](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/tree/1110a243fdf4706b3f48f1d95db1a4f5529b4d41) and [MS MARCO reranker](https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2/tree/233902d25c440f23af6f7d6e94d2946bac0bee0a).
+- Xiaoyang Li et al., [A Benchmark and Diagnostic Study of Epistemic Admission in Shared Agent Memory](https://arxiv.org/abs/2609.30813), especially [Appendix S](https://arxiv.org/pdf/2609.30813#page=34).
+- Quentin Spencer, [Ground Truth First](https://arxiv.org/abs/2607.21962), pp. 4, 21. Danny Kim and Fernando Koch, [How Much Conversation History Does an AI Agent Need?](https://arxiv.org/abs/2611.09662).
+- Mike Norton, [The Judgment Layer](https://zenodo.org/records/22025637), p. 8.
+
+## Dependence, time and revision
+
+- Dong et al., [Truth Discovery and Copying Detection in a Dynamic World](https://www.vldb.org/pvldb/vol2/vldb09-335.pdf) (2009) and [Global Detection of Complex Copying Relationships Between Sources](https://vldb.org/pvldb/vol3/R120.pdf) (2010).
+- Ziming Wang, [TOKI](https://arxiv.org/abs/2606.06240), pp. 41–42. Vedant Patel, [Supersede](https://arxiv.org/abs/2606.27472).
+- Yufeng Li et al., [Memory Echo in Single-Agent Long-Term Memory](https://arxiv.org/abs/2610.17763). Oleeviya Babu Poikarayil et al., [When Retrieval Is Not Enough](https://arxiv.org/abs/2610.36308).
+- Chirag Ahuja et al., [DISCERN](https://arxiv.org/abs/2611.15729). Md Aidul Islam et al., [LEDGER](https://arxiv.org/abs/2611.20927).
+- Fengrong Wan et al., [SodaMem](https://arxiv.org/abs/2608.08055). Yu Wang et al., [PolyMemDB](https://arxiv.org/abs/2608.25577). Zhenke Duan et al., [Plasmod](https://arxiv.org/abs/2612.07772).

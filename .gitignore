@@ -1,0 +1,16 @@
+.DS_Store
+.env
+.env.*
+*.key
+*.pem
+*.prof
+*.cpu
+*.test
+*.out
+*.log
+__pycache__/
+.venv/
+.lake/
+scratch/
+evidence/rankings.json
+evidence/recall/recall

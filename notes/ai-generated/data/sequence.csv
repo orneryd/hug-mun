@@ -1,0 +1,10 @@
+variant,questions,complete,groups hit,groups,median chars,median turns,within 20k chars
+timeline 10,70,0,72,675,2310.5,10.0,70
+rerank 10,70,1,76,675,2249.5,10.0,70
+rerank 40,70,4,196,675,8846.0,40.0,60
+keyword 40,70,3,172,675,8463.0,40.0,60
+first 40,70,0,108,675,8360.0,40.0,60
+last 40,70,0,38,675,7738.0,40.0,60
+first and last 20,70,0,92,675,8210.0,40.0,60
+all rerank candidates,70,4,249,675,15798.5,72.0,48
+all turns,70,70,675,675,115289.0,538.0,0

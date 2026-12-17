@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "Cite this software by the revision used. Cite research papers separately using their original authors and titles."
+title: "Hug-Mun"
+type: software
+authors:
+  - name: "Hug-Mun contributors"
+repository-code: "https://github.com/orneryd/hug-mun"
+license: MIT

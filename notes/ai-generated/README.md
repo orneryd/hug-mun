@@ -1,0 +1,36 @@
+# AI-generated research notes
+
+**17 December 2026 · Codex · Exploratory · No independent review recorded**
+
+These working notes are separate from [TJ Sweet’s manuscript](../../archive/nornicdb/docs/research/papers/persistence-semantics-nornicdb/paper.md). The [reading list](../../SOURCES.md) identifies the source material.
+
+## Does a larger evidence budget help?
+
+On [BEAM 500K](https://huggingface.co/datasets/Mohammadta/BEAM/tree/3205395e897e7318c7b094ef4e6047b9b82dbb03/data), retrieval covered more of the annotated sources for date questions when allowed up to 40 messages. Questions about the order of many events remained difficult.
+
+| Method | Time between events | Contradictions | Event order |
+| --- | ---: | ---: | ---: |
+| [Normalized keywords, 10 messages](data/transfer.csv) | 55/70 | 57/70 | 0/70 |
+| [Timeline, 10 messages](data/transfer.csv) | 59/70 | 57/70 | 0/70 |
+| [Hybrid, up to 40](data/fusion.csv) | 67/70 | 61/70 | 3/70 |
+| [Timeline then vector, up to 40](data/fusion.csv) | 68/70 | 61/70 | 2/70 |
+
+Across 35 conversations, a hit required at least one message in every annotated group. The selection included only user messages and used a 20,000-character cap. Requiring every annotated ID reduced the last temporal result to 65/70. No answer model was evaluated on these 210 questions. The 40-message comparisons were exploratory. A one-question advantage over hybrid is insufficient to establish a better default.
+
+[Turn limits](data/sweep.csv) · [Chronological reads](data/sequence.csv) · [Character budgets](data/budget.csv) · [Selection code](../../evidence/timeline/plan.go) · [Expansion code](../../evidence/timeline/expand.go)
+
+## Does verified arithmetic improve answers?
+
+In a separate 40-question follow-up to [Roynard’s pilot](https://github.com/dutiona/papers-material/tree/ffa81056b0c52b2d46943da0326ee49d519fdc93), 18 model-selected date pairs passed textual checks. Database arithmetic matched independent subtraction on all 18. The other 22 answers were retained. The [original-key average](data/linked-summary.txt) rose from 80.00% to 80.625%. With three earlier date corrections, it rose from 83.125% to 83.75%. Four grades improved and three declined. Resampling 20 conversations gave a 95% interval of −3.75 to +5 percentage points for the change.
+
+Qwen generated and graded answers. The model can choose an order date when asked about receipt. A correct interval between the wrong events still gives a wrong answer. The [prompt-only comparison](data/prompt-summary.txt) also failed to establish a gain. The next test should independently label event identity before evaluating the arithmetic.
+
+## Do memory changes preserve rankings?
+
+[Eight profiled runs](data/memory-runs.csv) produced byte-identical result lists for 19,029 messages and 210 questions. With [NornicDB #2221](https://github.com/orneryd/NornicDB/pull/2221), median maximum resident memory fell from 1,208 to 1,159 MiB. Four interleaved runs per build took 16.56–18.78 and 16.46–19.00 seconds on macOS arm64 with Go 1.27.4 and four Go scheduler threads. Other tests were active. The ranges overlap. The workload used frozen embeddings and excluded answer generation.
+
+## Historical AI notes
+
+[Public-source investigation](snapshots/2026-12-16-history.md.txt) · [Pilot follow-up](snapshots/2026-12-16-pilot.md.txt) · [Checksums](SHA256SUMS)
+
+The two 16 December snapshots preserve their original text. First-person statements describe an agent’s work. Relative links inside these text records refer to the original working directory. Some dependencies, data, model outputs and logs are excluded from this public archive. These are historical observations with aggregate evidence, without a complete end-to-end replay bundle.

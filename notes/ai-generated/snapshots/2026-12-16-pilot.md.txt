@@ -1,0 +1,154 @@
+# What changes when the pilot runs cleanly?
+
+**16 December 2026 · NornicDB v1.5.5 · BEAM 100K · 20 conversations · 80 questions.** [Historical investigation](index.html) · [Search public evidence](ledger.html) · [Reproduction](repair/README.md)
+
+## What was fixed
+
+The public [pilot PR](https://github.com/dutiona/papers-material/pull/2) keeps the original two conditions and results. The [NornicDB PR](https://github.com/orneryd/NornicDB/pull/2215) fixes a different defect found when testing the documented signal across requests. All database measurements below use the original v1.5.5 unless identified as a development check. Neither contribution is required to inspect the archived results.
+
+### Interpreting the original zeros
+
+The [April code](https://github.com/dutiona/papers-material/blob/490c4b658f2c17599c92d9038bea3ac352ab7cbd/src/evaluation/llm.py) took only message content, accepted an empty answer and could convert an unparseable grade or provider failure into a zero. The fallback could mistake an unrelated small number for a grade. There are 29 empty PARSE_ERROR payloads and one LLM_ERROR. Another 26 answers were blank with no explicit error. Exactly 27 answers were blank overall, including that single LLM_ERROR. Two saved typed answers gave the correct elapsed times of 17 and 76 days yet had parse-error zeros. The stored flags attribute those zeros to failed grading. They do not show that the wrong key caused the zero.
+
+| Which original pairs are included? | Pairs | Typed | Flat | Mean difference | Exact p for score > 0.5 |
+|---|---:|---:|---:|---:|---:|
+| As archived | 80 | .4625 | .3344 | +.1281 | .0352 |
+| Neither side error-marked | 56 | .5536 | .4464 | +.1071 | .0703 |
+| Both answers also nonempty | 42 | .6429 | .5714 | +.0714 | .2500 |
+
+Selection on successful completions can bias both subset estimates. The original files lack completion finish reasons, usage and model-facing contexts. The [earlier token change](https://github.com/dutiona/papers-material/commit/2da51ae43f105d7cc2d68ed35161bdcc0437a438) and [June smoke report](https://github.com/dutiona/papers-material/blob/a1f29f99832729d989694ead55a3d3db949a08ee/doc/E21-HARNESS-SCOPING.md#L60-L67) make token exhaustion plausible. They cannot identify its frequency in April. The June note also describes a separate failed ingestion and stale database. There is no basis to infer an empty April memory store from that note.
+
+The contribution checks CLI status, JSON and accepted counts, uses fresh databases and output directories, and rejects invalid pairs. Empty or length-limited generation and unusable judgments each get one retry with double the output budget. A further failure aborts the comparison. The code logs finish and token details when available. [Failing cases](repair/retries-before.log) · [Final tests](repair/retries-on.log) · [Two-conversation integration](repair/finalsmoke.log). With the embedding endpoint stopped, three integration tests failed explicitly at ingest. After restart, all 77 tests passed. Both conditions in this integration check are diagnostic.
+
+## Separate research replay
+
+[Experimental patch](repair/pilot.patch) · [All turns](repair/all/manifest.json) · [User turns](repair/users/manifest.json) · [Source IDs](repair/source-coverage.csv) · [Turn coverage](repair/coverage.log)
+
+I tested the original questions with a fresh database per conversation, the true category provided to the router, top ten results per question and a 20,000-character budget shared evenly by retrieved passages. This intervention controls which conversation is searchable, how documents are weighted, and how much of each hit reaches the generator. Each store accepted 5,732 turns in total. The user-only retrieval control accepted 2,866 per store. Two preparations produced byte-identical model inputs in each population. A passage ID surviving clipping does not prove the relevant fact survived.
+
+| Separate index per conversation | Both evidence groups represented, all turns | Both groups represented, user only |
+|---|---:|---:|
+| Typed routing | 47/80 | 70/80 |
+| Flat SQLite FTS5 | 47/80 | 70/80 |
+| NornicDB keyword search | 45/80 | 65/80 |
+| NornicDB with application-side Porter normalization | 46/80 | 71/80 |
+
+The typed stores and flat SQLite agreed on the exact ordered turn IDs for all 80 questions in each population. Typed prompts showed active claim labels on 24 of 40 contradiction questions and anchors on 8 of 40 temporal questions. The 323 heuristic supersessions in ingest are candidate revisions, without an independent check that a correction occurred. Headings and passage clipping differed even in the 48 other prompts. [By-question prompt audit](repair/annotations.csv)
+
+### Two judges and two sets of answers
+
+The original archive allows rescoring 133 nonempty answers. Of the 29 that had failed grading, 18 received a nonzero score in the Gemma recovery. Changing the elapsed-time references moved the saved 17-day and 76-day answers from half to full credit. Gemma rescored all 133 nonempty answers. The archival grades are preserved as a separate column. The [recovery calculation](repair/recover.log) and [per-answer file](repair/restored.jsonl) distinguish the versions. No missing answer was assigned a new grade.
+
+The fresh generator was Gemma 4 26B A4B, UD-Q4_K_M. The second judge was the Radeon llama server, using Qwen4-35B-A3B-GSQ-RCO-Q2_K_XL under the deployment alias qwen3-coder-30b-a3b. Requests went directly to the Heimdall instance's llama server with no planner, retrieval tools or model selection by the T3 plugin. The grading prompt omitted arm identity. The Qwen panel has 565 rows from 499 distinct grading prompts. Identical prompts reuse their grade. These machine judgments share rubrics and are correlated. Human adjudication remains necessary.
+
+| First minus second, revised dates | Pairs | Gemma difference and 95% interval | Qwen difference and 95% interval |
+|---|---:|---:|---:|
+| Saved typed vs flat, both answers present | 59 | +.106 [.012, .197] | +.097 [.020, .169] |
+| Fresh typed vs flat | 80 | −.069 [−.119, −.022] | −.066 [−.109, −.025] |
+| Fresh NornicDB vs flat | 80 | −.034 [−.109, .044] | −.034 [−.106, .041] |
+| Same flat excerpts with vs without labels | 32 | −.078 [−.174, .000] | −.078 [−.138, −.019] |
+| Gemma with vs without elapsed-day table | 40 | +.019 [−.075, .119] | +.038 [−.044, .125] |
+| Qwen with vs without elapsed-day table | 40 | +.025 [−.025, .081] | +.025 [−.025, .081] |
+
+[Paired results](qwen/matched.csv) · [Judge agreement](qwen/agreement.csv) · [Every condition](repair/means.csv) · [Every question](repair/by-question.csv) · [Protocol](qwen/README.md)
+
+Each interval resamples represented conversations with replacement 50,000 times, seed 42. There are at most 20 independent conversation groups. These exploratory intervals omit uncertainty from model choice, run variance and reference errors. No multiplicity correction or equivalence margin was applied. The original exact test in the earlier table tests a thresholded outcome. The intervals here address mean scores.
+
+On the fresh answers Gemma assigned typed .5094, flat .5781 and NornicDB .5438. Qwen assigned .4750, .5406 and .5063. The typed design had the same retrieved IDs as flat. Changing the model, software, isolation, prompts and grading together prevents attributing the historical reversal to one cause. This is a controlled follow-up to the public pilot. It cannot establish the outcome of Roynard’s private control.
+
+The [label-only test](repair/neutral.py) kept the flat headings and every original excerpt, then inserted the available annotations on 32 questions. The largest resulting context had 18,298 characters. The lower mean warrants testing misleading labels against verified ones on unseen questions. Scores also differed on some unannotated questions in the full comparison. [Breakdown](repair/attribution.log)
+
+Qwen also generated 80 answers to the 40 temporal questions with and without computed dates. Gemma graded them .925 vs .900. Qwen graded them .894 vs .869. Both differences are compatible with no improvement. This tests arithmetic assistance on selected passages, without checking a learned router or whether the system identified the correct dates.
+
+
+## A different control using one shared index
+
+The [shared-corpus retrieval audit](benchmark/summary.csv) keeps all turns in a single index. The [NornicDB driver](benchmark/run.go) uses embedded db.Search and labels, with the same keywords used by SQLite. Each score below uses the published keys. The [400 fresh responses](benchmark/paired.txt) all finished normally and parsed strictly. The [raw answers](benchmark/scores.jsonl) and [Porter sensitivity](benchmark/porter_scores.jsonl) include model and judge token counts.
+
+| Search scope | Mean score | Both groups in top ten | Off-conversation hits | Queries above 20k characters |
+|---|---:|---:|---:|---:|
+| SQLite, all | .4625 | 40/80 | 145/800 | 70 |
+| NornicDB, all | .4750 | 36/80 | 156/800 | 68 |
+| SQLite, same conversation and user turns | .6219 | 72/80 | 0/800 | 2 |
+| NornicDB, same conversation and user turns | .5906 | 62/80 | 0/795 | 1 |
+| NornicDB, same filters plus Porter | .6250 | 73/80 | 0/800 | 2 |
+
+The unfiltered NornicDB minus SQLite mean difference was +.0125, with a conversation-bootstrap interval of −.0500 to +.0844. Filtering improved NornicDB by +.1156 on these questions. SQLite improved by +.1594. The [Porter control](benchmark/stem.py) uses the SQLite tokenizer at the application boundary and gives the generator the original text. Its +.0344 over filtered NornicDB alone has an interval of −.0313 to +.1000. All interventions are exploratory. User-only retrieval is particularly favorable to these labels. It can discard material evidence in other tasks.
+
+## Calendar arithmetic and historical reads
+
+The [reference audit](benchmark/date-audit.csv) and [separate corrections](benchmark/errata.json) use ordinary elapsed days, excluding the start date. The original keys remain available. Three references disagree with their own endpoints.
+
+| Question | Endpoints | Published | Calendar |
+|---|---|---|---|
+| 3, deployment | Jan 15 to Mar 15, 2024 | 4 weeks | 60 days, 8 weeks and 4 days |
+| 55, films | Mar 20 to Apr 6 | 11 days | 17 days |
+| 68, casting | Apr 20 to Jul 5 | 46 days | 76 days |
+
+Q48 quotes a self-reported 58 days. The two dates imply 56. I retained the stated duration and report a sensitivity omitting it. Q11 lists its rubric endpoints in reverse. Endpoints and units require human review even when arithmetic is deterministic.
+
+For the [calendar intervention](benchmark/calendar_check.py), I extracted up to ten distinct month-day dates from the actual retrieved Porter user excerpts. Missing years defaulted to 2024. I added the pairwise day differences to the same excerpts. Neither the reference answers nor rubric dates were used to build the table. A separate audit checked the rubric dates. All [668 retrieved-date pairs](benchmark/calendar.log) and [35 rubric pairs](benchmark/date-audit.log) agreed with Python date subtraction. This proves the calculations on those inputs. The model can still select the wrong event, infer the wrong year or miss an endpoint.
+
+```cypher
+RETURN duration.inDays(date($start), date($end)).days AS days
+```
+
+Use an explicit date interval to ask which claim was valid on an event date. All five [boundary probes](benchmark/retention.log) passed for start-inclusive, end-exclusive intervals. For the database state at an earlier commit, db.temporal.asOf returned the old value when MVCCRetentionMaxVersions was set to 100 before the writes. [Default retention](benchmark/temporal-default.log) reported unavailable history in this fixture. None of the 80 questions supplied an explicit ISO as-of request. A duration may require both a prior and a later event. [Driver](benchmark/temporal.go) · [15 focused temporal tests](benchmark/time-tests.log)
+
+## What belongs in NornicDB
+
+First test a narrow operation for counting support by **explicit source lineage** at a given valid date. In the [v1.5.5 fixture](benchmark/provenance.go), three named sessions repeating one report counted as three sessions and one origin. A second report raised the origin count to two. A dispute remained visible after both supporting records expired. [Six passing checks](benchmark/provenance.log)
+
+```cypher
+MATCH (e:Observation)
+WHERE e.claim = $claim AND e.stance = $stance
+  AND date(e.first) <= date($at) AND date($at) < date(e.stop)
+RETURN count(DISTINCT e.session) AS sessions,
+       count(DISTINCT e.origin) AS origins
+```
+
+The basic operation already works. A useful next experiment is an incrementally maintained count with provenance IDs, separately for support, dispute and superseded evidence. Compare it to this Cypher query after repeated imports, paraphrases linked to the same origin, independent observations, retractions, late arrivals and corrections at interval boundaries. Require identical contributing source sets and measure cost before adding a primitive. The application supplies source identity and the relationship between claims. Distinct IDs alone cannot certify independence or truth.
+
+### What fails when sessions stand in for sources?
+
+The [source grid](benchmark/sourcegrid.go) has 36 constructed histories, 1–3 origins, 1–3 sessions, one or five copies per cell, with or without a late dispute. The event date is January 20. Two recording cutoffs reuse each history. The rule requires two designated origins and no known dispute. All 144 grouped Cypher reads matched the expected counts. These dates are explicit application fields. The example does not require historical snapshots.
+
+| Counting rule | False approvals / misses on Feb 1 | False approvals / misses on Mar 1 |
+|---|---:|---:|
+| Observation rows | 10 / 0 | 5 / 0 |
+| Distinct sessions | 8 / 8 | 4 / 4 |
+| Declared origins | 0 / 0 | 0 / 0 |
+
+The last row is correct by construction. A separate SQLite stress test in the local experiment kit damages the labels. Splitting by session led to eight false approvals and merging the first two origins led to twelve misses at the first cutoff. With the first label absent, a rule that defers uncertain decisions required review on 24 of 36 cases. A fabricated but complete set of IDs can bypass that safeguard. See the [raw grid](benchmark/source-grid.csv) and [execution log](benchmark/source-grid.log). These deliberately chosen histories do not estimate real-world prevalence.
+
+### Related NornicDB defect
+
+[PR #2215](https://github.com/orneryd/NornicDB/pull/2215) targets release/v1.5.6. The [HTTP reproduction](native/red.log) and [DDL test](native/ddlfail.log) isolated lost session labels, a count increment per flush and truncated multiline CASE expressions. [The regression](native/http-final.log) now checks counts, changes inside a flush, unchanged filter state on repeats and missing labels, and separation from node properties. Existing installations need to review and reapply the session assignments in their stored policy. No stored policy is rewritten automatically. The pilot never used this NornicDB path, so this defect cannot explain its scoring failures. [Verification record](native/status.md)
+
+## What the release actually does with old evidence
+
+The [v1.5.5 release](https://github.com/orneryd/NornicDB/releases/tag/v1.5.5) was published December 14. The checked local tag and remote annotated tag both peel to [d6ff8296c48accf38407a7d4435673f09e9d8cf3](https://github.com/orneryd/NornicDB/tree/d6ff8296c48accf38407a7d4435673f09e9d8cf3). The [project evaluation plan](https://github.com/orneryd/NornicDB/blob/d6ff8296c48accf38407a7d4435673f09e9d8cf3/docs/research/papers/persistence-semantics-nornicdb/eval-plan.md#L1-L12) distinguishes database primitives from downstream QA. I measured them separately.
+
+I loaded five labels with identical content at ages 0, 7, 14, 23, 24, 30, 69 and 365 days, setting creation and version timestamps through the storage API. New on-disk database, decay enabled, synchronous writes. For each label I ran ordinary Cypher, a score projection, a reveal projection and keyword search. [Driver](benchmark/control.go) · [Output](benchmark/ctrl.log)
+
+| Binding | Cypher visible | Search visible | Reveal | What happened |
+|---|---:|---:|---:|---|
+| KnowledgeFact | 8/8 | 8/8 | 8/8 | Score 1 even at day 365 |
+| WisdomDirective | 8/8 | 8/8 | 8/8 | Score 1 throughout. This alone says nothing about revision quality |
+| Default MemoryEpisode | 8/8 | 8/8 | 8/8 | Half at day 7, about 0.093 at day 24 and 2 × 10⁻¹⁶ at day 365 |
+| Same profile, bare binding | 4/8 | 4/8 | 8/8 | Last visible sample day 23. Day 24 and beyond hidden |
+| Same profile plus one sessionId NO DECAY rule | 8/8 | 8/8 | 8/8 | Visibility retained even without a sessionId value on the fixtures |
+
+The [bootstrap](https://github.com/orneryd/NornicDB/blob/d6ff8296c48accf38407a7d4435673f09e9d8cf3/pkg/nornicdb/knowledgepolicy_bootstrap.go#L95-L110) declares several permanent fields. The [binding compiler](https://github.com/orneryd/NornicDB/blob/d6ff8296c48accf38407a7d4435673f09e9d8cf3/pkg/knowledgepolicy/binding_builder.go#L152-L158) sets a flag from the declared rules. The [scorer](https://github.com/orneryd/NornicDB/blob/d6ff8296c48accf38407a7d4435673f09e9d8cf3/pkg/knowledgepolicy/scorer.go#L261-L269) uses it to block whole-node suppression. This reconciles the measurements with the [anchor explanation](https://github.com/orneryd/NornicDB/blob/d6ff8296c48accf38407a7d4435673f09e9d8cf3/docs/user-guides/ebbinghaus-roynard-bootstrap.md#L104-L126), but the [earlier description](https://github.com/orneryd/NornicDB/blob/d6ff8296c48accf38407a7d4435673f09e9d8cf3/docs/user-guides/ebbinghaus-roynard-bootstrap.md#L47-L58) can lead a reader to expect default disappearance. A useful documentation change would explicitly show both cases. These tests cover whole-node visibility and ordinary keyword hits. They do not establish vector-field behavior or ranking quality.
+
+### Native verification
+
+The knowledgepolicy package tests and five focused embedded database tests passed. A CPU-profiled, 500 ms-per-case run on Apple M2 Max, 32 GiB, Go 1.27.4 darwin/arm64 measured 103.1 ns/op and 2 allocations for exponential node scoring, 62.03 ns/op and 1 allocation for no-decay scoring, and 24.88 ns/op with no allocation for visibility-only reads versus 91.47 ns/op with no allocation for full-score visibility reads. These are single-run microbenchmarks, not a regression comparison or a release qualification. The full verifier, network protocols, recovery, race suite and complete research plan were outside this experiment. [Native output](benchmark/policy.log) · [Embedded tests](benchmark/e2e.log) · [Reproduction](benchmark/README.md)
+
+
+### What should be tested next?
+
+1. **Separate source coverage from independence.** Nine questions cite the same turn in both positions. They may ask about two events within one turn, but cannot prove corroboration across independent sources. Using the outer BEAM chat lists as sessions, only 2/40 contradiction and 23/40 temporal questions span sessions, versus 37/40 multi-session reasoning and 0/40 knowledge-update questions. The [private probe report](https://github.com/dutiona/memory-engine/issues/954#issuecomment-4893930980) describes a broader structural screen. Its counts cannot be read as simple distinct-session counts without its code. [160-question audit](benchmark/sessions.csv)
+2. **Treat contradictions differently from corrections.** Distinguish two inconsistent assertions that require clarification from a confirmed revision. Compare current-only retrieval to retrieving both claims and their provenance. Measure contradiction detection, abstention, temporal arithmetic and current-fact accuracy separately. Track empty stores, scoring failures and clipped contexts as first-class outcomes.
+3. **Test policy sufficiency directly.** In the same engine and index, hold the generator, candidate pool, routing information, scope, normalization and context budget fixed. Compare flat retrieval, the installed profile, the bare profile and explicit supersession/history on dated fixtures. Include the paired typed-store control and define an equivalence margin before observing outcomes. A point estimate inside another arm’s confidence interval does not establish equivalence. Publish scored pairs and aggregate by conversation. This is the missing experiment, distinct from this retrieval replication and the private metadata check.
+

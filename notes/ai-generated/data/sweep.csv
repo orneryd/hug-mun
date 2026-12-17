@@ -1,0 +1,16 @@
+task,turn cap,complete,total,groups hit,groups,median turns,median chars,all IDs
+contradiction_resolution,10,57,70,126,140,10.0,2060.0,51
+event_ordering,10,0,70,72,675,10.0,2310.5,0
+temporal_reasoning,10,59,70,128,140,10.0,2063.0,54
+contradiction_resolution,20,61,70,130,140,20.0,4292.5,55
+event_ordering,20,1,70,123,675,20.0,4483.0,1
+temporal_reasoning,20,62,70,131,140,20.0,4225.5,61
+contradiction_resolution,40,62,70,131,140,40.0,8278.0,56
+event_ordering,40,4,70,186,675,40.0,8888.0,2
+temporal_reasoning,40,67,70,136,140,40.0,8299.5,64
+contradiction_resolution,80,63,70,132,140,61.5,13573.5,57
+event_ordering,80,4,70,227,675,68.5,15665.0,2
+temporal_reasoning,80,67,70,136,140,62.0,14202.5,64
+contradiction_resolution,budget,63,70,132,140,61.5,13573.5,57
+event_ordering,budget,4,70,228,675,68.5,15798.5,2
+temporal_reasoning,budget,67,70,136,140,62.0,14202.5,64

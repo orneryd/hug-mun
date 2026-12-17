@@ -1,0 +1,6 @@
+archive/nornicdb/** -text
+notes/ai-generated/snapshots/** -text
+notes/ai-generated/data/** -text
+*.pdf binary
+notes/ai-generated/data/*.csv whitespace=cr-at-eol
+notes/ai-generated/snapshots/** whitespace=-blank-at-eof

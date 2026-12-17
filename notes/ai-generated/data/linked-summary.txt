@@ -1,0 +1,6 @@
+original base 0.8 full 22
+original target 0.80625 full 26
+original delta 0.00625 CI -0.0375 0.05 better/same/worse 4 33 3
+adjusted base 0.83125 full 24
+adjusted target 0.8375 full 28
+adjusted delta 0.00625 CI -0.0375 0.05 better/same/worse 4 33 3
