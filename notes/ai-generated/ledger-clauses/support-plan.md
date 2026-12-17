@@ -1,0 +1,5 @@
+# AI-generated diagnostic · Did the supporting clause contain the missing detail?
+
+Codex · 17 December 2026 · Secondary audit · Independent review pending
+
+The 32 new evidence packs are frozen and generation has begun. Before looking at grades, apply the same packer to all 400 previously audited ordering and update questions, without inference. Verify every original tuple and exact quote. Measure all-cited-group and updated-source coverage from quoted rows alone and from all delivered rows. Check [the previous numeric diagnostic](../ledger-first/numbers.csv) on cited updates using three views of the same positions. Compare fields only, fields plus delivered quotes and fields plus every candidate quote without a character limit. The unrestricted view diagnoses losses from packing. Compare that with full selected turns to diagnose what is missing even before packing. Preserve the original inclusion rules, ignore position and offset as answer content, and exclude unsupported, shared or ambiguous annotations. The numeric parser does not establish meaning, polarity or attribution. This check cannot be used to retune the frozen trial.
