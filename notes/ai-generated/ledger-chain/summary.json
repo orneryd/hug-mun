@@ -1,0 +1,371 @@
+{
+  "all": {
+    "arms": {
+      "seeds": {
+        "count": 32,
+        "valid": 32,
+        "truncations": 0,
+        "points": 13.5,
+        "full": 11,
+        "mean_input": 3231.75,
+        "mean_chars": 10369.47,
+        "max_chars": 13900
+      },
+      "chain": {
+        "count": 32,
+        "valid": 32,
+        "truncations": 0,
+        "points": 13.5,
+        "full": 9,
+        "mean_input": 4062.53,
+        "mean_chars": 13748.53,
+        "max_chars": 15699
+      },
+      "cross": {
+        "count": 32,
+        "valid": 32,
+        "truncations": 0,
+        "points": 13.5,
+        "full": 9,
+        "mean_input": 3871.53,
+        "mean_chars": 12626.47,
+        "max_chars": 14100
+      },
+      "hybrid": {
+        "count": 32,
+        "valid": 32,
+        "truncations": 0,
+        "points": 15.5,
+        "full": 12,
+        "mean_input": 4116.66,
+        "mean_chars": 15945.84,
+        "max_chars": 15999
+      }
+    },
+    "contrasts": {
+      "seeds_vs_hybrid": {
+        "n": 32,
+        "delta": -2.0,
+        "wins": 5,
+        "ties": 20,
+        "losses": 7,
+        "interval_pp": [
+          -12.5,
+          0.0
+        ]
+      },
+      "chain_vs_seeds": {
+        "n": 32,
+        "delta": 0.0,
+        "wins": 5,
+        "ties": 23,
+        "losses": 4,
+        "interval_pp": [
+          -12.5,
+          12.5
+        ]
+      },
+      "chain_vs_hybrid": {
+        "n": 32,
+        "delta": -2.0,
+        "wins": 7,
+        "ties": 17,
+        "losses": 8,
+        "interval_pp": [
+          -14.06,
+          1.56
+        ]
+      },
+      "cross_vs_seeds": {
+        "n": 32,
+        "delta": 0.0,
+        "wins": 4,
+        "ties": 25,
+        "losses": 3,
+        "interval_pp": [
+          -10.94,
+          10.94
+        ]
+      },
+      "cross_vs_hybrid": {
+        "n": 32,
+        "delta": -2.0,
+        "wins": 5,
+        "ties": 20,
+        "losses": 7,
+        "interval_pp": [
+          -10.94,
+          -1.56
+        ]
+      }
+    }
+  },
+  "event_ordering": {
+    "arms": {
+      "seeds": {
+        "count": 16,
+        "valid": 16,
+        "truncations": 0,
+        "points": 2.5,
+        "full": 1,
+        "mean_input": 3067.38,
+        "mean_chars": 9692.56,
+        "max_chars": 13900
+      },
+      "chain": {
+        "count": 16,
+        "valid": 16,
+        "truncations": 0,
+        "points": 3.0,
+        "full": 0,
+        "mean_input": 4012.44,
+        "mean_chars": 13673.75,
+        "max_chars": 15057
+      },
+      "cross": {
+        "count": 16,
+        "valid": 16,
+        "truncations": 0,
+        "points": 2.5,
+        "full": 0,
+        "mean_input": 3765.69,
+        "mean_chars": 12163.38,
+        "max_chars": 14100
+      },
+      "hybrid": {
+        "count": 16,
+        "valid": 16,
+        "truncations": 0,
+        "points": 2.5,
+        "full": 0,
+        "mean_input": 4070,
+        "mean_chars": 15892.69,
+        "max_chars": 15999
+      }
+    },
+    "contrasts": {
+      "seeds_vs_hybrid": {
+        "n": 16,
+        "delta": 0.0,
+        "wins": 3,
+        "ties": 10,
+        "losses": 3,
+        "interval_pp": [
+          -12.5,
+          12.5
+        ]
+      },
+      "chain_vs_seeds": {
+        "n": 16,
+        "delta": 0.5,
+        "wins": 4,
+        "ties": 10,
+        "losses": 2,
+        "interval_pp": [
+          -15.62,
+          21.88
+        ]
+      },
+      "chain_vs_hybrid": {
+        "n": 16,
+        "delta": 0.5,
+        "wins": 5,
+        "ties": 7,
+        "losses": 4,
+        "interval_pp": [
+          -6.25,
+          12.5
+        ]
+      },
+      "cross_vs_seeds": {
+        "n": 16,
+        "delta": 0.0,
+        "wins": 3,
+        "ties": 11,
+        "losses": 2,
+        "interval_pp": [
+          -18.75,
+          18.75
+        ]
+      },
+      "cross_vs_hybrid": {
+        "n": 16,
+        "delta": 0.0,
+        "wins": 3,
+        "ties": 10,
+        "losses": 3,
+        "interval_pp": [
+          -6.25,
+          6.25
+        ]
+      }
+    }
+  },
+  "knowledge_update": {
+    "arms": {
+      "seeds": {
+        "count": 16,
+        "valid": 16,
+        "truncations": 0,
+        "points": 11.0,
+        "full": 10,
+        "mean_input": 3396.12,
+        "mean_chars": 11046.38,
+        "max_chars": 13433
+      },
+      "chain": {
+        "count": 16,
+        "valid": 16,
+        "truncations": 0,
+        "points": 10.5,
+        "full": 9,
+        "mean_input": 4112.62,
+        "mean_chars": 13823.31,
+        "max_chars": 15699
+      },
+      "cross": {
+        "count": 16,
+        "valid": 16,
+        "truncations": 0,
+        "points": 11.0,
+        "full": 9,
+        "mean_input": 3977.38,
+        "mean_chars": 13089.56,
+        "max_chars": 13979
+      },
+      "hybrid": {
+        "count": 16,
+        "valid": 16,
+        "truncations": 0,
+        "points": 13.0,
+        "full": 12,
+        "mean_input": 4163.31,
+        "mean_chars": 15999,
+        "max_chars": 15999
+      }
+    },
+    "contrasts": {
+      "seeds_vs_hybrid": {
+        "n": 16,
+        "delta": -2.0,
+        "wins": 2,
+        "ties": 10,
+        "losses": 4,
+        "interval_pp": [
+          -18.75,
+          -6.25
+        ]
+      },
+      "chain_vs_seeds": {
+        "n": 16,
+        "delta": -0.5,
+        "wins": 1,
+        "ties": 13,
+        "losses": 2,
+        "interval_pp": [
+          -9.38,
+          3.12
+        ]
+      },
+      "chain_vs_hybrid": {
+        "n": 16,
+        "delta": -2.5,
+        "wins": 2,
+        "ties": 10,
+        "losses": 4,
+        "interval_pp": [
+          -25.0,
+          -6.25
+        ]
+      },
+      "cross_vs_seeds": {
+        "n": 16,
+        "delta": 0.0,
+        "wins": 1,
+        "ties": 14,
+        "losses": 1,
+        "interval_pp": [
+          -6.25,
+          6.25
+        ]
+      },
+      "cross_vs_hybrid": {
+        "n": 16,
+        "delta": -2.0,
+        "wins": 2,
+        "ties": 10,
+        "losses": 4,
+        "interval_pp": [
+          -18.75,
+          -6.25
+        ]
+      }
+    }
+  },
+  "character_only": {
+    "event_ordering_hit": {
+      "seeds": {
+        "hits": 766,
+        "total": 2590,
+        "complete": 11,
+        "questions": 191,
+        "interval_vs_seeds_pp": [
+          0.0,
+          0.0
+        ]
+      },
+      "chain": {
+        "hits": 851,
+        "total": 2590,
+        "complete": 14,
+        "questions": 191,
+        "interval_vs_seeds_pp": [
+          2.49,
+          4.11
+        ]
+      },
+      "cross": {
+        "hits": 907,
+        "total": 2590,
+        "complete": 15,
+        "questions": 191,
+        "interval_vs_seeds_pp": [
+          4.45,
+          6.54
+        ]
+      }
+    },
+    "knowledge_update_visible": {
+      "seeds": {
+        "hits": 143,
+        "total": 164,
+        "complete": 143,
+        "questions": 164,
+        "interval_vs_seeds_pp": [
+          0.0,
+          0.0
+        ]
+      },
+      "chain": {
+        "hits": 157,
+        "total": 164,
+        "complete": 157,
+        "questions": 164,
+        "interval_vs_seeds_pp": [
+          4.73,
+          12.87
+        ]
+      },
+      "cross": {
+        "hits": 143,
+        "total": 164,
+        "complete": 143,
+        "questions": 164,
+        "interval_vs_seeds_pp": [
+          0.0,
+          0.0
+        ]
+      }
+    }
+  }
+}

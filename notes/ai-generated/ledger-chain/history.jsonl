@@ -1,0 +1,5 @@
+{"ASSERTED_IN":4,"Claim":4,"Clause":4,"Message":4,"NEXT_MENTION":3,"NEXT_REPORT":3,"Observation":4,"PART_OF":4,"PRECEDES":2,"SUPERSEDES":1,"SUPPORTED_BY":4,"Slot":3,"VERSION":4}
+[[1,"broken","v/1","broken"]]
+[[4,"fixed","v/3","fixed"]]
+[[4,"under repair","v/4","under repair"]]
+[[7,"fixed later","v/2","fixed later"]]

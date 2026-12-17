@@ -41,3 +41,5 @@ The [original BibTeX](archive/nornicdb/docs/research/papers/persistence-semantic
 [Temporal ledger, source loss and local Qwen/Gemma mock](notes/ai-generated/ledger-first/README.md) · [Release replay and query term tests](notes/ai-generated/ledger-query/README.md) · [Reproduction](notes/ai-generated/ledger-query/reproduce.md) · 17 December 2026.
 
 [Supporting clauses and fresh hybrid comparison](notes/ai-generated/ledger-clauses/README.md) · [Methods and source links](notes/ai-generated/ledger-clauses/methods.md) · [Interactive comparison](notes/ai-generated/ledger-clauses/index.html) · 17 December 2026.
+
+[Temporal chains in conversation ingestion](notes/ai-generated/ledger-chain/README.md) · [Methods and source links](notes/ai-generated/ledger-chain/methods.md) · [Interactive history and comparison](notes/ai-generated/ledger-chain/index.html) · 17 December 2026.

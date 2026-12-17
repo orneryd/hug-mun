@@ -132,7 +132,7 @@ def prepare(root, base, hybrid, dest):
     )
 
 
-def inference(role, dest, base):
+def inference(role, dest, base, expected_count=64):
     assert role in ("reader", "judge")
     folder = dest / role
     folder.mkdir(exist_ok=True)
@@ -144,7 +144,7 @@ def inference(role, dest, base):
     port = int(os.environ["LEDGER_" + role.upper() + "_PORT"])
     assert 1 <= port <= 65535
     items = load(dest / "blind.json")
-    assert len(items) == len({x["name"] for x in items}) == 64
+    assert len(items) == len({x["name"] for x in items}) == expected_count
     with httpx.Client(
         base_url=f"http://127.0.0.1:{port}",
         trust_env=False,
