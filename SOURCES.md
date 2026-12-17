@@ -31,3 +31,5 @@ The [original BibTeX](archive/nornicdb/docs/research/papers/persistence-semantic
 [State history study bibliography and software versions](notes/ai-generated/model-matrix/methods.md) · 17 December 2026.
 
 [Offline five-model replay and interactive results](notes/ai-generated/model-matrix/replay.md)
+
+[BEAM source selection, published results and annotation audit](notes/ai-generated/update-choice/README.md) · [Scoring code and public run references](notes/ai-generated/update-choice/published.md)

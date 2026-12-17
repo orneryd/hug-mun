@@ -1,12 +1,13 @@
 """Project candidates through a constrained history in an isolated embedded store."""
 
 import json
-from pathlib import Path
 import re
 import subprocess
 import sys
 import tempfile
-from run import source, select, SPLITS, request, infer
+from pathlib import Path
+
+from run import SPLITS, infer, request, select, source
 from ten import dataset
 
 

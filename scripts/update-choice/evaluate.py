@@ -8,7 +8,8 @@ import sys
 from decimal import Decimal
 from pathlib import Path
 
-from run import CUE, SPLITS, request, source
+from point import cases
+from run import CUE, request
 
 
 def numeric(text):
@@ -70,9 +71,14 @@ def row(key, q, turns, hits, output):
         )
 
     result["reference"] = mask(actual)
-    for arm in ["rank", "time"]:
-        body = request(q["question"], hits, arm == "time")
+    for arm in ["rank", "time", "point"]:
         item = json.loads((output / f"{key}-{arm}.json").read_text())
+        input_hits = hits
+        if arm == "point":
+            result["db"] = item["selected"]
+            assert result["db"] == max(hits[:3], key=lambda t: t[1], default=("?",))[0]
+            input_hits = [hit for hit in hits if hit[0] == result["db"]]
+        body = request(q["question"], input_hits, arm != "rank")
         assert item["hash"] == hashlib.sha256(body).hexdigest()
         tag = item.get("tag", "?")
         result[arm] = tag
@@ -89,18 +95,16 @@ def row(key, q, turns, hits, output):
         result[arm + "_match"] = int(
             bool(actual) and item["status"] == "stop" and values == actual
         )
-        selected = next((s for k, _, s in hits if k == tag), "")
+        selected = next((s for k, _, s in input_hits if k == tag), "")
         result[arm + "_grounded"] = int(bool(values) and values <= numeric(selected))
     return result
 
 
-def build(folder, output, file):
+def build(folder, large, output, file):
     rows = [
-        row(key, q, turns, hits, output)
-        for split in SPLITS
-        for key, q, turns, hits in source(split, folder / split / "data.parquet")
+        row(key, q, turns, hits, output) for key, q, turns, hits in cases(folder, large)
     ]
-    assert len(rows) == 140
+    assert len(rows) == 160
     with file.open("x", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=list(rows[0]), lineterminator="\n")
         writer.writeheader()

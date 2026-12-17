@@ -62,7 +62,7 @@ def summarize(rows):
     for r in rows:
         assert set(r["updated"]) <= set(r["chronological"])
         assert bool(r["reference"]) == (r["numeric"] == "1")
-        for k in ("rank", "time"):
+        for k in ("rank", "time", "point"):
             assert r[k] in list("ABCDEF?")
             assert re.fullmatch("[0-9a-f]{64}", r[k + "_sha"])
             assert exact(r, k) == bool(int(r[k + "_match"]))
@@ -72,7 +72,7 @@ def summarize(rows):
             "n": len(group),
             **{
                 k: sum(hit(r, k) for r in group)
-                for k in ["first", "latest", "cue", "rank", "time"]
+                for k in ["first", "latest", "cue", "rank", "time", "db", "point"]
             },
         }
 
@@ -83,6 +83,7 @@ def summarize(rows):
         "different_ids": counts(unique),
         "retrieved": counts(seen),
         "shared": counts([r for r in ok if r["shared"] == "1"]),
+        "point_delta": paired(ok, lambda r: hit(r, "time"), lambda r: hit(r, "point")),
         "source_delta": paired(ok, lambda r: hit(r, "rank"), lambda r: hit(r, "time")),
         "numeric_delta": paired(
             numeric, lambda r: exact(r, "rank"), lambda r: exact(r, "time")
@@ -101,7 +102,7 @@ def summarize(rows):
                 "input_tokens": sum(int(r[k + "_input"]) for r in rows),
                 "output_tokens": sum(int(r[k + "_output"]) for r in rows),
             }
-            for k in ("rank", "time")
+            for k in ("rank", "time", "point")
         },
     }
 
@@ -110,12 +111,15 @@ def report(file):
     with file.open() as f:
         rows = list(csv.DictReader(f))
     assert {r["case"] for r in rows} == {
-        f"{s}-{i:02}-{j}" for s in ["500K", "1M"] for i in range(1, 36) for j in [1, 2]
+        f"{s}-{i:02}-{j}"
+        for s in ["500K", "1M", "10M"]
+        for i in range(1, 11 if s == "10M" else 36)
+        for j in [1, 2]
     }
-    assert len(rows) == 140
+    assert len(rows) == 160
     return {
         s: summarize([r for r in rows if r["case"].startswith(s + "-")])
-        for s in ["500K", "1M"]
+        for s in ["500K", "1M", "10M"]
     }
 
 

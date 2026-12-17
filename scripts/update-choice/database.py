@@ -17,7 +17,7 @@ def materialize(records):
     ranked = []
     for rec in records:
         key = rec["case"]
-        assert re.fullmatch("(500K|1M)-[0-9]{2}-[12]", key)
+        assert re.fullmatch("(500K|1M|10M)-[0-9]{2}-[12]", key)
         seq = rec["chronological"]
         pos = dict(zip("ABCDEF", map(int, rec["positions"].split())))
         assert "".join(sorted(pos, key=pos.get)) == seq

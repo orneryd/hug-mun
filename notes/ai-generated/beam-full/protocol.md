@@ -1,0 +1,7 @@
+# AI-generated protocol · Full BEAM baseline
+
+Codex · 17 December 2026 · Exploratory · Independent review pending
+
+Run one complete Hug-Mun application on 100 conversations and all 2,000 questions. Baseline prediction before scoring: ordering and cross-session synthesis will trail knowledge updates. This estimate is descriptive. All splits have prior exposure in this research. Compare ten abilities within each split and report per-question mean, full-credit fraction and conversation bootstrap intervals. No tuning, retries on transport failures only, record all unsuccessful attempts. No dropping questions. Stop before the total API reservation exceeds USD 15.
+
+NornicDB keyword retrieval in a fresh store per conversation. Index normalized user reports and short paired assistant context. Rank up to 24 by stemmed question keywords. Pack up to 16,000 characters, in chronological order with positions and explicit dates where available. No task category, rubric, source IDs, ordering_tested, update cutoff or reference data in answer generation. GPT-6 Luna with reasoning disabled, one answer per item. Separate rubric and equivalence calls to GPT-4.1 mini, temperature zero, use the authors' scoring functions and aggregate by their report convention. Preserve invocation status and verify 100 × 10 × 2. No submission or claim of external certification. This full task is distinct from the six-excerpt Qwen control.

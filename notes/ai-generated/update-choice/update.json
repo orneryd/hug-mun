@@ -1,0 +1,308 @@
+{
+  "500K": {
+    "total": 70,
+    "eligibility": {
+      "unlabeled": 4,
+      "valid": 66
+    },
+    "source": {
+      "n": 66,
+      "first": 22,
+      "latest": 8,
+      "cue": 23,
+      "rank": 32,
+      "time": 38,
+      "db": 21,
+      "point": 21
+    },
+    "different_ids": {
+      "n": 62,
+      "first": 20,
+      "latest": 8,
+      "cue": 22,
+      "rank": 30,
+      "time": 36,
+      "db": 20,
+      "point": 20
+    },
+    "retrieved": {
+      "n": 51,
+      "first": 22,
+      "latest": 8,
+      "cue": 23,
+      "rank": 32,
+      "time": 38,
+      "db": 21,
+      "point": 21
+    },
+    "shared": {
+      "n": 4,
+      "first": 2,
+      "latest": 0,
+      "cue": 1,
+      "rank": 2,
+      "time": 2,
+      "db": 1,
+      "point": 1
+    },
+    "point_delta": {
+      "pp": -25.76,
+      "low": -39.06,
+      "high": -11.94,
+      "clusters": 35,
+      "gained": 6,
+      "lost": 23
+    },
+    "source_delta": {
+      "pp": 9.09,
+      "low": 0.0,
+      "high": 18.18,
+      "clusters": 35,
+      "gained": 8,
+      "lost": 2
+    },
+    "numeric_delta": {
+      "pp": 10.61,
+      "low": 2.99,
+      "high": 19.05,
+      "clusters": 35,
+      "gained": 9,
+      "lost": 2
+    },
+    "numeric_n": 66,
+    "digits_visible": 56,
+    "readers": {
+      "rank": {
+        "exact": 26,
+        "split_commas": 26,
+        "grounded_exact": 26,
+        "abstained": 0,
+        "incomplete": 0,
+        "input_tokens": 35433,
+        "output_tokens": 1050
+      },
+      "time": {
+        "exact": 33,
+        "split_commas": 31,
+        "grounded_exact": 33,
+        "abstained": 0,
+        "incomplete": 0,
+        "input_tokens": 38781,
+        "output_tokens": 1085
+      },
+      "point": {
+        "exact": 18,
+        "split_commas": 18,
+        "grounded_exact": 18,
+        "abstained": 1,
+        "incomplete": 0,
+        "input_tokens": 14392,
+        "output_tokens": 1063
+      }
+    }
+  },
+  "1M": {
+    "total": 70,
+    "eligibility": {
+      "unlabeled": 5,
+      "valid": 64,
+      "ambiguous": 1
+    },
+    "source": {
+      "n": 64,
+      "first": 19,
+      "latest": 5,
+      "cue": 14,
+      "rank": 35,
+      "time": 39,
+      "db": 14,
+      "point": 14
+    },
+    "different_ids": {
+      "n": 63,
+      "first": 18,
+      "latest": 4,
+      "cue": 13,
+      "rank": 34,
+      "time": 38,
+      "db": 13,
+      "point": 13
+    },
+    "retrieved": {
+      "n": 48,
+      "first": 19,
+      "latest": 5,
+      "cue": 14,
+      "rank": 35,
+      "time": 39,
+      "db": 14,
+      "point": 14
+    },
+    "shared": {
+      "n": 1,
+      "first": 1,
+      "latest": 1,
+      "cue": 1,
+      "rank": 1,
+      "time": 1,
+      "db": 1,
+      "point": 1
+    },
+    "point_delta": {
+      "pp": -39.06,
+      "low": -51.61,
+      "high": -25.81,
+      "clusters": 35,
+      "gained": 1,
+      "lost": 26
+    },
+    "source_delta": {
+      "pp": 6.25,
+      "low": -3.08,
+      "high": 15.87,
+      "clusters": 35,
+      "gained": 7,
+      "lost": 3
+    },
+    "numeric_delta": {
+      "pp": 7.35,
+      "low": -1.47,
+      "high": 17.19,
+      "clusters": 35,
+      "gained": 7,
+      "lost": 2
+    },
+    "numeric_n": 68,
+    "digits_visible": 53,
+    "readers": {
+      "rank": {
+        "exact": 30,
+        "split_commas": 30,
+        "grounded_exact": 30,
+        "abstained": 0,
+        "incomplete": 0,
+        "input_tokens": 33472,
+        "output_tokens": 1065
+      },
+      "time": {
+        "exact": 35,
+        "split_commas": 35,
+        "grounded_exact": 35,
+        "abstained": 0,
+        "incomplete": 0,
+        "input_tokens": 36936,
+        "output_tokens": 1087
+      },
+      "point": {
+        "exact": 13,
+        "split_commas": 13,
+        "grounded_exact": 13,
+        "abstained": 2,
+        "incomplete": 0,
+        "input_tokens": 14100,
+        "output_tokens": 1067
+      }
+    }
+  },
+  "10M": {
+    "total": 20,
+    "eligibility": {
+      "valid": 20
+    },
+    "source": {
+      "n": 20,
+      "first": 5,
+      "latest": 1,
+      "cue": 4,
+      "rank": 12,
+      "time": 12,
+      "db": 3,
+      "point": 3
+    },
+    "different_ids": {
+      "n": 18,
+      "first": 5,
+      "latest": 1,
+      "cue": 4,
+      "rank": 11,
+      "time": 11,
+      "db": 3,
+      "point": 3
+    },
+    "retrieved": {
+      "n": 16,
+      "first": 5,
+      "latest": 1,
+      "cue": 4,
+      "rank": 12,
+      "time": 12,
+      "db": 3,
+      "point": 3
+    },
+    "shared": {
+      "n": 2,
+      "first": 0,
+      "latest": 0,
+      "cue": 0,
+      "rank": 1,
+      "time": 1,
+      "db": 0,
+      "point": 0
+    },
+    "point_delta": {
+      "pp": -45.0,
+      "low": -60.0,
+      "high": -30.0,
+      "clusters": 10,
+      "gained": 0,
+      "lost": 9
+    },
+    "source_delta": {
+      "pp": 0.0,
+      "low": -15.0,
+      "high": 15.0,
+      "clusters": 10,
+      "gained": 1,
+      "lost": 1
+    },
+    "numeric_delta": {
+      "pp": 10.0,
+      "low": 0.0,
+      "high": 25.0,
+      "clusters": 10,
+      "gained": 2,
+      "lost": 0
+    },
+    "numeric_n": 20,
+    "digits_visible": 15,
+    "readers": {
+      "rank": {
+        "exact": 8,
+        "split_commas": 8,
+        "grounded_exact": 8,
+        "abstained": 0,
+        "incomplete": 0,
+        "input_tokens": 10545,
+        "output_tokens": 307
+      },
+      "time": {
+        "exact": 10,
+        "split_commas": 10,
+        "grounded_exact": 10,
+        "abstained": 0,
+        "incomplete": 0,
+        "input_tokens": 11664,
+        "output_tokens": 316
+      },
+      "point": {
+        "exact": 2,
+        "split_commas": 2,
+        "grounded_exact": 2,
+        "abstained": 1,
+        "incomplete": 0,
+        "input_tokens": 4252,
+        "output_tokens": 312
+      }
+    }
+  }
+}
