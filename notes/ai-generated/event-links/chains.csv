@@ -1,0 +1,13 @@
+split,base,method,n,complete,hits,groups,wins,losses
+500K,event,seed,70,7,250,675,0,0
+500K,event,ends,70,7,245,675,3,3
+500K,event,both,70,4,249,675,0,3
+500K,mixed,seed,70,8,276,675,0,0
+500K,mixed,ends,70,7,262,675,0,1
+500K,mixed,both,70,7,261,675,0,1
+1M,event,seed,62,2,459,1355,0,0
+1M,event,ends,62,0,423,1355,0,2
+1M,event,both,62,0,449,1355,0,2
+1M,mixed,seed,62,6,516,1355,0,0
+1M,mixed,ends,62,3,473,1355,0,3
+1M,mixed,both,62,3,497,1355,0,3

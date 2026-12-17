@@ -1,0 +1,9 @@
+split,question,excerpt,sources,chars,output_tokens,finish,missing_reference_example,whole_order_correct
+500K,1,lead,150,19988,165,stop,3,0
+500K,1,classification,160,17721,171,stop,3,0
+500K,2,classification,160,18039,193,stop,8,0
+500K,2,lead,148,19951,199,stop,8,0
+1M,1,lead,150,19865,229,stop,10,0
+1M,1,classification,160,18081,217,stop,10,0
+1M,2,classification,160,17895,193,stop,9,0
+1M,2,lead,151,19991,206,stop,9,0
