@@ -32,6 +32,7 @@ type corpus struct {
 	Scope    string
 	Messages []message
 	Changes  []change
+	Reports  []change
 }
 type graph struct {
 	store  storage.Engine
@@ -165,7 +166,7 @@ func (g *graph) adjacent(ctx context.Context, id string) (map[string]string, err
 		if value == id {
 			key, value = "<"+key, string(e.StartNode)
 		}
-		if key == "<ASSERTED_IN" {
+		if key == "<ASSERTED_IN" || key == "VERSION" {
 			continue
 		}
 		if value == id || result[key] != "" {
@@ -259,14 +260,28 @@ func run(ctx context.Context, in io.Reader, out io.Writer) error {
 		return err
 	}
 	var history *timeline
-	if len(data.Changes) > 0 {
+	var result any = g.counts
+	if len(data.Reports) > 0 {
+		if len(data.Changes) > 0 {
+			return fmt.Errorf("mixed epoch units")
+		}
+		history, err = g.epochs(ctx, data.Reports, true)
+		if err != nil {
+			return err
+		}
+		links, err := g.clockLinks(ctx, data.Reports)
+		if err != nil {
+			return err
+		}
+		result = map[string]any{"counts": g.counts, "arcs": links}
+	} else if len(data.Changes) > 0 {
 		history, err = g.trusted(ctx, data.Changes)
 		if err != nil {
 			return err
 		}
 	}
 	data = corpus{}
-	if err := enc.Encode(g.counts); err != nil {
+	if err := enc.Encode(result); err != nil {
 		return err
 	}
 	for {

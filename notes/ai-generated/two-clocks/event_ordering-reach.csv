@@ -1,0 +1,3 @@
+kind,questions,hit_turn,hit_clause,peer_outside_direct,change_in_peers_vs_report,packet_change_vs_report,packet_change_vs_base
+local,200,7,2,2,0,0,0
+wide,200,20,5,4,0,0,0

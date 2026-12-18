@@ -1,0 +1,26 @@
+{
+  "edges": [
+    [
+      "PRECEDES",
+      "e1.0",
+      "e5.0"
+    ],
+    [
+      "PRECEDES",
+      "e5.0",
+      "e3.0"
+    ],
+    [
+      "SUPERSEDES",
+      "e7.0",
+      "e5.0"
+    ]
+  ],
+  "reads": 81,
+  "states": {
+    "e1.0": "broken",
+    "e3.0": "working",
+    "e5.0": "fixed",
+    "e7.0": "under repair"
+  }
+}

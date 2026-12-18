@@ -58,6 +58,12 @@ func (t *timeline) at(ctx context.Context, q readTime) ([][]any, error) {
 
 // A failed import discards the isolated graph. Only publish a fully checked batch.
 func (g *graph) trusted(ctx context.Context, changes []change) (*timeline, error) {
+	return g.epochs(ctx, changes, false)
+}
+
+// Reports are a separate projection. Civil days and conversation turns have
+// different units. A turn must match the actual source observation.
+func (g *graph) epochs(ctx context.Context, changes []change, reports bool) (*timeline, error) {
 	seen := map[string]bool{}
 	tracks := map[track]map[int64][]change{}
 	for _, c := range changes {
@@ -66,11 +72,15 @@ func (g *graph) trusted(ctx context.Context, changes []change) (*timeline, error
 				return nil, fmt.Errorf("invalid change")
 			}
 		}
-		if c.Since < 0 || c.Recorded < c.Since || seen[c.ID] {
+		if c.Since < 0 || c.Recorded < 0 || (!reports && c.Recorded < c.Since) || seen[c.ID] {
 			return nil, fmt.Errorf("bad time or duplicate claim")
 		}
-		if _, err := g.read(ctx, c.Source); err != nil {
+		r, err := g.read(ctx, c.Source)
+		if err != nil {
 			return nil, fmt.Errorf("unbound evidence: %w", err)
+		}
+		if reports && c.Recorded != int64(r.Turn) {
+			return nil, fmt.Errorf("report turn mismatch")
 		}
 		seen[c.ID] = true
 		k := track{c.Subject, c.Field}
@@ -133,4 +143,23 @@ func (g *graph) trusted(ctx context.Context, changes []change) (*timeline, error
 		}
 	}
 	return t, nil
+}
+
+// Read the stored edges back. Slot IDs identify their founding claim.
+func (g *graph) clockLinks(ctx context.Context, changes []change) ([][3]string, error) {
+	arcs := make([][3]string, 0)
+	for _, c := range changes {
+		prefix, kind := "s/", "PRECEDES"
+		if c.Revises != "" {
+			prefix, kind = "v/", "SUPERSEDES"
+		}
+		edges, err := g.adjacent(ctx, prefix+c.ID)
+		if err != nil {
+			return nil, err
+		}
+		if target := edges[kind]; target != "" {
+			arcs = append(arcs, [3]string{kind, c.ID, strings.TrimPrefix(target, prefix)})
+		}
+	}
+	return arcs, nil
 }

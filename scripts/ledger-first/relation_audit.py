@@ -91,8 +91,28 @@ def inspect(work, out):
     (out / "inventory.json").write_text(json.dumps(stats, indent=2) + "\n")
 
 
-def score(mode, work, root, dual, chain, alias, prior, frames, oc, beam, out):
-    comparisons = [(a + s, "context" + s) for a in VARIANTS for s in ("", "_history")]
+def score(
+    mode,
+    work,
+    root,
+    dual,
+    chain,
+    alias,
+    prior,
+    frames,
+    oc,
+    beam,
+    out,
+    *,
+    controls=NOTES / "chain-context",
+    trials=None,
+    paired=(),
+    load_graph=inputs,
+    select_arms=retrieve,
+):
+    comparisons = trials or [
+        (a + s, "context" + s) for a in VARIANTS for s in ("", "_history")
+    ]
     audit(
         work,
         root,
@@ -105,15 +125,15 @@ def score(mode, work, root, dual, chain, alias, prior, frames, oc, beam, out):
         beam,
         work,
         mode,
-        load_graph=inputs,
-        select_arms=retrieve,
-        comparisons=comparisons,
+        load_graph=load_graph,
+        select_arms=select_arms,
+        comparisons=[*comparisons, *paired],
     )
 
     def key(r):
         return (r["key"], r["index"], r["arm"])
 
-    original = {key(r): r for r in csv_rows(NOTES / "chain-context" / (mode + ".csv"))}
+    original = {key(r): r for r in csv_rows(controls / (mode + ".csv"))}
     records = csv_rows(work / (mode + ".csv"))
     deltas = []
     summary = []
