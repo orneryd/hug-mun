@@ -1,0 +1,9 @@
+# AI-generated exploratory protocol · Time and meaning on BEAM
+
+Codex · 17 December 2026 · Independent review pending
+
+After the previous comparison and reading several prompts, the existing civil date parser found 21 questions with one or two explicit dates in the 400-prompt panel. All are from the largest split. Predict that adding proximity improves ordering group visibility over a dense-only observation search. This comparison is exploratory. No claims about unseen data. Keep all 379 other packets fixed. Compare against both dense-only and the current combined policy. Report the localized and full paired outcomes, including losses.
+
+Use the prior BGE-M3 report and question embeddings. Index every parsed user turn, including questions and unresolved subjects. Use only an unambiguous calendar date in the user's own text as a possible anchor. No inherited date, dataset time field, source annotation, or answer in retrieval. Treat a pair of question dates as an inclusive range. Score each turn by semantic cosine alone, then separately with a 0.20 bonus multiplied by clock similarity or by exact range membership. The clock takes the dot product against the nearest in-range day using sine and cosine at a 360-day period. Stop at 90 days so old periods cannot alias. No temporal bonus for absent dates. These are mentions, without claims about when events happened.
+
+Keep up to the first 72 direct positions. Offer up to 24 new positions, one per ranked turn, preferring the clause with largest question term overlap, then earliest offset. Reuse all remaining old candidates in order, deduplicating. Use the original whole-clause packer at 16,000 characters. Compare matched inputs, change counts, actual characters and eligible evidence diagnostics. No token or answer generation trial in this extension. Stop after a single panel. Report whether the new observation pool or its time component explains any change.
