@@ -1,0 +1,4 @@
+arm,n,bound,postings,changed_ranks,hit24,eligible,unchanged,max_chars,original,corrected,direct,source_hits
+explicit,200,1,0,0,301,390,200,16000,133.0,133.5,1.0,20.0
+single,200,1,0,0,301,390,200,16000,133.0,133.5,1.0,20.0
+qwen,200,1,0,0,301,390,200,16000,133.0,133.5,1.0,20.0
