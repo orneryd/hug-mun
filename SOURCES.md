@@ -91,3 +91,5 @@ The [original BibTeX](archive/nornicdb/docs/research/papers/persistence-semantic
 [Luna, Qwen and deterministic temporal ingestion](notes/ai-generated/temporal-ingest-luna/README.md) · [Methods, pricing and sources](notes/ai-generated/temporal-ingest-luna/methods.md) · 18 December 2026.
 
 [Milestone links and inferred dates](notes/ai-generated/temporal-milestones/README.md) · [Methods, proofs and sources](notes/ai-generated/temporal-milestones/methods.md) · 18 December 2026.
+
+[Cypher endpoint and handoff experiment](notes/ai-generated/temporal-endpoints/README.md) · [Methods, proofs and sources](notes/ai-generated/temporal-endpoints/methods.md) · 18 December 2026.

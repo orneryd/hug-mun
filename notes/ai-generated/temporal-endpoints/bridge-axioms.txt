@@ -1,0 +1,5 @@
+'Bridge.checked' depends on axioms: [propext]
+'Bridge.distinctSubjects' depends on axioms: [propext]
+'Bridge.noFuturePredecessor' depends on axioms: [propext]
+'Bridge.anchoredAtPreviousEnd' depends on axioms: [propext]
+'Bridge.projectionsSeparate' depends on axioms: [propext]

@@ -158,6 +158,7 @@ def grade(lab, base, overlay, arms):
 
 
 def compare(lab, arms):
+    control = "milestones" if "epoch" in arms else "rules"
     output = []
     for file, fields in [
         (
@@ -190,7 +191,7 @@ def compare(lab, arms):
                         if r["arm"] == arm and r[reference] != ""
                     }
                 else:
-                    baseline = rows["rules"]
+                    baseline = rows[control]
                 assert rows[arm].keys() == baseline.keys()
                 diff = {k: v - baseline[k] for k, v in rows[arm].items()}
                 counts = Counter(k.rsplit("-", 1)[0] for k in diff)
@@ -213,7 +214,7 @@ def compare(lab, arms):
                 output.append(
                     {
                         "metric": field,
-                        "baseline": reference or "rules/" + field,
+                        "baseline": reference or control + "/" + field,
                         "arm": arm,
                         "n": len(diff),
                         "total": sum(rows[arm].values()),
@@ -229,7 +230,7 @@ def compare(lab, arms):
 if __name__ == "__main__":
     lab, base, hybrid, overlay = map(Path, sys.argv[2:6])
     arms = sys.argv[6:]
-    assert arms and set(arms) <= {"rules", "qwen", "luna", "milestones"}
+    assert arms and set(arms) <= {"rules", "qwen", "luna", "milestones", "epoch"}
     if sys.argv[1] == "read":
         read(lab, arms)
     elif sys.argv[1] == "grade":

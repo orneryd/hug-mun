@@ -1,0 +1,17 @@
+metric,baseline,arm,n,total,wins,losses,low_pp,high_pp
+complete,milestones/complete,milestones,195,169.0,0,0,0.0,0.0
+complete,milestones/complete,epoch,195,169.0,0,0,0.0,0.0
+all_dates,milestones/all_dates,milestones,59,36.0,0,0,0.0,0.0
+all_dates,milestones/all_dates,epoch,59,36.0,0,0,0.0,0.0
+hybrid,complete,milestones,195,166.0,0,3,-3.57,0.0
+hybrid,complete,epoch,195,166.0,0,3,-3.57,0.0
+direct,hybrid,milestones,195,167.0,1,0,0.0,1.55
+direct,hybrid,epoch,195,167.0,1,0,0.0,1.55
+no_promotion,direct,milestones,195,169.0,2,0,0.0,2.58
+no_promotion,direct,epoch,195,169.0,2,0,0.0,2.58
+union,complete,milestones,195,172.0,4,1,-0.51,4.06
+union,complete,epoch,195,172.0,4,1,-0.51,4.06
+original,milestones/original,milestones,22,12.0,0,0,0.0,0.0
+original,milestones/original,epoch,22,12.5,1,0,0.0,6.82
+corrected,milestones/corrected,milestones,22,12.0,0,0,0.0,0.0
+corrected,milestones/corrected,epoch,22,13.0,2,0,0.0,11.36
