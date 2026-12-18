@@ -1,0 +1,9 @@
+# AI-generated protocol · Search broadly and verify separately with Luna
+
+Codex · 18 December 2026 · Previously examined development data · Independent review pending
+
+Freeze the [earlier study](../temporal-joint/README.md) at 3dae6d7. Compare Luna with the previous Qwen on the same unresolved pairs and identical reader packets. Then let Luna choose among broader leads. Keep questions, uncertain statements and negation searchable. Do not use them for date arithmetic unless the source independently clears the strict assertion and date rules. Test a separate deterministic arithmetic variant that recognizes schedule range ends for requested completion or deadline roles, labels plans, and gives exact days, whole weeks and remainder. Test calendar and scope boundaries on controls.
+
+Predict more than 32 ordered citation matches with broad Luna and better ordered precision than 32/150. Compare to the frozen 58 first-choice broad matches and strict Luna. Use all 200 temporal questions, excluding only the same three ambiguous and two missing source mappings from citation scoring. Report availability, abstention and same-turn cases. No routing on known failures, source labels or scores. Freeze selections and evidence before evaluation. A citation is a proxy for a report, not proof of an event.
+
+Secondary outcome is local Gemma credit on the same 22 questions in 11 conversations, original then v1 rubric overlay on identical saved answers. Keep 16,000 evidence characters, 1,100 response tokens, prior prompts, controls and paired conversation bootstrap. Compare Luna reading the earlier Qwen packets, Luna choosing on strict and broad shortlists, and broad plus calendar hints. Reuse exact calls. No fresh Qwen calls. GPT-6 Luna default service and reasoning disabled, one item per request. One pass, USD 0.25 additional project meter ceiling including retries. Preserve failures. No tuning after scoring. No official scoring or hosted judge.
