@@ -1,0 +1,1238 @@
+{
+  "undated": {
+    "event_vs_dense_all": {
+      "count": 379,
+      "changed": 0,
+      "ordering": {
+        "n": 172,
+        "denominator": 2257,
+        "before": 1038,
+        "after": 1038,
+        "wins": 0,
+        "losses": 0,
+        "interval_pp": [
+          0.0,
+          0.0
+        ]
+      },
+      "numbers": {
+        "n": 163,
+        "denominator": 163,
+        "before": 157,
+        "after": 157,
+        "wins": 0,
+        "losses": 0,
+        "interval_pp": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "event_vs_dense_primary": {
+      "count": 352,
+      "changed": 0,
+      "ordering": {
+        "n": 160,
+        "denominator": 2149,
+        "before": 991,
+        "after": 991,
+        "wins": 0,
+        "losses": 0,
+        "interval_pp": [
+          0.0,
+          0.0
+        ]
+      },
+      "numbers": {
+        "n": 151,
+        "denominator": 151,
+        "before": 146,
+        "after": 146,
+        "wins": 0,
+        "losses": 0,
+        "interval_pp": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "topic_vs_dense_all": {
+      "count": 379,
+      "changed": 160,
+      "ordering": {
+        "n": 172,
+        "denominator": 2257,
+        "before": 1038,
+        "after": 1038,
+        "wins": 6,
+        "losses": 6,
+        "interval_pp": [
+          -0.37,
+          0.37
+        ]
+      },
+      "numbers": {
+        "n": 163,
+        "denominator": 163,
+        "before": 157,
+        "after": 157,
+        "wins": 0,
+        "losses": 0,
+        "interval_pp": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "topic_vs_dense_primary": {
+      "count": 352,
+      "changed": 140,
+      "ordering": {
+        "n": 160,
+        "denominator": 2149,
+        "before": 991,
+        "after": 990,
+        "wins": 5,
+        "losses": 6,
+        "interval_pp": [
+          -0.42,
+          0.32
+        ]
+      },
+      "numbers": {
+        "n": 151,
+        "denominator": 151,
+        "before": 146,
+        "after": 146,
+        "wins": 0,
+        "losses": 0,
+        "interval_pp": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "position_vs_dense_all": {
+      "count": 379,
+      "changed": 180,
+      "ordering": {
+        "n": 172,
+        "denominator": 2257,
+        "before": 1038,
+        "after": 1034,
+        "wins": 12,
+        "losses": 13,
+        "interval_pp": [
+          -1.17,
+          0.86
+        ]
+      },
+      "numbers": {
+        "n": 163,
+        "denominator": 163,
+        "before": 157,
+        "after": 157,
+        "wins": 0,
+        "losses": 0,
+        "interval_pp": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "position_vs_dense_primary": {
+      "count": 352,
+      "changed": 160,
+      "ordering": {
+        "n": 160,
+        "denominator": 2149,
+        "before": 991,
+        "after": 986,
+        "wins": 11,
+        "losses": 13,
+        "interval_pp": [
+          -1.28,
+          0.84
+        ]
+      },
+      "numbers": {
+        "n": 151,
+        "denominator": 151,
+        "before": 146,
+        "after": 146,
+        "wins": 0,
+        "losses": 0,
+        "interval_pp": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "dated_vs_dense_all": {
+      "count": 379,
+      "changed": 375,
+      "ordering": {
+        "n": 172,
+        "denominator": 2257,
+        "before": 1038,
+        "after": 1037,
+        "wins": 26,
+        "losses": 23,
+        "interval_pp": [
+          -0.84,
+          0.8
+        ]
+      },
+      "numbers": {
+        "n": 163,
+        "denominator": 163,
+        "before": 157,
+        "after": 157,
+        "wins": 0,
+        "losses": 0,
+        "interval_pp": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "dated_vs_dense_primary": {
+      "count": 352,
+      "changed": 348,
+      "ordering": {
+        "n": 160,
+        "denominator": 2149,
+        "before": 991,
+        "after": 986,
+        "wins": 22,
+        "losses": 23,
+        "interval_pp": [
+          -1.04,
+          0.62
+        ]
+      },
+      "numbers": {
+        "n": 151,
+        "denominator": 151,
+        "before": 146,
+        "after": 146,
+        "wins": 0,
+        "losses": 0,
+        "interval_pp": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "topic_vs_position_all": {
+      "count": 379,
+      "changed": 180,
+      "ordering": {
+        "n": 172,
+        "denominator": 2257,
+        "before": 1034,
+        "after": 1038,
+        "wins": 14,
+        "losses": 11,
+        "interval_pp": [
+          -0.82,
+          1.11
+        ]
+      },
+      "numbers": {
+        "n": 163,
+        "denominator": 163,
+        "before": 157,
+        "after": 157,
+        "wins": 0,
+        "losses": 0,
+        "interval_pp": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "topic_vs_position_primary": {
+      "count": 352,
+      "changed": 160,
+      "ordering": {
+        "n": 160,
+        "denominator": 2149,
+        "before": 986,
+        "after": 990,
+        "wins": 14,
+        "losses": 11,
+        "interval_pp": [
+          -0.87,
+          1.16
+        ]
+      },
+      "numbers": {
+        "n": 151,
+        "denominator": 151,
+        "before": 146,
+        "after": 146,
+        "wins": 0,
+        "losses": 0,
+        "interval_pp": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "topic_vs_dated_all": {
+      "count": 379,
+      "changed": 362,
+      "ordering": {
+        "n": 172,
+        "denominator": 2257,
+        "before": 1037,
+        "after": 1038,
+        "wins": 19,
+        "losses": 23,
+        "interval_pp": [
+          -0.75,
+          0.8
+        ]
+      },
+      "numbers": {
+        "n": 163,
+        "denominator": 163,
+        "before": 157,
+        "after": 157,
+        "wins": 0,
+        "losses": 0,
+        "interval_pp": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "topic_vs_dated_primary": {
+      "count": 352,
+      "changed": 338,
+      "ordering": {
+        "n": 160,
+        "denominator": 2149,
+        "before": 986,
+        "after": 990,
+        "wins": 19,
+        "losses": 20,
+        "interval_pp": [
+          -0.61,
+          0.97
+        ]
+      },
+      "numbers": {
+        "n": 151,
+        "denominator": 151,
+        "before": 146,
+        "after": 146,
+        "wins": 0,
+        "losses": 0,
+        "interval_pp": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "dense_vs_semantic_joint_all": {
+      "count": 379,
+      "changed": 379,
+      "ordering": {
+        "n": 172,
+        "denominator": 2257,
+        "before": 967,
+        "after": 1038,
+        "wins": 44,
+        "losses": 11,
+        "interval_pp": [
+          1.81,
+          4.55
+        ]
+      },
+      "numbers": {
+        "n": 163,
+        "denominator": 163,
+        "before": 146,
+        "after": 157,
+        "wins": 11,
+        "losses": 0,
+        "interval_pp": [
+          3.57,
+          10.43
+        ]
+      }
+    },
+    "dense_vs_semantic_joint_primary": {
+      "count": 352,
+      "changed": 352,
+      "ordering": {
+        "n": 160,
+        "denominator": 2149,
+        "before": 920,
+        "after": 991,
+        "wins": 44,
+        "losses": 11,
+        "interval_pp": [
+          1.89,
+          4.77
+        ]
+      },
+      "numbers": {
+        "n": 151,
+        "denominator": 151,
+        "before": 135,
+        "after": 146,
+        "wins": 11,
+        "losses": 0,
+        "interval_pp": [
+          3.87,
+          11.11
+        ]
+      }
+    },
+    "event_vs_semantic_joint_all": {
+      "count": 379,
+      "changed": 379,
+      "ordering": {
+        "n": 172,
+        "denominator": 2257,
+        "before": 967,
+        "after": 1038,
+        "wins": 44,
+        "losses": 11,
+        "interval_pp": [
+          1.81,
+          4.55
+        ]
+      },
+      "numbers": {
+        "n": 163,
+        "denominator": 163,
+        "before": 146,
+        "after": 157,
+        "wins": 11,
+        "losses": 0,
+        "interval_pp": [
+          3.57,
+          10.43
+        ]
+      }
+    },
+    "event_vs_semantic_joint_primary": {
+      "count": 352,
+      "changed": 352,
+      "ordering": {
+        "n": 160,
+        "denominator": 2149,
+        "before": 920,
+        "after": 991,
+        "wins": 44,
+        "losses": 11,
+        "interval_pp": [
+          1.89,
+          4.77
+        ]
+      },
+      "numbers": {
+        "n": 151,
+        "denominator": 151,
+        "before": 135,
+        "after": 146,
+        "wins": 11,
+        "losses": 0,
+        "interval_pp": [
+          3.87,
+          11.11
+        ]
+      }
+    },
+    "topic_vs_semantic_joint_all": {
+      "count": 379,
+      "changed": 379,
+      "ordering": {
+        "n": 172,
+        "denominator": 2257,
+        "before": 967,
+        "after": 1038,
+        "wins": 48,
+        "losses": 12,
+        "interval_pp": [
+          1.85,
+          4.5
+        ]
+      },
+      "numbers": {
+        "n": 163,
+        "denominator": 163,
+        "before": 146,
+        "after": 157,
+        "wins": 11,
+        "losses": 0,
+        "interval_pp": [
+          3.57,
+          10.43
+        ]
+      }
+    },
+    "topic_vs_semantic_joint_primary": {
+      "count": 352,
+      "changed": 352,
+      "ordering": {
+        "n": 160,
+        "denominator": 2149,
+        "before": 920,
+        "after": 990,
+        "wins": 47,
+        "losses": 12,
+        "interval_pp": [
+          1.89,
+          4.66
+        ]
+      },
+      "numbers": {
+        "n": 151,
+        "denominator": 151,
+        "before": 135,
+        "after": 146,
+        "wins": 11,
+        "losses": 0,
+        "interval_pp": [
+          3.87,
+          11.11
+        ]
+      }
+    },
+    "position_vs_semantic_joint_all": {
+      "count": 379,
+      "changed": 379,
+      "ordering": {
+        "n": 172,
+        "denominator": 2257,
+        "before": 967,
+        "after": 1034,
+        "wins": 47,
+        "losses": 11,
+        "interval_pp": [
+          1.71,
+          4.35
+        ]
+      },
+      "numbers": {
+        "n": 163,
+        "denominator": 163,
+        "before": 146,
+        "after": 157,
+        "wins": 11,
+        "losses": 0,
+        "interval_pp": [
+          3.57,
+          10.43
+        ]
+      }
+    },
+    "position_vs_semantic_joint_primary": {
+      "count": 352,
+      "changed": 352,
+      "ordering": {
+        "n": 160,
+        "denominator": 2149,
+        "before": 920,
+        "after": 986,
+        "wins": 46,
+        "losses": 11,
+        "interval_pp": [
+          1.73,
+          4.51
+        ]
+      },
+      "numbers": {
+        "n": 151,
+        "denominator": 151,
+        "before": 135,
+        "after": 146,
+        "wins": 11,
+        "losses": 0,
+        "interval_pp": [
+          3.87,
+          11.11
+        ]
+      }
+    },
+    "dated_vs_semantic_joint_all": {
+      "count": 379,
+      "changed": 379,
+      "ordering": {
+        "n": 172,
+        "denominator": 2257,
+        "before": 967,
+        "after": 1037,
+        "wins": 56,
+        "losses": 15,
+        "interval_pp": [
+          1.81,
+          4.4
+        ]
+      },
+      "numbers": {
+        "n": 163,
+        "denominator": 163,
+        "before": 146,
+        "after": 157,
+        "wins": 11,
+        "losses": 0,
+        "interval_pp": [
+          3.57,
+          10.43
+        ]
+      }
+    },
+    "dated_vs_semantic_joint_primary": {
+      "count": 352,
+      "changed": 352,
+      "ordering": {
+        "n": 160,
+        "denominator": 2149,
+        "before": 920,
+        "after": 986,
+        "wins": 52,
+        "losses": 15,
+        "interval_pp": [
+          1.71,
+          4.45
+        ]
+      },
+      "numbers": {
+        "n": 151,
+        "denominator": 151,
+        "before": 135,
+        "after": 146,
+        "wins": 11,
+        "losses": 0,
+        "interval_pp": [
+          3.87,
+          11.11
+        ]
+      }
+    }
+  },
+  "full": {
+    "event_vs_dense_all": {
+      "count": 400,
+      "changed": 0,
+      "ordering": {
+        "n": 191,
+        "denominator": 2590,
+        "before": 1114,
+        "after": 1114,
+        "wins": 0,
+        "losses": 0,
+        "interval_pp": [
+          0.0,
+          0.0
+        ]
+      },
+      "numbers": {
+        "n": 164,
+        "denominator": 164,
+        "before": 158,
+        "after": 158,
+        "wins": 0,
+        "losses": 0,
+        "interval_pp": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "event_vs_dense_primary": {
+      "count": 368,
+      "changed": 0,
+      "ordering": {
+        "n": 175,
+        "denominator": 2311,
+        "before": 1043,
+        "after": 1043,
+        "wins": 0,
+        "losses": 0,
+        "interval_pp": [
+          0.0,
+          0.0
+        ]
+      },
+      "numbers": {
+        "n": 151,
+        "denominator": 151,
+        "before": 146,
+        "after": 146,
+        "wins": 0,
+        "losses": 0,
+        "interval_pp": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "topic_vs_dense_all": {
+      "count": 400,
+      "changed": 160,
+      "ordering": {
+        "n": 191,
+        "denominator": 2590,
+        "before": 1114,
+        "after": 1114,
+        "wins": 6,
+        "losses": 6,
+        "interval_pp": [
+          -0.32,
+          0.32
+        ]
+      },
+      "numbers": {
+        "n": 164,
+        "denominator": 164,
+        "before": 158,
+        "after": 158,
+        "wins": 0,
+        "losses": 0,
+        "interval_pp": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "topic_vs_dense_primary": {
+      "count": 368,
+      "changed": 140,
+      "ordering": {
+        "n": 175,
+        "denominator": 2311,
+        "before": 1043,
+        "after": 1042,
+        "wins": 5,
+        "losses": 6,
+        "interval_pp": [
+          -0.39,
+          0.3
+        ]
+      },
+      "numbers": {
+        "n": 151,
+        "denominator": 151,
+        "before": 146,
+        "after": 146,
+        "wins": 0,
+        "losses": 0,
+        "interval_pp": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "position_vs_dense_all": {
+      "count": 400,
+      "changed": 180,
+      "ordering": {
+        "n": 191,
+        "denominator": 2590,
+        "before": 1114,
+        "after": 1110,
+        "wins": 12,
+        "losses": 13,
+        "interval_pp": [
+          -1.04,
+          0.74
+        ]
+      },
+      "numbers": {
+        "n": 164,
+        "denominator": 164,
+        "before": 158,
+        "after": 158,
+        "wins": 0,
+        "losses": 0,
+        "interval_pp": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "position_vs_dense_primary": {
+      "count": 368,
+      "changed": 160,
+      "ordering": {
+        "n": 175,
+        "denominator": 2311,
+        "before": 1043,
+        "after": 1038,
+        "wins": 11,
+        "losses": 13,
+        "interval_pp": [
+          -1.19,
+          0.8
+        ]
+      },
+      "numbers": {
+        "n": 151,
+        "denominator": 151,
+        "before": 146,
+        "after": 146,
+        "wins": 0,
+        "losses": 0,
+        "interval_pp": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "dated_vs_dense_all": {
+      "count": 400,
+      "changed": 375,
+      "ordering": {
+        "n": 191,
+        "denominator": 2590,
+        "before": 1114,
+        "after": 1113,
+        "wins": 26,
+        "losses": 23,
+        "interval_pp": [
+          -0.74,
+          0.7
+        ]
+      },
+      "numbers": {
+        "n": 164,
+        "denominator": 164,
+        "before": 158,
+        "after": 158,
+        "wins": 0,
+        "losses": 0,
+        "interval_pp": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "dated_vs_dense_primary": {
+      "count": 368,
+      "changed": 348,
+      "ordering": {
+        "n": 175,
+        "denominator": 2311,
+        "before": 1043,
+        "after": 1038,
+        "wins": 22,
+        "losses": 23,
+        "interval_pp": [
+          -0.96,
+          0.57
+        ]
+      },
+      "numbers": {
+        "n": 151,
+        "denominator": 151,
+        "before": 146,
+        "after": 146,
+        "wins": 0,
+        "losses": 0,
+        "interval_pp": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "topic_vs_position_all": {
+      "count": 400,
+      "changed": 180,
+      "ordering": {
+        "n": 191,
+        "denominator": 2590,
+        "before": 1110,
+        "after": 1114,
+        "wins": 14,
+        "losses": 11,
+        "interval_pp": [
+          -0.72,
+          0.98
+        ]
+      },
+      "numbers": {
+        "n": 164,
+        "denominator": 164,
+        "before": 158,
+        "after": 158,
+        "wins": 0,
+        "losses": 0,
+        "interval_pp": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "topic_vs_position_primary": {
+      "count": 368,
+      "changed": 160,
+      "ordering": {
+        "n": 175,
+        "denominator": 2311,
+        "before": 1038,
+        "after": 1042,
+        "wins": 14,
+        "losses": 11,
+        "interval_pp": [
+          -0.81,
+          1.09
+        ]
+      },
+      "numbers": {
+        "n": 151,
+        "denominator": 151,
+        "before": 146,
+        "after": 146,
+        "wins": 0,
+        "losses": 0,
+        "interval_pp": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "topic_vs_dated_all": {
+      "count": 400,
+      "changed": 362,
+      "ordering": {
+        "n": 191,
+        "denominator": 2590,
+        "before": 1113,
+        "after": 1114,
+        "wins": 19,
+        "losses": 23,
+        "interval_pp": [
+          -0.65,
+          0.72
+        ]
+      },
+      "numbers": {
+        "n": 164,
+        "denominator": 164,
+        "before": 158,
+        "after": 158,
+        "wins": 0,
+        "losses": 0,
+        "interval_pp": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "topic_vs_dated_primary": {
+      "count": 368,
+      "changed": 338,
+      "ordering": {
+        "n": 175,
+        "denominator": 2311,
+        "before": 1038,
+        "after": 1042,
+        "wins": 19,
+        "losses": 20,
+        "interval_pp": [
+          -0.56,
+          0.9
+        ]
+      },
+      "numbers": {
+        "n": 151,
+        "denominator": 151,
+        "before": 146,
+        "after": 146,
+        "wins": 0,
+        "losses": 0,
+        "interval_pp": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "dense_vs_semantic_joint_all": {
+      "count": 400,
+      "changed": 379,
+      "ordering": {
+        "n": 191,
+        "denominator": 2590,
+        "before": 1043,
+        "after": 1114,
+        "wins": 44,
+        "losses": 11,
+        "interval_pp": [
+          1.56,
+          4.04
+        ]
+      },
+      "numbers": {
+        "n": 164,
+        "denominator": 164,
+        "before": 147,
+        "after": 158,
+        "wins": 11,
+        "losses": 0,
+        "interval_pp": [
+          3.53,
+          10.39
+        ]
+      }
+    },
+    "dense_vs_semantic_joint_primary": {
+      "count": 368,
+      "changed": 352,
+      "ordering": {
+        "n": 175,
+        "denominator": 2311,
+        "before": 972,
+        "after": 1043,
+        "wins": 44,
+        "losses": 11,
+        "interval_pp": [
+          1.78,
+          4.44
+        ]
+      },
+      "numbers": {
+        "n": 151,
+        "denominator": 151,
+        "before": 135,
+        "after": 146,
+        "wins": 11,
+        "losses": 0,
+        "interval_pp": [
+          3.87,
+          11.11
+        ]
+      }
+    },
+    "event_vs_semantic_joint_all": {
+      "count": 400,
+      "changed": 379,
+      "ordering": {
+        "n": 191,
+        "denominator": 2590,
+        "before": 1043,
+        "after": 1114,
+        "wins": 44,
+        "losses": 11,
+        "interval_pp": [
+          1.56,
+          4.04
+        ]
+      },
+      "numbers": {
+        "n": 164,
+        "denominator": 164,
+        "before": 147,
+        "after": 158,
+        "wins": 11,
+        "losses": 0,
+        "interval_pp": [
+          3.53,
+          10.39
+        ]
+      }
+    },
+    "event_vs_semantic_joint_primary": {
+      "count": 368,
+      "changed": 352,
+      "ordering": {
+        "n": 175,
+        "denominator": 2311,
+        "before": 972,
+        "after": 1043,
+        "wins": 44,
+        "losses": 11,
+        "interval_pp": [
+          1.78,
+          4.44
+        ]
+      },
+      "numbers": {
+        "n": 151,
+        "denominator": 151,
+        "before": 135,
+        "after": 146,
+        "wins": 11,
+        "losses": 0,
+        "interval_pp": [
+          3.87,
+          11.11
+        ]
+      }
+    },
+    "topic_vs_semantic_joint_all": {
+      "count": 400,
+      "changed": 379,
+      "ordering": {
+        "n": 191,
+        "denominator": 2590,
+        "before": 1043,
+        "after": 1114,
+        "wins": 48,
+        "losses": 12,
+        "interval_pp": [
+          1.59,
+          4.0
+        ]
+      },
+      "numbers": {
+        "n": 164,
+        "denominator": 164,
+        "before": 147,
+        "after": 158,
+        "wins": 11,
+        "losses": 0,
+        "interval_pp": [
+          3.53,
+          10.39
+        ]
+      }
+    },
+    "topic_vs_semantic_joint_primary": {
+      "count": 368,
+      "changed": 352,
+      "ordering": {
+        "n": 175,
+        "denominator": 2311,
+        "before": 972,
+        "after": 1042,
+        "wins": 47,
+        "losses": 12,
+        "interval_pp": [
+          1.77,
+          4.37
+        ]
+      },
+      "numbers": {
+        "n": 151,
+        "denominator": 151,
+        "before": 135,
+        "after": 146,
+        "wins": 11,
+        "losses": 0,
+        "interval_pp": [
+          3.87,
+          11.11
+        ]
+      }
+    },
+    "position_vs_semantic_joint_all": {
+      "count": 400,
+      "changed": 379,
+      "ordering": {
+        "n": 191,
+        "denominator": 2590,
+        "before": 1043,
+        "after": 1110,
+        "wins": 47,
+        "losses": 11,
+        "interval_pp": [
+          1.43,
+          3.83
+        ]
+      },
+      "numbers": {
+        "n": 164,
+        "denominator": 164,
+        "before": 147,
+        "after": 158,
+        "wins": 11,
+        "losses": 0,
+        "interval_pp": [
+          3.53,
+          10.39
+        ]
+      }
+    },
+    "position_vs_semantic_joint_primary": {
+      "count": 368,
+      "changed": 352,
+      "ordering": {
+        "n": 175,
+        "denominator": 2311,
+        "before": 972,
+        "after": 1038,
+        "wins": 46,
+        "losses": 11,
+        "interval_pp": [
+          1.6,
+          4.21
+        ]
+      },
+      "numbers": {
+        "n": 151,
+        "denominator": 151,
+        "before": 135,
+        "after": 146,
+        "wins": 11,
+        "losses": 0,
+        "interval_pp": [
+          3.87,
+          11.11
+        ]
+      }
+    },
+    "dated_vs_semantic_joint_all": {
+      "count": 400,
+      "changed": 379,
+      "ordering": {
+        "n": 191,
+        "denominator": 2590,
+        "before": 1043,
+        "after": 1113,
+        "wins": 56,
+        "losses": 15,
+        "interval_pp": [
+          1.56,
+          3.93
+        ]
+      },
+      "numbers": {
+        "n": 164,
+        "denominator": 164,
+        "before": 147,
+        "after": 158,
+        "wins": 11,
+        "losses": 0,
+        "interval_pp": [
+          3.53,
+          10.39
+        ]
+      }
+    },
+    "dated_vs_semantic_joint_primary": {
+      "count": 368,
+      "changed": 352,
+      "ordering": {
+        "n": 175,
+        "denominator": 2311,
+        "before": 972,
+        "after": 1038,
+        "wins": 52,
+        "losses": 15,
+        "interval_pp": [
+          1.6,
+          4.15
+        ]
+      },
+      "numbers": {
+        "n": 151,
+        "denominator": 151,
+        "before": 135,
+        "after": 146,
+        "wins": 11,
+        "losses": 0,
+        "interval_pp": [
+          3.87,
+          11.11
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,7 @@
+# AI-generated follow-up · Do larger packets explain the gain?
+
+Codex · 17 December 2026 · Post hoc · Independent review pending
+
+The fixed-budget [first pass](protocol.md) yielded 71 additional ordering groups and 11 complete updates for dense observation retrieval, which consumed 320,368 more characters than the prior combined arm across 379 questions. Freeze that result. Hold each undated prompt to at most the prior combined packet's actual character count. Use the same whole-clause packer. Test dense and topic separately. Add a size-matched deterministic shuffle of user turns instead of similarity to control for exposing more turns and changing the packer. Use SHA-256 of scope, question text and turn position. Keep the original 72 plus 24 allocation, clause choice and ordering in every new arm. No tuning or new model calls. Expect dense to beat shuffle and the prior policy. Compare source groups and complete updates on the 379, the earlier primary subset and 400 with explicit range packets held fixed. One sensitivity pass, with an exact replay check for the first pass.
+
+Also trace why updates still fail. Compare the selected evidence against all 24 dense suggestions plus all prior candidates without the final character limit. Check whether allowing the full selected turns or every clause of the 24 suggested turns could recover a missing number. This is a diagnostic using references only after ranking. Keep it separate from retrieval.
