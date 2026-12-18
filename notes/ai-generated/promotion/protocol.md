@@ -1,0 +1,9 @@
+# AI-generated protocol · Associations and verified facts
+
+Codex · 17 December 2026 · Exploratory · Independent review pending
+
+Freeze Hug-Mun 6070af147c5d47adfcdccfbb9a8cdcfb48a2d168 and NornicDB 164e2057b8ca4a3f3b9f1d22ad592ac0366278e5. Prior results are known. Test whether prioritizing independently checkable report evidence while retaining associative candidates improves ordering coverage over Hybrid_mentions (1,016/2,590) and the Qwen filter (1,009/2,590). A tie with hybrid means no measured retrieval gain. Secondary outcome is numeric visibility (146/164).
+
+Use the archived search hits and occurrence index. A recurring mention requires the same scoped key and exact participant phrase in two source-bound, distinct turns with different normalized passages and at least two informative words or a mixed letter-digit identifier. This verifies that the phrase recurs. A stronger attribute claim requires explicit matching subject, field, unit and value, separate supporting reports, no unresolved competing value, and an authoritative binding for object state. Neither proximity nor model agreement supplies that authority. Test ambiguity, conflict, corrections, source duplication and time cutoffs in controlled examples. Count promotions separately from retrieval.
+
+Primary arm keeps the broad candidate set and gives corroborated mentions priority within each question-overlap tier. Compare to associative order alone, prior Qwen identity filtering, verified-only entity expansion and unconditional priority. Keep the direct 96, other routes, four-position entity window, chronology, 16,000-character ceiling, same 400 questions, same 32 individual tokenizer limits, original exclusions and paired conversation resampling. No extra context, answer calls, grading or tuning. Freeze all policies before scoring. Audit changed and lost groups after scoring. Stop after one comparison.
