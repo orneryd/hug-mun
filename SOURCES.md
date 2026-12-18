@@ -95,3 +95,5 @@ The [original BibTeX](archive/nornicdb/docs/research/papers/persistence-semantic
 [Cypher endpoint and handoff experiment](notes/ai-generated/temporal-endpoints/README.md) · [Methods, proofs and sources](notes/ai-generated/temporal-endpoints/methods.md) · 18 December 2026.
 
 [Independent ingestion decisions](notes/ai-generated/temporal-axes/README.md) · [Methods, proofs and sources](notes/ai-generated/temporal-axes/methods.md) · 18 December 2026.
+
+[Source spans and entity timelines](notes/ai-generated/temporal-spans/README.md) · [Methods, proofs and sources](notes/ai-generated/temporal-spans/methods.md) · 18 December 2026.

@@ -9,6 +9,7 @@ from pathlib import Path
 
 import numpy as np
 import pyarrow.parquet as pq
+
 from clauses import LIMIT, csv_rows
 from clock_dates import dates
 from measure import files, group_sources, save, unpack
@@ -239,6 +240,7 @@ if __name__ == "__main__":
         "milestones",
         "epoch",
         "axes",
+        "spans",
     }
     if sys.argv[1] == "read":
         read(lab, arms)

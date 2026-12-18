@@ -1,0 +1,9 @@
+'Grounded.iffGate' depends on axioms: [propext]
+'Grounded.bothQuotes' depends on axioms: [propext]
+'Grounded.matchingName' depends on axioms: [propext]
+'Grounded.noConflict' depends on axioms: [propext]
+'Grounded.consistentPoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grounded.disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grounded.irrelevant' depends on axioms: [propext, Quot.sound]
+'Grounded.adjacent' does not depend on any axioms
+'Grounded.elapsed' depends on axioms: [propext]
