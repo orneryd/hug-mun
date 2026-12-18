@@ -1,0 +1,10 @@
+'Attributes.missing_not_conflict' depends on axioms: [propext]
+'Attributes.contradiction_blocks' depends on axioms: [propext, Quot.sound]
+'Attributes.missing_required' depends on axioms: [propext, Quot.sound]
+'Attributes.optional_omission' depends on axioms: [propext, Quot.sound]
+'Attributes.denial_blocks' depends on axioms: [propext]
+'Attributes.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Attributes.no_tiebreak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Attributes.joint_requires_both' does not depend on any axioms
+'Attributes.no_conflicting_extension' depends on axioms: [propext, Quot.sound]
+'Attributes.missing_bridge' does not depend on any axioms

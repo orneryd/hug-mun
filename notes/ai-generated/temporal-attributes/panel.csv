@@ -1,0 +1,13 @@
+metric,arm,n,total
+original,pool,22,13.0
+original,fields,22,13.0
+original,split,22,13.0
+original,unverified,22,13.0
+original,rule,22,13.0
+original,joint,22,13.0
+corrected,pool,22,13.5
+corrected,fields,22,13.5
+corrected,split,22,13.5
+corrected,unverified,22,13.5
+corrected,rule,22,13.5
+corrected,joint,22,13.5

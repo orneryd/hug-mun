@@ -121,3 +121,5 @@ The [original BibTeX](archive/nornicdb/docs/research/papers/persistence-semantic
 [Corroboration of implied events](notes/ai-generated/temporal-presupposition/README.md) · [Methods, failure analysis and proofs](notes/ai-generated/temporal-presupposition/methods.md) · 18 December 2026.
 
 [Semantic proposals and deterministic verification](notes/ai-generated/temporal-semantic/README.md) · [Methods, prompt diagnostics and Lean proofs](notes/ai-generated/temporal-semantic/methods.md) · 18 December 2026.
+
+[Missing attributes and conflicting event details](notes/ai-generated/temporal-attributes/README.md) · [Methods, proofs and evidence reach](notes/ai-generated/temporal-attributes/methods.md) · 18 December 2026.

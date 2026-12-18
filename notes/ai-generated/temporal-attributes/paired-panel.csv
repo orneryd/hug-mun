@@ -1,0 +1,13 @@
+metric,baseline,arm,delta,n,wins,losses,low_pp,high_pp
+original,unverified,joint,0.0,22,0,0,0.0,0.0
+original,rule,joint,0.0,22,0,0,0.0,0.0
+original,split,joint,0.0,22,0,0,0.0,0.0
+original,split,unverified,0.0,22,0,0,0.0,0.0
+original,fields,joint,0.0,22,0,0,0.0,0.0
+original,pool,joint,0.0,22,0,0,0.0,0.0
+corrected,unverified,joint,0.0,22,0,0,0.0,0.0
+corrected,rule,joint,0.0,22,0,0,0.0,0.0
+corrected,split,joint,0.0,22,0,0,0.0,0.0
+corrected,split,unverified,0.0,22,0,0,0.0,0.0
+corrected,fields,joint,0.0,22,0,0,0.0,0.0
+corrected,pool,joint,0.0,22,0,0,0.0,0.0

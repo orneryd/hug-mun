@@ -1,0 +1,39 @@
+set,case,target,old,clipped,extended,state,joint
+transfer,extra,verified,0,1,1,verified,
+transfer,tag,verified,0,1,1,verified,
+transfer,nested,verified,0,1,1,verified,
+transfer,amount,verified,1,1,1,verified,
+transfer,missing_unit,provisional,0,0,0,provisional,
+transfer,unknown_time,provisional,1,0,0,provisional,
+transfer,missing_number,provisional,0,0,0,provisional,
+transfer,missing_destination,provisional,0,0,0,provisional,
+transfer,date_gap,provisional,1,0,0,provisional,
+transfer,color,blocked,0,0,0,blocked,
+transfer,wrong_unit,blocked,0,1,0,blocked,
+transfer,wrong_module,blocked,0,0,0,blocked,
+transfer,wrong_count,blocked,0,0,0,blocked,
+transfer,wrong_day,blocked,0,0,0,blocked,
+transfer,destination,blocked,0,0,0,blocked,
+transfer,score,blocked,0,1,0,blocked,
+transfer,unbound,provisional,0,1,0,provisional,
+transfer,fraction,blocked,0,1,0,blocked,
+prior,parcel,verified,1,1,1,verified,0
+prior,bike,verified,1,1,1,verified,1
+prior,course,verified,1,1,1,verified,0
+prior,car,verified,1,1,1,verified,1
+prior,trail,verified,1,1,1,verified,1
+prior,desk,verified,1,1,1,verified,0
+prior,unlisted,verified,0,0,0,blocked,0
+prior,voice,verified,0,0,0,no pair,0
+prior,count,withhold,0,0,0,blocked,0
+prior,owner,withhold,0,0,0,no pair,0
+prior,different,withhold,0,0,0,blocked,0
+prior,date,withhold,0,0,0,blocked,0
+prior,plan,withhold,0,0,0,no pair,0
+prior,denial,withhold,0,0,0,no pair,0
+prior,topic,withhold,0,0,0,blocked,0
+prior,request,withhold,0,0,0,no pair,0
+prior,duplicate,withhold,0,0,0,provisional,0
+prior,vague,withhold,0,0,0,provisional,0
+prior,direction,withhold,0,0,0,no pair,0
+prior,method,withhold,0,0,0,blocked,0
