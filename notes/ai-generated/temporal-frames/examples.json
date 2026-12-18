@@ -1,0 +1,92 @@
+[
+ [
+  "I met Mara at the library on March 4, 2025.",
+  "When did I meet Mara at the library?",
+  true
+ ],
+ [
+  "I met Jo at the library on March 4, 2025.",
+  "When did I meet Mara at the library?",
+  false
+ ],
+ [
+  "I met Mara at the garage on March 4, 2025.",
+  "When did I meet Mara at the library?",
+  false
+ ],
+ [
+  "I fixed my red bike on March 5, 2025.",
+  "When did I fix my red bike?",
+  true
+ ],
+ [
+  "I fixed my blue bike on March 5, 2025.",
+  "When did I fix my red bike?",
+  false
+ ],
+ [
+  "I planned to fix my red bike on March 5, 2025.",
+  "When did I fix my red bike?",
+  false
+ ],
+ [
+  "I never fixed my red bike on March 5, 2025.",
+  "When did I fix my red bike?",
+  false
+ ],
+ [
+  "I cancelled the inspection on March 5, 2025.",
+  "When did I attend the inspection?",
+  false
+ ],
+ [
+  "I completed module 12 on August 4, 2025.",
+  "When did I complete module 12?",
+  true
+ ],
+ [
+  "I completed module 11 on August 4, 2025.",
+  "When did I complete module 12?",
+  false
+ ],
+ [
+  "I transferred the parcel to Lee at Central Station on May 2, 2025.",
+  "When did I transfer the parcel to Lee at Central Station?",
+  true
+ ],
+ [
+  "I transferred the parcel to Lee at Central Station on May 2, 2025.",
+  "When did I transfer the parcel to Lee at South Station?",
+  false
+ ],
+ [
+  "I met Mara at the library on March 4, 2025.",
+  "Did I meet Mara at the library on March 7, 2025?",
+  false
+ ],
+ [
+  "She fixed my red bike on March 5, 2025.",
+  "When did I fix my red bike?",
+  false
+ ],
+ [
+  "I met Mara at the library on March 4, 2025.",
+  "When did she meet Mara?",
+  false
+ ],
+ [
+  "I planned to visit the museum on May 12, 2025.",
+  "When did I plan to visit the museum?",
+  true
+ ],
+ [
+  "I repaired the bike on March 4, 2025.",
+  "When did I repair the bike?",
+  true
+ ],
+ [
+  "I repaired the bike on March 4, 2025.",
+  "When did I break the bike?",
+  false
+ ]
+]
