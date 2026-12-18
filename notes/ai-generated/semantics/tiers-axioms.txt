@@ -1,0 +1,5 @@
+'Tiers.noSelfSupport' does not depend on any axioms
+'Tiers.reviewOnlyOnce' depends on axioms: [propext]
+'Tiers.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tiers.twoSources' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tiers.cannotOverrideConflict' depends on axioms: [propext, Quot.sound]

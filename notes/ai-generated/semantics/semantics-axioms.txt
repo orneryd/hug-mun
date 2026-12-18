@@ -1,0 +1,11 @@
+'Semantics.exactSupported' depends on axioms: [propext]
+'Semantics.qualifiedCannotBecomeExact' depends on axioms: [propext]
+'Semantics.vetoWins' depends on axioms: [propext]
+'Semantics.exactAnchored' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Semantics.earlierOnly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Semantics.menuBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Semantics.independentWitness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Semantics.separationWins' depends on axioms: [propext]
+'Semantics.noHistory' depends on axioms: [propext]
+'Semantics.meaningCannotLink' does not depend on any axioms
+'Semantics.linkCannotChangeMeaning' does not depend on any axioms

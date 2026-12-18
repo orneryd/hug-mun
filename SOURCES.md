@@ -69,3 +69,7 @@ The [original BibTeX](archive/nornicdb/docs/research/papers/persistence-semantic
 [History and question contracts](notes/ai-generated/resolve/README.md) · [Methods, proofs and sources](notes/ai-generated/resolve/methods.md) · 17 December 2026.
 
 [Associations and verified facts](notes/ai-generated/promotion/README.md) · [Methods and sources](notes/ai-generated/promotion/methods.md) · [Proof inventory](notes/ai-generated/promotion/axioms.txt) · 17 December 2026.
+
+[Semantic claims and entity resolution](notes/ai-generated/semantics/README.md) · [Methods and sources](notes/ai-generated/semantics/methods.md) · [Access tiers](notes/ai-generated/semantics/access.md) · 17 December 2026.
+
+[Temporal semantic indexing](notes/ai-generated/semantics/temporal.md) · [Dated replay](notes/ai-generated/semantics/time-packets.csv) · 17 December 2026.

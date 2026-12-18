@@ -1,0 +1,10 @@
+phase,count,profile,base,score,unchanged,queue,eligible
+cold,0,,0.5,0.5,True,False,False
+scalar,0,,0.5,0.5,True,False,False
+one,1,,0.5,0.5,True,False,False
+two,2,,0.5,0.5,True,False,False
+threshold,3,review_tier,0.5,0.75,True,True,False
+repeated,100,review_tier,0.5,0.75,True,False,False
+independent-support,100,review_tier,0.5,0.75,True,True,True
+contradiction,100,review_tier,0.5,0.75,True,True,False
+cold-support-control,0,,0.5,0.5,True,False,True

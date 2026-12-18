@@ -1,0 +1,7 @@
+arm,packets,chars,new_positions,new_visible,added,lost,numeric,exact,new_reached,changed
+layered,400,5398847,0,0,0,0,215,46,0,0
+meaning,400,5398833,0,0,1,1,215,47,0,1
+identity_link,400,5399097,8,3,3,0,216,46,3,3
+semantic_joint,400,5398436,8,6,7,3,219,50,4,5
+unfiltered,400,5405931,311,147,147,80,297,61,88,88
+unfiltered_meaning,400,5406514,311,158,159,88,308,74,90,90

@@ -1,0 +1,9 @@
+key,index,task,primary,arm,status,groups,hit,upper,required,visible,sources,clauses,chars,evidence_sha,cap,tokens
+500K-01,5,event_ordering,0,unfiltered,valid,9,4,4,,,85,129,14150,48e96f3dc3f9e3ec4e4d591acbaa432f0744cc2422b0bf119dedd85a766cb929,4180,4178
+1M-01,4,event_ordering,0,unfiltered,valid,10,4,4,,,105,128,13471,748591472be4dd2312b55a012dbe9ad75f2d0b0153567f3ec6ed3abeef6ffaf9,3921,3897
+10M-02,5,event_ordering,0,unfiltered,valid,12,3,3,,,124,129,9887,bcd0d374131e1e24db4d1e6aba753d75c341fa6cfc2a0d410ad5387470825a24,3796,3486
+500K-01,5,event_ordering,0,unfiltered_meaning,valid,9,4,4,,,85,129,14150,48e96f3dc3f9e3ec4e4d591acbaa432f0744cc2422b0bf119dedd85a766cb929,4180,4178
+1M-01,4,event_ordering,0,unfiltered_meaning,valid,10,4,4,,,105,128,13471,748591472be4dd2312b55a012dbe9ad75f2d0b0153567f3ec6ed3abeef6ffaf9,3921,3897
+1M-01,10,knowledge_update,0,unfiltered_meaning,unlabeled,1,0,0,,,102,155,15104,7037573f65b882148a22362f55987517737af7471f14ee0322a631f119527f01,4292,4292
+10M-01,5,event_ordering,0,unfiltered_meaning,valid,66,3,3,,,135,143,13502,0a747f32fa6c94bddb2121d2fea1d536515021166d576b33fcbcba1c1b0ffcd9,4312,4298
+10M-02,5,event_ordering,0,unfiltered_meaning,valid,12,3,3,,,124,129,9887,bcd0d374131e1e24db4d1e6aba753d75c341fa6cfc2a0d410ad5387470825a24,3796,3486

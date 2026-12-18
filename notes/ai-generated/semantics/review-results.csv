@@ -1,0 +1,5 @@
+set,stage,n,role_correct,actual_exact,accepted_exact,true_exact,expected_link,predicted_link,right_link,right_decline
+controls,model,24,16,3,6,3,16,14,14,8
+sample,model,32,10,14,7,6,6,11,6,21
+controls,guarded,24,15,3,4,3,16,14,14,8
+sample,guarded,32,10,14,5,5,6,5,3,24
