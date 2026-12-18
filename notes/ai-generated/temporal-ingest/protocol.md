@@ -1,0 +1,11 @@
+# AI-generated protocol · Date roles at ingestion
+
+Codex · 17 December 2026 · Exploratory · Independent review pending
+
+Does adding a model to date classification recover more of the relevant timeline? Freeze all 100 conversations and all 200 temporal questions from [BEAM](../beam-full/methods.md), previously seen. Use the [v1 overlay](../temporal-coverage/README.md) only for secondary grading. Each question receives one answer per distinct packet, reused across label versions. Do not ingest benchmark labels, question text, dates from annotations or source IDs.
+
+Before evaluation, replay the corrected deterministic measurement gate. Extract full calendar dates from user turns. Compare rules alone with a Qwen 35B or Luna review of up to eight dated turns per conversation, lowest hashes of the turn keys for a reproducible resource limit. Classify the first explicit date per turn, one at a time, in report order with previous related context. Keep all remaining roles deterministic. Require a literal valid calendar day. These are search hints. No model can establish identity or overwrite history. No paid inference unless approved.
+
+Use frozen [hybrid rankings](../beam-m3/methods.md), equal 16,000-character maximum, separate fresh graphs, report slots, indexed sources, NEXT_REPORT, asOf, ON ACCESS and promotion. Three cached channels (keyword, dense, hybrid) seek adjacent reports for each query, in that order. Compare rendering with and without promotion. A link within a role or measurement is associative. Retain excerpts to answer date questions.
+
+Primary outcome is presence of all resolvable cited event groups in the packet, with the same criteria for each arm. Predict model review improves this over rules. Count invalid and nonunique labels separately. Report full-panel paired gains and losses. Secondary local reader trial on both temporal questions from the three corrected conversations and conversations 2 and 4 in each size (22 prompts), separating the selected cases from controls. Qwen answers, Gemma grades whole answers on a 0, 0.5, 1 scale, no official scores. Analyze changed predictions, explicit dates and judge sensitivity. Keep failed calls and log retries. Stop after one paired pass. No tuning on grades. Report unavailable arms. Track uncertainty by paired resampling of conversations.
