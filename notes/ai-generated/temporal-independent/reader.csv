@@ -1,0 +1,15 @@
+metric,arm,n,total
+original,pool,200,130.0
+original,fields,200,129.0
+original,split,200,133.0
+original,separate,200,129.0
+original,chain,200,129.0
+original,qualified_search,200,129.0
+original,qualified_chain,200,130.0
+corrected,pool,200,130.5
+corrected,fields,200,129.5
+corrected,split,200,133.5
+corrected,separate,200,129.5
+corrected,chain,200,129.5
+corrected,qualified_search,200,129.5
+corrected,qualified_chain,200,130.5

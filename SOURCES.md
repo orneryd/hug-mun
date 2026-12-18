@@ -123,3 +123,5 @@ The [original BibTeX](archive/nornicdb/docs/research/papers/persistence-semantic
 [Semantic proposals and deterministic verification](notes/ai-generated/temporal-semantic/README.md) · [Methods, prompt diagnostics and Lean proofs](notes/ai-generated/temporal-semantic/methods.md) · 18 December 2026.
 
 [Missing attributes and conflicting event details](notes/ai-generated/temporal-attributes/README.md) · [Methods, proofs and evidence reach](notes/ai-generated/temporal-attributes/methods.md) · 18 December 2026.
+
+[Independent endpoint retrieval and temporal chains](notes/ai-generated/temporal-independent/README.md) · [Methods, evidence and proofs](notes/ai-generated/temporal-independent/methods.md) · 18 December 2026.

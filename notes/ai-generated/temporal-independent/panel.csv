@@ -1,0 +1,15 @@
+metric,arm,n,total
+original,pool,22,13.0
+original,fields,22,13.0
+original,split,22,13.0
+original,separate,22,11.5
+original,chain,22,11.5
+original,qualified_search,22,11.5
+original,qualified_chain,22,11.5
+corrected,pool,22,13.5
+corrected,fields,22,13.5
+corrected,split,22,13.5
+corrected,separate,22,12.0
+corrected,chain,22,12.0
+corrected,qualified_search,22,12.0
+corrected,qualified_chain,22,12.0
