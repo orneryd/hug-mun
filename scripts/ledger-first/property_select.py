@@ -43,7 +43,19 @@ def ranker(question, paths, records):
     return rank
 
 
-def select(paths, index, records, original, question, cap, arm, exchange=True):
+def select(
+    paths,
+    index,
+    records,
+    original,
+    question,
+    cap,
+    arm,
+    exchange=True,
+    *,
+    priority=None,
+    extra=(),
+):
     def turn(k):
         return paths[k]["Turn"]
 
@@ -55,10 +67,13 @@ def select(paths, index, records, original, question, cap, arm, exchange=True):
         for k in index[t]
         if k not in chosen and records.get(k, {}).get("values")
     ]
+    if extra:
+        assert all(k not in chosen and records[k]["values"] for k in extra)
+        pool.extend(sorted(set(extra) - set(pool)))
     words = tokens(question)
     overlap = {k: len(words & tokens(paths[k]["Quote"])) for k in [*original, *pool]}
     donors = {k for k in original if not re.search(r"\d", paths[k]["Quote"])}
-    rank = ranker(question, paths, records)
+    rank = priority if priority is not None else ranker(question, paths, records)
     additions = []
     removed = []
     size = len(render(paths, original))
@@ -105,7 +120,14 @@ def select(paths, index, records, original, question, cap, arm, exchange=True):
         size = length
         if len(additions) == 24:
             break
-    assert set(map(turn, original)) == set(map(turn, chosen))
+    if extra:
+        assert (
+            set(map(turn, original))
+            <= set(map(turn, chosen))
+            <= set(map(turn, original)) | set(map(turn, extra))
+        )
+    else:
+        assert set(map(turn, original)) == set(map(turn, chosen))
     assert all(k in chosen or not re.search(r"\d", paths[k]["Quote"]) for k in original)
     assert len(render(paths, chosen)) == size <= cap
     stats = {

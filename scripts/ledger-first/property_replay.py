@@ -100,12 +100,22 @@ def choose(prev, root, lab, out):
     save(out / "changes.csv", changes)
 
 
-def score(root, beam, lab, out):
+def score(
+    root,
+    beam,
+    lab,
+    out,
+    *,
+    baseline="shared-events",
+    controls="AMG",
+    arms=ARMS,
+    comparisons=PAIRS,
+):
     old = {
         (budget, r["key"], int(r["index"]), r["arm"]): r
         for budget in BUDGETS
-        for r in csv_rows(NOTES / "shared-events" / (budget + ".csv"))
-        if r["arm"] in "AMG"
+        for r in csv_rows(NOTES / baseline / (budget + ".csv"))
+        if r["arm"] in controls
     }
     raw = load(lab / "packets.json")
     pairs = {budget: [] for budget in BUDGETS}
@@ -139,18 +149,19 @@ def score(root, beam, lab, out):
                     }
                     pair = {
                         k: common | view(k, paths, picks[k], cat, q, turns)
-                        for k in ARMS
+                        for k in arms
                     }
-                    for arm in "AMG":
+                    for arm in controls:
                         assert {k: str(v) for k, v in pair[arm].items()} == old.pop(
                             (budget, scope, i, arm)
                         )
-                    for arm in "DPRFH":
-                        base = pair["G"] if arm == "H" else pair["A"]
-                        assert (
-                            pair[arm]["hit"] == base["hit"]
-                            and pair[arm]["visible"] >= base["visible"]
-                        )
+                    for arm in (k for k in arms if k not in controls):
+                        base = pair["G"] if arm in "HXZ" else pair["A"]
+                        if arm in ("L", "W", "Z"):
+                            assert pair[arm]["hit"] >= base["hit"]
+                        else:
+                            assert pair[arm]["hit"] == base["hit"]
+                        assert pair[arm]["visible"] >= base["visible"]
                     pairs[budget].append(pair)
     assert not old and not raw
     summary = []
@@ -158,8 +169,8 @@ def score(root, beam, lab, out):
     for budget, p in pairs.items():
         assert len(p) == 400
         save(out / (budget + ".csv"), [r for row in p for r in row.values()])
-        stats[budget] = compare(p, PAIRS)
-        for arm in ARMS:
+        stats[budget] = compare(p, comparisons)
+        for arm in arms:
             for label in ("all", "primary"):
                 rows = [r[arm] for r in p if label == "all" or r[arm]["primary"]]
                 summary.append(

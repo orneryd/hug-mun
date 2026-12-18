@@ -1,0 +1,33 @@
+source_prefix,panel,assessment,reason
+001baeec9367,prior,supported,budget amount retained without treating the limit as the measured object
+00d41db55444,prior,abstain,no progress value from a day
+041987c3ee14,prior,abstain,lost plausible coefficient relation
+049428827547,prior,abstain,no explicit price attachment
+058fef45b10f,prior,abstain,no volume assigned from a path
+081369240bec,prior,abstain,no balance inferred from race distance
+0871d04874a1,prior,supported,shard count instead of throughput
+0954c31ac6c1,prior,abstain,lost plausible latency across intervening words
+0aac86793e7b,prior,abstain,no accuracy level inferred from partial completion
+0ad0e7745d75,prior,supported,precision expressed as a fraction
+0b83decb6df5,prior,abstain,no completion inferred from date
+0cf85792302f,prior,abstain,no performance inferred from version
+0012f24b4d39,new,error,rate reduced to count despite correct latency
+00167cece3a9,new,unclear,uptime fraction could be a target
+0021dd5a12d5,new,error,updates per second lost the denominator
+002e1af94d38,new,unclear,uptime attached but assertion unclear in fragment
+0030aee22b9b,new,supported,bug count
+00356bbd0ac7,new,supported,allocated pod count
+004556a5dbca,new,error,patch version became a container count
+005a0451aa70,new,supported,accuracy normalized to a ratio
+006a17be43a2,new,supported,reported uptime
+0075e04d505e,new,error,target deadline treated as a count
+0077eb2ac17b,new,supported,warnings fixed
+009121582da3,new,supported,point count and latency
+009b69f8a3cc,new,unclear,total count loses subset relation
+00c1132dae9f,new,unclear,denominator alone cannot establish configured count
+00c5dca01822,new,supported,task count separate from profiling purpose
+00f6e435562a,new,supported,agent count separate from CPU usage
+01200e175b1a,new,error,status code became count
+01311ed7df81,new,supported,workload size
+013f7ea58282,new,unclear,planning fragment gives a headcount without confirming attendance
+014431c78d4b,new,error,proposal treated as an observed count
