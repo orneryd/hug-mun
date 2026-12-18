@@ -1,0 +1,3 @@
+model,first_dated,first_monthday,full_dated,full_monthday,whole_records,first_records,full_records,neighbors,links,visible_links,extra_hits,whole_queries,partial_queries
+qwen,217,1010,242,1037,928,1011,1037,27,19,0,0,142,125
+luna,228,1073,255,1102,1061,1074,1102,29,18,0,0,123,108

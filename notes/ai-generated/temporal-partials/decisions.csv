@@ -1,0 +1,10 @@
+name,side,hybrid,details,qwen_whole,qwen_first,qwen_full,qwen_combined,qwen_linked,luna_whole,luna_first,luna_full,luna_combined,luna_linked,qwen_whole_turns,qwen_first_turns,qwen_full_turns,qwen_linked_turns,luna_whole_turns,luna_first_turns,luna_full_turns,luna_linked_turns,hybrid_hit,details_hit,qwen_whole_hit,qwen_first_hit,qwen_full_hit,qwen_combined_hit,qwen_linked_hit,luna_whole_hit,luna_first_hit,luna_full_hit,luna_combined_hit,luna_linked_hit
+100K-03-2,B,13,165,13,13,13,165,13,13,165,165,165,165,0,0,0,0,0,1,1,1,0,1,0,0,0,1,0,0,1,1,1,1
+100K-08-2,A,87,87,87,87,87,87,87,87,87,87,87,87,0,0,0,0,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+100K-15-1,B,217,117,117,117,117,117,117,117,117,117,117,117,1,1,1,1,1,1,1,1,0,1,1,1,1,1,1,1,1,1,1,1
+1M-19-1,A,9,9,9,9,9,9,9,9,9,9,9,9,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1
+1M-22-2,A,503,503,503,503,503,503,503,503,503,503,503,503,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1
+1M-29-1,B,841,841,841,841,841,841,841,841,841,841,841,841,0,1,1,1,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1
+500K-22-2,A,239,25,239,239,239,25,239,25,25,25,25,25,0,0,0,0,1,1,1,1,0,1,0,0,0,1,0,1,1,1,1,1
+500K-28-2,B,713,713,713,713,713,713,713,713,713,713,713,713,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1
+500K-30-1,B,75,75,75,75,75,75,75,75,75,75,75,75,0,1,1,1,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1
