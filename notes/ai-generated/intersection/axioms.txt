@@ -1,0 +1,13 @@
+'Intersection.needsIntersection' depends on axioms: [propext]
+'Intersection.oneEvent' depends on axioms: [propext]
+'Intersection.sameClaim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Intersection.earlierCause' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Intersection.orderAloneInsufficient' depends on axioms: [propext]
+'Intersection.bothAttested' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Intersection.bothCurrent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Intersection.notYetKnown' depends on axioms: [propext]
+'Intersection.superseded' depends on axioms: [propext]
+'Intersection.distinctOrigins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Intersection.incompleteReview' depends on axioms: [propext]
+'Intersection.conflictBlocks' depends on axioms: [propext, Quot.sound]
+'Intersection.repetitionCannotCertify' does not depend on any axioms

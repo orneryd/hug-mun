@@ -1,0 +1,21 @@
+fixture,intersection,verified,unchanged_at_100
+supported,1,1,1
+later_report,1,0,1
+reversed,1,0,1
+simultaneous,1,0,1
+unknown_time,1,0,1
+only_outcome,1,0,1
+shared_witness,1,0,1
+unchecked,1,0,1
+live_dispute,1,0,1
+different_subject_bike-2,1,0,1
+different_claim_still broken,1,0,1
+different_source_invoice,1,0,1
+different_origin_repairer,1,0,1
+different_origin_,1,0,1
+different_replaced_5,1,0,1
+different_attested_False,1,0,1
+different_event_job-2,0,0,1
+different_scope_elsewhere,0,0,1
+retired_dispute,1,1,1
+future_dispute,1,1,1

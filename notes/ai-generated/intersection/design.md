@@ -1,0 +1,11 @@
+# AI-generated implementation choices · Before scoring
+
+Codex · 17 December 2026 · Independent review pending
+
+Qwen proposes two temporal and two explanatory search words in one call. A single shared prompt couples their errors. No access to labels. Freeze the text model after this proposal. Each branch performs its own search over original user turns, combining the previous semantic score with matches on expansion terms, relation language and one graph hop. These are searches for relevant reports, without a claim to infer real causes. Follow PRECEDES and the hybrid report trail for time. Search CAUSED and RESULTED_IN for explanations. Use both directions for discovery only. Never interpret an outcome as an attribution or reporting order as occurrence time.
+
+Keep the best 24 report choices per branch. Each has one representative clause for feedback. Rebuild search terms from the strongest activated clauses each round. Keep the original question and scores fixed. In the combined loop prioritize words occurring in common activated reports for the next queries. Compare a single pass, independent repeat searches and a coupled loop. Run branches concurrently within each round. A repeated ordered pair of frontiers and evidence flags determines the stopping rule. No settling is required for a claim to be visible, and settling cannot certify it.
+
+Separate (1) overlap of the top reports, (2) both branches selecting the same activated clause, and (3) a trusted claim with independent supporting evidence. Reward (2) in D only as a search hint. Keep that retrieval in E and give stronger priority only if (3) is available. Compare against a union without that bonus on the same final frontiers. Invoke compiled Lean for candidate intersections. The report position is a provisional key. The experiment exposes no registry of trusted claims, provenance roots or complete conflict sets for BEAM. Unknown fields must remain unknown.
+
+Use identical clause selection and packing for all retrieval variants. No grader labels guide query generation or expansion. A hit counts source-turn visibility, not correct causal reasoning. Report the fraction of all questions where the intersection priority actually changes the packet.
