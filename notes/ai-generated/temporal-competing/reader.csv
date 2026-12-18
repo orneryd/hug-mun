@@ -1,0 +1,9 @@
+metric,arm,total,versus,n,wins,losses,low_pp,high_pp
+original,milestone,12.0,milestone,22,0,0,0.0,0.0
+original,pool,13.0,milestone,22,2,1,-9.09,18.18
+original,reserve,12.5,pool,22,0,1,-6.82,0.0
+original,warn,11.0,reserve,22,0,2,-15.91,0.0
+corrected,milestone,12.5,milestone,22,0,0,0.0,0.0
+corrected,pool,13.5,milestone,22,2,1,-9.09,18.18
+corrected,reserve,13.0,pool,22,0,1,-6.82,0.0
+corrected,warn,11.5,reserve,22,0,2,-18.18,0.0

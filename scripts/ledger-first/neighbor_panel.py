@@ -9,16 +9,16 @@ from reader import digest, load, original
 from temporal_evaluate import evaluate, grade, pickup
 
 
-def inputs(lab):
+def inputs(lab, arms=MAIN, names=None):
     tasks = {}
-    for _, _, item in pickup(lab, MAIN):
+    for _, _, item in pickup(lab, arms, names):
         assert len(item["evidence"]) <= 16000
         tasks[digest(item)] = body(original(), item, 1100)
     return tasks
 
 
-def answer(lab, live):
-    items = inputs(lab)
+def answer(lab, live, arms=MAIN, names=None):
+    items = inputs(lab, arms, names)
     missing = {}
     for key, p in items.items():
         path = lab / "answers" / (key + ".json")

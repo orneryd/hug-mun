@@ -109,3 +109,5 @@ The [original BibTeX](archive/nornicdb/docs/research/papers/persistence-semantic
 [Luna, searchable leads and calendar arithmetic](notes/ai-generated/temporal-leads/README.md) · [Methods, sources and proof limits](notes/ai-generated/temporal-leads/methods.md) · 18 December 2026.
 
 [Linking events to neighboring dates](notes/ai-generated/temporal-neighbor/README.md) · [Methods, proof limits and sources](notes/ai-generated/temporal-neighbor/methods.md) · 18 December 2026.
+
+[Preserving competing events across retrieval channels](notes/ai-generated/temporal-competing/README.md) · [Methods, sources and verification](notes/ai-generated/temporal-competing/methods.md) · 18 December 2026.

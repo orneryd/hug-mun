@@ -90,7 +90,15 @@ def check(panel, results):
 
 
 def pack(
-    question, hybrid, nodes, hits, messages, promotion=True, expand=True, extras=()
+    question,
+    hybrid,
+    nodes,
+    hits,
+    messages,
+    promotion=True,
+    expand=True,
+    extras=(),
+    reserved=(),
 ):
     byturn = defaultdict(list)
     for n in nodes:
@@ -111,6 +119,7 @@ def pack(
             n["metric"] in ("date/planned", "date/occurred") for n in byturn[t]
         )
         return (
+            t not in reserved,
             -(base + 3 * match + 3 * useful + 3 * (t in linked) + 4 * (t in promoted)),
             t,
         )

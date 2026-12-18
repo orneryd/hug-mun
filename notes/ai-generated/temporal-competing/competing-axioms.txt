@@ -1,0 +1,5 @@
+'Competing.distinct' does not depend on any axioms
+'Competing.unspecified_year' depends on axioms: [propext]
+'Competing.preserve' depends on axioms: [propext]
+'Competing.block' depends on axioms: [propext, Quot.sound]
+'Competing.noNewGap' does not depend on any axioms
