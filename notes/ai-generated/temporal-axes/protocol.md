@@ -1,0 +1,9 @@
+# AI-generated protocol · Independent ingestion decisions
+
+Codex · 18 December 2026 · Exploratory · Independent review pending
+
+Does separating identity, status and time recover both explicit handoffs missed by the original joint classifier, without adding false observed intervals on its controls? Predict yes. Compare with the original joint classifier and its post hoc overlap rule separately. Add a separately reported set of new, prelabelled synthetic cases, scored only after classification. The examples are designed controls, not a random sample.
+
+Replay the same 71 dated and 42 adjacent BEAM candidates, eight single-report and six two-report controls from [5954468](../temporal-endpoints/README.md). No questions or labels enter ingestion. Use three distinct unbatched Qwen 35B calls on the same excerpt with independent prompts. No earlier output enters another call. Require same identity, an observed status, direct start or immediate transition and corroboration by source text for an observed interval. Keep schedules separate. Log proposals, withheld intervals and reasons. Compare Lean and embedded Cypher on every typed record. Confirm model output is not sufficient on its own.
+
+Keep the prior graph, retrieval decisions, day calculations, reader, judge, grade versions and 16,000-character cap. Add brief classification hints only when the underlying evidence is visible, protect cited proposal text and existing query endpoints, and account for hint space. Analyze exposure separately. Replay all 200 previously seen temporal packets, source-group coverage with the same exclusions and the same 22-question, 11-conversation panel. Secondary prediction is higher original mock points than the epoch control without reduced coverage. Corrections affect scoring only. Reuse identical prompts by hash. Use paired conversation bootstrap with the previous seed. No tuning after scores, no paid calls. Stop after one paired run.
