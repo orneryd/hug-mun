@@ -1,0 +1,7 @@
+# AI-generated amendment · Correct occurrence and subject extraction
+
+Codex · 18 December 2026 · After exposure inspection, before answer generation · Independent review pending
+
+Inspection of the four exposed matches found three “need” predicates and one equal-duration activity with different subjects. The inherited past-tense heuristic accepts words ending in ed, including need. The inherited short object extractor stops at prepositions, so “dedicated two hours to X” loses X. None of the four is acceptable as a verified event. Preserve the originally specified comparison as a failure record.
+
+Rerun ingestion separately. Block present-tense and ambiguous verbs misread by suffix. For support, require an additional exact normalized complement, retaining prepositional topics, numbers and units while ignoring only explicit calendar stamps and their preceding date prepositions. Reject a support with conflicting complements or a repeated generic event that cannot identify an object. Compare corrected role-only, one-report and two-report conditions with the original versions. Add synthetic transfer cases for both defects and extend the Lean checks. Keep the same cumulative cap, source pool, prompts and outcome definitions. This development change was motivated by observed failures. Freeze it before opening grader results. If nothing qualifies, report zero exposure. No lowering thresholds.
