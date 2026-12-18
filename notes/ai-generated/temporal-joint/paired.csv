@@ -1,0 +1,13 @@
+arm,baseline,denominator,gains,losses,low_pp,high_pp
+assisted,fallback,all,19,25,-9.79,3.63
+assisted,fallback,attempts,19,25,-23.85,-2.83
+assisted,rank1,all,16,29,-12.89,-0.51
+assisted,rank1,attempts,16,29,-17.12,-1.27
+assisted,joint,all,2,2,-2.04,2.07
+assisted,joint,attempts,2,2,-2.52,2.8
+joint,independent,all,0,0,0.0,0.0
+joint,independent,attempts,0,0,-2.99,-0.68
+joint,apart,all,2,0,0.0,2.58
+joint,apart,attempts,2,0,0.0,3.38
+joint,fallback,all,19,25,-9.79,3.59
+joint,fallback,attempts,19,25,-24.18,-2.9

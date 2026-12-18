@@ -1,0 +1,12 @@
+'Joint.jointChoice' depends on axioms: [propext, Quot.sound]
+'Joint.noMix' depends on axioms: [propext, Quot.sound]
+'Joint.locality' depends on axioms: [propext]
+'Joint.separate' depends on axioms: [propext]
+'Joint.overlap' depends on axioms: [propext]
+'Joint.sameTurnAllowed' depends on axioms: [propext]
+'Joint.lockedChoice' depends on axioms: [propext]
+'Joint.abstain' depends on axioms: [propext]
+'Joint.independentOfDays' does not depend on any axioms
+'Joint.elapsed' depends on axioms: [propext, Quot.sound]
+'Joint.boundedPieces' depends on axioms: [propext, Quot.sound]
+'Joint.disjointPieces' depends on axioms: [propext, Quot.sound]

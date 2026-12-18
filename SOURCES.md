@@ -103,3 +103,5 @@ The [original BibTeX](archive/nornicdb/docs/research/papers/persistence-semantic
 [Activity duration, schedule deviation and elapsed time](notes/ai-generated/temporal-quantities/README.md) · [Methods, sources and verification](notes/ai-generated/temporal-quantities/methods.md) · 18 December 2026.
 
 [Resolving event pairs before looking up quantities](notes/ai-generated/temporal-resolution/README.md) · [Methods, sources and proof limits](notes/ai-generated/temporal-resolution/methods.md) · 18 December 2026.
+
+[Splitting reports and jointly selecting events](notes/ai-generated/temporal-joint/README.md) · [Methods, sources and proof limits](notes/ai-generated/temporal-joint/methods.md) · 18 December 2026.
