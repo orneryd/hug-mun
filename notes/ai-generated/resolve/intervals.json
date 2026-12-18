@@ -1,0 +1,394 @@
+{
+  "same_timeline_vs_Hybrid_timeline_all": {
+    "count": 400,
+    "changed": 3,
+    "ordering": {
+      "n": 191,
+      "denominator": 2590,
+      "before": 950,
+      "after": 950,
+      "wins": 0,
+      "losses": 0,
+      "interval_pp": [
+        0.0,
+        0.0
+      ]
+    },
+    "numbers": {
+      "n": 164,
+      "denominator": 164,
+      "before": 144,
+      "after": 144,
+      "wins": 0,
+      "losses": 0,
+      "interval_pp": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "same_timeline_vs_Hybrid_timeline_primary": {
+    "count": 368,
+    "changed": 3,
+    "ordering": {
+      "n": 175,
+      "denominator": 2311,
+      "before": 882,
+      "after": 882,
+      "wins": 0,
+      "losses": 0,
+      "interval_pp": [
+        0.0,
+        0.0
+      ]
+    },
+    "numbers": {
+      "n": 151,
+      "denominator": 151,
+      "before": 134,
+      "after": 134,
+      "wins": 0,
+      "losses": 0,
+      "interval_pp": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "same_mentions_vs_Hybrid_mentions_all": {
+    "count": 400,
+    "changed": 217,
+    "ordering": {
+      "n": 191,
+      "denominator": 2590,
+      "before": 1016,
+      "after": 1009,
+      "wins": 0,
+      "losses": 6,
+      "interval_pp": [
+        -0.53,
+        -0.07
+      ]
+    },
+    "numbers": {
+      "n": 164,
+      "denominator": 164,
+      "before": 146,
+      "after": 146,
+      "wins": 0,
+      "losses": 0,
+      "interval_pp": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "same_mentions_vs_Hybrid_mentions_primary": {
+    "count": 368,
+    "changed": 212,
+    "ordering": {
+      "n": 175,
+      "denominator": 2311,
+      "before": 949,
+      "after": 942,
+      "wins": 0,
+      "losses": 6,
+      "interval_pp": [
+        -0.59,
+        -0.08
+      ]
+    },
+    "numbers": {
+      "n": 151,
+      "denominator": 151,
+      "before": 135,
+      "after": 135,
+      "wins": 0,
+      "losses": 0,
+      "interval_pp": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "same_union_vs_Hybrid_union_all": {
+    "count": 400,
+    "changed": 213,
+    "ordering": {
+      "n": 191,
+      "denominator": 2590,
+      "before": 1016,
+      "after": 1009,
+      "wins": 0,
+      "losses": 6,
+      "interval_pp": [
+        -0.53,
+        -0.07
+      ]
+    },
+    "numbers": {
+      "n": 164,
+      "denominator": 164,
+      "before": 146,
+      "after": 146,
+      "wins": 0,
+      "losses": 0,
+      "interval_pp": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "same_union_vs_Hybrid_union_primary": {
+    "count": 368,
+    "changed": 209,
+    "ordering": {
+      "n": 175,
+      "denominator": 2311,
+      "before": 949,
+      "after": 942,
+      "wins": 0,
+      "losses": 6,
+      "interval_pp": [
+        -0.59,
+        -0.08
+      ]
+    },
+    "numbers": {
+      "n": 151,
+      "denominator": 151,
+      "before": 135,
+      "after": 135,
+      "wins": 0,
+      "losses": 0,
+      "interval_pp": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "witness_timeline_vs_Hybrid_timeline_all": {
+    "count": 400,
+    "changed": 3,
+    "ordering": {
+      "n": 191,
+      "denominator": 2590,
+      "before": 950,
+      "after": 950,
+      "wins": 0,
+      "losses": 0,
+      "interval_pp": [
+        0.0,
+        0.0
+      ]
+    },
+    "numbers": {
+      "n": 164,
+      "denominator": 164,
+      "before": 144,
+      "after": 144,
+      "wins": 0,
+      "losses": 0,
+      "interval_pp": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "witness_timeline_vs_Hybrid_timeline_primary": {
+    "count": 368,
+    "changed": 3,
+    "ordering": {
+      "n": 175,
+      "denominator": 2311,
+      "before": 882,
+      "after": 882,
+      "wins": 0,
+      "losses": 0,
+      "interval_pp": [
+        0.0,
+        0.0
+      ]
+    },
+    "numbers": {
+      "n": 151,
+      "denominator": 151,
+      "before": 134,
+      "after": 134,
+      "wins": 0,
+      "losses": 0,
+      "interval_pp": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "witness_mentions_vs_Hybrid_mentions_all": {
+    "count": 400,
+    "changed": 232,
+    "ordering": {
+      "n": 191,
+      "denominator": 2590,
+      "before": 1016,
+      "after": 1009,
+      "wins": 0,
+      "losses": 6,
+      "interval_pp": [
+        -0.53,
+        -0.07
+      ]
+    },
+    "numbers": {
+      "n": 164,
+      "denominator": 164,
+      "before": 146,
+      "after": 146,
+      "wins": 0,
+      "losses": 0,
+      "interval_pp": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "witness_mentions_vs_Hybrid_mentions_primary": {
+    "count": 368,
+    "changed": 227,
+    "ordering": {
+      "n": 175,
+      "denominator": 2311,
+      "before": 949,
+      "after": 942,
+      "wins": 0,
+      "losses": 6,
+      "interval_pp": [
+        -0.59,
+        -0.08
+      ]
+    },
+    "numbers": {
+      "n": 151,
+      "denominator": 151,
+      "before": 135,
+      "after": 135,
+      "wins": 0,
+      "losses": 0,
+      "interval_pp": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "witness_union_vs_Hybrid_union_all": {
+    "count": 400,
+    "changed": 229,
+    "ordering": {
+      "n": 191,
+      "denominator": 2590,
+      "before": 1016,
+      "after": 1009,
+      "wins": 0,
+      "losses": 6,
+      "interval_pp": [
+        -0.53,
+        -0.07
+      ]
+    },
+    "numbers": {
+      "n": 164,
+      "denominator": 164,
+      "before": 146,
+      "after": 146,
+      "wins": 0,
+      "losses": 0,
+      "interval_pp": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "witness_union_vs_Hybrid_union_primary": {
+    "count": 368,
+    "changed": 225,
+    "ordering": {
+      "n": 175,
+      "denominator": 2311,
+      "before": 949,
+      "after": 942,
+      "wins": 0,
+      "losses": 6,
+      "interval_pp": [
+        -0.59,
+        -0.08
+      ]
+    },
+    "numbers": {
+      "n": 151,
+      "denominator": 151,
+      "before": 135,
+      "after": 135,
+      "wins": 0,
+      "losses": 0,
+      "interval_pp": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "witness_mentions_vs_same_mentions_all": {
+    "count": 400,
+    "changed": 40,
+    "ordering": {
+      "n": 191,
+      "denominator": 2590,
+      "before": 1009,
+      "after": 1009,
+      "wins": 0,
+      "losses": 0,
+      "interval_pp": [
+        0.0,
+        0.0
+      ]
+    },
+    "numbers": {
+      "n": 164,
+      "denominator": 164,
+      "before": 146,
+      "after": 146,
+      "wins": 0,
+      "losses": 0,
+      "interval_pp": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "witness_mentions_vs_same_mentions_primary": {
+    "count": 368,
+    "changed": 40,
+    "ordering": {
+      "n": 175,
+      "denominator": 2311,
+      "before": 942,
+      "after": 942,
+      "wins": 0,
+      "losses": 0,
+      "interval_pp": [
+        0.0,
+        0.0
+      ]
+    },
+    "numbers": {
+      "n": 151,
+      "denominator": 151,
+      "before": 135,
+      "after": 135,
+      "wins": 0,
+      "losses": 0,
+      "interval_pp": [
+        0.0,
+        0.0
+      ]
+    }
+  }
+}

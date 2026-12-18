@@ -1,0 +1,12 @@
+'Questions.roundTrip' does not depend on any axioms
+'Questions.parseExact' depends on axioms: [propext]
+'Questions.filterPreserved' depends on axioms: [propext]
+'Questions.scopedRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Questions.retiredHidden' depends on axioms: [propext]
+'Questions.missingDate' depends on axioms: [propext]
+'Questions.explicitCause' depends on axioms: [propext]
+'Questions.uniqueBinding' depends on axioms: [propext]
+'Questions.onlyTemplates' depends on axioms: [propext]
+'Questions.unresolvedStops' depends on axioms: [propext]
+'Questions.acceptedRead' depends on axioms: [propext]
+'Questions.unknownStops' depends on axioms: [propext]

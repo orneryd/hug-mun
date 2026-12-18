@@ -248,12 +248,15 @@ func (g *graph) entityPaths(ctx context.Context, key string) (map[string][]strin
 }
 
 func (g *graph) searchEntities(ctx context.Context, c corpus) ([]selection, error) {
-	if len(c.Entities) == 0 || len(c.Queries) == 0 || len(c.Changes) > 0 {
+	if len(c.Entities) == 0 || (len(c.Queries) == 0) != c.Rewalk || len(c.Changes) > 0 {
 		return nil, fmt.Errorf("invalid entity batch")
 	}
 	dims := len(c.Entities[0].Vec)
-	svc := search.NewService(g.store, dims, nil)
-	defer svc.Close()
+	var svc *search.Service
+	if !c.Rewalk {
+		svc = search.NewService(g.store, dims, nil)
+		defer svc.Close()
+	}
 	heads := map[string]string{}
 	members := map[string]string{}
 	for _, m := range c.Messages {
@@ -268,16 +271,18 @@ func (g *graph) searchEntities(ctx context.Context, c corpus) ([]selection, erro
 	}
 	known := map[string]bool{}
 	for _, item := range c.Entities {
-		if item.ID == "" || known[item.ID] || heads[item.ID] == "" || dims == 0 || len(item.Vec) != dims || item.Text == "" {
+		if item.ID == "" || known[item.ID] || heads[item.ID] == "" || !c.Rewalk && (dims == 0 || len(item.Vec) != dims || item.Text == "") {
 			return nil, fmt.Errorf("invalid entity")
 		}
 		known[item.ID] = true
 		id := "p/" + item.ID
 		g.node(id, "Entity", map[string]any{"content": item.Text})
-		node := g.nodes[len(g.nodes)-1]
-		node.ChunkEmbeddings = [][]float32{item.Vec}
-		if err := svc.IndexNode(node); err != nil {
-			return nil, err
+		if !c.Rewalk {
+			node := g.nodes[len(g.nodes)-1]
+			node.ChunkEmbeddings = [][]float32{item.Vec}
+			if err := svc.IndexNode(node); err != nil {
+				return nil, err
+			}
 		}
 		g.link(id, "LATEST_report", heads[item.ID])
 	}
@@ -310,6 +315,19 @@ func (g *graph) searchEntities(ctx context.Context, c corpus) ([]selection, erro
 		if err := g.flush(ctx); err != nil {
 			return nil, err
 		}
+	}
+	// Rebuild identity partitions independently of ranking. The caller reuses
+	// the frozen shortlist and selects the partition of each original head.
+	if c.Rewalk {
+		result := selection{Paths: map[string]map[string][]string{}}
+		for key := range known {
+			path, err := g.entityPaths(ctx, key)
+			if err != nil {
+				return nil, err
+			}
+			result.Paths[key] = path
+		}
+		return []selection{result}, nil
 	}
 	executor.SetSearchService(svc)
 	results := make([]selection, 0, len(c.Queries))

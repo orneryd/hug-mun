@@ -1,0 +1,25 @@
+case,mode,A,B,earlier,question,intended,supported,model,bound,rewrite
+0,alone,red bike,blue bike,,When did I get it back?,A,U,U,U,
+0,context,red bike,blue bike,I left my red bike at the shop.,When did I get it back?,A,A,A,A,"When did I get ""red bike"" back?"
+1,alone,red bike,blue bike,,When did I get it back?,B,U,U,U,
+1,context,red bike,blue bike,I left my blue bike at the shop.,When did I get it back?,B,B,B,B,"When did I get ""blue bike"" back?"
+2,alone,red bike,blue bike,,When did I get it back?,U,U,U,U,
+2,context,red bike,blue bike,I left my red bike and my blue bike at the shop.,When did I get it back?,U,U,U,U,
+3,alone,work laptop,personal laptop,,When did I get it back?,A,U,U,U,
+3,context,work laptop,personal laptop,I left my work laptop at the shop.,When did I get it back?,A,A,A,A,"When did I get ""work laptop"" back?"
+4,alone,work laptop,personal laptop,,When did I get it back?,B,U,U,U,
+4,context,work laptop,personal laptop,I left my personal laptop at the shop.,When did I get it back?,B,B,B,B,"When did I get ""personal laptop"" back?"
+5,alone,work laptop,personal laptop,,When did I get it back?,U,U,U,U,
+5,context,work laptop,personal laptop,I left my work laptop and my personal laptop at the shop.,When did I get it back?,U,U,U,U,
+6,alone,green suitcase,black suitcase,,When did I get it back?,A,U,U,U,
+6,context,green suitcase,black suitcase,I left my green suitcase at the shop.,When did I get it back?,A,A,A,A,"When did I get ""green suitcase"" back?"
+7,alone,green suitcase,black suitcase,,When did I get it back?,B,U,U,U,
+7,context,green suitcase,black suitcase,I left my black suitcase at the shop.,When did I get it back?,B,B,B,B,"When did I get ""black suitcase"" back?"
+8,alone,green suitcase,black suitcase,,When did I get it back?,U,U,U,U,
+8,context,green suitcase,black suitcase,I left my green suitcase and my black suitcase at the shop.,When did I get it back?,U,U,U,U,
+9,alone,brass key,silver key,,When did I get it back?,A,U,U,U,
+9,context,brass key,silver key,I left my brass key at the shop.,When did I get it back?,A,A,U,U,
+10,alone,brass key,silver key,,When did I get it back?,B,U,U,U,
+10,context,brass key,silver key,I left my silver key at the shop.,When did I get it back?,B,B,B,B,"When did I get ""silver key"" back?"
+11,alone,brass key,silver key,,When did I get it back?,U,U,U,U,
+11,context,brass key,silver key,I left my brass key and my silver key at the shop.,When did I get it back?,U,U,U,U,

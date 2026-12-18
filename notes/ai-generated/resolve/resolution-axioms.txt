@@ -1,0 +1,10 @@
+'Resolution.earlier' depends on axioms: [propext, Quot.sound]
+'Resolution.isolated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Resolution.pastOnly' depends on axioms: [propext, Quot.sound]
+'Resolution.choiceBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Resolution.noMerge' depends on axioms: [propext]
+'Resolution.historyBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Resolution.extraEvidence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Resolution.stricter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Resolution.keepSeparate' depends on axioms: [propext]
+'Resolution.noRewrite' does not depend on any axioms

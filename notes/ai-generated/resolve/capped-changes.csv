@@ -1,0 +1,11 @@
+key,index,task,primary,arm,status,groups,hit,upper,required,visible,sources,clauses,chars,evidence_sha,cap,tokens
+100K-01,11,knowledge_update,0,same_mentions,valid,1,1,1,1,1,51,104,12639,ec6cb05df5e42b59c9a82ca5d1aaa96d24d8ee31fd4028b273f3a01b74f46537,3974,3970
+100K-02,11,knowledge_update,0,same_mentions,valid,1,1,1,1,1,53,134,13778,7e3818077d14fcad11f76cefaa10d9a64bd3a7c34ea66bd5413cade9ad0e0f1e,4163,4158
+10M-02,4,event_ordering,0,same_mentions,valid,10,10,10,,,110,130,13861,db3abac13f2adc7cb97754e6bf3ced9e4de340d792ec864fa15d6ca9e3bcdf1c,4512,4497
+100K-01,11,knowledge_update,0,same_union,valid,1,1,1,1,1,51,104,12639,ec6cb05df5e42b59c9a82ca5d1aaa96d24d8ee31fd4028b273f3a01b74f46537,3974,3970
+100K-02,11,knowledge_update,0,same_union,valid,1,1,1,1,1,53,134,13778,7e3818077d14fcad11f76cefaa10d9a64bd3a7c34ea66bd5413cade9ad0e0f1e,4163,4158
+100K-01,11,knowledge_update,0,witness_mentions,valid,1,1,1,1,1,51,104,12639,ec6cb05df5e42b59c9a82ca5d1aaa96d24d8ee31fd4028b273f3a01b74f46537,3974,3970
+100K-02,11,knowledge_update,0,witness_mentions,valid,1,1,1,1,1,53,134,13778,7e3818077d14fcad11f76cefaa10d9a64bd3a7c34ea66bd5413cade9ad0e0f1e,4163,4158
+10M-02,4,event_ordering,0,witness_mentions,valid,10,10,10,,,110,130,13861,db3abac13f2adc7cb97754e6bf3ced9e4de340d792ec864fa15d6ca9e3bcdf1c,4512,4497
+100K-01,11,knowledge_update,0,witness_union,valid,1,1,1,1,1,51,104,12639,ec6cb05df5e42b59c9a82ca5d1aaa96d24d8ee31fd4028b273f3a01b74f46537,3974,3970
+100K-02,11,knowledge_update,0,witness_union,valid,1,1,1,1,1,53,134,13778,7e3818077d14fcad11f76cefaa10d9a64bd3a7c34ea66bd5413cade9ad0e0f1e,4163,4158

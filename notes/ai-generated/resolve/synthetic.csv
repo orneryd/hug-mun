@@ -1,0 +1,13 @@
+case,expected,qwen
+0,A,A
+1,D,R
+2,R,R
+3,U,R
+4,D,D
+5,B,R
+6,U,A
+7,R,R
+8,A,A
+9,D,R
+10,U,R
+11,A,A
