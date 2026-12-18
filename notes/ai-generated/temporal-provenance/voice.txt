@@ -1,0 +1,5 @@
+'SourceVoice.quotation' depends on axioms: [propext]
+'SourceVoice.indirect' depends on axioms: [propext]
+'SourceVoice.cannotImpersonate' depends on axioms: [propext]
+'SourceVoice.distinctSigner' depends on axioms: [propext]
+'SourceVoice.mismatch' depends on axioms: [propext]
