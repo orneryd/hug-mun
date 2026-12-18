@@ -1,0 +1,17 @@
+id,raw,nearest,candidate,referent
+1,she,mara,mara,mara
+2,she,mara,mara,jo
+3,she,mara,mara,mara
+4,she,mara,mara,mara
+5,she,jo,she,mara
+6,she,jo,she,jo
+7,he,eli,eli,eli
+8,he,dan,he,dan
+9,she,she,she,nora
+10,she,nora,nora,nora
+11,she,she,she,mara
+12,she,jo,she,jo
+13,,,,
+14,she,she,she,nora
+15,she,mara,mara,mara
+16,she,jo,jo,jo
