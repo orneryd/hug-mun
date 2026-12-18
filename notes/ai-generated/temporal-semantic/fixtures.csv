@@ -1,0 +1,21 @@
+case,same,premise,other
+parcel,1,"Now that I mailed three blue parcels on April 1, what comes next?",I shipped 3 blue packages on April 1.
+bike,1,"After I repaired my orange bicycle on March 2, how do I protect it?",I fixed my orange bike on March 2.
+course,1,"Now that I completed the welding course on July 9, what comes next?",I finished the welding course on July 9.
+car,1,"Since I purchased the red automobile on May 8, what is due?",I bought the red car on May 8.
+trail,1,"After I started the cedar hike on June 5, what should I pack?",I began the cedar hike on June 5.
+desk,1,"After I moved the oak desk on August 3, what should I clean?",I relocated the oak desk on August 3.
+unlisted,1,"After I photographed the bronze statue on May 1, how do I share it?",I took a picture of the bronze statue on May 1.
+voice,1,"Now that I delivered two silver lamps on March 1, what comes next?",Two silver lamps were delivered by me on March 1.
+count,0,"Now that I mailed three blue parcels on April 1, what comes next?",I shipped four blue packages on April 1.
+owner,0,"After I repaired my orange bicycle on March 2, how do I protect it?",Alex fixed my orange bike on March 2.
+different,0,"After I repaired my orange bicycle on March 2, how do I protect it?",I fixed my black bike on March 2.
+date,0,"Since I purchased the red automobile on May 8, what is due?",I bought the red car on May 7.
+plan,0,"Now that I completed the welding course on July 9, what comes next?",I plan to finish the welding course on July 9.
+denial,0,"After I repaired my orange bicycle on March 2, how do I protect it?",I never fixed my orange bike on March 2.
+topic,0,"Since I dedicated two hours to algebra, what comes next?",I dedicated two hours to Spanish.
+request,0,"After I started the cedar hike on June 5, what should I pack?","Since I began the cedar hike on June 5, what comes next?"
+duplicate,0,"After I moved the oak desk on August 3, what should I clean?",I moved the oak desk on August 3.
+vague,0,"After I repaired my bike, what comes next?",I fixed my bicycle.
+direction,0,"After I sold the oak desk on August 3, what should I clean?",I purchased the oak desk on August 3.
+method,0,"After I mailed three blue parcels to Austin, what comes next?",I shipped three blue packages to Denver.
