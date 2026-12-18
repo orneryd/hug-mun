@@ -8,13 +8,18 @@ from neighbor_panel import answer
 from partial_trial import ARMS
 from temporal_evaluate import evaluate, grade
 
-if __name__ == "__main__":
+
+def main(arms):
     lab, base, hybrid, overlay = map(Path, sys.argv[2:6])
     if sys.argv[1] == "answer":
-        answer(lab, sys.argv[6:] == ["--live"], ARMS, names(lab))
+        answer(lab, sys.argv[6:] == ["--live"], arms, names(lab))
     elif sys.argv[1] == "coverage":
-        evaluate(lab, base, hybrid, overlay, ARMS)
+        evaluate(lab, base, hybrid, overlay, arms)
     else:
         assert sys.argv[1] == "grade"
-        grade(lab, base, overlay, ARMS)
-        grade(lab, base, overlay, ARMS, names(lab), "temporal.csv")
+        grade(lab, base, overlay, arms)
+        grade(lab, base, overlay, arms, names(lab), "temporal.csv")
+
+
+if __name__ == "__main__":
+    main(ARMS)

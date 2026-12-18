@@ -21,6 +21,11 @@ CORE = ("actor", "action", "object")
 PARTS = (*CORE, "count", "year", "month", "day")
 
 
+def mix(original, extra):
+    top = original[:2]
+    return top + next(([x] for x in extra if x not in top), original[2:3])
+
+
 def compatible(q, x):
     return bool(
         q["scope"]

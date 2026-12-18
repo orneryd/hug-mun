@@ -1,0 +1,8 @@
+'Request.boundary' depends on axioms: [propext]
+'Request.disjoint' depends on axioms: [propext]
+'Request.no_request_as_plain' depends on axioms: [propext]
+'Request.eligibility' depends on axioms: [propext]
+'Request.no_speculation' depends on axioms: [propext]
+'Request.bounded' depends on axioms: [propext, Quot.sound]
+'Request.preserved' does not depend on any axioms
+'Request.fallback' depends on axioms: [propext, Quot.sound]

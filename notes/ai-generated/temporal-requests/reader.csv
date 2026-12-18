@@ -1,0 +1,15 @@
+metric,arm,n,total
+original,pool,200,130.0
+original,fields,200,129.0
+original,split,200,133.0
+original,display,200,128.0
+original,third,200,129.5
+original,split_display,200,130.5
+original,both,200,130.5
+corrected,pool,200,130.5
+corrected,fields,200,129.5
+corrected,split,200,133.5
+corrected,display,200,128.5
+corrected,third,200,130.0
+corrected,split_display,200,131.0
+corrected,both,200,131.0

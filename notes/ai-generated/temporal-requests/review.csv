@@ -1,0 +1,11 @@
+version,name,unit,answer,criterion
+original,100K-01-1,week,4,8
+original,100K-14-1,day,11,17
+original,10M-03-2,day,11,12
+original,1M-22-1,day,13,12
+original,500K-16-2,day,21,11
+original,500K-22-1,month,30,33
+corrected,100K-14-1,day,11,17
+corrected,1M-22-1,day,13,12
+corrected,500K-16-2,day,21,11
+corrected,500K-22-1,month,30,33

@@ -34,13 +34,16 @@ def contrasts(lab, notes, file, rows, metrics):
     )
 
 
-def search(lab, prior, base, notes):
+def verify_selection(lab, prior, base, notes, arms):
     rows = list(csv_rows(lab / "selection.csv"))
     cov = {(r["name"], r["arm"]): r for r in csv_rows(lab / "coverage.csv")}
     old = {(r["name"], r["arm"]): r for r in csv_rows(prior / "selection.csv")}
     groups = {n: g for n, _, _, g in labels(base)}
-    packets = {a: load(lab / a / "packets.json") for a in ARMS}
-    assert len(rows) == len(cov) == 1000 and sum(map(bool, groups.values())) == 195
+    packets = {a: load(lab / a / "packets.json") for a in arms}
+    assert (
+        len(rows) == len(cov) == 200 * len(arms)
+        and sum(map(bool, groups.values())) == 195
+    )
     for r in rows:
         n, a = r["name"], r["arm"]
         g = groups[n]
@@ -51,7 +54,7 @@ def search(lab, prior, base, notes):
             digest(t) == r["packet"]
             and len(t) == int(e["chars"]) == int(r["chars"]) <= 16000
         )
-        if a in ARMS[:2]:
+        if a in arms[:2]:
             assert all(old[n, a][k] == r[k] for k in ("packet", "chars", "pairs"))
         options = [list(map(int, x.split("/"))) for x in r["pairs"].split()]
         hits = [u in g[0] and v in g[1] for u, v in options] if g else []
@@ -62,6 +65,11 @@ def search(lab, prior, base, notes):
             top_three=int(any(hits)) if g else "",
         )
     save(notes / "selection.csv", rows)
+    return rows
+
+
+def search(lab, prior, base, notes):
+    rows = verify_selection(lab, prior, base, notes, ARMS)
     contrasts(
         lab,
         notes,
@@ -74,18 +82,23 @@ def search(lab, prior, base, notes):
     )
 
 
-def score(lab, prior, base, overlay, notes):
+def verify_panel(lab, prior, base, overlay, notes, arms):
     data = {}
     for file, keys in [("grades.csv", None), ("temporal.csv", names(lab))]:
-        verify_scores(lab, prior, base, overlay, file, keys, ARMS)
+        verify_scores(lab, prior, base, overlay, file, keys, arms)
         rows = list(csv_rows(lab / file))
         data[file] = {(r["name"], r["arm"]): r for r in rows}
         for r in csv_rows(prior / file):
-            if r["arm"] in ARMS[:2]:
+            if r["arm"] in arms[:2]:
                 assert data[file][r["name"], r["arm"]] == r
         save(notes / file, rows)
     assert all(data["temporal.csv"][k] == r for k, r in data["grades.csv"].items())
-    meter(lab, prior, notes, ARMS, names(lab))
+    meter(lab, prior, notes, arms, names(lab))
+    return data
+
+
+def score(lab, prior, base, overlay, notes):
+    data = verify_panel(lab, prior, base, overlay, notes, ARMS)
     metrics = ["original", "corrected"]
     summarize(data["grades.csv"].values(), metrics, notes / "panel.csv", ARMS)
     contrasts(lab, notes, "reader.csv", list(data["temporal.csv"].values()), metrics)

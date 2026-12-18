@@ -11,14 +11,9 @@ from fields_trial import event, fits, key, refs
 from joint_diagnostic import candidates
 from joint_refs import hide, tokens
 from measure import save
-from partial_trial import ARMS, PARTS, choices, compatible, graph, supported
+from partial_trial import ARMS, PARTS, choices, compatible, graph, mix, supported
 from reader import load
 from resolve_audit import labels
-
-
-def mix(original, extra):
-    top = original[:2]
-    return top + next(([x] for x in extra if x not in top), original[2:3])
 
 
 def stop(q, part, items, cited, raw):

@@ -1,0 +1,9 @@
+metric,arm,total,versus,n,wins,losses,low_pp,high_pp
+first,fields,59.0,fields,195,0,0,0.0,0.0
+first,split_extra,59.0,fields,195,0,0,0.0,0.0
+first,union_extra,59.0,split_extra,195,0,0,0.0,0.0
+first,third,59.0,union_extra,195,0,0,0.0,0.0
+hit,fields,75.0,fields,195,0,0,0.0,0.0
+hit,split_extra,76.0,fields,195,2,1,-1.03,2.54
+hit,union_extra,77.0,split_extra,195,1,0,0.0,1.55
+hit,third,81.0,union_extra,195,4,0,0.51,4.15

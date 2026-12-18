@@ -115,3 +115,5 @@ The [original BibTeX](archive/nornicdb/docs/research/papers/persistence-semantic
 [Independent event fields during ingestion](notes/ai-generated/temporal-fields/README.md) · [Methods, sources and verification](notes/ai-generated/temporal-fields/methods.md) · 18 December 2026.
 
 [Incomplete event identities and temporal corroboration](notes/ai-generated/temporal-partial/README.md) · [Methods, sources and verification](notes/ai-generated/temporal-partial/methods.md) · 18 December 2026.
+
+[Separating reports from requests and preserving search alternatives](notes/ai-generated/temporal-requests/README.md) · [Methods and proofs](notes/ai-generated/temporal-requests/methods.md) · [Duration review](notes/ai-generated/temporal-requests/review.md) · 18 December 2026.
