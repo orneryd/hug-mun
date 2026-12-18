@@ -1,0 +1,5 @@
+# AI-generated extension · Should names be substituted before parsing?
+
+Codex · 18 December 2026 · Authored controls before implementation · Independent review pending
+
+Compare raw text, nearest plausible named participant and a reversible candidate rewrite before action extraction. Look at the current clause prefix and at most two previous reports, never future clarification. Carry the raw span, original source and candidate identity separately. Unknown, group, conflicting actors, reported speech and topic changes should constrain rewriting. Test cases with no named person and multiple people. Use later statements for scoring only. Include two identical prefixes with different later referents to expose the limit of deterministic substitution. Score correct, wrong, and withheld identities and inspect whether a rewritten clause yields the expected actor during action parsing. Count natural candidate opportunities and measure overlap with prior resolved endpoints. A guessed name has no authority to change the schedule or to count as corroboration.
