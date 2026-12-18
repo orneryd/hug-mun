@@ -1,0 +1,9 @@
+'Milestone.originalOnly' depends on axioms: [propext]
+'Milestone.cannotDeriveWithoutSource' depends on axioms: [propext]
+'Milestone.arithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Milestone.noDeadlineShift' depends on axioms: [propext]
+'Milestone.noDurationOrPurposeShift' depends on axioms: [propext]
+'Milestone.noSelfTransfer' depends on axioms: [propext]
+'Milestone.rejectDispute' depends on axioms: [propext]
+'Milestone.separateProvenance' does not depend on any axioms
+'Milestone.durationUnderdetermined' depends on axioms: [propext, Quot.sound]

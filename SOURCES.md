@@ -89,3 +89,5 @@ The [original BibTeX](archive/nornicdb/docs/research/papers/persistence-semantic
 [Temporal ingestion, date roles and evidence coverage](notes/ai-generated/temporal-ingest/README.md) · [Sources, checks and reproduction](notes/ai-generated/temporal-ingest/methods.md) · 17 December 2026.
 
 [Luna, Qwen and deterministic temporal ingestion](notes/ai-generated/temporal-ingest-luna/README.md) · [Methods, pricing and sources](notes/ai-generated/temporal-ingest-luna/methods.md) · 18 December 2026.
+
+[Milestone links and inferred dates](notes/ai-generated/temporal-milestones/README.md) · [Methods, proofs and sources](notes/ai-generated/temporal-milestones/methods.md) · 18 December 2026.

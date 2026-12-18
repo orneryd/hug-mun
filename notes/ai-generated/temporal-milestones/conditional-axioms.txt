@@ -1,0 +1,5 @@
+'Conditional.immediate' depends on axioms: [propext]
+'Conditional.delayed' depends on axioms: [propext, Quot.sound]
+'Conditional.differentSchedules' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditional.sameConversation' depends on axioms: [propext]
+'Conditional.noPromotion' depends on axioms: [propext]

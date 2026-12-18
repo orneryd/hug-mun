@@ -1,0 +1,3 @@
+scope,from_turn,goal_turn,assumed_delay_days,conditional_elapsed_days,verified_start
+100K-02,1,51,0,21,0
+100K-02,1,51,1,22,0

@@ -229,7 +229,7 @@ def compare(lab, arms):
 if __name__ == "__main__":
     lab, base, hybrid, overlay = map(Path, sys.argv[2:6])
     arms = sys.argv[6:]
-    assert arms and set(arms) <= {"rules", "qwen", "luna"}
+    assert arms and set(arms) <= {"rules", "qwen", "luna", "milestones"}
     if sys.argv[1] == "read":
         read(lab, arms)
     elif sys.argv[1] == "grade":
