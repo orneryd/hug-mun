@@ -1,0 +1,11 @@
+# AI-generated protocol · Does a missing detail differ from a contradiction?
+
+Codex · 18 December 2026 · Previously inspected development data · Independent review pending
+
+Freeze [the earlier study](../temporal-semantic/methods.md) 3ecd521. Use its exact pair inventory, extraction offsets and Luna votes. Keep its 20 controls. Add a separate, machine-authored transfer set with expected decisions before implementation, including repeated measurements and nested identifiers. These examples guide development and have no independent human labels.
+
+Hypothesis A. When an optional detail is absent, enough shared identifying evidence can still verify an occurrence. A missing distinguishing field, unresolved relative time or an unknown difference in the description stays provisional. A shared field with inconsistent known values blocks the match. Never transfer a date, duration or other attribute by verifying occurrence.
+
+Hypothesis B. Preserving the complete source sentence exposes disagreements hidden after clause boundaries. Compare three treatments on the same pairs. Retain the old exact comparison. Use typed fields on the old clipped spans. Repeat with the original sentence available, binding adjacent qualifiers to the assertion. Treat unmatched free text conservatively. Require eligible roles, separate turns, non-copy evidence, a matching actor, action and object, a shared anchor and one compatible report. Check denials and ambiguity against all reports in scope before applying the frozen Luna vote. Check the policy in Lean and replay its decisions.
+
+Primary outcomes are additional true acceptances with zero false promotions on the transfer cases versus the exact rule, and newly detected qualifier conflicts between the clipped and extended versions. Do not infer BEAM precision from unlabeled pairs. Record counts of each state, proposals, visible links and actual changed reader packets. Reapply existing reader selection and the 16,000-character limit. Compare all 200 temporal questions with the prior split on both original and corrected-v1 scoring. Keep the 195 eligible retrieval comparisons and the clustered bootstrap. Reuse identical cached answers and grades. Hold hints fixed across matched comparisons and report zero exposure separately. No manuscript or database changes.

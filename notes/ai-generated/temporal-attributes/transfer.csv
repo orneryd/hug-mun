@@ -1,0 +1,19 @@
+case,target,premise,report
+extra,verified,"Now that I repaired my green bicycle on May 9, what should I record?",I fixed my green bike on May 9 with a note about the warranty.
+tag,verified,"Now that I completed module 7 on May 9, what comes next?",I finished module 7 on May 9.
+nested,verified,"Now that I completed module 7, unit 2.1 on May 9, what comes next?","I finished module 7, unit 2.1 on May 9."
+amount,verified,"Now that I shipped four copper lamps on June 9, what should I record?",I mailed 4 copper lamps on June 9.
+missing_unit,provisional,"Now that I completed module 7, unit 2.1 on May 9, what comes next?",I finished module 7 on May 9.
+unknown_time,provisional,"Now that I repaired my green bicycle this week, what comes next?",I fixed my green bike this week.
+missing_number,provisional,"Now that I shipped four copper lamps on June 9, what should I record?",I mailed copper lamps on June 9.
+missing_destination,provisional,"Now that I shipped four copper lamps to Mesa, what should I record?",I mailed 4 copper lamps.
+date_gap,provisional,"Now that I repaired my green bicycle on May 9, what comes next?",I fixed my green bike.
+color,blocked,"Now that I repaired my green bicycle on May 9, what should I record?",I fixed my purple bike on May 9.
+wrong_unit,blocked,"Now that I completed module 7, unit 2.1 on May 9, what comes next?","I finished module 7, unit 2.2 on May 9."
+wrong_module,blocked,"Now that I completed module 7, unit 2.1 on May 9, what comes next?","I finished module 8, unit 2.1 on May 9."
+wrong_count,blocked,"Now that I shipped four copper lamps on June 9, what should I record?",I mailed 5 copper lamps on June 9.
+wrong_day,blocked,"Now that I shipped four copper lamps on June 9, what should I record?",I mailed 4 copper lamps on June 10.
+destination,blocked,"Now that I shipped four copper lamps to Mesa, what should I record?",I mailed 4 copper lamps to Denver.
+score,blocked,"Now that I completed module 7, score 85%, what comes next?","I finished module 7, score 58%."
+unbound,provisional,"Now that I completed module 7, unit 2.1 this week, what comes next?","I finished module 7, unit 2.1 this week."
+fraction,blocked,"Now that I completed module 7, unit 2.10, what comes next?","I finished module 7, unit 2.1."
