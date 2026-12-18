@@ -1,0 +1,10 @@
+'PairGate.unresolvedOnly' depends on axioms: [propext]
+'PairGate.immutable' depends on axioms: [propext]
+'PairGate.inBounds' depends on axioms: [propext, Quot.sound]
+'PairGate.abstain' depends on axioms: [propext]
+'PairGate.disabled' depends on axioms: [propext]
+'PairGate.valueBlind' does not depend on any axioms
+'PairGate.selected' depends on axioms: [propext]
+'PairGate.missing' depends on axioms: [propext, Quot.sound]
+'PairGate.validGap' depends on axioms: [propext, Quot.sound]
+'PairGate.reversed' depends on axioms: [propext]

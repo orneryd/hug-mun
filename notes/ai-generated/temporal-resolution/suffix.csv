@@ -1,0 +1,4 @@
+name,days,first,second,matches_ordered_dates
+500K-30-1,5,1,1,1
+500K-32-1,,0,1,0
+10M-06-1,,1,0,0
