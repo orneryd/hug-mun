@@ -1,0 +1,4 @@
+'Lead.unconfirmed' depends on axioms: [propext]
+'Lead.mixed' depends on axioms: [propext]
+'Lead.exact' depends on axioms: [propext, Quot.sound]
+'Lead.unique' depends on axioms: [propext, Quot.sound]

@@ -1,0 +1,19 @@
+{
+  "model": "gpt-6-luna",
+  "meter_cap_usd": 0.25,
+  "meter_usd": "0.0268855",
+  "tokens": {
+    "resolver_input": 51144,
+    "resolver_output": 1070,
+    "cached": 0,
+    "write": 150413,
+    "reader_input": 150536,
+    "reader_output": 2281
+  },
+  "calls": {
+    "ok": 255
+  },
+  "invalid": 0,
+  "resolver": 214,
+  "reader": 41
+}

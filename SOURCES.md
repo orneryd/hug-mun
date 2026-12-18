@@ -105,3 +105,5 @@ The [original BibTeX](archive/nornicdb/docs/research/papers/persistence-semantic
 [Resolving event pairs before looking up quantities](notes/ai-generated/temporal-resolution/README.md) · [Methods, sources and proof limits](notes/ai-generated/temporal-resolution/methods.md) · 18 December 2026.
 
 [Splitting reports and jointly selecting events](notes/ai-generated/temporal-joint/README.md) · [Methods, sources and proof limits](notes/ai-generated/temporal-joint/methods.md) · 18 December 2026.
+
+[Luna, searchable leads and calendar arithmetic](notes/ai-generated/temporal-leads/README.md) · [Methods, sources and proof limits](notes/ai-generated/temporal-leads/methods.md) · 18 December 2026.
