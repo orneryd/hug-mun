@@ -1,0 +1,7 @@
+# AI-generated supplemental protocol · Live NornicDB paths
+
+Codex · 17 December 2026 · Exploratory · Independent review pending
+
+Added after the original protocol and before measurement scoring to address a question about integration. Keep the original ranking test intact. Separately run embedded NornicDB release/v1.5.6 at 545e2f40936d8df27c9dc486d2f58d42d27e5bc2. Test whether repeated access changes promotion metadata while respecting temporal isolation and preserving evidence. Check a bounded interval, a later observation across a gap, a rejected overlap, an intervening unrelated record, previous and current graph snapshots and a chain traversal returning a full node. Keep access count separate from truth. Use ordinary relationships between observation nodes, without claiming native relationships between relationships.
+
+Run a constructed control and a deterministic sample of measured BEAM observations from eligible conversations. Use the earliest pair of distinct reports sharing a measured property and unit per conversation. Prefer a repeated subject if available. Link by report sequence, never assert entity identity based on property agreement. Keep the report axis separate from effective validity. Use no question or scoring metadata. This is a functional integration diagnostic. It cannot measure the effect of ON ACCESS on answer quality or replace the paired retrieval comparison.
