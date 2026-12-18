@@ -9,6 +9,7 @@ import numpy as np
 import pyarrow.parquet as pq
 from chain_audit import view
 from chain_read import fit
+from clause_support import value_flags
 from clauses import LIMIT, NOTES, csv_rows
 from clock_dates import STAMP
 from context_audit import compare
@@ -28,6 +29,51 @@ TRIALS = [
     ("topic", "dated"),
     *((a, BASE) for a in ARMS),
 ]
+
+
+CAPPED = ("dense_cap", "topic_cap", "shuffle_cap")
+CONTROLS = [
+    ("dense_cap", BASE),
+    ("topic_cap", BASE),
+    ("shuffle_cap", BASE),
+    ("topic_cap", "dense_cap"),
+    ("dense_cap", "shuffle_cap"),
+]
+
+
+def matched(scope, question, base, paths, turn_ids, index, orders, cap):
+    shuffle = sorted(
+        range(len(turn_ids)), key=lambda j: digest([scope, question, turn_ids[j]])
+    )
+    limited = {}
+    for name, order in (
+        ("dense_cap", orders["dense"]),
+        ("topic_cap", orders["topic"]),
+        ("shuffle_cap", shuffle),
+    ):
+        groups = pack(paths, base, (turn_ids[j] for j in order), index, question)
+        keys = fit(paths, groups, len, cap)[1]
+        assert len(set(keys)) == len(keys)
+        limited[name] = keys
+        if name == "dense_cap":
+            full = set().union(*groups)
+            expanded = full.union(*(index[paths[k]["Turn"]] for k in groups[1]))
+    return limited, (full, expanded)
+
+
+def check_numbers(query, turns, paths, selected, pools):
+    def records(keys):
+        return [(paths[k]["Turn"], paths[k]["Offset"], paths[k]["Quote"]) for k in keys]
+
+    flags = value_flags(
+        query, turns, records(selected), records(pools[0]), records(pools[1])
+    )
+    return {
+        "visible": flags["fields"],
+        "full_selected_turns": flags["turns"],
+        "uncapped": flags["clauses"],
+        "uncapped_plus_suggested_turns": flags["all_clauses"],
+    }
 
 
 def select(scope, root, work, args, m3, docs, questions, indices):
@@ -75,7 +121,8 @@ def select(scope, root, work, args, m3, docs, questions, indices):
             np.float64
         )
         orders, trace = ranked(question, reports, sims)
-        selected = {BASE: fit(paths, base, len, LIMIT)[1]}
+        _, keys, _, cap = fit(paths, base, len, LIMIT)
+        selected = {BASE: keys}
         for arm, order in orders.items():
             if arm != "dense" and np.array_equal(order, orders["dense"]):
                 selected[arm] = selected["dense"]
@@ -84,7 +131,10 @@ def select(scope, root, work, args, m3, docs, questions, indices):
             keys = fit(paths, positions, len, LIMIT)[1]
             assert len(set(keys)) == len(keys) and set(selected[BASE][:72]) <= set(keys)
             selected[arm] = keys
-        packets[i] = (selected, trace | {"dated_turns": len(dates)})
+        limited, pools = matched(
+            scope, question, base, paths, turn_ids, index, orders, cap
+        )
+        packets[i] = (selected | limited, trace | {"dated_turns": len(dates)}, pools)
     return paths, packets, masks
 
 
@@ -102,6 +152,7 @@ def audit(work, root, dual, chain, alias, prior, frames, oc, beam, m3, out):
     }
     metadata = {r["key"]: r for r in csv_rows(NOTES / "ledger-query" / "datasets.csv")}
     pairs = []
+    numbers = []
     masked = []
     dated = []
     traces = []
@@ -157,18 +208,28 @@ def audit(work, root, dual, chain, alias, prior, frames, oc, beam, m3, out):
                 if i in masks:
                     row = explicit.pop((scope, i))
                     dated.append(
-                        {arm: row | info | {"arm": arm} for arm in (BASE, *ARMS)}
+                        {
+                            arm: row | info | {"arm": arm}
+                            for arm in (BASE, *ARMS, *CAPPED)
+                        }
                     )
                     masked.append(info | masks[i])
                     continue
                 cat, query = labels[i]
-                selected, trace = packets[i]
+                selected, trace, pools = packets[i]
                 pair = {
                     arm: info | view(arm, paths, chosen, cat, query, turns)
                     for arm, chosen in selected.items()
                 }
                 assert all(str(v) == orig[k] for k, v in pair[BASE].items())
                 assert all(r["chars"] <= LIMIT for r in pair.values())
+                assert all(pair[a]["chars"] <= pair[BASE]["chars"] for a in CAPPED)
+                if pair["dense"]["visible"] != "":
+                    checks = check_numbers(
+                        query, turns, paths, selected["dense"], pools
+                    )
+                    assert checks["visible"] == pair["dense"]["visible"]
+                    numbers.append(info | checks)
                 pairs.append(pair)
                 traces.append(info | trace)
             print(scope, flush=True)
@@ -182,7 +243,14 @@ def audit(work, root, dual, chain, alias, prior, frames, oc, beam, m3, out):
     save(out / "masked.csv", masked)
     save(out / "trace.csv", traces)
     save(out / "inputs.csv", seals)
-    save(out / "packets.csv", [r for p in pairs for r in p.values()])
+    save(out / "packets.csv", [p[a] for p in pairs for a in (BASE, *ARMS)])
+    save(out / "caps.csv", [p[a] for p in pairs for a in CAPPED])
+    save(out / "numbers.csv", numbers)
+    sensitivity = {
+        "undated": compare(pairs, CONTROLS),
+        "full": compare(pairs + dated, CONTROLS),
+    }
+    (out / "caps.json").write_text(json.dumps(sensitivity, indent=2) + "\n")
     result = {"undated": compare(pairs, TRIALS), "full": compare(pairs + dated, TRIALS)}
     (out / "intervals.json").write_text(json.dumps(result, indent=2) + "\n")
 

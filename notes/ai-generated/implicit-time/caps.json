@@ -1,0 +1,566 @@
+{
+  "undated": {
+    "dense_cap_vs_semantic_joint_all": {
+      "count": 379,
+      "changed": 379,
+      "ordering": {
+        "n": 172,
+        "denominator": 2257,
+        "before": 967,
+        "after": 997,
+        "wins": 38,
+        "losses": 36,
+        "interval_pp": [
+          -0.22,
+          3.0
+        ]
+      },
+      "numbers": {
+        "n": 163,
+        "denominator": 163,
+        "before": 146,
+        "after": 157,
+        "wins": 11,
+        "losses": 0,
+        "interval_pp": [
+          3.57,
+          10.43
+        ]
+      }
+    },
+    "dense_cap_vs_semantic_joint_primary": {
+      "count": 352,
+      "changed": 352,
+      "ordering": {
+        "n": 160,
+        "denominator": 2149,
+        "before": 920,
+        "after": 950,
+        "wins": 38,
+        "losses": 36,
+        "interval_pp": [
+          -0.28,
+          3.1
+        ]
+      },
+      "numbers": {
+        "n": 151,
+        "denominator": 151,
+        "before": 135,
+        "after": 146,
+        "wins": 11,
+        "losses": 0,
+        "interval_pp": [
+          3.87,
+          11.11
+        ]
+      }
+    },
+    "topic_cap_vs_semantic_joint_all": {
+      "count": 379,
+      "changed": 379,
+      "ordering": {
+        "n": 172,
+        "denominator": 2257,
+        "before": 967,
+        "after": 995,
+        "wins": 40,
+        "losses": 38,
+        "interval_pp": [
+          -0.28,
+          2.85
+        ]
+      },
+      "numbers": {
+        "n": 163,
+        "denominator": 163,
+        "before": 146,
+        "after": 157,
+        "wins": 11,
+        "losses": 0,
+        "interval_pp": [
+          3.57,
+          10.43
+        ]
+      }
+    },
+    "topic_cap_vs_semantic_joint_primary": {
+      "count": 352,
+      "changed": 352,
+      "ordering": {
+        "n": 160,
+        "denominator": 2149,
+        "before": 920,
+        "after": 947,
+        "wins": 39,
+        "losses": 38,
+        "interval_pp": [
+          -0.39,
+          2.91
+        ]
+      },
+      "numbers": {
+        "n": 151,
+        "denominator": 151,
+        "before": 135,
+        "after": 146,
+        "wins": 11,
+        "losses": 0,
+        "interval_pp": [
+          3.87,
+          11.11
+        ]
+      }
+    },
+    "shuffle_cap_vs_semantic_joint_all": {
+      "count": 379,
+      "changed": 379,
+      "ordering": {
+        "n": 172,
+        "denominator": 2257,
+        "before": 967,
+        "after": 938,
+        "wins": 22,
+        "losses": 42,
+        "interval_pp": [
+          -2.28,
+          -0.3
+        ]
+      },
+      "numbers": {
+        "n": 163,
+        "denominator": 163,
+        "before": 146,
+        "after": 144,
+        "wins": 0,
+        "losses": 2,
+        "interval_pp": [
+          -3.12,
+          0.0
+        ]
+      }
+    },
+    "shuffle_cap_vs_semantic_joint_primary": {
+      "count": 352,
+      "changed": 352,
+      "ordering": {
+        "n": 160,
+        "denominator": 2149,
+        "before": 920,
+        "after": 889,
+        "wins": 20,
+        "losses": 42,
+        "interval_pp": [
+          -2.49,
+          -0.48
+        ]
+      },
+      "numbers": {
+        "n": 151,
+        "denominator": 151,
+        "before": 135,
+        "after": 134,
+        "wins": 0,
+        "losses": 1,
+        "interval_pp": [
+          -2.04,
+          0.0
+        ]
+      }
+    },
+    "topic_cap_vs_dense_cap_all": {
+      "count": 379,
+      "changed": 160,
+      "ordering": {
+        "n": 172,
+        "denominator": 2257,
+        "before": 997,
+        "after": 995,
+        "wins": 7,
+        "losses": 9,
+        "interval_pp": [
+          -0.52,
+          0.32
+        ]
+      },
+      "numbers": {
+        "n": 163,
+        "denominator": 163,
+        "before": 157,
+        "after": 157,
+        "wins": 0,
+        "losses": 0,
+        "interval_pp": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "topic_cap_vs_dense_cap_primary": {
+      "count": 352,
+      "changed": 140,
+      "ordering": {
+        "n": 160,
+        "denominator": 2149,
+        "before": 950,
+        "after": 947,
+        "wins": 6,
+        "losses": 9,
+        "interval_pp": [
+          -0.58,
+          0.28
+        ]
+      },
+      "numbers": {
+        "n": 151,
+        "denominator": 151,
+        "before": 146,
+        "after": 146,
+        "wins": 0,
+        "losses": 0,
+        "interval_pp": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "dense_cap_vs_shuffle_cap_all": {
+      "count": 379,
+      "changed": 379,
+      "ordering": {
+        "n": 172,
+        "denominator": 2257,
+        "before": 938,
+        "after": 997,
+        "wins": 51,
+        "losses": 25,
+        "interval_pp": [
+          1.28,
+          4.07
+        ]
+      },
+      "numbers": {
+        "n": 163,
+        "denominator": 163,
+        "before": 144,
+        "after": 157,
+        "wins": 13,
+        "losses": 0,
+        "interval_pp": [
+          4.32,
+          11.98
+        ]
+      }
+    },
+    "dense_cap_vs_shuffle_cap_primary": {
+      "count": 352,
+      "changed": 352,
+      "ordering": {
+        "n": 160,
+        "denominator": 2149,
+        "before": 889,
+        "after": 950,
+        "wins": 51,
+        "losses": 23,
+        "interval_pp": [
+          1.41,
+          4.35
+        ]
+      },
+      "numbers": {
+        "n": 151,
+        "denominator": 151,
+        "before": 134,
+        "after": 146,
+        "wins": 12,
+        "losses": 0,
+        "interval_pp": [
+          4.27,
+          12.0
+        ]
+      }
+    }
+  },
+  "full": {
+    "dense_cap_vs_semantic_joint_all": {
+      "count": 400,
+      "changed": 379,
+      "ordering": {
+        "n": 191,
+        "denominator": 2590,
+        "before": 1043,
+        "after": 1073,
+        "wins": 38,
+        "losses": 36,
+        "interval_pp": [
+          -0.21,
+          2.64
+        ]
+      },
+      "numbers": {
+        "n": 164,
+        "denominator": 164,
+        "before": 147,
+        "after": 158,
+        "wins": 11,
+        "losses": 0,
+        "interval_pp": [
+          3.53,
+          10.39
+        ]
+      }
+    },
+    "dense_cap_vs_semantic_joint_primary": {
+      "count": 368,
+      "changed": 352,
+      "ordering": {
+        "n": 175,
+        "denominator": 2311,
+        "before": 972,
+        "after": 1002,
+        "wins": 38,
+        "losses": 36,
+        "interval_pp": [
+          -0.26,
+          2.9
+        ]
+      },
+      "numbers": {
+        "n": 151,
+        "denominator": 151,
+        "before": 135,
+        "after": 146,
+        "wins": 11,
+        "losses": 0,
+        "interval_pp": [
+          3.87,
+          11.11
+        ]
+      }
+    },
+    "topic_cap_vs_semantic_joint_all": {
+      "count": 400,
+      "changed": 379,
+      "ordering": {
+        "n": 191,
+        "denominator": 2590,
+        "before": 1043,
+        "after": 1071,
+        "wins": 40,
+        "losses": 38,
+        "interval_pp": [
+          -0.28,
+          2.53
+        ]
+      },
+      "numbers": {
+        "n": 164,
+        "denominator": 164,
+        "before": 147,
+        "after": 158,
+        "wins": 11,
+        "losses": 0,
+        "interval_pp": [
+          3.53,
+          10.39
+        ]
+      }
+    },
+    "topic_cap_vs_semantic_joint_primary": {
+      "count": 368,
+      "changed": 352,
+      "ordering": {
+        "n": 175,
+        "denominator": 2311,
+        "before": 972,
+        "after": 999,
+        "wins": 39,
+        "losses": 38,
+        "interval_pp": [
+          -0.33,
+          2.72
+        ]
+      },
+      "numbers": {
+        "n": 151,
+        "denominator": 151,
+        "before": 135,
+        "after": 146,
+        "wins": 11,
+        "losses": 0,
+        "interval_pp": [
+          3.87,
+          11.11
+        ]
+      }
+    },
+    "shuffle_cap_vs_semantic_joint_all": {
+      "count": 400,
+      "changed": 379,
+      "ordering": {
+        "n": 191,
+        "denominator": 2590,
+        "before": 1043,
+        "after": 1014,
+        "wins": 22,
+        "losses": 42,
+        "interval_pp": [
+          -2.03,
+          -0.27
+        ]
+      },
+      "numbers": {
+        "n": 164,
+        "denominator": 164,
+        "before": 147,
+        "after": 145,
+        "wins": 0,
+        "losses": 2,
+        "interval_pp": [
+          -3.11,
+          0.0
+        ]
+      }
+    },
+    "shuffle_cap_vs_semantic_joint_primary": {
+      "count": 368,
+      "changed": 352,
+      "ordering": {
+        "n": 175,
+        "denominator": 2311,
+        "before": 972,
+        "after": 941,
+        "wins": 20,
+        "losses": 42,
+        "interval_pp": [
+          -2.35,
+          -0.43
+        ]
+      },
+      "numbers": {
+        "n": 151,
+        "denominator": 151,
+        "before": 135,
+        "after": 134,
+        "wins": 0,
+        "losses": 1,
+        "interval_pp": [
+          -2.04,
+          0.0
+        ]
+      }
+    },
+    "topic_cap_vs_dense_cap_all": {
+      "count": 400,
+      "changed": 160,
+      "ordering": {
+        "n": 191,
+        "denominator": 2590,
+        "before": 1073,
+        "after": 1071,
+        "wins": 7,
+        "losses": 9,
+        "interval_pp": [
+          -0.45,
+          0.29
+        ]
+      },
+      "numbers": {
+        "n": 164,
+        "denominator": 164,
+        "before": 158,
+        "after": 158,
+        "wins": 0,
+        "losses": 0,
+        "interval_pp": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "topic_cap_vs_dense_cap_primary": {
+      "count": 368,
+      "changed": 140,
+      "ordering": {
+        "n": 175,
+        "denominator": 2311,
+        "before": 1002,
+        "after": 999,
+        "wins": 6,
+        "losses": 9,
+        "interval_pp": [
+          -0.54,
+          0.26
+        ]
+      },
+      "numbers": {
+        "n": 151,
+        "denominator": 151,
+        "before": 146,
+        "after": 146,
+        "wins": 0,
+        "losses": 0,
+        "interval_pp": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "dense_cap_vs_shuffle_cap_all": {
+      "count": 400,
+      "changed": 379,
+      "ordering": {
+        "n": 191,
+        "denominator": 2590,
+        "before": 1014,
+        "after": 1073,
+        "wins": 51,
+        "losses": 25,
+        "interval_pp": [
+          1.12,
+          3.59
+        ]
+      },
+      "numbers": {
+        "n": 164,
+        "denominator": 164,
+        "before": 145,
+        "after": 158,
+        "wins": 13,
+        "losses": 0,
+        "interval_pp": [
+          4.29,
+          11.95
+        ]
+      }
+    },
+    "dense_cap_vs_shuffle_cap_primary": {
+      "count": 368,
+      "changed": 352,
+      "ordering": {
+        "n": 175,
+        "denominator": 2311,
+        "before": 941,
+        "after": 1002,
+        "wins": 51,
+        "losses": 23,
+        "interval_pp": [
+          1.33,
+          4.04
+        ]
+      },
+      "numbers": {
+        "n": 151,
+        "denominator": 151,
+        "before": 134,
+        "after": 146,
+        "wins": 12,
+        "losses": 0,
+        "interval_pp": [
+          4.27,
+          12.0
+        ]
+      }
+    }
+  }
+}
