@@ -1,0 +1,28 @@
+"""Synthetic statements only. Expectations stay in a separate scoring file."""
+
+REPORTS = [
+    "Atlas ran for two weeks ending at the start of 2024-03-01.",
+    "Atlas ran for two weeks through 2024-03-01 inclusive.",
+    "Cedar operated for three days ending at the start of 2025-01-01.",
+    "Cedar operated for three days through 2025-01-01 inclusive.",
+    "Moss lasted one day through 2024-02-29 inclusive.",
+    "Moss lasted one day ending at the start of 2024-02-29.",
+    "The rehearsal lasted exactly one week ending at the start of 2024-06-08.",
+    "The rehearsal lasted exactly one week through 2024-06-08 inclusive.",
+    "Atlas ran for two weeks. We measured performance on 2024-03-01.",
+    "On 2024-03-01 we measured performance after two weeks of training.",
+    "On 2024-03-01 we celebrated two weeks of progress.",
+    "The run lasted two weeks. We celebrated its completion on 2024-03-01 several days later.",
+    "Cedar operated for three days. We recorded the result on 2025-01-01.",
+    "On 2024-03-01 I reported that the two weeks of work were over.",
+    "Atlas ran for two weeks ending on 2024-03-01.",
+    "Atlas ran for two weeks until 2024-03-01.",
+    "Atlas will run for two weeks through 2024-03-01 inclusive.",
+    "Atlas ran for about two weeks through 2024-03-01 inclusive.",
+    "Atlas never ran for two weeks through 2024-03-01 inclusive.",
+    "Atlas ran for two weeks. Cedar stopped at the start of 2024-03-01.",
+    "Atlas ran for two weeks through 2024-03-01 inclusive, or possibly longer.",
+    "Atlas ran for two weeks through 2024-03-01 inclusive. Correction, it was three weeks.",
+    "Atlas started on 2024-03-01 and ran for two weeks.",
+    "Atlas ran for two weeks. Its results were reviewed later on 2024-03-01.",
+]
