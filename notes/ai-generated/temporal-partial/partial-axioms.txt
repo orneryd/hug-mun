@@ -1,0 +1,12 @@
+'Partial.same_day' depends on axioms: [propext]
+'Partial.no_conflict' depends on axioms: [propext]
+'Partial.unknown_actor' does not depend on any axioms
+'Partial.transitive' depends on axioms: [propext]
+'Partial.forward' depends on axioms: [propext]
+'Partial.duplicate' depends on axioms: [propext]
+'Partial.distinct' depends on axioms: [propext]
+'Partial.unique' depends on axioms: [propext]
+'Partial.observed' depends on axioms: [propext, Quot.sound]
+'Partial.no_bridge' depends on axioms: [propext]
+'Partial.corroboration_identity' depends on axioms: [propext]
+'Partial.ambiguous' depends on axioms: [propext]

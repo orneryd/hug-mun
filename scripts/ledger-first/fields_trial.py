@@ -86,17 +86,18 @@ def conflict(matches):
     return []
 
 
-def gap(first, last, blocked):
-    def supported(x):
-        return (
-            x["precision"] == "full"
-            and min(x["day"], x["month"], x["year"]) > 0
-            and x["occurred"]
-            and not x["plan"]
-            and x["relation"] == "on"
-            and 0 < x["ordinal"] <= 3652059
-        )
+def supported(x):
+    return (
+        x["precision"] == "full"
+        and min(x["day"], x["month"], x["year"]) > 0
+        and x["occurred"]
+        and not x["plan"]
+        and x["relation"] == "on"
+        and 0 < x["ordinal"] <= 3652059
+    )
 
+
+def gap(first, last, blocked):
     if (
         not blocked
         and first["scope"]

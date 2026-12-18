@@ -1,0 +1,5 @@
+metric,arm,total,versus,n,wins,losses,low_pp,high_pp
+original,fields,129.0,fields,200,0,0,0.0,0.0
+original,chain,130.0,fields,200,4,3,-1.0,2.25
+corrected,fields,129.5,fields,200,0,0,0.0,0.0
+corrected,chain,130.5,fields,200,4,3,-1.0,2.25

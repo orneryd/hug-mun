@@ -113,3 +113,5 @@ The [original BibTeX](archive/nornicdb/docs/research/papers/persistence-semantic
 [Preserving competing events across retrieval channels](notes/ai-generated/temporal-competing/README.md) · [Methods, sources and verification](notes/ai-generated/temporal-competing/methods.md) · 18 December 2026.
 
 [Independent event fields during ingestion](notes/ai-generated/temporal-fields/README.md) · [Methods, sources and verification](notes/ai-generated/temporal-fields/methods.md) · 18 December 2026.
+
+[Incomplete event identities and temporal corroboration](notes/ai-generated/temporal-partial/README.md) · [Methods, sources and verification](notes/ai-generated/temporal-partial/methods.md) · 18 December 2026.

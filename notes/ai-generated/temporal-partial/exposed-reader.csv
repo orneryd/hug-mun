@@ -1,0 +1,11 @@
+metric,arm,total,versus,n,wins,losses,low_pp,high_pp
+original,pool,57.5,pool,81,0,0,0.0,0.0
+original,fields,57.0,pool,81,0,1,-1.97,0.0
+original,partial,53.5,fields,81,4,10,-11.84,3.09
+original,timeline,55.5,partial,81,6,3,-3.25,8.55
+original,chain,58.0,timeline,81,6,3,-2.06,8.54
+corrected,pool,58.0,pool,81,0,0,0.0,0.0
+corrected,fields,57.5,pool,81,0,1,-1.97,0.0
+corrected,partial,54.5,fields,81,4,9,-11.11,3.7
+corrected,timeline,56.0,partial,81,5,3,-3.75,7.74
+corrected,chain,58.5,timeline,81,6,3,-2.06,8.54

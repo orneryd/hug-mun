@@ -1,0 +1,6 @@
+metric,arm,total,versus,n,wins,losses,low_pp,high_pp
+hit,fields,75.0,fields,195,0,0,0.0,0.0
+hit,distinct,75.0,fields,195,0,0,0.0,0.0
+hit,partial,81.0,distinct,195,7,1,0.51,6.12
+hit,timeline,79.0,partial,195,0,2,-2.58,0.0
+hit,chain,79.0,timeline,195,0,0,0.0,0.0

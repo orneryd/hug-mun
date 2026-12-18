@@ -1,0 +1,9 @@
+metric,arm,total,versus,n,wins,losses,low_pp,high_pp
+complete,fields,172.0,fields,195,0,0,0.0,0.0
+complete,chain,172.0,fields,195,0,0,0.0,0.0
+all_dates,fields,36.0,fields,59,0,0,0.0,0.0
+all_dates,chain,36.0,fields,59,0,0,0.0,0.0
+top_one,fields,59.0,fields,195,0,0,0.0,0.0
+top_one,chain,45.0,fields,195,4,18,-11.73,-3.05
+top_three,fields,75.0,fields,195,0,0,0.0,0.0
+top_three,chain,63.0,fields,195,6,18,-11.28,-1.52
