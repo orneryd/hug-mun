@@ -1,0 +1,12 @@
+'AssertionWalk.acceptedOccurrences' depends on axioms: [propext]
+'AssertionWalk.planVeto' depends on axioms: [propext]
+'AssertionWalk.sameTurn' depends on axioms: [propext]
+'AssertionWalk.separate' depends on axioms: [propext]
+'AssertionWalk.noInventedYear' depends on axioms: [propext, Quot.sound]
+'AssertionWalk.step' depends on axioms: [propext]
+'AssertionWalk.sum' depends on axioms: [propext, Quot.sound]
+'AssertionWalk.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AssertionWalk.uniqueAttachment' depends on axioms: [propext]
+'AssertionWalk.relativeOnly' does not depend on any axioms
+'AssertionWalk.fortnightThenDay' does not depend on any axioms
+'AssertionWalk.weakTie' depends on axioms: [propext]

@@ -125,3 +125,5 @@ The [original BibTeX](archive/nornicdb/docs/research/papers/persistence-semantic
 [Missing attributes and conflicting event details](notes/ai-generated/temporal-attributes/README.md) · [Methods, proofs and evidence reach](notes/ai-generated/temporal-attributes/methods.md) · 18 December 2026.
 
 [Independent endpoint retrieval and temporal chains](notes/ai-generated/temporal-independent/README.md) · [Methods, evidence and proofs](notes/ai-generated/temporal-independent/methods.md) · 18 December 2026.
+
+[Assertion-level temporal chains](notes/ai-generated/temporal-assertions/README.md) · [Methods, proofs and replay](notes/ai-generated/temporal-assertions/methods.md) · 18 December 2026.

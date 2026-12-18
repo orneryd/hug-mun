@@ -1,0 +1,11 @@
+metric,arm,n,total
+original,split,200,133.0
+original,qualified_chain,200,130.0
+original,turns,200,133.0
+original,assertions,200,133.0
+original,linked,200,133.0
+corrected,split,200,133.5
+corrected,qualified_chain,200,130.5
+corrected,turns,200,133.5
+corrected,assertions,200,133.5
+corrected,linked,200,133.5

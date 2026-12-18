@@ -1,0 +1,9 @@
+metric,baseline,arm,delta,n,wins,losses,low_pp,high_pp
+original,split,turns,0.0,200,0,0,0.0,0.0
+original,split,assertions,0.0,200,0,0,0.0,0.0
+original,split,linked,0.0,200,0,0,0.0,0.0
+original,qualified_chain,linked,3.0,200,12,9,-2.0,5.0
+corrected,split,turns,0.0,200,0,0,0.0,0.0
+corrected,split,assertions,0.0,200,0,0,0.0,0.0
+corrected,split,linked,0.0,200,0,0,0.0,0.0
+corrected,qualified_chain,linked,3.0,200,12,9,-2.0,5.0
