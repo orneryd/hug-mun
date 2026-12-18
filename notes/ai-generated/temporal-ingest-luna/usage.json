@@ -1,0 +1,32 @@
+{
+  "calls": {
+    "ok": 745
+  },
+  "cap_usd": 2,
+  "changes_from_rules": 384,
+  "estimated_usd": "0.0176523",
+  "invalid": 0,
+  "meter_usd": "0.02159975",
+  "model": "gpt-6-luna",
+  "qwen_to_luna": {
+    "A-A": 150,
+    "A-B": 28,
+    "A-C": 78,
+    "A-D": 1,
+    "B-A": 2,
+    "B-B": 307,
+    "B-C": 15,
+    "C-A": 6,
+    "C-B": 8,
+    "C-C": 144,
+    "D-B": 1,
+    "D-C": 4,
+    "D-D": 1
+  },
+  "tokens": {
+    "cached": 0,
+    "input": 157898,
+    "output": 3725,
+    "write": 0
+  }
+}
