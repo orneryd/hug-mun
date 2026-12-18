@@ -127,3 +127,5 @@ The [original BibTeX](archive/nornicdb/docs/research/papers/persistence-semantic
 [Independent endpoint retrieval and temporal chains](notes/ai-generated/temporal-independent/README.md) · [Methods, evidence and proofs](notes/ai-generated/temporal-independent/methods.md) · 18 December 2026.
 
 [Assertion-level temporal chains](notes/ai-generated/temporal-assertions/README.md) · [Methods, proofs and replay](notes/ai-generated/temporal-assertions/methods.md) · 18 December 2026.
+
+[Surrounding identity and correction events](notes/ai-generated/temporal-referents/README.md) · [Methods, proofs and history query](notes/ai-generated/temporal-referents/methods.md) · 18 December 2026.

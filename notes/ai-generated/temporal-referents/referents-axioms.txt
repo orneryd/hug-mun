@@ -1,0 +1,13 @@
+'Referents.missing' does not depend on any axioms
+'Referents.competing' does not depend on any axioms
+'Referents.blocked' does not depend on any axioms
+'Referents.singleton' depends on axioms: [propext]
+'Referents.noGuesses' does not depend on any axioms
+'Referents.requiresWitness' depends on axioms: [propext]
+'Referents.refused' depends on axioms: [propext]
+'Referents.retained' depends on axioms: [propext]
+'Referents.prior' depends on axioms: [propext]
+'Referents.current' depends on axioms: [propext]
+'Referents.afterMany' depends on axioms: [propext]
+'Referents.noFalseLink' depends on axioms: [propext]
+'Referents.linked' depends on axioms: [propext]

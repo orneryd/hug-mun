@@ -1,0 +1,5 @@
+report,text,current,edits,id,corrects,supersedes,reason
+1,"My colleague is Kai. I met him at work on May 5, 2024.",colleague:kai,0,7392ed1545fac1f3af576e00b0f41244f79e8c0a12b0512a07b88e10b19b3bce,,,
+2,"Correction: I meant my colleague Omar, not my colleague Kai because I checked the calendar.",colleague:omar,1,f887d2c1b145b23b3e4bba2ba38c647f3da9ff0202734a45131ab27112bc0f44,7392ed1545fac1f3af576e00b0f41244f79e8c0a12b0512a07b88e10b19b3bce,7392ed1545fac1f3af576e00b0f41244f79e8c0a12b0512a07b88e10b19b3bce,I checked the calendar
+3,"Correction: I meant my colleague Kai, not my colleague Omar.",colleague:kai,2,2503a08944e031d20279fb75880018523aa2fc269c189971dbc343a4a28a4fbb,7392ed1545fac1f3af576e00b0f41244f79e8c0a12b0512a07b88e10b19b3bce,f887d2c1b145b23b3e4bba2ba38c647f3da9ff0202734a45131ab27112bc0f44,
+4,"Correction: I meant my colleague Jay, not my colleague Omar.",colleague:kai,2,911b082a6738aad9c24eef249f6c4abeabcdb499ece3f044d5d4e13ad9ceff43,,,

@@ -1,0 +1,17 @@
+metric,arm,n,total
+original,split,200,133.0
+original,sentence,200,133.0
+original,context,200,133.0
+original,revisions,200,133.0
+corrected,split,200,133.5
+corrected,sentence,200,133.5
+corrected,context,200,133.5
+corrected,revisions,200,133.5
+original_pair,split,200,0.0
+original_pair,sentence,200,1.0
+original_pair,context,200,1.0
+original_pair,revisions,200,1.0
+corrected_pair,split,200,0.0
+corrected_pair,sentence,200,1.0
+corrected_pair,context,200,1.0
+corrected_pair,revisions,200,1.0

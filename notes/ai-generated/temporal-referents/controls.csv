@@ -1,0 +1,33 @@
+name,expected,before,want_now,now,reports,changes,correct
+same sentence,mentor:mara,mentor:mara,mentor:mara,mentor:mara,0,0,1
+adjacent,mother:susan,mother:susan,mother:susan,mother:susan,0,0,1
+across turn,coach:vera,coach:vera,coach:vera,coach:vera,0,0,1
+two back,cousin:dana,cousin:dana,cousin:dana,cousin:dana,0,0,1
+no evidence,,,,,0,0,1
+two roles,,,,,0,0,1
+same role,,,,,0,0,1
+namesake,,,,,0,0,1
+competing name,,,,,0,0,1
+old report,,,,,0,0,1
+old assertion,,,,,0,0,1
+hypothetical,,,,,0,0,1
+question,,,,,0,0,1
+different owner,,,,,0,0,1
+later evidence,,,,,0,0,1
+one object,bicycle:red,bicycle:red,bicycle:red,bicycle:red,0,0,1
+two objects,,,,,0,0,1
+different kinds,,,,,0,0,1
+typed person,tutor:pablo,tutor:pablo,tutor:pablo,tutor:pablo,0,0,1
+typed object,bicycle:blue,bicycle:blue,bicycle:blue,bicycle:blue,0,0,1
+person only,,,,,0,0,1
+object only,,,,,0,0,1
+object alias,bicycle:silver,bicycle:silver,bicycle:silver,bicycle:silver,0,0,1
+no merge,,,,,0,0,1
+role edit,tutor:tessa,tutor:tessa,tutor:nina,tutor:nina,1,1,1
+object edit,bicycle:red,bicycle:red,bicycle:blue,bicycle:blue,1,1,1
+wrong target,tutor:tessa,tutor:tessa,tutor:tessa,tutor:tessa,1,0,1
+wrong kind,tutor:tessa,tutor:tessa,tutor:tessa,tutor:tessa,1,0,1
+revision chain,tutor:tessa,tutor:tessa,tutor:ada,tutor:ada,2,2,1
+stale edit,tutor:tessa,tutor:tessa,tutor:nina,tutor:nina,2,1,1
+ambiguous edit,tutor:tessa,tutor:tessa,tutor:tessa,tutor:tessa,1,0,1
+no retroactive guess,,,,,1,0,1

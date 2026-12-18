@@ -1,0 +1,17 @@
+metric,baseline,arm,delta,n,wins,losses,low_pp,high_pp
+original,split,sentence,0.0,200,0,0,0.0,0.0
+original,sentence,context,0.0,200,0,0,0.0,0.0
+original,context,revisions,0.0,200,0,0,0.0,0.0
+original,split,revisions,0.0,200,0,0,0.0,0.0
+corrected,split,sentence,0.0,200,0,0,0.0,0.0
+corrected,sentence,context,0.0,200,0,0,0.0,0.0
+corrected,context,revisions,0.0,200,0,0,0.0,0.0
+corrected,split,revisions,0.0,200,0,0,0.0,0.0
+original_pair,split,sentence,1.0,200,1,0,0.0,1.5
+original_pair,sentence,context,0.0,200,0,0,0.0,0.0
+original_pair,context,revisions,0.0,200,0,0,0.0,0.0
+original_pair,split,revisions,1.0,200,1,0,0.0,1.5
+corrected_pair,split,sentence,1.0,200,1,0,0.0,1.5
+corrected_pair,sentence,context,0.0,200,0,0,0.0,0.0
+corrected_pair,context,revisions,0.0,200,0,0,0.0,0.0
+corrected_pair,split,revisions,1.0,200,1,0,0.0,1.5
