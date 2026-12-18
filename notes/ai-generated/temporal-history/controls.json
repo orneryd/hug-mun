@@ -1,0 +1,393 @@
+[
+ [
+  "one report gap",
+  [
+   "I rated my sleep quality as fair on March 1, 2024.",
+   "I walked to the shop.",
+   "Correction: I rated my sleep quality as poor on March 1, 2024, not fair."
+  ],
+  [
+   "poor"
+  ],
+  [
+   1
+  ]
+ ],
+ [
+  "retroactive",
+  [
+   "I rated my sleep quality as fair on March 1, 2024.",
+   "I rated my sleep quality as good on March 5, 2024.",
+   "Correction: I rated my sleep quality as poor on March 1, 2024, not fair."
+  ],
+  [
+   "poor",
+   "good"
+  ],
+  [
+   1
+  ]
+ ],
+ [
+  "report order",
+  [
+   "I rated my sleep quality as good on March 5, 2024.",
+   "I rated my sleep quality as fair on March 1, 2024.",
+   "I walked to the shop.",
+   "Correction: I rated my sleep quality as poor on March 1, 2024, not fair."
+  ],
+  [
+   "good",
+   "poor"
+  ],
+  [
+   2
+  ]
+ ],
+ [
+  "reversal",
+  [
+   "I rated my sleep quality as fair on March 1, 2024.",
+   "I walked to the shop.",
+   "Correction: I rated my sleep quality as poor on March 1, 2024, not fair.",
+   "Correction: I rated my sleep quality as fair on March 1, 2024, not poor."
+  ],
+  [
+   "fair"
+  ],
+  [
+   1,
+   1
+  ]
+ ],
+ [
+  "stale",
+  [
+   "I rated my sleep quality as fair on March 1, 2024.",
+   "I walked to the shop.",
+   "Correction: I rated my sleep quality as poor on March 1, 2024, not fair.",
+   "Correction: I rated my sleep quality as excellent on March 1, 2024, not fair."
+  ],
+  [
+   "poor"
+  ],
+  [
+   1,
+   0
+  ]
+ ],
+ [
+  "repeated",
+  [
+   "I rated my sleep quality as fair on March 1, 2024.",
+   "I rated my sleep quality as fair on March 1, 2024.",
+   "I walked to the shop.",
+   "Correction: I rated my sleep quality as poor on March 1, 2024, not fair."
+  ],
+  [
+   "fair",
+   "fair"
+  ],
+  [
+   0
+  ]
+ ],
+ [
+  "different prior values",
+  [
+   "I rated my sleep quality as fair on March 1, 2024.",
+   "I rated my sleep quality as good on March 1, 2024.",
+   "Correction: I rated my sleep quality as poor on March 1, 2024, not fair."
+  ],
+  [
+   "fair",
+   "good"
+  ],
+  [
+   0
+  ]
+ ],
+ [
+  "ambiguous day",
+  [
+   "I rated my sleep quality as fair on March 1, 2024.",
+   "I rated my sleep quality as good on March 5, 2024.",
+   "Correction: I rated my sleep quality as poor, not fair."
+  ],
+  [
+   "fair",
+   "good"
+  ],
+  [
+   0
+  ]
+ ],
+ [
+  "wrong owner",
+  [
+   "I rated my sleep quality as fair on March 1, 2024.",
+   "Correction: I rated our sleep quality as poor on March 1, 2024, not fair."
+  ],
+  [
+   "fair"
+  ],
+  [
+   0
+  ]
+ ],
+ [
+  "wrong actor",
+  [
+   "I rated my sleep quality as fair on March 1, 2024.",
+   "Correction: We rated my sleep quality as poor on March 1, 2024, not fair."
+  ],
+  [
+   "fair"
+  ],
+  [
+   0
+  ]
+ ],
+ [
+  "wrong action",
+  [
+   "I rated my sleep quality as fair on March 1, 2024.",
+   "Correction: I recorded my sleep quality as poor on March 1, 2024, not fair."
+  ],
+  [
+   "fair"
+  ],
+  [
+   0
+  ]
+ ],
+ [
+  "wrong object",
+  [
+   "I rated my sleep quality as fair on March 1, 2024.",
+   "Correction: I rated my sleep schedule as poor on March 1, 2024, not fair."
+  ],
+  [
+   "fair"
+  ],
+  [
+   0
+  ]
+ ],
+ [
+  "wrong day",
+  [
+   "I rated my sleep quality as fair on March 1, 2024.",
+   "Correction: I rated my sleep quality as poor on March 2, 2024, not fair."
+  ],
+  [
+   "fair"
+  ],
+  [
+   0
+  ]
+ ],
+ [
+  "no year",
+  [
+   "I rated my sleep quality as fair on March 1, 2024.",
+   "Correction: I rated my sleep quality as poor on March 1, not fair."
+  ],
+  [
+   "fair"
+  ],
+  [
+   0
+  ]
+ ],
+ [
+  "no prior",
+  [
+   "Correction: I rated my sleep quality as poor on March 1, 2024, not fair.",
+   "I rated my sleep quality as fair on March 1, 2024."
+  ],
+  [
+   "fair"
+  ],
+  [
+   0
+  ]
+ ],
+ [
+  "same value",
+  [
+   "I rated my sleep quality as fair on March 1, 2024.",
+   "Correction: I rated my sleep quality as fair on March 1, 2024, not fair."
+  ],
+  [
+   "fair"
+  ],
+  [
+   0
+  ]
+ ],
+ [
+  "real transition",
+  [
+   "I rated my sleep quality as fair on March 1, 2024.",
+   "I rated my sleep quality as good on March 5, 2024."
+  ],
+  [
+   "fair",
+   "good"
+  ],
+  []
+ ],
+ [
+  "mistaken value",
+  [
+   "I rated my sleep quality as fair on March 1, 2024.",
+   "I walked to the shop.",
+   "Correction: I rated my sleep quality as poor on March 1, 2024, not excellent."
+  ],
+  [
+   "fair"
+  ],
+  [
+   0
+  ]
+ ],
+ [
+  "preference",
+  [
+   "I set my notification preference to quiet on April 1, 2024.",
+   "I walked to the shop.",
+   "Correction: I set my notification preference to loud on April 1, 2024, not quiet."
+  ],
+  [
+   "loud"
+  ],
+  [
+   1
+  ]
+ ],
+ [
+  "project",
+  [
+   "We marked our project status as pending on July 3, 2024.",
+   "I walked to the shop.",
+   "Correction: We marked our project status as approved on July 3, 2024, not pending."
+  ],
+  [
+   "approved"
+  ],
+  [
+   1
+  ]
+ ],
+ [
+  "unit",
+  [
+   "I recorded my running distance as 5 miles on May 7, 2024.",
+   "I walked to the shop.",
+   "Correction: I recorded my running distance as 5 km on May 7, 2024, not 5 miles."
+  ],
+  [
+   "5 km"
+  ],
+  [
+   1
+  ]
+ ],
+ [
+  "qualified old unit",
+  [
+   "I recorded my running distance as 5 miles on May 7, 2024.",
+   "I walked to the shop.",
+   "Correction: I recorded my running distance as 6 km on May 7, 2024, not 5 km."
+  ],
+  [
+   "5 miles"
+  ],
+  [
+   0
+  ]
+ ],
+ [
+  "person",
+  [
+   "I met my coach Vera on May 2, 2024.",
+   "I walked to the shop.",
+   "Correction: I met my coach Nell on May 2, 2024, not Vera."
+  ],
+  [
+   "nell"
+  ],
+  [
+   1
+  ]
+ ],
+ [
+  "object",
+  [
+   "I repaired my blue bicycle on June 10, 2024.",
+   "I walked to the shop.",
+   "Correction: I repaired my red bike on June 10, 2024, not blue."
+  ],
+  [
+   "red"
+  ],
+  [
+   1
+  ]
+ ],
+ [
+  "unrelated date",
+  [
+   "I rated my sleep quality as fair on March 1, 2024.",
+   "I rated my focus level as fair on March 1, 2024.",
+   "Correction: I rated my sleep quality as poor on March 1, 2024, not fair."
+  ],
+  [
+   "poor",
+   "fair"
+  ],
+  [
+   1
+  ]
+ ],
+ [
+  "with reason",
+  [
+   "I rated my sleep quality as fair on March 1, 2024.",
+   "I walked to the shop.",
+   "Correction: I rated my sleep quality as poor on March 1, 2024, not fair because I checked my diary."
+  ],
+  [
+   "poor"
+  ],
+  [
+   1
+  ]
+ ],
+ [
+  "uncertain",
+  [
+   "I rated my sleep quality as fair on March 1, 2024.",
+   "Correction: Maybe I rated my sleep quality as poor on March 1, 2024, not fair."
+  ],
+  [
+   "fair"
+  ],
+  [
+   0
+  ]
+ ],
+ [
+  "prospective",
+  [
+   "I planned to rate my sleep quality as fair on March 1, 2024.",
+   "I walked to the shop.",
+   "Correction: I rated my sleep quality as poor on March 1, 2024, not fair."
+  ],
+  [],
+  [
+   0
+  ]
+ ]
+]
