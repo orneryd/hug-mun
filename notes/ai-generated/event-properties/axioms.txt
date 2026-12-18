@@ -1,0 +1,9 @@
+'Property.selected' depends on axioms: [propext]
+'Property.bounded' does not depend on any axioms
+'Property.traceable' does not depend on any axioms
+'Property.roles' does not depend on any axioms
+'Property.noGuess' depends on axioms: [propext]
+'Property.noPositive' depends on axioms: [propext]
+'Property.noLostValue' does not depend on any axioms
+'Property.sameTurn' does not depend on any axioms
+'Property.successive' does not depend on any axioms

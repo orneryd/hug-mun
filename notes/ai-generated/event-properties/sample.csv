@@ -1,0 +1,13 @@
+source_prefix,assessment,reason
+001baeec9367,role_error,budget limit parsed as a component
+00d41db55444,value_error,calendar day assigned to progress
+041987c3ee14,plausible,coefficient explicitly describes speed
+049428827547,role_error,connective treated as a part and modifier as owner
+058fef45b10f,value_error,version in path assigned to volume
+081369240bec,value_error,distance assigned to balance used as a verb
+0871d04874a1,value_error,shard count assigned to throughput
+0954c31ac6c1,plausible,elapsed time attached to service latency
+0aac86793e7b,value_error,completion of evaluation criteria assigned to accuracy
+0ad0e7745d75,plausible,precision reported in a test context
+0b83decb6df5,value_error,calendar day assigned to completion
+0cf85792302f,value_error,software version assigned to performance

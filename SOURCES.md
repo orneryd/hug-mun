@@ -79,3 +79,5 @@ The [original BibTeX](archive/nornicdb/docs/research/papers/persistence-semantic
 [Parallel search and verification](notes/ai-generated/intersection/README.md) · [Methods and sources](notes/ai-generated/intersection/methods.md) · [Proof inventory](notes/ai-generated/intersection/axioms.txt) · 17 December 2026.
 
 [Shared event ingestion](notes/ai-generated/shared-events/README.md) · [Methods and sources](notes/ai-generated/shared-events/methods.md) · [Proof inventory](notes/ai-generated/shared-events/axioms.txt) · 17 December 2026.
+
+[Participant and property selection](notes/ai-generated/event-properties/README.md) · [Methods](notes/ai-generated/event-properties/methods.md) · [Past Corp harness audit and primary sources](notes/ai-generated/event-properties/prior.md) · 17 December 2026.
