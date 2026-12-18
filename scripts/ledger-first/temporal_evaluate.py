@@ -98,31 +98,31 @@ def evaluate(lab, base, hybrid, overlay, arms):
     save(lab / "coverage.csv", results)
 
 
-def pickup(lab, arms):
+def pickup(lab, arms, names=None):
     panels = {a: load(lab / a / "packets.json") for a in arms}
-    for scope in sorted(SCOPES):
-        for j in range(2):
-            name = f"{scope}-{j + 1}"
-            for arm in sorted(arms, key=lambda a: digest([name, a])):
-                item = panels[arm][name]
-                yield name, arm, {k: item[k] for k in ("question", "evidence")}
+    if names is None:
+        names = [f"{scope}-{j}" for scope in sorted(SCOPES) for j in (1, 2)]
+    for name in names:
+        for arm in sorted(arms, key=lambda a: digest([name, a])):
+            item = panels[arm][name]
+            yield name, arm, {k: item[k] for k in ("question", "evidence")}
 
 
-def read(lab, arms):
+def read(lab, arms, names=None):
     folder = lab / "answers"
     folder.mkdir(exist_ok=True)
     with closing(client("reader")) as c:
-        for name, arm, data in pickup(lab, arms):
+        for name, arm, data in pickup(lab, arms, names):
             print(name, arm, flush=True)
             call(c, "reader", folder / (digest(data) + ".json"), original(), data)
 
 
-def grade(lab, base, overlay, arms):
+def grade(lab, base, overlay, arms, names=None, output="grades.csv"):
     folder = lab / "grades"
     folder.mkdir(exist_ok=True)
     scores = []
     with closing(client("judge")) as c:
-        for name, arm, data in pickup(lab, arms):
+        for name, arm, data in pickup(lab, arms, names):
             key, j = name.rsplit("-", 1)
             src = lab / "answers" / (digest(data) + ".json")
             response = load(src)
@@ -154,14 +154,16 @@ def grade(lab, base, overlay, arms):
                 record[label] = load(path)["credit"]
                 assert record[label] is not None
             scores.append(record)
-    assert len(scores) == 22 * len(arms)
-    save(lab / "grades.csv", scores)
+    assert len(scores) == (22 if names is None else len(names)) * len(arms)
+    save(lab / output, scores)
 
 
 def compare(lab, arms):
     control = (
         "epoch" if "axes" in arms else ("milestones" if "epoch" in arms else "rules")
     )
+    if "observed" in arms:
+        control = "spans" if "spans" in arms else "neutral"
     output = []
     for file, fields in [
         (
@@ -241,6 +243,8 @@ if __name__ == "__main__":
         "epoch",
         "axes",
         "spans",
+        "neutral",
+        "observed",
     }
     if sys.argv[1] == "read":
         read(lab, arms)

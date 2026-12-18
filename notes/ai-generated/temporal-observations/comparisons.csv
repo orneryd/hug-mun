@@ -1,0 +1,9 @@
+metric,baseline,arm,n,total,wins,losses,low_pp,high_pp
+complete,spans/complete,observed,195,169.0,0,0,0.0,0.0
+all_dates,spans/all_dates,observed,59,36.0,0,0,0.0,0.0
+original,spans/original,observed,22,11.5,0,1,-13.64,0.0
+corrected,spans/corrected,observed,22,12.0,0,1,-13.64,0.0
+complete,neutral/complete,observed,195,169.0,0,0,0.0,0.0
+all_dates,neutral/all_dates,observed,59,36.0,0,0,0.0,0.0
+original,neutral/original,observed,22,11.5,0,1,-13.64,0.0
+corrected,neutral/corrected,observed,22,12.0,0,1,-13.64,0.0
