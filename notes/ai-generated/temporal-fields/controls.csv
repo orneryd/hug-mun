@@ -1,0 +1,16 @@
+example,expected,ask,matched,hits,without_actor,without_action,without_object,without_count,without_relation,without_calendar
+gallery,1,1,1,2,1,1,1,1,1,1
+count in question,0,0,1,1,0,0,0,1,0,0
+words,1,1,1,2,1,1,1,1,1,1
+singular plural,1,1,1,2,1,1,1,1,1,1
+different quantity kind,0,0,1,1,0,0,1,0,0,0
+deadline tie,0,0,1,2,0,0,0,0,0,0
+different years,1,1,1,2,1,1,1,1,1,1
+actor specified,0,0,1,1,1,0,0,0,0,0
+negated,0,0,1,1,0,0,0,0,0,0
+replacement,0,0,1,1,0,0,0,0,0,0
+alternative deadline phrasing,1,1,1,2,1,1,1,1,1,1
+different month stated in question,0,0,1,1,0,0,0,0,0,1
+different entity,0,0,1,1,0,0,1,0,0,0
+same description,0,0,1,2,0,0,0,0,0,0
+same action,1,1,1,2,1,1,1,1,1,1

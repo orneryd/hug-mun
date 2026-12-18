@@ -111,3 +111,5 @@ The [original BibTeX](archive/nornicdb/docs/research/papers/persistence-semantic
 [Linking events to neighboring dates](notes/ai-generated/temporal-neighbor/README.md) · [Methods, proof limits and sources](notes/ai-generated/temporal-neighbor/methods.md) · 18 December 2026.
 
 [Preserving competing events across retrieval channels](notes/ai-generated/temporal-competing/README.md) · [Methods, sources and verification](notes/ai-generated/temporal-competing/methods.md) · 18 December 2026.
+
+[Independent event fields during ingestion](notes/ai-generated/temporal-fields/README.md) · [Methods, sources and verification](notes/ai-generated/temporal-fields/methods.md) · 18 December 2026.

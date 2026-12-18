@@ -78,7 +78,7 @@ def matches(lab, base, notes):
     )
 
 
-def summarize(scores, metrics, out):
+def summarize(scores, metrics, out, arms=ARMS):
     rows = []
     for field in metrics:
         groups = {
@@ -87,10 +87,10 @@ def summarize(scores, metrics, out):
                 for x in scores
                 if x["arm"] == arm and x[field] != ""
             }
-            for arm in ARMS
+            for arm in arms
         }
-        for i, arm in enumerate(ARMS):
-            before = ARMS[max(0, i - 1)]
+        for i, arm in enumerate(arms):
+            before = arms[max(0, i - 1)]
             after = groups[arm]
             rows.append(
                 {
@@ -104,15 +104,8 @@ def summarize(scores, metrics, out):
     save(out, rows)
 
 
-def scores(lab, prior, base, overlay, notes):
-    verify_scores(lab, prior, base, overlay, "grades.csv", None, ARMS)
-    verify_scores(lab, prior, base, overlay, "example.csv", DEMO, ARMS)
-    compare(lab, ARMS, "milestone")
-    for file in ["grades.csv", "example.csv", "comparisons.csv"]:
-        save(notes / file, list(csv_rows(lab / file)))
-    data = list(csv_rows(lab / "grades.csv"))
-    summarize(data, ["original", "corrected"], notes / "reader.csv")
-    payloads = inputs(lab, ARMS, NAMES)
+def meter(lab, prior, notes, arms, names):
+    payloads = inputs(lab, arms, names)
     jobs = {}
     for k, body in payloads.items():
         result = load(lab / "answers" / (k + ".json"))
@@ -146,6 +139,17 @@ def scores(lab, prior, base, overlay, notes):
             "cap_usd": LIMIT / 1e6,
         },
     )
+
+
+def scores(lab, prior, base, overlay, notes):
+    verify_scores(lab, prior, base, overlay, "grades.csv", None, ARMS)
+    verify_scores(lab, prior, base, overlay, "example.csv", DEMO, ARMS)
+    compare(lab, ARMS, "milestone")
+    for file in ["grades.csv", "example.csv", "comparisons.csv"]:
+        save(notes / file, list(csv_rows(lab / file)))
+    data = list(csv_rows(lab / "grades.csv"))
+    summarize(data, ["original", "corrected"], notes / "reader.csv")
+    meter(lab, prior, notes, ARMS, NAMES)
     save(
         notes / "hashes.csv",
         [

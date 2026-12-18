@@ -1,0 +1,13 @@
+metric,arm,total,versus,n,wins,losses,low_pp,high_pp
+complete,pool,172.0,pool,195,0,0,0.0,0.0
+complete,fields,172.0,pool,195,0,0,0.0,0.0
+complete,clarify,172.0,fields,195,0,0,0.0,0.0
+all_dates,pool,36.0,pool,59,0,0,0.0,0.0
+all_dates,fields,36.0,pool,59,0,0,0.0,0.0
+all_dates,clarify,36.0,fields,59,0,0,0.0,0.0
+top_one,pool,57.0,pool,195,0,0,0.0,0.0
+top_one,fields,59.0,pool,195,2,0,0.0,2.56
+top_one,clarify,59.0,fields,195,0,0,0.0,0.0
+top_three,pool,75.0,pool,195,0,0,0.0,0.0
+top_three,fields,75.0,pool,195,1,1,-1.53,1.53
+top_three,clarify,75.0,fields,195,0,0,0.0,0.0

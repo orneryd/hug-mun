@@ -1,0 +1,7 @@
+metric,arm,total,versus,n,wins,losses,low_pp,high_pp
+original,pool,130.0,pool,200,0,0,0.0,0.0
+original,fields,129.0,pool,200,0,2,-1.25,0.0
+original,clarify,129.0,fields,200,0,0,0.0,0.0
+corrected,pool,130.5,pool,200,0,0,0.0,0.0
+corrected,fields,129.5,pool,200,0,2,-1.25,0.0
+corrected,clarify,129.5,fields,200,0,0,0.0,0.0
