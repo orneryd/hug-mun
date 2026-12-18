@@ -1,0 +1,7 @@
+'Compound.grounded' depends on axioms: [propext, Quot.sound]
+'Compound.preserve' depends on axioms: [propext, Quot.sound]
+'Compound.explicitWins' depends on axioms: [propext, Quot.sound]
+'Compound.inherited' depends on axioms: [propext, Quot.sound]
+'Compound.blocked' depends on axioms: [propext, Quot.sound]
+'Compound.noInventedOrder' depends on axioms: [propext, Quot.sound]
+'Compound.conflict' depends on axioms: [propext, Quot.sound]
