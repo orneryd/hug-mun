@@ -1,0 +1,10 @@
+'DatePrecision.faithful' does not depend on any axioms
+'DatePrecision.noAddedYear' does not depend on any axioms
+'DatePrecision.noAddedDay' does not depend on any axioms
+'DatePrecision.linked' depends on axioms: [propext]
+'DatePrecision.traced' depends on axioms: [propext]
+'DatePrecision.remainsInferred' depends on axioms: [propext]
+'DatePrecision.sameEvent' depends on axioms: [propext]
+'DatePrecision.corroborator' depends on axioms: [propext, Quot.sound]
+'DatePrecision.consensus' depends on axioms: [propext, Quot.sound]
+'DatePrecision.supportExists' depends on axioms: [propext, Quot.sound]

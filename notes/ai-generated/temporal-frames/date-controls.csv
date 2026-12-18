@@ -1,0 +1,17 @@
+literal,expected,model,parser,combined
+March 4,--03-04,--03-04,--03-04,--03-04
+Mar 4,--03-04,--03-04,--03-04,--03-04
+"March 4, 2024",2024-03-04,2024-03-04,2024-03-04,2024-03-04
+2024-03-04,2024-03-04,2024-03-04,2024-03-04,2024-03-04
+February 29,--02-29,U,--02-29,U
+"February 29, 2023",U,U,U,U
+May 2025,2025-05,2025-05,2025-05,2025-05
+November,--11,--11,--11,--11
+03/04,U,2003-04,U,U
+sometime last spring,U,U,U,U
+two weeks later,+P14D,+P14D,+P14D,+P14D
+14 days after,+P14D,+P14D,+P14D,+P14D
+two days before,-P2D,-P2D,-P2D,-P2D
+next Friday,U,U,U,U
+one month later,U,U,U,U
+about two weeks later,U,+P14D,U,U

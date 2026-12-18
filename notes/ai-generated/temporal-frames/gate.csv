@@ -1,0 +1,15 @@
+stage,reason,count
+ingest,action_disagreement,20
+ingest,malformed,109
+ingest,ok,928
+ingest,predicate,5
+ingest,status,166
+ingest,unanchored,30
+ingest,unbound,49
+ingest,unsafe,23
+query,malformed,14
+query,ok,142
+query,predicate,5
+query,status,26
+query,unbound,62
+query,unsafe,83
