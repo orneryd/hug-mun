@@ -83,3 +83,5 @@ The [original BibTeX](archive/nornicdb/docs/research/papers/persistence-semantic
 [Participant and property selection](notes/ai-generated/event-properties/README.md) · [Methods](notes/ai-generated/event-properties/methods.md) · [Past Corp harness audit and primary sources](notes/ai-generated/event-properties/prior.md) · 17 December 2026.
 
 [Measurement binding and live temporal retrieval](notes/ai-generated/measure-bindings/README.md) · [Methods and sources](notes/ai-generated/measure-bindings/methods.md) · [Proof inventory](notes/ai-generated/measure-bindings/axioms.txt) · 17 December 2026.
+
+[BEAM calendar coverage and local corrections v1](notes/ai-generated/temporal-coverage/README.md) · [Census](notes/ai-generated/temporal-coverage/coverage.csv) · 17 December 2026.

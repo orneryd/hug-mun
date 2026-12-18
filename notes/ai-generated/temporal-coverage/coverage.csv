@@ -1,0 +1,11 @@
+task,single,range,neither,two_in_annotations,two_with_neither,duration_labels,unresolved_ids,parsed_all,literal_all,literal_some,literal_none
+abstention,20,0,180,,,,,,,,
+contradiction_resolution,0,0,200,,,,,,,,
+event_ordering,0,20,180,,,,,,,,
+information_extraction,0,0,200,,,,,,,,
+instruction_following,0,0,200,,,,,,,,
+knowledge_update,1,0,199,,,,,,,,
+multi_session_reasoning,0,2,198,,,,,,,,
+preference_following,0,0,200,,,,,,,,
+summarization,0,17,183,,,,,,,,
+temporal_reasoning,1,0,199,59,59,191,1,36,36,17,5
