@@ -1,0 +1,108 @@
+[
+ [
+  "Mara fixed my bike on May 4.",
+  [
+   "O|Mara|fixed"
+  ]
+ ],
+ [
+  "Mara will pick me up on May 4.",
+  [
+   "P|Mara|pick"
+  ]
+ ],
+ [
+  "Mara must pay by May 4.",
+  [
+   "D|Mara|pay"
+  ]
+ ],
+ [
+  "Mara never arrived on May 4.",
+  [
+   "N|Mara|arrived"
+  ]
+ ],
+ [
+  "Mara arrived on May 4 and I paid on May 7.",
+  [
+   "O|Mara|arrived",
+   "O|I|paid"
+  ]
+ ],
+ [
+  "On June 1 I scheduled Mara to arrive on June 5.",
+  [
+   "O|I|scheduled",
+   "P|Mara|arrive"
+  ]
+ ],
+ [
+  "I sent an application on July 3 and another one on July 8.",
+  [
+   "O|I|sent",
+   "O|I|sent"
+  ]
+ ],
+ [
+  "The date on the box is March 6.",
+  [
+   "U||"
+  ]
+ ],
+ [
+  "I cancelled the trip on April 7 that had been planned for April 9.",
+  [
+   "O|I|cancelled",
+   "N||"
+  ]
+ ],
+ [
+  "She fixed it on February 29.",
+  [
+   "O|She|fixed"
+  ]
+ ],
+ [
+  "I finished testing on 2026-02-01, ahead of the February 8 deadline.",
+  [
+   "O|I|finished",
+   "D||"
+  ]
+ ],
+ [
+  "If I left on July 4, I could get there by July 8.",
+  [
+   "U||",
+   "U||"
+  ]
+ ],
+ [
+  "Mara paid on May 6, 2025. I plan to pay on May 6.",
+  [
+   "O|Mara|paid",
+   "P|I|pay"
+  ]
+ ],
+ [
+  "I sold my bike on June 2. Mara repaired a different bike on June 2.",
+  [
+   "O|I|sold",
+   "O|Mara|repaired"
+  ]
+ ],
+ [
+  "I did not pay on August 3. I paid on August 4.",
+  [
+   "N|I|pay",
+   "O|I|paid"
+  ]
+ ],
+ [
+  "Mara moved our meeting from April 1 to April 3.",
+  [
+   "N||",
+   "P||"
+  ]
+ ]
+]
