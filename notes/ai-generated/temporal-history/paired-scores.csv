@@ -1,0 +1,17 @@
+metric,baseline,arm,delta,n,wins,losses,low_pp,high_pp
+original,prior,abstract,0.0,200,0,0,0.0,0.0
+original,abstract,history,0.0,200,0,0,0.0,0.0
+original,history,nearby,0.0,200,0,0,0.0,0.0
+original,prior,history,0.0,200,0,0,0.0,0.0
+corrected,prior,abstract,0.0,200,0,0,0.0,0.0
+corrected,abstract,history,0.0,200,0,0,0.0,0.0
+corrected,history,nearby,0.0,200,0,0,0.0,0.0
+corrected,prior,history,0.0,200,0,0,0.0,0.0
+original_pair,prior,abstract,0.0,200,0,0,0.0,0.0
+original_pair,abstract,history,0.0,200,0,0,0.0,0.0
+original_pair,history,nearby,0.0,200,0,0,0.0,0.0
+original_pair,prior,history,0.0,200,0,0,0.0,0.0
+corrected_pair,prior,abstract,0.0,200,0,0,0.0,0.0
+corrected_pair,abstract,history,0.0,200,0,0,0.0,0.0
+corrected_pair,history,nearby,0.0,200,0,0,0.0,0.0
+corrected_pair,prior,history,0.0,200,0,0,0.0,0.0

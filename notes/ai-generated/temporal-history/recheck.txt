@@ -1,0 +1,6 @@
+'Recheck.monotone' does not depend on any axioms
+'Recheck.retained' depends on axioms: [propext, Quot.sound]
+'Recheck.confinement' depends on axioms: [propext, Quot.sound]
+'Recheck.checked' depends on axioms: [propext, Quot.sound]
+'Recheck.complete' depends on axioms: [propext, Quot.sound]
+'Recheck.overflow' depends on axioms: [propext, Quot.sound]

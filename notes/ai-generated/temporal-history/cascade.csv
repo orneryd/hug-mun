@@ -1,0 +1,4 @@
+report,prior_value,revised,later_value,accepted,blocked,recheck,unaffected,case_hash
+3,fair,poor,excellent,1,2,2,5,a0e8afd99e5d3d3ca27981d56774943b5c4337ca345922c9292a5c70811e015d
+4,poor,poor,excellent,0,0,0,9,a44d11e60196ff6894622101575134284375364ed2c9a981e935d4ce49803539
+5,poor,fair,excellent,1,2,1,6,20dea24be8aa7229386b76070dd7db1e3d7d31ab7d381fc1a65449550fc17a44

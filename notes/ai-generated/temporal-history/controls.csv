@@ -1,0 +1,57 @@
+name,arm,values,targets,stable,correct
+one report gap,previous,fair,0,1,0
+one report gap,history,poor,1,1,1
+retroactive,previous,fair|good,0,1,0
+retroactive,history,poor|good,1,1,1
+report order,previous,good|fair,0,1,0
+report order,history,good|poor,2,1,1
+reversal,previous,fair,0 0,1,0
+reversal,history,fair,1 1,1,1
+stale,previous,fair,0 0,1,0
+stale,history,poor,1 0,1,1
+repeated,previous,fair|fair,0,1,1
+repeated,history,fair|fair,0,1,1
+different prior values,previous,fair|good,0,1,1
+different prior values,history,fair|good,0,1,1
+ambiguous day,previous,fair|good,0,1,1
+ambiguous day,history,fair|good,0,1,1
+wrong owner,previous,fair,0,1,1
+wrong owner,history,fair,0,1,1
+wrong actor,previous,fair,0,1,1
+wrong actor,history,fair,0,1,1
+wrong action,previous,fair,0,1,1
+wrong action,history,fair,0,1,1
+wrong object,previous,fair,0,1,1
+wrong object,history,fair,0,1,1
+wrong day,previous,fair,0,1,1
+wrong day,history,fair,0,1,1
+no year,previous,fair,0,1,1
+no year,history,fair,0,1,1
+no prior,previous,fair,0,1,1
+no prior,history,fair,0,1,1
+same value,previous,fair,0,1,1
+same value,history,fair,0,1,1
+real transition,previous,fair|good,,1,1
+real transition,history,fair|good,,1,1
+mistaken value,previous,fair,0,1,1
+mistaken value,history,fair,0,1,1
+preference,previous,quiet,0,1,0
+preference,history,loud,1,1,1
+project,previous,pending,0,1,0
+project,history,approved,1,1,1
+unit,previous,5 miles,0,1,0
+unit,history,5 km,1,1,1
+qualified old unit,previous,5 miles,0,1,1
+qualified old unit,history,5 miles,0,1,1
+person,previous,vera,0,1,0
+person,history,nell,1,1,1
+object,previous,blue,0,1,0
+object,history,red,1,1,1
+unrelated date,previous,fair|fair,0,1,0
+unrelated date,history,poor|fair,1,1,1
+with reason,previous,fair,0,1,0
+with reason,history,poor,1,1,1
+uncertain,previous,fair,0,1,1
+uncertain,history,fair,0,1,1
+prospective,previous,,0,1,1
+prospective,history,,0,1,1

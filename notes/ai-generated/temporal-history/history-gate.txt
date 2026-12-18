@@ -1,0 +1,8 @@
+'HistoryGate.noMatch' depends on axioms: [propext]
+'HistoryGate.twoVeto' depends on axioms: [propext]
+'HistoryGate.sameKey' depends on axioms: [propext]
+'HistoryGate.uniqueRecord' depends on axioms: [propext]
+'HistoryGate.noMissingDay' depends on axioms: [propext, Quot.sound]
+'HistoryGate.stale' depends on axioms: [propext]
+'HistoryGate.unrelated' depends on axioms: [propext]
+'HistoryGate.earlierReading' depends on axioms: [propext]
