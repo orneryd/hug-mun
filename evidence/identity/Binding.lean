@@ -35,9 +35,11 @@ def compatible (f : Fact) : Bool :=
   | "m" => ["distance","length","height"].contains f.metric
   | "kg" => f.metric == "weight"
   | "bytes" => ["size","capacity","usage"].contains f.metric
-  | "requests/s" => f.metric == "throughput"
   | "count" => f.metric.startsWith "count/" && f.metric != "count/"
-  | _ => false
+  | other => match other.splitOn "/" with
+    | [what, per] => f.metric == "throughput" && what.endsWith "s" &&
+        what.length > 1 && ["s", "min", "h", "day"].contains per
+    | _ => false
 
 def eligible (f : Fact) : Prop :=
   f.scope ≠ "" ∧ f.source ≠ "" ∧ f.value ≠ "" ∧ 0 < f.report ∧

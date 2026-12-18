@@ -167,3 +167,41 @@ class TestBinding(unittest.TestCase):
                 self.assertEqual(
                     apply([req(f | patch)]), [[False, [False, [False, False]]]]
                 )
+
+
+class TestIngestRegression(unittest.TestCase):
+    def test_rates_or_abstention(self):
+        with gate("binding") as apply:
+            for text, want in [
+                (
+                    "Handling 150 tags/sec with 100ms latency.",
+                    [("throughput", "tags/s", "150"), ("latency", "s", "0.1")],
+                ),
+                (
+                    "I'm managing 300 updates/sec with 1.2KB data per update.",
+                    [("throughput", "updates/s", "300")],
+                ),
+                (
+                    "Processing 35 events per minute.",
+                    [("throughput", "events/min", "35")],
+                ),
+                ("Processing 35 events per device.", []),
+                ("Docker 24.0.7 containers log to ELK.", []),
+                ("API 500 errors were investigated.", []),
+                ("HTTP 404 errors occurred.", []),
+                ("We counted 500 errors.", [("count/errors", "count", "500")]),
+                ("I am aiming for 80% calm within 3 weeks.", []),
+                ("Proposing 5 tiers to improve recovery time by 25%.", []),
+                ("We provisioned 5 tiers.", [("count/tiers", "count", "5")]),
+            ]:
+                with self.subTest(text=text):
+                    fs = make(text)
+                    decisions = apply([req(f) for f in fs])
+                    self.assertEqual(
+                        [
+                            (f["metric"], f["unit"], f["value"])
+                            for f, v in zip(fs, decisions, strict=True)
+                            if v[0]
+                        ],
+                        want,
+                    )

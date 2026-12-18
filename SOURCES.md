@@ -85,3 +85,5 @@ The [original BibTeX](archive/nornicdb/docs/research/papers/persistence-semantic
 [Measurement binding and live temporal retrieval](notes/ai-generated/measure-bindings/README.md) · [Methods and sources](notes/ai-generated/measure-bindings/methods.md) · [Proof inventory](notes/ai-generated/measure-bindings/axioms.txt) · 17 December 2026.
 
 [BEAM calendar coverage and local corrections v1](notes/ai-generated/temporal-coverage/README.md) · [Census](notes/ai-generated/temporal-coverage/coverage.csv) · 17 December 2026.
+
+[Temporal ingestion, date roles and evidence coverage](notes/ai-generated/temporal-ingest/README.md) · [Sources, checks and reproduction](notes/ai-generated/temporal-ingest/methods.md) · 17 December 2026.

@@ -86,7 +86,21 @@ LEFT = re.compile(
 )
 RIGHT = re.compile(r"^\s*(?:of\s+|in\s+)?" + NAME, re.IGNORECASE)
 COUNT = re.compile(r"^\s+([a-z][a-z-]{1,28}s)\b", re.IGNORECASE)
+RATE = re.compile(r"^\s*(?:/|per\b)\s*([a-z]+)\b", re.IGNORECASE)
+PERIODS = {
+    alias: unit
+    for unit, aliases in [
+        ("s", "s sec second seconds"),
+        ("min", "min minute minutes"),
+        ("h", "h hr hour hours"),
+        ("day", "day days"),
+    ]
+    for alias in aliases.split()
+}
 NOTCOUNT = {
+    "weeks",
+    "months",
+    "years",
     "was",
     "has",
     "its",
@@ -127,7 +141,7 @@ PARTIAL = re.compile(
     re.IGNORECASE,
 )
 INTENT = re.compile(
-    r"\b(?:target|goal|aim|hypothetical|example|planned|expect|expected|estimate|estimated|forecast|wish|proposed|possible|potential|assume)\b",
+    r"\b(?:target(?:ing)?|goal|aim(?:ing)?|propos(?:e|ing|al)|hypothetical|example|planned|expect|expected|estimate|estimated|forecast|wish|proposed|possible|potential|assume)\b",
     re.IGNORECASE,
 )
 DELTA = re.compile(
@@ -176,6 +190,15 @@ def parse(text, start, end, raw):
         for m in exp.finditer(text)
     ):
         return "date", "", "", raw
+    if re.search(r"\d\.$", pre) or (
+        re.fullmatch(r"[1-5]\d{2}", raw)
+        and re.search(
+            r"\b(?:api|http|https|status(?: code)?|response code)\s*[:=]?\s*$",
+            pre,
+            re.IGNORECASE,
+        )
+    ):
+        return "identifier", "", "", raw
     if ID.search(pre) or (pre and pre[-1].isalnum()) or re.match(r"^\.\d", post):
         return "identifier", "", "", raw
     money = re.search(r"([$€£])\s*$", pre)
@@ -185,6 +208,28 @@ def parse(text, start, end, raw):
     token = money[1] if money else suffix[1].casefold() if suffix else ""
     if suffix:
         post = post[suffix.end() :]
+    noun = COUNT.match(post)
+    tail = post[noun.end() :] if noun and noun[1].lower() not in NOTCOUNT else post
+    if re.match(r"^\s*(?:/|per\b)", tail, re.IGNORECASE):
+        period_match = RATE.match(tail)
+        denominator = PERIODS.get(period_match[1].lower()) if period_match else None
+        if (
+            not denominator
+            or not noun
+            or token
+            or money
+            or re.match(r"^\s*/", tail[period_match.end() :])
+        ):
+            return "unbound", "", "", raw
+        relation = (
+            "prior" if PRIOR.search(pre) else "delta" if DELTA.search(pre) else "level"
+        )
+        return (
+            relation,
+            "throughput",
+            noun[1].lower() + "/" + denominator,
+            raw.replace(",", ""),
+        )
     before = LEFT.search(pre)
     after = RIGHT.match(post)
     if money and suffix or before and after and before[1].lower() != after[1].lower():

@@ -1,0 +1,25 @@
+prefix,codex,uncertain,rationale,rules,qwen
+004380fb6023,B,0,proposed start of assistance,D,B
+01ebb248eca1,A,0,experience at past event,D,A
+15d2cd60403f,B,0,goal deadline,B,B
+6e58d9c0834c,A,1,current focus or anchor,A,C
+000312bb8dbc,B,0,testing target,B,B
+084c351f31e4,B,0,milestone deadline,B,B
+08c6f7143f12,C,0,current reporting date,A,C
+00051ced09d0,A,0,development underway,D,A
+8dcdeb580fc3,B,0,goal deadline,B,B
+224ec3cad5fc,D,1,anticipated day without specified event,D,A
+470cb52d2561,B,0,recurring schedule,B,B
+63ba1a964507,C,0,calendar arithmetic origin,B,C
+05d141678193,B,0,goal deadline,B,B
+02a2ab887266,A,0,level already reached,D,A
+54215d5cc517,C,0,current reporting date,D,C
+1d89ca3b51d4,B,0,scheduled appointment,B,B
+018e8b7e733d,A,1,experience or report date,D,A
+00d325914388,B,0,scheduled session,B,B
+04710c65c0df,A,1,enrollment date or workshop date,D,A
+0f91fe86cf82,B,0,course schedule,D,B
+0500c32e06a7,B,0,upcoming event,D,B
+15ff0120d590,A,0,program already started,B,A
+0300a0fb586b,B,0,anticipated seminar,D,B
+0573bfe62d86,C,0,explicit time anchor,C,C
