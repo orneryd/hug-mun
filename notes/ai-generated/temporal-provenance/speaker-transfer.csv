@@ -1,0 +1,204 @@
+name,side,variant,source,expected_mode,expected,expected_edit,mode,root,link,independent,withdrawn,status,aware,shared,turn,chars
+100K-03-2,b,second observer,a8199776e37b43727a6d48bffaebdaaff4148970c05f8d71a32b9d9e19488e0b,observation,1,0,observation,1,0,1,0,keep,1,0,1,486
+100K-03-2,b,same observer,a8199776e37b43727a6d48bffaebdaaff4148970c05f8d71a32b9d9e19488e0b,observation,0,0,observation,1,0,0,0,unresolved,0,0,1,487
+100K-03-2,b,quote,a8199776e37b43727a6d48bffaebdaaff4148970c05f8d71a32b9d9e19488e0b,quotation,0,0,quotation,1,0,0,0,review,0,0,1,481
+100K-03-2,b,nested,a8199776e37b43727a6d48bffaebdaaff4148970c05f8d71a32b9d9e19488e0b,quotation,0,0,quotation,1,0,0,0,review,0,0,1,494
+100K-03-2,b,summary,a8199776e37b43727a6d48bffaebdaaff4148970c05f8d71a32b9d9e19488e0b,summary,0,0,summary,1,0,0,0,review,0,0,1,498
+100K-03-2,b,withdrawal,a8199776e37b43727a6d48bffaebdaaff4148970c05f8d71a32b9d9e19488e0b,correction,0,1,correction,1,0,0,1,review,0,0,0,328
+100K-03-2,b,wrong author,a8199776e37b43727a6d48bffaebdaaff4148970c05f8d71a32b9d9e19488e0b,correction,0,0,correction,1,0,0,0,review,0,0,0,502
+100K-07-2,a,second observer,373c9c747c8d222b5aeb00cea8d4dea7a7f904dbd09a3e61d2e54a70e42ac047,observation,1,0,observation,1,0,1,0,keep,1,0,1,363
+100K-07-2,a,same observer,373c9c747c8d222b5aeb00cea8d4dea7a7f904dbd09a3e61d2e54a70e42ac047,observation,0,0,observation,1,0,0,0,unresolved,0,0,1,364
+100K-07-2,a,quote,373c9c747c8d222b5aeb00cea8d4dea7a7f904dbd09a3e61d2e54a70e42ac047,quotation,0,0,quotation,1,0,0,0,review,0,0,1,358
+100K-07-2,a,nested,373c9c747c8d222b5aeb00cea8d4dea7a7f904dbd09a3e61d2e54a70e42ac047,quotation,0,0,quotation,1,0,0,0,review,0,0,1,371
+100K-07-2,a,summary,373c9c747c8d222b5aeb00cea8d4dea7a7f904dbd09a3e61d2e54a70e42ac047,summary,0,0,summary,1,0,0,0,review,0,0,1,375
+100K-07-2,a,withdrawal,373c9c747c8d222b5aeb00cea8d4dea7a7f904dbd09a3e61d2e54a70e42ac047,correction,0,1,correction,1,0,0,1,review,0,0,0,246
+100K-07-2,a,wrong author,373c9c747c8d222b5aeb00cea8d4dea7a7f904dbd09a3e61d2e54a70e42ac047,correction,0,0,correction,1,0,0,0,review,0,0,0,379
+100K-08-1,b,second observer,3c67971e3e19634df1fa93295dc7ff8a8bb953395aa8b584a031d08c5278b18c,observation,1,0,observation,0,0,0,0,unresolved,0,0,1,399
+100K-08-1,b,same observer,3c67971e3e19634df1fa93295dc7ff8a8bb953395aa8b584a031d08c5278b18c,observation,0,0,observation,0,0,0,0,unresolved,0,0,1,400
+100K-08-1,b,quote,3c67971e3e19634df1fa93295dc7ff8a8bb953395aa8b584a031d08c5278b18c,quotation,0,0,quotation,0,0,0,0,unresolved,0,0,1,394
+100K-08-1,b,nested,3c67971e3e19634df1fa93295dc7ff8a8bb953395aa8b584a031d08c5278b18c,quotation,0,0,quotation,0,0,0,0,unresolved,0,0,1,407
+100K-08-1,b,summary,3c67971e3e19634df1fa93295dc7ff8a8bb953395aa8b584a031d08c5278b18c,summary,0,0,summary,0,0,0,0,unresolved,0,0,1,411
+100K-08-1,b,withdrawal,3c67971e3e19634df1fa93295dc7ff8a8bb953395aa8b584a031d08c5278b18c,correction,0,1,correction,0,0,0,0,unresolved,0,0,0,416
+100K-08-1,b,wrong author,3c67971e3e19634df1fa93295dc7ff8a8bb953395aa8b584a031d08c5278b18c,correction,0,0,correction,0,0,0,0,unresolved,0,0,0,415
+100K-08-2,a,second observer,f09690b9bfdbb9cc3e77a00c152cf784e3dd6b5c1ecc89edfe20152b062c878c,observation,1,0,observation,1,0,1,0,keep,1,0,1,255
+100K-08-2,a,same observer,f09690b9bfdbb9cc3e77a00c152cf784e3dd6b5c1ecc89edfe20152b062c878c,observation,0,0,observation,1,0,0,0,unresolved,0,0,1,256
+100K-08-2,a,quote,f09690b9bfdbb9cc3e77a00c152cf784e3dd6b5c1ecc89edfe20152b062c878c,quotation,0,0,quotation,1,0,0,0,review,0,0,1,250
+100K-08-2,a,nested,f09690b9bfdbb9cc3e77a00c152cf784e3dd6b5c1ecc89edfe20152b062c878c,quotation,0,0,quotation,1,0,0,0,review,0,0,1,263
+100K-08-2,a,summary,f09690b9bfdbb9cc3e77a00c152cf784e3dd6b5c1ecc89edfe20152b062c878c,summary,0,0,summary,1,0,0,0,review,0,0,1,267
+100K-08-2,a,withdrawal,f09690b9bfdbb9cc3e77a00c152cf784e3dd6b5c1ecc89edfe20152b062c878c,correction,0,1,correction,1,0,0,1,review,0,0,0,174
+100K-08-2,a,wrong author,f09690b9bfdbb9cc3e77a00c152cf784e3dd6b5c1ecc89edfe20152b062c878c,correction,0,0,correction,1,0,0,0,review,0,0,0,271
+100K-15-1,b,second observer,e434ab336662938f638ddcbb82d5ddd9ee225a6b6035bc10c7e258fc237c4639,observation,1,0,observation,1,0,1,0,keep,1,0,1,195
+100K-15-1,b,same observer,e434ab336662938f638ddcbb82d5ddd9ee225a6b6035bc10c7e258fc237c4639,observation,0,0,observation,1,0,0,0,unresolved,0,0,1,196
+100K-15-1,b,quote,e434ab336662938f638ddcbb82d5ddd9ee225a6b6035bc10c7e258fc237c4639,quotation,0,0,quotation,1,0,0,0,review,0,0,1,190
+100K-15-1,b,nested,e434ab336662938f638ddcbb82d5ddd9ee225a6b6035bc10c7e258fc237c4639,quotation,0,0,quotation,1,0,0,0,review,0,0,1,203
+100K-15-1,b,summary,e434ab336662938f638ddcbb82d5ddd9ee225a6b6035bc10c7e258fc237c4639,summary,0,0,summary,1,0,0,0,review,0,0,1,207
+100K-15-1,b,withdrawal,e434ab336662938f638ddcbb82d5ddd9ee225a6b6035bc10c7e258fc237c4639,correction,0,1,correction,1,0,0,1,review,0,0,0,134
+100K-15-1,b,wrong author,e434ab336662938f638ddcbb82d5ddd9ee225a6b6035bc10c7e258fc237c4639,correction,0,0,correction,1,0,0,0,review,0,0,0,211
+100K-16-2,b,second observer,3e983a15411c430d3f8b4a14e634a7820d6e1553e60434aba0e6e70617f27dc1,observation,1,0,observation,1,0,1,0,keep,1,0,1,327
+100K-16-2,b,same observer,3e983a15411c430d3f8b4a14e634a7820d6e1553e60434aba0e6e70617f27dc1,observation,0,0,observation,1,0,0,0,unresolved,0,0,1,328
+100K-16-2,b,quote,3e983a15411c430d3f8b4a14e634a7820d6e1553e60434aba0e6e70617f27dc1,quotation,0,0,quotation,1,0,0,0,review,0,0,1,322
+100K-16-2,b,nested,3e983a15411c430d3f8b4a14e634a7820d6e1553e60434aba0e6e70617f27dc1,quotation,0,0,quotation,1,0,0,0,review,0,0,1,335
+100K-16-2,b,summary,3e983a15411c430d3f8b4a14e634a7820d6e1553e60434aba0e6e70617f27dc1,summary,0,0,summary,1,0,0,0,review,0,0,1,339
+100K-16-2,b,withdrawal,3e983a15411c430d3f8b4a14e634a7820d6e1553e60434aba0e6e70617f27dc1,correction,0,1,correction,1,0,0,1,review,0,0,0,222
+100K-16-2,b,wrong author,3e983a15411c430d3f8b4a14e634a7820d6e1553e60434aba0e6e70617f27dc1,correction,0,0,correction,1,0,0,0,review,0,0,0,343
+100K-20-2,a,second observer,1f34f9efe8b97fab7e80087ae5890977c0b928b3cc9ea714b7bbb9b1e01b945f,observation,1,0,observation,0,0,0,0,unresolved,0,0,1,378
+100K-20-2,a,same observer,1f34f9efe8b97fab7e80087ae5890977c0b928b3cc9ea714b7bbb9b1e01b945f,observation,0,0,observation,0,0,0,0,unresolved,0,0,1,379
+100K-20-2,a,quote,1f34f9efe8b97fab7e80087ae5890977c0b928b3cc9ea714b7bbb9b1e01b945f,quotation,0,0,quotation,0,0,0,0,unresolved,0,0,1,373
+100K-20-2,a,nested,1f34f9efe8b97fab7e80087ae5890977c0b928b3cc9ea714b7bbb9b1e01b945f,quotation,0,0,quotation,0,0,0,0,unresolved,0,0,1,386
+100K-20-2,a,summary,1f34f9efe8b97fab7e80087ae5890977c0b928b3cc9ea714b7bbb9b1e01b945f,summary,0,0,summary,0,0,0,0,unresolved,0,0,1,390
+100K-20-2,a,withdrawal,1f34f9efe8b97fab7e80087ae5890977c0b928b3cc9ea714b7bbb9b1e01b945f,correction,0,1,correction,0,0,0,0,unresolved,0,0,0,395
+100K-20-2,a,wrong author,1f34f9efe8b97fab7e80087ae5890977c0b928b3cc9ea714b7bbb9b1e01b945f,correction,0,0,correction,0,0,0,0,unresolved,0,0,0,394
+1M-11-2,b,second observer,3e747d2739bf88028d905cd8a525a5b8beed67e20d9020c84f486e637a9aede0,observation,1,0,observation,0,0,0,0,unresolved,0,0,1,225
+1M-11-2,b,same observer,3e747d2739bf88028d905cd8a525a5b8beed67e20d9020c84f486e637a9aede0,observation,0,0,observation,0,0,0,0,unresolved,0,0,1,226
+1M-11-2,b,quote,3e747d2739bf88028d905cd8a525a5b8beed67e20d9020c84f486e637a9aede0,quotation,0,0,quotation,0,0,0,0,unresolved,0,0,1,220
+1M-11-2,b,nested,3e747d2739bf88028d905cd8a525a5b8beed67e20d9020c84f486e637a9aede0,quotation,0,0,quotation,0,0,0,0,unresolved,0,0,1,233
+1M-11-2,b,summary,3e747d2739bf88028d905cd8a525a5b8beed67e20d9020c84f486e637a9aede0,summary,0,0,summary,0,0,0,0,unresolved,0,0,1,237
+1M-11-2,b,withdrawal,3e747d2739bf88028d905cd8a525a5b8beed67e20d9020c84f486e637a9aede0,correction,0,1,correction,0,0,0,0,unresolved,0,0,0,242
+1M-11-2,b,wrong author,3e747d2739bf88028d905cd8a525a5b8beed67e20d9020c84f486e637a9aede0,correction,0,0,correction,0,0,0,0,unresolved,0,0,0,241
+1M-12-1,a,second observer,c635398e88155932e713e0f397fd6cde699573f4e34695c9c92f97bd7dd63017,observation,1,0,observation,1,0,1,0,keep,1,0,1,279
+1M-12-1,a,same observer,c635398e88155932e713e0f397fd6cde699573f4e34695c9c92f97bd7dd63017,observation,0,0,observation,1,0,0,0,unresolved,0,0,1,280
+1M-12-1,a,quote,c635398e88155932e713e0f397fd6cde699573f4e34695c9c92f97bd7dd63017,quotation,0,0,quotation,1,0,0,0,review,0,0,1,274
+1M-12-1,a,nested,c635398e88155932e713e0f397fd6cde699573f4e34695c9c92f97bd7dd63017,quotation,0,0,quotation,1,0,0,0,review,0,0,1,287
+1M-12-1,a,summary,c635398e88155932e713e0f397fd6cde699573f4e34695c9c92f97bd7dd63017,summary,0,0,summary,1,0,0,0,review,0,0,1,291
+1M-12-1,a,withdrawal,c635398e88155932e713e0f397fd6cde699573f4e34695c9c92f97bd7dd63017,correction,0,1,correction,1,0,0,1,review,0,0,0,190
+1M-12-1,a,wrong author,c635398e88155932e713e0f397fd6cde699573f4e34695c9c92f97bd7dd63017,correction,0,0,correction,1,0,0,0,review,0,0,0,295
+1M-13-2,a,second observer,eec556d97f55fe431443d43f3f27358c19f7d4d11898abe94af67ca286de517a,observation,1,0,observation,1,0,1,0,keep,1,0,1,306
+1M-13-2,a,same observer,eec556d97f55fe431443d43f3f27358c19f7d4d11898abe94af67ca286de517a,observation,0,0,observation,1,0,0,0,unresolved,0,0,1,307
+1M-13-2,a,quote,eec556d97f55fe431443d43f3f27358c19f7d4d11898abe94af67ca286de517a,quotation,0,0,quotation,1,0,0,0,review,0,0,1,301
+1M-13-2,a,nested,eec556d97f55fe431443d43f3f27358c19f7d4d11898abe94af67ca286de517a,quotation,0,0,quotation,1,0,0,0,review,0,0,1,314
+1M-13-2,a,summary,eec556d97f55fe431443d43f3f27358c19f7d4d11898abe94af67ca286de517a,summary,0,0,summary,1,0,0,0,review,0,0,1,318
+1M-13-2,a,withdrawal,eec556d97f55fe431443d43f3f27358c19f7d4d11898abe94af67ca286de517a,correction,0,1,correction,1,0,0,1,review,0,0,0,208
+1M-13-2,a,wrong author,eec556d97f55fe431443d43f3f27358c19f7d4d11898abe94af67ca286de517a,correction,0,0,correction,1,0,0,0,review,0,0,0,322
+1M-19-1,a,second observer,a3bd3f8ef558da6139edec02a24b94e447ab262fb92a285707a5eedc7490c8b2,observation,1,0,observation,1,0,1,0,keep,1,0,1,237
+1M-19-1,a,same observer,a3bd3f8ef558da6139edec02a24b94e447ab262fb92a285707a5eedc7490c8b2,observation,0,0,observation,1,0,0,0,unresolved,0,0,1,238
+1M-19-1,a,quote,a3bd3f8ef558da6139edec02a24b94e447ab262fb92a285707a5eedc7490c8b2,quotation,0,0,quotation,1,0,0,0,review,0,0,1,232
+1M-19-1,a,nested,a3bd3f8ef558da6139edec02a24b94e447ab262fb92a285707a5eedc7490c8b2,quotation,0,0,quotation,1,0,0,0,review,0,0,1,245
+1M-19-1,a,summary,a3bd3f8ef558da6139edec02a24b94e447ab262fb92a285707a5eedc7490c8b2,summary,0,0,summary,1,0,0,0,review,0,0,1,249
+1M-19-1,a,withdrawal,a3bd3f8ef558da6139edec02a24b94e447ab262fb92a285707a5eedc7490c8b2,correction,0,1,correction,1,0,0,1,review,0,0,0,162
+1M-19-1,a,wrong author,a3bd3f8ef558da6139edec02a24b94e447ab262fb92a285707a5eedc7490c8b2,correction,0,0,correction,1,0,0,0,review,0,0,0,253
+1M-22-2,a,second observer,23c8dd0bc3962b692165ac312be35b270c32df823e0e2c9b7833a3843ae6fb8e,observation,1,0,observation,1,0,1,0,keep,1,0,1,267
+1M-22-2,a,same observer,23c8dd0bc3962b692165ac312be35b270c32df823e0e2c9b7833a3843ae6fb8e,observation,0,0,observation,1,0,0,0,unresolved,0,0,1,268
+1M-22-2,a,quote,23c8dd0bc3962b692165ac312be35b270c32df823e0e2c9b7833a3843ae6fb8e,quotation,0,0,quotation,1,0,0,0,review,0,0,1,262
+1M-22-2,a,nested,23c8dd0bc3962b692165ac312be35b270c32df823e0e2c9b7833a3843ae6fb8e,quotation,0,0,quotation,1,0,0,0,review,0,0,1,275
+1M-22-2,a,summary,23c8dd0bc3962b692165ac312be35b270c32df823e0e2c9b7833a3843ae6fb8e,summary,0,0,summary,1,0,0,0,review,0,0,1,279
+1M-22-2,a,withdrawal,23c8dd0bc3962b692165ac312be35b270c32df823e0e2c9b7833a3843ae6fb8e,correction,0,1,correction,1,0,0,1,review,0,0,0,182
+1M-22-2,a,wrong author,23c8dd0bc3962b692165ac312be35b270c32df823e0e2c9b7833a3843ae6fb8e,correction,0,0,correction,1,0,0,0,review,0,0,0,283
+1M-24-2,b,second observer,40004a3bfd1144844d2a7ef8d52bc5ea4870eac56b0f17a9ae4f70d0d39beb59,observation,1,0,observation,0,0,0,0,unresolved,0,0,1,729
+1M-24-2,b,same observer,40004a3bfd1144844d2a7ef8d52bc5ea4870eac56b0f17a9ae4f70d0d39beb59,observation,0,0,observation,0,0,0,0,unresolved,0,0,1,730
+1M-24-2,b,quote,40004a3bfd1144844d2a7ef8d52bc5ea4870eac56b0f17a9ae4f70d0d39beb59,quotation,0,0,quotation,0,0,0,0,unresolved,0,0,1,724
+1M-24-2,b,nested,40004a3bfd1144844d2a7ef8d52bc5ea4870eac56b0f17a9ae4f70d0d39beb59,quotation,0,0,quotation,0,0,0,0,unresolved,0,0,1,737
+1M-24-2,b,summary,40004a3bfd1144844d2a7ef8d52bc5ea4870eac56b0f17a9ae4f70d0d39beb59,summary,0,0,summary,0,0,0,0,unresolved,0,0,1,741
+1M-24-2,b,withdrawal,40004a3bfd1144844d2a7ef8d52bc5ea4870eac56b0f17a9ae4f70d0d39beb59,correction,0,1,correction,0,0,0,0,unresolved,0,0,0,746
+1M-24-2,b,wrong author,40004a3bfd1144844d2a7ef8d52bc5ea4870eac56b0f17a9ae4f70d0d39beb59,correction,0,0,correction,0,0,0,0,unresolved,0,0,0,745
+1M-25-2,b,second observer,7781948824c2abb0ed1812ce22ebbdadac39a6f2ae1773c48a86b1895ff55eac,observation,1,0,observation,0,0,0,0,unresolved,0,0,1,213
+1M-25-2,b,same observer,7781948824c2abb0ed1812ce22ebbdadac39a6f2ae1773c48a86b1895ff55eac,observation,0,0,observation,0,0,0,0,unresolved,0,0,1,214
+1M-25-2,b,quote,7781948824c2abb0ed1812ce22ebbdadac39a6f2ae1773c48a86b1895ff55eac,quotation,0,0,quotation,0,0,0,0,unresolved,0,0,1,208
+1M-25-2,b,nested,7781948824c2abb0ed1812ce22ebbdadac39a6f2ae1773c48a86b1895ff55eac,quotation,0,0,quotation,0,0,0,0,unresolved,0,0,1,221
+1M-25-2,b,summary,7781948824c2abb0ed1812ce22ebbdadac39a6f2ae1773c48a86b1895ff55eac,summary,0,0,summary,0,0,0,0,unresolved,0,0,1,225
+1M-25-2,b,withdrawal,7781948824c2abb0ed1812ce22ebbdadac39a6f2ae1773c48a86b1895ff55eac,correction,0,1,correction,0,0,0,0,unresolved,0,0,0,230
+1M-25-2,b,wrong author,7781948824c2abb0ed1812ce22ebbdadac39a6f2ae1773c48a86b1895ff55eac,correction,0,0,correction,0,0,0,0,unresolved,0,0,0,229
+1M-27-1,b,second observer,7fc6caea74528fc213bb7465191346ad6b823e8ff0a0583edacb3a2e914cf533,observation,1,0,observation,1,0,1,0,keep,1,0,1,228
+1M-27-1,b,same observer,7fc6caea74528fc213bb7465191346ad6b823e8ff0a0583edacb3a2e914cf533,observation,0,0,observation,1,0,0,0,unresolved,0,0,1,229
+1M-27-1,b,quote,7fc6caea74528fc213bb7465191346ad6b823e8ff0a0583edacb3a2e914cf533,quotation,0,0,quotation,1,0,0,0,review,0,0,1,223
+1M-27-1,b,nested,7fc6caea74528fc213bb7465191346ad6b823e8ff0a0583edacb3a2e914cf533,quotation,0,0,quotation,1,0,0,0,review,0,0,1,236
+1M-27-1,b,summary,7fc6caea74528fc213bb7465191346ad6b823e8ff0a0583edacb3a2e914cf533,summary,0,0,summary,1,0,0,0,review,0,0,1,240
+1M-27-1,b,withdrawal,7fc6caea74528fc213bb7465191346ad6b823e8ff0a0583edacb3a2e914cf533,correction,0,1,correction,1,0,0,1,review,0,0,0,156
+1M-27-1,b,wrong author,7fc6caea74528fc213bb7465191346ad6b823e8ff0a0583edacb3a2e914cf533,correction,0,0,correction,1,0,0,0,review,0,0,0,244
+1M-27-2,b,second observer,7fc6caea74528fc213bb7465191346ad6b823e8ff0a0583edacb3a2e914cf533,observation,1,0,observation,1,0,1,0,keep,1,0,1,228
+1M-27-2,b,same observer,7fc6caea74528fc213bb7465191346ad6b823e8ff0a0583edacb3a2e914cf533,observation,0,0,observation,1,0,0,0,unresolved,0,0,1,229
+1M-27-2,b,quote,7fc6caea74528fc213bb7465191346ad6b823e8ff0a0583edacb3a2e914cf533,quotation,0,0,quotation,1,0,0,0,review,0,0,1,223
+1M-27-2,b,nested,7fc6caea74528fc213bb7465191346ad6b823e8ff0a0583edacb3a2e914cf533,quotation,0,0,quotation,1,0,0,0,review,0,0,1,236
+1M-27-2,b,summary,7fc6caea74528fc213bb7465191346ad6b823e8ff0a0583edacb3a2e914cf533,summary,0,0,summary,1,0,0,0,review,0,0,1,240
+1M-27-2,b,withdrawal,7fc6caea74528fc213bb7465191346ad6b823e8ff0a0583edacb3a2e914cf533,correction,0,1,correction,1,0,0,1,review,0,0,0,156
+1M-27-2,b,wrong author,7fc6caea74528fc213bb7465191346ad6b823e8ff0a0583edacb3a2e914cf533,correction,0,0,correction,1,0,0,0,review,0,0,0,244
+1M-29-1,b,second observer,f80e61cbfe9c6baf00c3680f715b27c1f10279aa3b4e40aacdd1d18e336a4b31,observation,1,0,observation,1,0,1,0,keep,1,0,1,225
+1M-29-1,b,same observer,f80e61cbfe9c6baf00c3680f715b27c1f10279aa3b4e40aacdd1d18e336a4b31,observation,0,0,observation,1,0,0,0,unresolved,0,0,1,226
+1M-29-1,b,quote,f80e61cbfe9c6baf00c3680f715b27c1f10279aa3b4e40aacdd1d18e336a4b31,quotation,0,0,quotation,1,0,0,0,review,0,0,1,220
+1M-29-1,b,nested,f80e61cbfe9c6baf00c3680f715b27c1f10279aa3b4e40aacdd1d18e336a4b31,quotation,0,0,quotation,1,0,0,0,review,0,0,1,233
+1M-29-1,b,summary,f80e61cbfe9c6baf00c3680f715b27c1f10279aa3b4e40aacdd1d18e336a4b31,summary,0,0,summary,1,0,0,0,review,0,0,1,237
+1M-29-1,b,withdrawal,f80e61cbfe9c6baf00c3680f715b27c1f10279aa3b4e40aacdd1d18e336a4b31,correction,0,1,correction,1,0,0,1,review,0,0,0,154
+1M-29-1,b,wrong author,f80e61cbfe9c6baf00c3680f715b27c1f10279aa3b4e40aacdd1d18e336a4b31,correction,0,0,correction,1,0,0,0,review,0,0,0,241
+1M-30-1,b,second observer,126bf2ba24e83b0825ca6b4ce5773875a4148ba1905ac632ab828ee438d3ee85,observation,1,0,observation,1,0,1,0,keep,1,0,1,288
+1M-30-1,b,same observer,126bf2ba24e83b0825ca6b4ce5773875a4148ba1905ac632ab828ee438d3ee85,observation,0,0,observation,1,0,0,0,unresolved,0,0,1,289
+1M-30-1,b,quote,126bf2ba24e83b0825ca6b4ce5773875a4148ba1905ac632ab828ee438d3ee85,quotation,0,0,quotation,1,0,0,0,review,0,0,1,283
+1M-30-1,b,nested,126bf2ba24e83b0825ca6b4ce5773875a4148ba1905ac632ab828ee438d3ee85,quotation,0,0,quotation,1,0,0,0,review,0,0,1,296
+1M-30-1,b,summary,126bf2ba24e83b0825ca6b4ce5773875a4148ba1905ac632ab828ee438d3ee85,summary,0,0,summary,1,0,0,0,review,0,0,1,300
+1M-30-1,b,withdrawal,126bf2ba24e83b0825ca6b4ce5773875a4148ba1905ac632ab828ee438d3ee85,correction,0,1,correction,1,0,0,1,review,0,0,0,196
+1M-30-1,b,wrong author,126bf2ba24e83b0825ca6b4ce5773875a4148ba1905ac632ab828ee438d3ee85,correction,0,0,correction,1,0,0,0,review,0,0,0,304
+1M-30-2,b,second observer,274c92d709e62d3f2e83ae1c577ba00631caed3de7062a5a37d7c78019694b81,observation,1,0,observation,0,0,0,0,unresolved,0,0,1,204
+1M-30-2,b,same observer,274c92d709e62d3f2e83ae1c577ba00631caed3de7062a5a37d7c78019694b81,observation,0,0,observation,0,0,0,0,unresolved,0,0,1,205
+1M-30-2,b,quote,274c92d709e62d3f2e83ae1c577ba00631caed3de7062a5a37d7c78019694b81,quotation,0,0,quotation,0,0,0,0,unresolved,0,0,1,199
+1M-30-2,b,nested,274c92d709e62d3f2e83ae1c577ba00631caed3de7062a5a37d7c78019694b81,quotation,0,0,quotation,0,0,0,0,unresolved,0,0,1,212
+1M-30-2,b,summary,274c92d709e62d3f2e83ae1c577ba00631caed3de7062a5a37d7c78019694b81,summary,0,0,summary,0,0,0,0,unresolved,0,0,1,216
+1M-30-2,b,withdrawal,274c92d709e62d3f2e83ae1c577ba00631caed3de7062a5a37d7c78019694b81,correction,0,1,correction,0,0,0,0,unresolved,0,0,0,221
+1M-30-2,b,wrong author,274c92d709e62d3f2e83ae1c577ba00631caed3de7062a5a37d7c78019694b81,correction,0,0,correction,0,0,0,0,unresolved,0,0,0,220
+1M-32-1,b,second observer,a0f9ac6ee43021910180b84d77c6e7ae4d65186ef4ec7ef56c3eb1c01059c719,observation,1,0,observation,1,0,1,0,keep,1,0,1,228
+1M-32-1,b,same observer,a0f9ac6ee43021910180b84d77c6e7ae4d65186ef4ec7ef56c3eb1c01059c719,observation,0,0,observation,1,0,0,0,unresolved,0,0,1,229
+1M-32-1,b,quote,a0f9ac6ee43021910180b84d77c6e7ae4d65186ef4ec7ef56c3eb1c01059c719,quotation,0,0,quotation,1,0,0,0,review,0,0,1,223
+1M-32-1,b,nested,a0f9ac6ee43021910180b84d77c6e7ae4d65186ef4ec7ef56c3eb1c01059c719,quotation,0,0,quotation,1,0,0,0,review,0,0,1,236
+1M-32-1,b,summary,a0f9ac6ee43021910180b84d77c6e7ae4d65186ef4ec7ef56c3eb1c01059c719,summary,0,0,summary,1,0,0,0,review,0,0,1,240
+1M-32-1,b,withdrawal,a0f9ac6ee43021910180b84d77c6e7ae4d65186ef4ec7ef56c3eb1c01059c719,correction,0,1,correction,1,0,0,1,review,0,0,0,156
+1M-32-1,b,wrong author,a0f9ac6ee43021910180b84d77c6e7ae4d65186ef4ec7ef56c3eb1c01059c719,correction,0,0,correction,1,0,0,0,review,0,0,0,244
+500K-17-1,b,second observer,ded635c610f027d630e696f47dd59839f5ba18019eb12e640267260b755b2be8,observation,1,0,observation,0,0,0,0,unresolved,0,0,1,327
+500K-17-1,b,same observer,ded635c610f027d630e696f47dd59839f5ba18019eb12e640267260b755b2be8,observation,0,0,observation,0,0,0,0,unresolved,0,0,1,328
+500K-17-1,b,quote,ded635c610f027d630e696f47dd59839f5ba18019eb12e640267260b755b2be8,quotation,0,0,quotation,0,0,0,0,unresolved,0,0,1,322
+500K-17-1,b,nested,ded635c610f027d630e696f47dd59839f5ba18019eb12e640267260b755b2be8,quotation,0,0,quotation,0,0,0,0,unresolved,0,0,1,335
+500K-17-1,b,summary,ded635c610f027d630e696f47dd59839f5ba18019eb12e640267260b755b2be8,summary,0,0,summary,0,0,0,0,unresolved,0,0,1,339
+500K-17-1,b,withdrawal,ded635c610f027d630e696f47dd59839f5ba18019eb12e640267260b755b2be8,correction,0,1,correction,0,0,0,0,unresolved,0,0,0,344
+500K-17-1,b,wrong author,ded635c610f027d630e696f47dd59839f5ba18019eb12e640267260b755b2be8,correction,0,0,correction,0,0,0,0,unresolved,0,0,0,343
+500K-21-2,a,second observer,c398095e19bffdb3d814e69de68b977c4fc64cf6d0581c6451b05ee81f378feb,observation,1,0,observation,0,0,0,0,unresolved,0,0,1,294
+500K-21-2,a,same observer,c398095e19bffdb3d814e69de68b977c4fc64cf6d0581c6451b05ee81f378feb,observation,0,0,observation,0,0,0,0,unresolved,0,0,1,295
+500K-21-2,a,quote,c398095e19bffdb3d814e69de68b977c4fc64cf6d0581c6451b05ee81f378feb,quotation,0,0,quotation,0,0,0,0,unresolved,0,0,1,289
+500K-21-2,a,nested,c398095e19bffdb3d814e69de68b977c4fc64cf6d0581c6451b05ee81f378feb,quotation,0,0,quotation,0,0,0,0,unresolved,0,0,1,302
+500K-21-2,a,summary,c398095e19bffdb3d814e69de68b977c4fc64cf6d0581c6451b05ee81f378feb,summary,0,0,summary,0,0,0,0,unresolved,0,0,1,306
+500K-21-2,a,withdrawal,c398095e19bffdb3d814e69de68b977c4fc64cf6d0581c6451b05ee81f378feb,correction,0,1,correction,0,0,0,0,unresolved,0,0,0,311
+500K-21-2,a,wrong author,c398095e19bffdb3d814e69de68b977c4fc64cf6d0581c6451b05ee81f378feb,correction,0,0,correction,0,0,0,0,unresolved,0,0,0,310
+500K-22-2,a,second observer,22c2abd7330c489c4800e0e5294771bca653f8677d1dc9e29285a36a3828f485,observation,1,0,observation,0,0,0,0,unresolved,0,0,1,297
+500K-22-2,a,same observer,22c2abd7330c489c4800e0e5294771bca653f8677d1dc9e29285a36a3828f485,observation,0,0,observation,0,0,0,0,unresolved,0,0,1,298
+500K-22-2,a,quote,22c2abd7330c489c4800e0e5294771bca653f8677d1dc9e29285a36a3828f485,quotation,0,0,quotation,0,0,0,0,unresolved,0,0,1,292
+500K-22-2,a,nested,22c2abd7330c489c4800e0e5294771bca653f8677d1dc9e29285a36a3828f485,quotation,0,0,quotation,0,0,0,0,unresolved,0,0,1,305
+500K-22-2,a,summary,22c2abd7330c489c4800e0e5294771bca653f8677d1dc9e29285a36a3828f485,summary,0,0,summary,0,0,0,0,unresolved,0,0,1,309
+500K-22-2,a,withdrawal,22c2abd7330c489c4800e0e5294771bca653f8677d1dc9e29285a36a3828f485,correction,0,1,correction,0,0,0,0,unresolved,0,0,0,314
+500K-22-2,a,wrong author,22c2abd7330c489c4800e0e5294771bca653f8677d1dc9e29285a36a3828f485,correction,0,0,correction,0,0,0,0,unresolved,0,0,0,313
+500K-26-2,a,second observer,fc4d68fcc17b5137bb27a18782d0d242d0ea2c34885f97398a806903a5e3bbd8,observation,1,0,observation,1,0,1,0,keep,1,0,1,282
+500K-26-2,a,same observer,fc4d68fcc17b5137bb27a18782d0d242d0ea2c34885f97398a806903a5e3bbd8,observation,0,0,observation,1,0,0,0,unresolved,0,0,1,283
+500K-26-2,a,quote,fc4d68fcc17b5137bb27a18782d0d242d0ea2c34885f97398a806903a5e3bbd8,quotation,0,0,quotation,1,0,0,0,review,0,0,1,277
+500K-26-2,a,nested,fc4d68fcc17b5137bb27a18782d0d242d0ea2c34885f97398a806903a5e3bbd8,quotation,0,0,quotation,1,0,0,0,review,0,0,1,290
+500K-26-2,a,summary,fc4d68fcc17b5137bb27a18782d0d242d0ea2c34885f97398a806903a5e3bbd8,summary,0,0,summary,1,0,0,0,review,0,0,1,294
+500K-26-2,a,withdrawal,fc4d68fcc17b5137bb27a18782d0d242d0ea2c34885f97398a806903a5e3bbd8,correction,0,1,correction,1,0,0,1,review,0,0,0,192
+500K-26-2,a,wrong author,fc4d68fcc17b5137bb27a18782d0d242d0ea2c34885f97398a806903a5e3bbd8,correction,0,0,correction,1,0,0,0,review,0,0,0,298
+500K-28-2,b,second observer,f31a6cdaac8d839d4459330211141dae681285453dda5c37fe50ee5327416d6e,observation,1,0,observation,0,0,0,0,unresolved,0,0,1,252
+500K-28-2,b,same observer,f31a6cdaac8d839d4459330211141dae681285453dda5c37fe50ee5327416d6e,observation,0,0,observation,0,0,0,0,unresolved,0,0,1,253
+500K-28-2,b,quote,f31a6cdaac8d839d4459330211141dae681285453dda5c37fe50ee5327416d6e,quotation,0,0,quotation,0,0,0,0,unresolved,0,0,1,247
+500K-28-2,b,nested,f31a6cdaac8d839d4459330211141dae681285453dda5c37fe50ee5327416d6e,quotation,0,0,quotation,0,0,0,0,unresolved,0,0,1,260
+500K-28-2,b,summary,f31a6cdaac8d839d4459330211141dae681285453dda5c37fe50ee5327416d6e,summary,0,0,summary,0,0,0,0,unresolved,0,0,1,264
+500K-28-2,b,withdrawal,f31a6cdaac8d839d4459330211141dae681285453dda5c37fe50ee5327416d6e,correction,0,1,correction,0,0,0,0,unresolved,0,0,0,269
+500K-28-2,b,wrong author,f31a6cdaac8d839d4459330211141dae681285453dda5c37fe50ee5327416d6e,correction,0,0,correction,0,0,0,0,unresolved,0,0,0,268
+500K-29-1,a,second observer,bc597d810a46aea9d9eb1019cc9e895459f7b2974f5e4ea41e72fb5c72d55500,observation,1,0,observation,1,0,1,0,keep,1,0,1,252
+500K-29-1,a,same observer,bc597d810a46aea9d9eb1019cc9e895459f7b2974f5e4ea41e72fb5c72d55500,observation,0,0,observation,1,0,0,0,unresolved,0,0,1,253
+500K-29-1,a,quote,bc597d810a46aea9d9eb1019cc9e895459f7b2974f5e4ea41e72fb5c72d55500,quotation,0,0,quotation,1,0,0,0,review,0,0,1,247
+500K-29-1,a,nested,bc597d810a46aea9d9eb1019cc9e895459f7b2974f5e4ea41e72fb5c72d55500,quotation,0,0,quotation,1,0,0,0,review,0,0,1,260
+500K-29-1,a,summary,bc597d810a46aea9d9eb1019cc9e895459f7b2974f5e4ea41e72fb5c72d55500,summary,0,0,summary,1,0,0,0,review,0,0,1,264
+500K-29-1,a,withdrawal,bc597d810a46aea9d9eb1019cc9e895459f7b2974f5e4ea41e72fb5c72d55500,correction,0,1,correction,1,0,0,1,review,0,0,0,172
+500K-29-1,a,wrong author,bc597d810a46aea9d9eb1019cc9e895459f7b2974f5e4ea41e72fb5c72d55500,correction,0,0,correction,1,0,0,0,review,0,0,0,268
+500K-30-1,a,second observer,7b6ee355cc0d8dee854c693503ffad2544a098af98880bc58fd02565931f9272,observation,1,0,observation,0,0,0,0,unresolved,0,0,1,180
+500K-30-1,a,same observer,7b6ee355cc0d8dee854c693503ffad2544a098af98880bc58fd02565931f9272,observation,0,0,observation,0,0,0,0,unresolved,0,0,1,181
+500K-30-1,a,quote,7b6ee355cc0d8dee854c693503ffad2544a098af98880bc58fd02565931f9272,quotation,0,0,quotation,0,0,0,0,unresolved,0,0,1,175
+500K-30-1,a,nested,7b6ee355cc0d8dee854c693503ffad2544a098af98880bc58fd02565931f9272,quotation,0,0,quotation,0,0,0,0,unresolved,0,0,1,188
+500K-30-1,a,summary,7b6ee355cc0d8dee854c693503ffad2544a098af98880bc58fd02565931f9272,summary,0,0,summary,0,0,0,0,unresolved,0,0,1,192
+500K-30-1,a,withdrawal,7b6ee355cc0d8dee854c693503ffad2544a098af98880bc58fd02565931f9272,correction,0,1,correction,0,0,0,0,unresolved,0,0,0,197
+500K-30-1,a,wrong author,7b6ee355cc0d8dee854c693503ffad2544a098af98880bc58fd02565931f9272,correction,0,0,correction,0,0,0,0,unresolved,0,0,0,196
+500K-30-1,b,second observer,421c265a3877dd029077df173815612f1a9cbadf389e08517008ca99e731a5a9,observation,1,0,observation,0,0,0,0,unresolved,0,0,1,414
+500K-30-1,b,same observer,421c265a3877dd029077df173815612f1a9cbadf389e08517008ca99e731a5a9,observation,0,0,observation,0,0,0,0,unresolved,0,0,1,415
+500K-30-1,b,quote,421c265a3877dd029077df173815612f1a9cbadf389e08517008ca99e731a5a9,quotation,0,0,quotation,0,0,0,0,unresolved,0,0,1,409
+500K-30-1,b,nested,421c265a3877dd029077df173815612f1a9cbadf389e08517008ca99e731a5a9,quotation,0,0,quotation,0,0,0,0,unresolved,0,0,1,422
+500K-30-1,b,summary,421c265a3877dd029077df173815612f1a9cbadf389e08517008ca99e731a5a9,summary,0,0,summary,0,0,0,0,unresolved,0,0,1,426
+500K-30-1,b,withdrawal,421c265a3877dd029077df173815612f1a9cbadf389e08517008ca99e731a5a9,correction,0,1,correction,0,0,0,0,unresolved,0,0,0,431
+500K-30-1,b,wrong author,421c265a3877dd029077df173815612f1a9cbadf389e08517008ca99e731a5a9,correction,0,0,correction,0,0,0,0,unresolved,0,0,0,430
+500K-31-1,b,second observer,64b8a3df181a94be2c25755940ca4e8b0b67a5118e137415c8e00265dd36d8e7,observation,1,0,observation,0,0,0,0,unresolved,0,0,1,345
+500K-31-1,b,same observer,64b8a3df181a94be2c25755940ca4e8b0b67a5118e137415c8e00265dd36d8e7,observation,0,0,observation,0,0,0,0,unresolved,0,0,1,346
+500K-31-1,b,quote,64b8a3df181a94be2c25755940ca4e8b0b67a5118e137415c8e00265dd36d8e7,quotation,0,0,quotation,0,0,0,0,unresolved,0,0,1,340
+500K-31-1,b,nested,64b8a3df181a94be2c25755940ca4e8b0b67a5118e137415c8e00265dd36d8e7,quotation,0,0,quotation,0,0,0,0,unresolved,0,0,1,353
+500K-31-1,b,summary,64b8a3df181a94be2c25755940ca4e8b0b67a5118e137415c8e00265dd36d8e7,summary,0,0,summary,0,0,0,0,unresolved,0,0,1,357
+500K-31-1,b,withdrawal,64b8a3df181a94be2c25755940ca4e8b0b67a5118e137415c8e00265dd36d8e7,correction,0,1,correction,0,0,0,0,unresolved,0,0,0,362
+500K-31-1,b,wrong author,64b8a3df181a94be2c25755940ca4e8b0b67a5118e137415c8e00265dd36d8e7,correction,0,0,correction,0,0,0,0,unresolved,0,0,0,361

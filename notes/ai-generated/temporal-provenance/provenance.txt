@@ -1,0 +1,8 @@
+'Provenance.explicitOnly' depends on axioms: [propext]
+'Provenance.distinct' depends on axioms: [propext, Quot.sound]
+'Provenance.repeated' depends on axioms: [propext, Quot.sound]
+'Provenance.unique' does not depend on any axioms
+'Provenance.inherited' does not depend on any axioms
+'Provenance.onlyCorrection' depends on axioms: [propext]
+'Provenance.noDerivativeWrite' depends on axioms: [propext]
+'Provenance.tie' depends on axioms: [propext]

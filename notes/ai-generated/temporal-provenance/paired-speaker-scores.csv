@@ -1,0 +1,5 @@
+metric,baseline,arm,delta,n,wins,losses,low_pp,high_pp
+original,independent,speaker,0.0,200,0,0,0.0,0.0
+corrected,independent,speaker,0.0,200,0,0,0.0,0.0
+original_pair,independent,speaker,0.0,200,0,0,0.0,0.0
+corrected_pair,independent,speaker,0.0,200,0,0,0.0,0.0
