@@ -1,0 +1,10 @@
+known,expected,returned,support
+1,unknown,unknown,
+2,unknown,unknown,
+3,broken,broken,e1.0+e3.0
+4,broken,broken,e1.0+e3.0
+5,unknown,unknown,
+6,broken,broken,e1.0+e3.0
+7,unknown,unknown,
+8,unknown,unknown,
+9,fixed,fixed,e7.0+e9.0
