@@ -1,0 +1,11 @@
+digest_prefix,route,assessment,reason
+0018951d,report,unresolved,Generic problem wording
+0018a4a4,report,unresolved,Confidence alone does not identify an activity
+00309a91,report,reject,Shared praise does not establish an entity
+00417f47,report,unresolved,Similar confusion without a verified subject
+00427023,report,plausible,Ordering and later installing an ergonomic chair
+0048dc60,report,plausible,Study and preparation for a final assessment
+0058ded5,report,unresolved,Concern about performance could relate to different workloads
+005fb9c2,report,reject,Repeated thanks provide no independent evidence
+5abefaf3,occurrence,reject,Workshop and contest are different activities
+dce8fc69,start,unresolved,Two reported starts could indicate a restart or a correction

@@ -1,0 +1,16 @@
+arm,baseline,packets,changed,cited,visible
+Hybrid_latest,isolated_combined,400,78,950,144
+Hybrid_timeline,isolated_combined,400,78,950,144
+Hybrid_recent,isolated_combined,400,397,995,146
+Hybrid_mentions,isolated_combined,400,397,1016,146
+Hybrid_union,isolated_combined,400,397,1016,146
+Lexical_latest,isolated_combined,400,33,948,144
+Lexical_timeline,isolated_combined,400,33,948,144
+Lexical_recent,isolated_combined,400,353,967,145
+Lexical_mentions,isolated_combined,400,353,972,145
+Lexical_union,isolated_combined,400,353,972,145
+Dense_latest,isolated_combined,400,90,951,144
+Dense_timeline,isolated_combined,400,90,951,144
+Dense_recent,isolated_combined,400,397,996,146
+Dense_mentions,isolated_combined,400,397,1026,146
+Dense_union,isolated_combined,400,397,1026,146

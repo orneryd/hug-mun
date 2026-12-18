@@ -63,3 +63,5 @@ The [original BibTeX](archive/nornicdb/docs/research/papers/persistence-semantic
 [Event days and report turns](notes/ai-generated/two-clocks/README.md) · [Methods and sources](notes/ai-generated/two-clocks/methods.md) · [Proof inventory](notes/ai-generated/two-clocks/axioms.txt) · 17 December 2026.
 
 [Classifying date roles with Qwen](notes/ai-generated/date-roles/README.md) · [Methods and sources](notes/ai-generated/date-roles/methods.md) · [Proof inventory](notes/ai-generated/date-roles/axioms.txt) · 17 December 2026.
+
+[Entity-first hybrid retrieval](notes/ai-generated/entity-first/README.md) · [Methods and sources](notes/ai-generated/entity-first/methods.md) · [Proof inventory](notes/ai-generated/entity-first/axioms.txt) · 17 December 2026.

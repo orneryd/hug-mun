@@ -7,9 +7,12 @@ import (
 	"encoding/json"
 	"fmt"
 	"sort"
+	"strconv"
 	"strings"
 
 	"github.com/orneryd/nornicdb/pkg/cypher"
+	"github.com/orneryd/nornicdb/pkg/search"
+	"github.com/orneryd/nornicdb/pkg/storage"
 )
 
 // Trusted changes use a separate input channel from extracted observations.
@@ -162,4 +165,203 @@ func (g *graph) clockLinks(ctx context.Context, changes []change) ([][3]string, 
 		}
 	}
 	return arcs, nil
+}
+
+// Entity lookup operates on the complete imported snapshot only. Historical
+// reads continue to use stateQuery, never the final snapshot edges.
+type entity struct {
+	ID, Text string
+	Vec      []float32
+}
+type lookup struct {
+	Text string
+	Vec  []float32
+}
+type selection struct {
+	Hybrid         [][]any
+	Lexical, Dense []string
+	Paths          map[string]map[string][]string
+}
+
+//go:embed entity.cypher
+var entityQuery string
+
+// An observation can occur on multiple version paths. Follow only the current
+// version at each slot and retain its source position.
+func (g *graph) currentSource(ctx context.Context, slot string) (string, error) {
+	edges, err := g.store.ReadAdjacentEdges(ctx, storage.AdjacentEdgeRead{Node: storage.NodeID(slot), Direction: storage.AdjacentBoth})
+	if err != nil {
+		return "", err
+	}
+	pos := ""
+	for _, edge := range edges {
+		if edge.Type != "VERSION" {
+			continue
+		}
+		rel, err := g.adjacent(ctx, string(edge.EndNode))
+		if err != nil {
+			return "", err
+		}
+		if rel["<SUPERSEDES"] != "" {
+			continue
+		}
+		if pos != "" || rel["ASSERTED_IN"] == "" {
+			return "", fmt.Errorf("ambiguous current version")
+		}
+		pos = rel["ASSERTED_IN"]
+	}
+	if pos == "" {
+		return "", fmt.Errorf("no current version")
+	}
+	return pos, nil
+}
+
+func (g *graph) entityPaths(ctx context.Context, key string) (map[string][]string, error) {
+	edges, err := g.adjacent(ctx, "p/"+key)
+	if err != nil {
+		return nil, err
+	}
+	paths := map[string][]string{}
+	for kind, id := range edges {
+		field, ok := strings.CutPrefix(kind, "LATEST_")
+		if !ok {
+			continue
+		}
+		for id != "" && len(paths[field]) < 4 {
+			pos, next := id, "<NEXT_OCCURRED"
+			if field != "report" {
+				pos, err = g.currentSource(ctx, id)
+				if err != nil {
+					return nil, err
+				}
+				next = "<PRECEDES"
+			}
+			paths[field] = append(paths[field], pos)
+			adj, err := g.adjacent(ctx, id)
+			if err != nil {
+				return nil, err
+			}
+			id = adj[next]
+		}
+	}
+	return paths, nil
+}
+
+func (g *graph) searchEntities(ctx context.Context, c corpus) ([]selection, error) {
+	if len(c.Entities) == 0 || len(c.Queries) == 0 || len(c.Changes) > 0 {
+		return nil, fmt.Errorf("invalid entity batch")
+	}
+	dims := len(c.Entities[0].Vec)
+	svc := search.NewService(g.store, dims, nil)
+	defer svc.Close()
+	heads := map[string]string{}
+	members := map[string]string{}
+	for _, m := range c.Messages {
+		for _, e := range m.Events {
+			if e.Occurred == "" {
+				return nil, fmt.Errorf("missing occurrence key")
+			}
+			id := "e" + strconv.Itoa(m.Turn) + "." + strconv.Itoa(e.Offset)
+			heads[e.Occurred] = id
+			members[id] = e.Occurred
+		}
+	}
+	known := map[string]bool{}
+	for _, item := range c.Entities {
+		if item.ID == "" || known[item.ID] || heads[item.ID] == "" || dims == 0 || len(item.Vec) != dims || item.Text == "" {
+			return nil, fmt.Errorf("invalid entity")
+		}
+		known[item.ID] = true
+		id := "p/" + item.ID
+		g.node(id, "Entity", map[string]any{"content": item.Text})
+		node := g.nodes[len(g.nodes)-1]
+		node.ChunkEmbeddings = [][]float32{item.Vec}
+		if err := svc.IndexNode(node); err != nil {
+			return nil, err
+		}
+		g.link(id, "LATEST_report", heads[item.ID])
+	}
+	if len(known) != len(heads) {
+		return nil, fmt.Errorf("missing entity")
+	}
+	latest := map[track]change{}
+	for _, r := range c.Reports {
+		if !known[r.Subject] || members[r.Source] != r.Subject || r.Field == "report" {
+			return nil, fmt.Errorf("invalid participant binding")
+		}
+		k := track{r.Subject, r.Field}
+		if old, ok := latest[k]; r.Revises == "" && (!ok || r.Since > old.Since) {
+			latest[k] = r
+		}
+	}
+	if err := g.flush(ctx); err != nil {
+		return nil, err
+	}
+	executor := cypher.NewStorageExecutor(g.store)
+	if len(c.Reports) > 0 {
+		t, err := g.epochs(ctx, c.Reports, true)
+		if err != nil {
+			return nil, err
+		}
+		executor = t.exec
+		for k, r := range latest {
+			g.link("p/"+k.subject, "LATEST_"+k.field, "s/"+r.ID)
+		}
+		if err := g.flush(ctx); err != nil {
+			return nil, err
+		}
+	}
+	executor.SetSearchService(svc)
+	results := make([]selection, 0, len(c.Queries))
+	for _, q := range c.Queries {
+		if q.Text == "" || len(q.Vec) != dims {
+			return nil, fmt.Errorf("invalid query")
+		}
+		rows, err := executor.Execute(ctx, entityQuery, map[string]any{"query": q.Text, "embedding": q.Vec, "scope": c.Scope})
+		if err != nil {
+			return nil, err
+		}
+		result := selection{Hybrid: rows.Rows, Paths: map[string]map[string][]string{}}
+		keys := map[string]bool{}
+		for _, row := range result.Hybrid {
+			id, ok := row[0].(string)
+			if !ok || row[5] != false {
+				return nil, fmt.Errorf("invalid hybrid result %v", row)
+			}
+			row[0] = strings.TrimPrefix(id, "p/")
+			keys[row[0].(string)] = true
+		}
+		for _, dense := range []bool{false, true} {
+			opts := search.DefaultSearchOptions()
+			floor := 0.0
+			opts.MinSimilarity = &floor
+			opts.Types = []string{"Entity"}
+			opts.Limit = 24
+			text, vec, ids := q.Text, []float32(nil), &result.Lexical
+			if dense {
+				text, vec, ids = "", q.Vec, &result.Dense
+			}
+			resp, err := svc.Search(ctx, text, vec, opts)
+			if err != nil {
+				return nil, err
+			}
+			for _, r := range resp.Results {
+				key := strings.TrimPrefix(r.ID, "p/")
+				keys[key] = true
+				*ids = append(*ids, key)
+			}
+		}
+		for key := range keys {
+			if !known[key] {
+				return nil, fmt.Errorf("unknown entity %q", key)
+			}
+			path, err := g.entityPaths(ctx, key)
+			if err != nil {
+				return nil, err
+			}
+			result.Paths[key] = path
+		}
+		results = append(results, result)
+	}
+	return results, nil
 }

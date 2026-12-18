@@ -33,6 +33,8 @@ type corpus struct {
 	Messages []message
 	Changes  []change
 	Reports  []change
+	Entities []entity
+	Queries  []lookup
 }
 type graph struct {
 	store  storage.Engine
@@ -258,6 +260,13 @@ func run(ctx context.Context, in io.Reader, out io.Writer) error {
 	g, err := ingest(ctx, s, data)
 	if err != nil {
 		return err
+	}
+	if len(data.Entities) > 0 || len(data.Queries) > 0 {
+		hits, err := g.searchEntities(ctx, data)
+		if err != nil {
+			return err
+		}
+		return enc.Encode(hits)
 	}
 	var history *timeline
 	var result any = g.counts
