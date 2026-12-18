@@ -184,11 +184,11 @@ def fusion(state, order, agree=None, verified=None):
     return first + [int(j) for j in order if j not in rank]
 
 
-def provisional(scope, left, right, rounds):
+def provisional(scope, left, right, rounds, owner=None):
     def path(hit):
         return {
             "scope": scope,
-            "event": hit.pos,
+            "event": hit.pos if owner is None else owner.get(hit.pos, hit.pos),
             "subject": "",
             "claim": "",
             "source": hit.pos,
@@ -214,17 +214,17 @@ def provisional(scope, left, right, rounds):
     }
 
 
-def reconcile(scope, state, rounds, apply):
+def reconcile(scope, state, rounds, apply, owner=None):
     by_report = [{h.row: h for h in side} for side in state]
     ids = sorted(overlap(state))
     proposals = [
-        provisional(scope, by_report[0][i], by_report[1][i], rounds) for i in ids
+        provisional(scope, by_report[0][i], by_report[1][i], rounds, owner) for i in ids
     ]
     decisions = apply(proposals) if ids else []
     meets = set()
     verified = set()
-    for i, (match, admit) in zip(ids, decisions, strict=True):
-        assert match == (by_report[0][i].pos == by_report[1][i].pos)
+    for i, proposal, (match, admit) in zip(ids, proposals, decisions, strict=True):
+        assert match == (proposal["temporal"]["event"] == proposal["causal"]["event"])
         if match:
             meets.add(i)
         if admit:

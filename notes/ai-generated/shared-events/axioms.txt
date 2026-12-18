@@ -1,0 +1,8 @@
+'Shared.accepted' depends on axioms: [propext]
+'Shared.sameReport' depends on axioms: [propext]
+'Shared.conflict' depends on axioms: [propext]
+'Shared.separate' depends on axioms: [propext]
+'Shared.explicitKind' depends on axioms: [propext]
+'Shared.noPlan' depends on axioms: [propext]
+'Shared.preserves' depends on axioms: [propext]
+'Shared.oversized' depends on axioms: [propext]

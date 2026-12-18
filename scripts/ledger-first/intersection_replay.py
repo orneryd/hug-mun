@@ -110,7 +110,19 @@ def loop(pool, apply, scope, corpus, edges, row, base, question, words):
 
 
 def select(
-    pool, apply, scope, root, work, args, m3, docs, questions, indices, edges, folder
+    pool,
+    apply,
+    scope,
+    root,
+    work,
+    args,
+    m3,
+    docs,
+    questions,
+    indices,
+    edges,
+    folder,
+    experiment=None,
 ):
     from embed_m3 import check, fingerprint, texts
 
@@ -126,6 +138,8 @@ def select(
     raw = dict(load(root / "inputs" / (scope + ".json")))
     assert set(index) <= set(rows)
     corpus = Corpus(rows, paths, index)
+    if experiment is not None:
+        experiment.start(scope, corpus, edges)
     results = {}
     for i in indices:
         question = questions[i]
@@ -146,6 +160,10 @@ def select(
         orders, history, info = loop(
             pool, apply, scope, corpus, edges, row, base, question, words
         )
+        if experiment is not None:
+            orders, history, info = experiment.search(
+                pool, apply, row, base, question, words, orders
+            )
         by_order = {}
         packets = {}
         tight = {}
@@ -162,6 +180,8 @@ def select(
                 reduced = fit(paths, positions, len, cap)[1] if size > cap else chosen
                 by_order[key] = (chosen, reduced)
             packets[arm], tight[arm] = by_order[key]
+        if experiment is not None:
+            experiment.expand(i, question, packets, tight, cap)
         results[i] = (
             packets,
             tight,
@@ -172,7 +192,20 @@ def select(
 
 
 def replay(
-    folder, root, work, dual, chain, alias, identity, frames, oc, beam, m3, roles, out
+    folder,
+    root,
+    work,
+    dual,
+    chain,
+    alias,
+    identity,
+    frames,
+    oc,
+    beam,
+    m3,
+    roles,
+    out,
+    experiment=None,
 ):
     old = prior()
     edges = relations()
@@ -218,6 +251,7 @@ def replay(
                     sorted(controls),
                     edges[scope],
                     folder,
+                    experiment,
                 )
                 labels = [
                     (cat, q)
@@ -250,6 +284,8 @@ def replay(
                         ), (scope, i)
                         limit = LIMIT if label == "ceiling" else int(orig["chars"])
                         assert all(r["chars"] <= limit for r in pair.values())
+                        if experiment is not None:
+                            experiment.check(label, scope, i, pair)
                         pairs[label].append(pair)
                 print(scope, flush=True)
     assert not old and not meta and len(audits) == 400
@@ -259,7 +295,9 @@ def replay(
     stats = {}
     for label, group in pairs.items():
         save(out / (label + ".csv"), [r for p in group for r in p.values()])
-        stats[label] = compare(group, COMPARISONS)
+        stats[label] = compare(
+            group, experiment.comparisons if experiment is not None else COMPARISONS
+        )
     (out / "intervals.json").write_text(json.dumps(stats, indent=2) + "\n")
 
 

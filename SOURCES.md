@@ -77,3 +77,5 @@ The [original BibTeX](archive/nornicdb/docs/research/papers/persistence-semantic
 [Implicit event dates and observation retrieval](notes/ai-generated/implicit-time/README.md) · [Methods and sources](notes/ai-generated/implicit-time/methods.md) · 17 December 2026.
 
 [Parallel search and verification](notes/ai-generated/intersection/README.md) · [Methods and sources](notes/ai-generated/intersection/methods.md) · [Proof inventory](notes/ai-generated/intersection/axioms.txt) · 17 December 2026.
+
+[Shared event ingestion](notes/ai-generated/shared-events/README.md) · [Methods and sources](notes/ai-generated/shared-events/methods.md) · [Proof inventory](notes/ai-generated/shared-events/axioms.txt) · 17 December 2026.
