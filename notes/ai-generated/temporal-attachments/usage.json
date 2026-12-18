@@ -1,0 +1,28 @@
+{
+  "attachments": {
+    "cached_input_tokens": 0,
+    "distinct": 2564,
+    "incomplete": 112,
+    "input_tokens": 1184754,
+    "invalid_or_incomplete": 767,
+    "microdollars": 178100.25,
+    "models": [
+      "gpt-6-luna"
+    ],
+    "ok": 2452,
+    "output_tokens": 60012
+  },
+  "estimated_usd": 0.204534375,
+  "picks": {
+    "cached_input_tokens": 0,
+    "distinct": 579,
+    "input_tokens": 197381,
+    "invalid_or_incomplete": 0,
+    "microdollars": 26434.125,
+    "models": [
+      "gpt-6-luna"
+    ],
+    "ok": 579,
+    "output_tokens": 3523
+  }
+}

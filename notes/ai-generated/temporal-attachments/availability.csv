@@ -1,0 +1,6 @@
+group,positions,window_first,joint_first,window_selected_hit,joint_selected_hit
+both,134,106,103,94,84
+neither,137,16,21,0,0
+only_window_invalid,53,39,27,39,0
+only_window_mixed,16,14,7,14,0
+only_window_uncertain_or_denied,50,38,26,30,0

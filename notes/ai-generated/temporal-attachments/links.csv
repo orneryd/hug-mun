@@ -1,0 +1,4 @@
+method,offered,collision,picked,right_turn,wrong_turn,ref_day,comparable,right_day,right_both,wrong_day_on_right_turn,unknown_year,mapped,first,win,loss,changed,pairs,both_first,both_pick,both_strict,full_dates,full_compare,equal_signed_gap
+window,306,4,243,177,66,320,227,188,170,2,137,390,213,46,24,108,195,78,102,58,31,21,14
+joint,264,2,144,84,60,320,139,93,81,0,86,390,184,25,32,80,195,59,39,15,7,5,4
+single,264,2,128,80,48,320,122,90,74,3,82,390,184,19,26,65,195,60,28,12,7,5,4

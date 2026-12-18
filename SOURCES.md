@@ -145,3 +145,5 @@ The [original BibTeX](archive/nornicdb/docs/research/papers/persistence-semantic
 [Shared event fields and date precision](notes/ai-generated/temporal-frames/README.md) · [Methods, sources and replay](notes/ai-generated/temporal-frames/methods.md) · 18 December 2026.
 
 [Partial events, field verification and date retention](notes/ai-generated/temporal-partials/README.md) · [Methods, sources and replay](notes/ai-generated/temporal-partials/methods.md) · 18 December 2026.
+
+[Date attachment and joint selection](notes/ai-generated/temporal-attachments/README.md) · [Methods, sources and replay](notes/ai-generated/temporal-attachments/methods.md) · 18 December 2026.
