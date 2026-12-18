@@ -1,0 +1,9 @@
+# AI-generated protocol · Incomplete event identities
+
+Codex · 18 December 2026 · Previously inspected data · Independent review pending
+
+Freeze [the previous run](../temporal-fields/README.md) d340afd. Use the same combined search pool, question-blind event store, question splitter, original user reports, Luna prompt, 16,000-character evidence ceiling and local Gemma rubric approximation. Compare all 200 temporal questions under the original and corrected-v1 rubrics without changing the dataset. Reuse identical reader and grade inputs by hash. Cap additional estimated reader spend at USD 0.25. End after one pass.
+
+Test whether retaining missing fields, then following report chains with corroboration, improves ordered first-choice source matches over 59/195 without losing complete source visibility. Compare combined search, strict fields, incomplete matching and corroborated chains. Use a timeline-only ranking ablation. Changes apply to questions with at least one incomplete reference. Keep every compatible candidate before ranking. Reject known contradictions. Treat report order as a weak lead. Only explicit full observation dates establish event order. Distinguish repeated wording from corroboration in a third turn. Require a unique surviving pair with independent supporting turns for both ends and exact ordered event dates before suggesting direct elapsed days. No merging stored identities.
+
+Track support, ambiguity, arithmetic, first three proposals, answer scores, affected subset and paired 95% conversation bootstrap intervals. Use the previous five source exclusions for retrieval only. Keep the 22-question panel as a secondary check. Include synthetic cases for conflicts, duplicates and reversed reports. Verify typed rules in Lean and compare to executed decisions. Source mappings and answers enter only after proposals freeze. No tuning on results.
