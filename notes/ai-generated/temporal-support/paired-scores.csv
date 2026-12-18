@@ -1,0 +1,5 @@
+metric,baseline,arm,delta,n,wins,losses,low_pp,high_pp
+original,history,independent,0.0,200,0,0,0.0,0.0
+corrected,history,independent,0.0,200,0,0,0.0,0.0
+original_pair,history,independent,0.0,200,0,0,0.0,0.0
+corrected_pair,history,independent,0.0,200,0,0,0.0,0.0

@@ -1,0 +1,8 @@
+'Support.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Support.preserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Support.veto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Support.completePath' depends on axioms: [propext, Quot.sound]
+'Support.cleanLeaf' depends on axioms: [propext, Quot.sound]
+'Support.stale' depends on axioms: [propext, Quot.sound]
+'Support.sharedOrigin' depends on axioms: [propext, Quot.sound]
+'Support.copyInvariant' depends on axioms: [propext, Quot.sound]

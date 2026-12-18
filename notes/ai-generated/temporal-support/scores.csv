@@ -1,0 +1,9 @@
+metric,arm,n,total
+original,history,200,133.0
+original,independent,200,133.0
+corrected,history,200,133.5
+corrected,independent,200,133.5
+original_pair,history,200,1.0
+original_pair,independent,200,1.0
+corrected_pair,history,200,1.0
+corrected_pair,independent,200,1.0

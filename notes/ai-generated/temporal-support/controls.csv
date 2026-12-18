@@ -1,0 +1,18 @@
+group,name,expected,blanket,version,independent
+controlled,withdraw,review,review,review,review
+controlled,exact copy,review,review,review,review
+controlled,same original,review,review,keep,review
+controlled,unknown origin,review,review,keep,review
+controlled,missing premise,review,review,review,review
+controlled,shared premise,review,review,keep,review
+controlled,receipt,keep,review,keep,keep
+controlled,separate calculation,keep,review,keep,keep
+controlled,unaffected clock reused,keep,review,keep,keep
+controlled,new finish,recompute,review,recompute,recompute
+controlled,receipt versus new finish,conflict,review,conflict,conflict
+controlled,repeated receipt,conflict,review,conflict,conflict
+controlled,stale disagreement,keep,review,keep,keep
+controlled,unrelated subject excluded,review,review,review,review
+controlled,failed edit,keep,keep,keep,keep
+controlled,reversal,recompute,review,recompute,recompute
+controlled,receipt after reversal,keep,review,keep,keep

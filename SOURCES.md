@@ -131,3 +131,5 @@ The [original BibTeX](archive/nornicdb/docs/research/papers/persistence-semantic
 [Surrounding identity and correction events](notes/ai-generated/temporal-referents/README.md) · [Methods, proofs and history query](notes/ai-generated/temporal-referents/methods.md) · 18 December 2026.
 
 [Historical correction targeting](notes/ai-generated/temporal-history/README.md) · [Methods and replay](notes/ai-generated/temporal-history/methods.md) · [ANCS, dependency checks and sources](notes/ai-generated/temporal-history/ancs.md) · 18 December 2026.
+
+[Independent support after corrections](notes/ai-generated/temporal-support/README.md) · [Sources, methods and replay](notes/ai-generated/temporal-support/methods.md) · 18 December 2026.

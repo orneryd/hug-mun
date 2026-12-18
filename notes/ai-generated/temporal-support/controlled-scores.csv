@@ -1,0 +1,4 @@
+group,arm,n,correct,false_keep,lost_keep
+controlled,blanket,17,8,0,5
+controlled,version,17,14,3,0
+controlled,independent,17,17,0,0
