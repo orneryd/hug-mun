@@ -1,0 +1,17 @@
+id,payer,item,people,items
+1,-,-,1,1
+2,mara,-,1,1
+3,-,red_bike,1,1
+4,mara,red_bike,1,1
+5,-,-,2,2
+6,mara,red_bike,2,2
+7,jo,red_bike,2,2
+8,mara,blue_bike,2,2
+9,mara,red_bike,2,2
+10,-,-,1,1
+11,-,-,2,2
+12,-,-,1,1
+13,-,-,1,1
+14,-,bike,1,1
+15,nora,laptop,1,1
+16,mara,-,1,1
