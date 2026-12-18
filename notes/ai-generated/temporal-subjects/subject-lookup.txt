@@ -1,0 +1,7 @@
+'SubjectLookup.noPronoun' does not depend on any axioms
+'SubjectLookup.ambiguous' does not depend on any axioms
+'SubjectLookup.unique' depends on axioms: [propext]
+'SubjectLookup.sameScope' depends on axioms: [propext]
+'SubjectLookup.noPronounRead' depends on axioms: [propext]
+'SubjectLookup.exactId' depends on axioms: [propext]
+'SubjectLookup.sameSources' depends on axioms: [propext, Quot.sound]

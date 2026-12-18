@@ -1,8 +1,10 @@
 name,side,arm,k,delta
 100K-03-2,b,caller,1,1
 100K-03-2,b,overlap,1,1
+100K-03-2,b,details,1,1
 100K-15-1,b,caller,1,1
 100K-15-1,b,overlap,1,1
+100K-15-1,b,details,1,1
 100K-17-1,b,caller,1,-1
 100K-17-1,b,overlap,1,-1
 10M-04-2,a,caller,24,-1
@@ -20,6 +22,7 @@ name,side,arm,k,delta
 500K-21-1,a,caller,1,-1
 500K-21-2,b,caller,1,-1
 500K-22-2,b,caller,1,-1
+500K-22-2,a,details,1,1
 500K-30-1,a,caller,1,-1
 500K-30-1,a,overlap,1,-1
 500K-31-1,b,caller,1,-1
