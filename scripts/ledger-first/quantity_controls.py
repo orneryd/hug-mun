@@ -1,4 +1,5 @@
 """Synthetic reports. Each item is a separate conversation."""
+
 REPORTS = [
     "Testing lasted four days.",
     "The inspection took two weeks.",

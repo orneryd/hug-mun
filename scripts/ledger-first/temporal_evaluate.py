@@ -158,12 +158,15 @@ def grade(lab, base, overlay, arms, names=None, output="grades.csv"):
     save(lab / output, scores)
 
 
-def compare(lab, arms):
+def compare(lab, arms, baseline_arm=None):
     control = (
         "epoch" if "axes" in arms else ("milestones" if "epoch" in arms else "rules")
     )
     if "observed" in arms:
         control = "spans" if "spans" in arms else "neutral"
+    if baseline_arm is not None:
+        assert baseline_arm in arms
+        control = baseline_arm
     output = []
     for file, fields in [
         (

@@ -69,6 +69,61 @@ def controls(lab, notes):
         )
 
 
+def verify_scores(lab, prior, base, overlay, file, names, arms):
+    records = {(x["name"], x["arm"]): x for x in csv_rows(lab / file)}
+    assert len(records) == (22 if names is None else len(names)) * len(arms)
+    answers = set()
+    judgments = set()
+    for name, arm, item in pickup(lab, arms, names):
+        row = records.pop((name, arm))
+        assert (
+            digest(item["evidence"]) == row["packet"] and len(item["evidence"]) <= 16000
+        )
+        key = digest(item)
+        answers.add(key)
+        answer = load(lab / "answers" / (key + ".json"))
+        assert (
+            row["answer_hash"] == digest(answer["text"])
+            and row["finish"] == answer["finish"] == "stop"
+        )
+        scope, j = name.rsplit("-", 1)
+        ids = set()
+        for field, path in [("original", base / "data"), ("corrected", overlay)]:
+            q = load(path / scope / "rubrics.json")["temporal_reasoning"][int(j) - 1]
+            assert q["question"] == item["question"]
+            k = digest(
+                {
+                    "question": q["question"],
+                    "reference": q["answer"],
+                    "rubric": q["rubric"],
+                    "response": answer["text"],
+                }
+            )
+            ids.add(k)
+            judgments.add(k)
+            grade = load(lab / "grades" / (k + ".json"))
+            assert grade["finish"] == "stop" and grade["credit"] == float(row[field])
+        assert (len(ids) == 2) == (name in CORRECTED)
+    assert not records
+    for folder, keys in [("answers", answers), ("grades", judgments)]:
+        print(
+            file,
+            folder,
+            len(keys),
+            "new",
+            sum(not (prior / folder / (k + ".json")).exists() for k in keys),
+        )
+    for arm in arms:
+        print(
+            file,
+            arm,
+            [
+                sum(float(r[f]) for r in csv_rows(lab / file) if r["arm"] == arm)
+                for f in ("original", "corrected")
+            ],
+        )
+
+
 def scored(lab, prior, base, overlay, notes):
     controls(lab, notes)
     for file in ("coverage.csv", "grades.csv"):
@@ -80,63 +135,7 @@ def scored(lab, prior, base, overlay, notes):
         ("grades.csv", None, ["spans", "neutral", "observed"]),
         ("exposed.csv", exposed(lab), ["neutral", "observed"]),
     ):
-        records = {(x["name"], x["arm"]): x for x in csv_rows(lab / file)}
-        assert len(records) == (22 if names is None else len(names)) * len(arms)
-        answers = set()
-        judgments = set()
-        for name, arm, item in pickup(lab, arms, names):
-            row = records.pop((name, arm))
-            assert (
-                digest(item["evidence"]) == row["packet"]
-                and len(item["evidence"]) <= 16000
-            )
-            key = digest(item)
-            answers.add(key)
-            answer = load(lab / "answers" / (key + ".json"))
-            assert (
-                row["answer_hash"] == digest(answer["text"])
-                and row["finish"] == answer["finish"] == "stop"
-            )
-            scope, j = name.rsplit("-", 1)
-            ids = set()
-            for field, path in [("original", base / "data"), ("corrected", overlay)]:
-                q = load(path / scope / "rubrics.json")["temporal_reasoning"][
-                    int(j) - 1
-                ]
-                assert q["question"] == item["question"]
-                k = digest(
-                    {
-                        "question": q["question"],
-                        "reference": q["answer"],
-                        "rubric": q["rubric"],
-                        "response": answer["text"],
-                    }
-                )
-                ids.add(k)
-                judgments.add(k)
-                grade = load(lab / "grades" / (k + ".json"))
-                assert grade["finish"] == "stop" and grade["credit"] == float(
-                    row[field]
-                )
-            assert (len(ids) == 2) == (name in CORRECTED)
-        assert not records
-        for folder, keys in [("answers", answers), ("grades", judgments)]:
-            print(
-                file,
-                folder,
-                len(keys),
-                "new",
-                sum(not (prior / folder / (k + ".json")).exists() for k in keys),
-            )
-        for arm in arms:
-            print(
-                file,
-                arm,
-                [
-                    sum(float(r[f]) for r in csv_rows(lab / file) if r["arm"] == arm)
-                    for f in ("original", "corrected")
-                ],
-            )
+        verify_scores(lab, prior, base, overlay, file, names, arms)
     with TemporaryDirectory(dir=lab) as tmp:
         dest = Path(tmp)
         for file in ("coverage.csv", "grades.csv"):

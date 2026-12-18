@@ -99,3 +99,5 @@ The [original BibTeX](archive/nornicdb/docs/research/papers/persistence-semantic
 [Source spans and entity timelines](notes/ai-generated/temporal-spans/README.md) · [Methods, proofs and sources](notes/ai-generated/temporal-spans/methods.md) · 18 December 2026.
 
 [Observation dates and activity ends](notes/ai-generated/temporal-observations/README.md) · [Methods, proof limits and sources](notes/ai-generated/temporal-observations/methods.md) · 18 December 2026.
+
+[Activity duration, schedule deviation and elapsed time](notes/ai-generated/temporal-quantities/README.md) · [Methods, sources and verification](notes/ai-generated/temporal-quantities/methods.md) · 18 December 2026.

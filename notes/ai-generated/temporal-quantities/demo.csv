@@ -1,0 +1,33 @@
+case,question,mode,days
+19,How late was launch?,source,4
+19,How late was launch?,guarded,
+19,How many days after approval did launch happen?,source,6
+19,How many days after approval did launch happen?,guarded,
+19,How many days passed between launch and approval?,source,
+19,How many days passed between launch and approval?,guarded,
+19,How long did testing last?,source,
+19,How long did testing last?,guarded,
+20,How late was launch?,source,4
+20,How late was launch?,guarded,
+20,How many days after approval did launch happen?,source,2
+20,How many days after approval did launch happen?,guarded,
+20,How many days passed between launch and approval?,source,
+20,How many days passed between launch and approval?,guarded,
+20,How long did testing last?,source,
+20,How long did testing last?,guarded,
+21,How late was launch?,source,4
+21,How late was launch?,guarded,
+21,How many days after approval did launch happen?,source,
+21,How many days after approval did launch happen?,guarded,
+21,How many days passed between launch and approval?,source,
+21,How many days passed between launch and approval?,guarded,
+21,How long did testing last?,source,
+21,How long did testing last?,guarded,
+22,How late was launch?,source,2
+22,How late was launch?,guarded,
+22,How many days after approval did launch happen?,source,7
+22,How many days after approval did launch happen?,guarded,
+22,How many days passed between launch and approval?,source,
+22,How many days passed between launch and approval?,guarded,
+22,How long did testing last?,source,4
+22,How long did testing last?,guarded,4
