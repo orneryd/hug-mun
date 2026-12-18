@@ -1,0 +1,41 @@
+# AI-generated methods · Schedule history and participant references
+
+Codex · 18 December 2026 · Development controls and previously seen BEAM temporal panel · Independent review pending
+
+[Protocol](protocol.md) at 9fb28d7. [Role follow-up plan](context-plan.md) and [name substitution plan](coreference-plan.md) at b01277b. Prior Hug-Mun [compound parser and evaluation](../temporal-compounds/methods.md) at 230878f, [speaker provenance](../temporal-provenance/methods.md) at 6e3efec, [retrieval and inference settings](../temporal-independent/methods.md) at 5ebd038. See [BEAM authors, data revision, license and source hashes](../beam-full/methods.md) and [three local rubric changes](../temporal-coverage/README.md). No human manuscript or original data changed.
+
+## Measurements
+
+[Calendar](../../../scripts/ledger-first/lifecycle.py), [role graph](../../../scripts/ledger-first/lifecycle_roles.py), [controls](../../../scripts/ledger-first/lifecycle_controls.py) and [regressions](../../../scripts/ledger-first/test_lifecycle.py). All controls were authored by the implementer. Their labels express a chosen policy. Repeated prefixes and mechanical variants are dependent. Counts are descriptive, with no population intervals.
+
+* [Schedule inputs](schedule.json) and [labels](schedule.csv). Score the first booking at the requested report cutoff. Compare original decision, slot, observed date, cancellation flag and latest schedule change. Numeric labels test day of month, a tilde marks an unknown year and a dash marks absence. The narrow English grammar stores calendar days, discarding time of day. It retains unattached reports. Accepted revisions point back to the prior snapshot. A known earlier date than the latest decision blocks an edit. Unknown dates cannot establish order. One actor and normalized activity label can still conflate different events. Repeated targets can block valid updates.
+* [Role inputs](roles.json) and [labels](roles.csv). Compare both confirmed roles and both candidate counts per example. The scope is a single narrator with explicit group pickup, payment and clarification patterns. Unique mentions remain tentative. A specific clarification may select one of multiple distinct names. A new unlisted name leaves a dispute. A marked correction can supersede an accepted identification. [Follow-ups](followups.csv) score the earliest provisional reading against the first subsequent clarification of that role, before later corrections. The nearest baseline now retains accepted clarifications, a post hoc improvement over the unconditional baseline in 45a37f8.
+* [Context inputs](context-inputs.json) and [labels](context-labels.csv). Only a single he or she is eligible. Look at the sentence prefix, then up to two previous user reports. Local candidates take priority. Nearest takes the last available name. Single requires exactly one mention. Blocks include reported speech, questions and explicit topic changes. The comparison uses the parsed subject at the original span start. Raw pronouns and skipped quotes count as withheld. The hidden labels are authored identities, including a deliberate counterexample with identical text. No later messages enter the rewrite.
+* [First inventory](initial.csv) at 45a37f8. A punctuation heuristic produced false names including sentence openers. A first pass found 405 single candidates and 25 parsed actors. After exposure, the revised detector requires a participant pattern or named predicate. The revised [inventory](inventory.csv) includes 2,260 sentence contexts with singular pronouns and 1,246 eligible contexts. Nearest and single supplied 95 and 94 names respectively. Each yielded 20 matching parsed actors. Neither yielded a calendar edit preview. The narrow payment pattern found no native role graph. Same-sentence associations cannot establish independent corroboration. There is no general speaker tracking, gender inference, noun resolution for “it”, or proof of semantic identity.
+
+## Formal boundary
+
+[13 theorems](../../../evidence/identity/Lifecycle.lean) · [Executable](../../../evidence/identity/LifecycleMain.lean) · [Axioms](lifecycle.txt). A successful edit requires exactly one matching record with matching scope, actor, activity and any supplied old slot. It must be open, unobserved, later in ingestion order and consistent with the known lower date bound. The initial decision and identity survive. Cancellation clears the slot, moves change it, and an actual date preserves the scheduled date. Appending a later snapshot preserves earlier tick queries. A role link requires an explicit, unique typed target given the supplied scope and role checks. Assigning one role preserves the other. Proposals require one nonempty undisputed candidate in context. Repeating a source identifier preserves membership of the set of sources.
+
+Python and Lean outputs agreed on 3,489 edit cases, 62 role checks and 91 proposal checks in the controls. The native comparison included 18 unmatched occurrence edits, zero explicit role links and 95 proposal checks. Another 156 edits came from synthetic transfers. The models assume accurate inputs. The proofs do not verify regex extraction, source independence, Python equivalence in general, or NornicDB persistence.
+
+## Replay boundary
+
+[Importer](../../../scripts/ledger-first/lifecycle_ingest.py) verifies the earlier source and action hashes. The first baseline ran separately before the new materialization. The [clean replay](../../../scripts/ledger-first/replay-lifecycle.sh) materializes all 100 histories before opening question packets. No label enters the importer. The [query and scoring code](../../../scripts/ledger-first/lifecycle_trial.py) reuses the fixed hybrid ranks and checks packet hashes and lengths. [Packet and decision hashes](checksums.csv) · [Selected sides](selected.csv). This table omits sides with no prior selection, appointment or visible name reading.
+
+Search checks the top 24 on each parsed side. A name reading needs the original sentence visible in that turn and the proposed name visible locally or in the earlier report. Five visible matches involve four question sides. None overlap an existing selected endpoint turn on its side. Candidate annotations are diagnostic only. Appointment lookup can fill a missing nominal reference with a distinct scheduled event. The latest view requires the entire accepted trace visible. An appointment cannot enter completed-event arithmetic. The extra match reproduces the previous post hoc lookup at 100K-08-1 side B. The synthetic transfer uses only the 26 extracted descriptions and new templated reports. Some descriptions are implausible with “attended”. This is a transition test.
+
+All 200 questions remain, including 34 unparsed. Source counts use the 390 endpoint positions on 195 questions with mappings. Three ambiguous and two missing mappings are excluded only there. The [baseline credit rows](../temporal-compounds/revised/credit.csv) matched by hash. Original and corrected-v1 reuse 199 cached Luna predictions and one five-day calculation with prior local Gemma mock grades. No answer inputs changed, so all paired answer differences are zero by construction. No fresh answer or judge calls, paid calls, live index rebuild or official evaluation. The later rules and added preview tests are exploratory.
+
+## Reproduction
+
+Use the private scratch inputs identified in the linked studies, an empty output path, arm64 macOS, Python 3.12.16, NumPy 2.5.5, PyArrow 26.0.1, httpx 0.29.0, snowballstemmer 3.2.1 and [Lean 4.23.0](https://github.com/leanprover/lean4/releases/tag/v4.23.0) commit 50aaf682e9b74ab92880292a25c68baa1cc81c87. Activate Python and Lean on PATH. Use the earlier local judge port and cache configuration. From the Hug-Mun root run
+
+```bash
+export VECLIB_MAXIMUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+bash scripts/ledger-first/replay-lifecycle.sh "$(mktemp -d)/study"
+```
+
+The script compares eleven outputs byte for byte. The superseded inventory is available separately by running lifecycle_ingest.py from 45a37f8 with the same inputs in a disposable checkout. Private transcripts and intermediate readings stay outside Git.
+
+The clean run matched all eleven outputs. All 156 focused tests and the six-file Ruff check passed.

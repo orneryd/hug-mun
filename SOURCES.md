@@ -137,3 +137,5 @@ The [original BibTeX](archive/nornicdb/docs/research/papers/persistence-semantic
 [Observation, quotation and correction](notes/ai-generated/temporal-provenance/README.md) · [Methods, sources and replay](notes/ai-generated/temporal-provenance/methods.md) · 18 December 2026.
 
 [Compound actions and participants](notes/ai-generated/temporal-compounds/README.md) · [Methods, sources and replay](notes/ai-generated/temporal-compounds/methods.md) · 18 December 2026.
+
+[Schedule changes and participant references](notes/ai-generated/temporal-lifecycle/README.md) · [Methods, sources and replay](notes/ai-generated/temporal-lifecycle/methods.md) · 18 December 2026.

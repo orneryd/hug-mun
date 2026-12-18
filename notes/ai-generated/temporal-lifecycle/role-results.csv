@@ -4,10 +4,10 @@ id,people,items,payer,payer_view,payer_status,payer_nearest,item,item_view,item_
 3,1,1,-,mara,provisional,mara,red_bike,red_bike,explicit,red_bike,1
 4,1,1,mara,mara,explicit,mara,red_bike,red_bike,explicit,red_bike,1
 5,2,2,-,-,unknown,jo,-,-,unknown,blue_bike,1
-6,2,2,mara,mara,explicit,jo,red_bike,red_bike,explicit,blue_bike,1
-7,2,2,jo,jo,explicit,jo,red_bike,red_bike,explicit,blue_bike,1
-8,2,2,mara,mara,explicit,jo,blue_bike,blue_bike,explicit,blue_bike,1
-9,2,2,mara,mara,explicit,jo,red_bike,red_bike,explicit,blue_bike,1
+6,2,2,mara,mara,explicit,mara,red_bike,red_bike,explicit,red_bike,1
+7,2,2,jo,jo,explicit,jo,red_bike,red_bike,explicit,red_bike,1
+8,2,2,mara,mara,explicit,mara,blue_bike,blue_bike,explicit,blue_bike,1
+9,2,2,mara,mara,explicit,mara,red_bike,red_bike,explicit,red_bike,1
 10,1,1,-,-,disputed,mara,-,red_bike,provisional,red_bike,1
 11,2,2,-,-,unknown,jo,-,-,disputed,blue_bike,1
 12,1,1,-,mara,provisional,mara,-,red_bike,provisional,red_bike,1

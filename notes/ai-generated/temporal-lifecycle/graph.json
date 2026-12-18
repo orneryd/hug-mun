@@ -1,0 +1,160 @@
+{
+  "nodes": [
+    {
+      "id": 1,
+      "type": "Event",
+      "label": "paid",
+      "turn": 1,
+      "source": "cdc99f0ab7193095e2e45ab4baf9568f6a3377b0f0d39579db233797a465eb53"
+    },
+    {
+      "id": 2,
+      "type": "Reference",
+      "label": "she",
+      "turn": 1,
+      "source": "cdc99f0ab7193095e2e45ab4baf9568f6a3377b0f0d39579db233797a465eb53"
+    },
+    {
+      "id": 3,
+      "type": "Activity",
+      "label": "repair",
+      "turn": 1,
+      "source": "cdc99f0ab7193095e2e45ab4baf9568f6a3377b0f0d39579db233797a465eb53"
+    },
+    {
+      "id": 4,
+      "type": "Person",
+      "label": "mara",
+      "turn": 1,
+      "source": "cdc99f0ab7193095e2e45ab4baf9568f6a3377b0f0d39579db233797a465eb53"
+    },
+    {
+      "id": 5,
+      "type": "Object",
+      "label": "red_bike",
+      "turn": 1,
+      "source": "cdc99f0ab7193095e2e45ab4baf9568f6a3377b0f0d39579db233797a465eb53"
+    },
+    {
+      "id": 6,
+      "type": "Event",
+      "label": "picked up",
+      "turn": 1,
+      "source": "cdc99f0ab7193095e2e45ab4baf9568f6a3377b0f0d39579db233797a465eb53"
+    },
+    {
+      "id": 7,
+      "type": "Group",
+      "label": "pickup participants",
+      "turn": 1,
+      "source": "cdc99f0ab7193095e2e45ab4baf9568f6a3377b0f0d39579db233797a465eb53"
+    },
+    {
+      "id": 8,
+      "type": "Speaker",
+      "label": "i",
+      "turn": 1,
+      "source": "cdc99f0ab7193095e2e45ab4baf9568f6a3377b0f0d39579db233797a465eb53"
+    },
+    {
+      "id": 9,
+      "type": "Clarification",
+      "label": "red_bike",
+      "turn": 2,
+      "source": "b510dea3b4eb7b72646cd8d70dfc238b2ef0c1e2c66e182a5417b10dc1e50c85"
+    },
+    {
+      "id": 10,
+      "type": "Clarification",
+      "label": "mara",
+      "turn": 3,
+      "source": "342d67d1493c28d16018c1f9b0b1ec499e1fdde4297e638fa3c6b1778b93049f"
+    }
+  ],
+  "edges": [
+    {
+      "src": 1,
+      "rel": "PAYER",
+      "dst": 2,
+      "turn": 1,
+      "source": "cdc99f0ab7193095e2e45ab4baf9568f6a3377b0f0d39579db233797a465eb53"
+    },
+    {
+      "src": 1,
+      "rel": "PAID_FOR",
+      "dst": 3,
+      "turn": 1,
+      "source": "cdc99f0ab7193095e2e45ab4baf9568f6a3377b0f0d39579db233797a465eb53"
+    },
+    {
+      "src": 2,
+      "rel": "MAY_REFER_TO",
+      "dst": 4,
+      "turn": 1,
+      "source": "cdc99f0ab7193095e2e45ab4baf9568f6a3377b0f0d39579db233797a465eb53"
+    },
+    {
+      "src": 3,
+      "rel": "POSSIBLY_ABOUT",
+      "dst": 5,
+      "turn": 1,
+      "source": "cdc99f0ab7193095e2e45ab4baf9568f6a3377b0f0d39579db233797a465eb53"
+    },
+    {
+      "src": 6,
+      "rel": "ACTOR",
+      "dst": 7,
+      "turn": 1,
+      "source": "cdc99f0ab7193095e2e45ab4baf9568f6a3377b0f0d39579db233797a465eb53"
+    },
+    {
+      "src": 7,
+      "rel": "MEMBER",
+      "dst": 4,
+      "turn": 1,
+      "source": "cdc99f0ab7193095e2e45ab4baf9568f6a3377b0f0d39579db233797a465eb53"
+    },
+    {
+      "src": 7,
+      "rel": "MEMBER",
+      "dst": 8,
+      "turn": 1,
+      "source": "cdc99f0ab7193095e2e45ab4baf9568f6a3377b0f0d39579db233797a465eb53"
+    },
+    {
+      "src": 6,
+      "rel": "THEME",
+      "dst": 5,
+      "turn": 1,
+      "source": "cdc99f0ab7193095e2e45ab4baf9568f6a3377b0f0d39579db233797a465eb53"
+    },
+    {
+      "src": 9,
+      "rel": "ADDRESSES",
+      "dst": 3,
+      "turn": 2,
+      "source": "b510dea3b4eb7b72646cd8d70dfc238b2ef0c1e2c66e182a5417b10dc1e50c85"
+    },
+    {
+      "src": 9,
+      "rel": "ABOUT",
+      "dst": 5,
+      "turn": 2,
+      "source": "b510dea3b4eb7b72646cd8d70dfc238b2ef0c1e2c66e182a5417b10dc1e50c85"
+    },
+    {
+      "src": 10,
+      "rel": "ADDRESSES",
+      "dst": 2,
+      "turn": 3,
+      "source": "342d67d1493c28d16018c1f9b0b1ec499e1fdde4297e638fa3c6b1778b93049f"
+    },
+    {
+      "src": 10,
+      "rel": "IDENTIFIES",
+      "dst": 4,
+      "turn": 3,
+      "source": "342d67d1493c28d16018c1f9b0b1ec499e1fdde4297e638fa3c6b1778b93049f"
+    }
+  ]
+}
