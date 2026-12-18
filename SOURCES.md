@@ -117,3 +117,5 @@ The [original BibTeX](archive/nornicdb/docs/research/papers/persistence-semantic
 [Incomplete event identities and temporal corroboration](notes/ai-generated/temporal-partial/README.md) · [Methods, sources and verification](notes/ai-generated/temporal-partial/methods.md) · 18 December 2026.
 
 [Separating reports from requests and preserving search alternatives](notes/ai-generated/temporal-requests/README.md) · [Methods and proofs](notes/ai-generated/temporal-requests/methods.md) · [Duration review](notes/ai-generated/temporal-requests/review.md) · 18 December 2026.
+
+[Corroboration of implied events](notes/ai-generated/temporal-presupposition/README.md) · [Methods, failure analysis and proofs](notes/ai-generated/temporal-presupposition/methods.md) · 18 December 2026.

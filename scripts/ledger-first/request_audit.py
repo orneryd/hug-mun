@@ -24,7 +24,7 @@ PAIRS = [
 ]
 
 
-def compare(rows, metrics, notes, file):
+def compare(rows, metrics, notes, file, arms=ARMS, pairs=PAIRS):
     items = list(rows)
     summary = []
     tests = []
@@ -35,7 +35,7 @@ def compare(rows, metrics, notes, file):
                 for r in items
                 if r["arm"] == a and r[metric] != ""
             }
-            for a in ARMS
+            for a in arms
         }
         for a, values in groups.items():
             summary.append(
@@ -46,7 +46,7 @@ def compare(rows, metrics, notes, file):
                     "total": sum(values.values()),
                 }
             )
-        for a, b in PAIRS:
+        for a, b in pairs:
             tests.append(
                 {
                     "metric": metric,
