@@ -1,0 +1,7 @@
+'Neighbor.supported' does not depend on any axioms
+'Neighbor.nearby' depends on axioms: [propext]
+'Neighbor.roles' does not depend on any axioms
+'Neighbor.preserved' depends on axioms: [propext]
+'Neighbor.unanimous' depends on axioms: [propext]
+'Neighbor.conflict' depends on axioms: [propext]
+'Neighbor.veto' depends on axioms: [propext, Quot.sound]
