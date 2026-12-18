@@ -1,0 +1,11 @@
+stage,all,proposed
+candidate,2042,19
+separate,2020,19
+same_action,542,15
+same_object,225,7
+same_complement,1,0
+same_count,1,0
+compatible_time,0,0
+anchored,0,0
+no_conflict,0,0
+unique,0,0

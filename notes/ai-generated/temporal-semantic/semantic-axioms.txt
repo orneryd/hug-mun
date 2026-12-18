@@ -1,0 +1,8 @@
+'Semantic.subset' depends on axioms: [propext]
+'Semantic.vote_required' depends on axioms: [propext]
+'Semantic.cannot_override' depends on axioms: [propext]
+'Semantic.grounded' depends on axioms: [propext]
+'Semantic.no_copy' depends on axioms: [propext]
+'Semantic.unambiguous' depends on axioms: [propext]
+'Semantic.aligned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Semantic.independent_report' depends on axioms: [propext]

@@ -1,0 +1,20 @@
+scope,p,r,turn_p,turn_r,failed
+10M-04,114,32,1331,395,same_complement no_conflict unique
+10M-04,772,801,7729,8099,same_complement no_conflict unique
+10M-04,982,1000,10955,11355,same_complement no_conflict unique
+10M-04,993,1000,11187,11355,same_complement no_conflict unique
+10M-04,1209,1130,14143,13175,same_complement no_conflict unique
+10M-05,918,981,15015,15801,same_action same_object same_complement unique
+10M-06,884,1171,10991,13837,same_action same_object same_complement unique
+10M-07,2056,2053,14575,14517,same_complement anchored no_conflict unique
+10M-07,2426,2090,19031,15089,same_object same_complement unique
+10M-07,2716,973,21903,5859,same_object same_complement unique
+10M-08,927,901,9289,8507,same_object same_complement unique
+10M-09,410,373,3647,3447,same_action same_object same_complement unique
+10M-09,417,373,3659,3447,same_object same_complement unique
+10M-09,420,373,3665,3447,same_action same_object same_complement unique
+1M-06,55,45,1467,1137,same_object same_complement no_conflict unique
+1M-15,100,99,1583,1581,same_object same_complement unique
+1M-15,100,85,1583,1199,same_object same_complement unique
+1M-23,105,103,1345,1309,same_complement no_conflict unique
+1M-23,144,112,1721,1505,same_object same_complement unique
