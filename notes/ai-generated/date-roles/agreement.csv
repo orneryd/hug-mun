@@ -1,0 +1,5 @@
+sample,unambiguous_only,n,scopes,batch,isolated,wins,losses,low_pp,high_pp
+uniform,True,39,22,11,23,13,1,15.38,45.45
+uniform,False,48,26,17,32,16,1,19.57,42.86
+stratified,True,37,27,9,19,11,1,10.81,44.12
+stratified,False,48,31,15,29,16,2,16.42,43.9

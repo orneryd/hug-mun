@@ -62,14 +62,14 @@ def verify(scope, claims, apply, binary, grid=()):
         return [], [], []
     tracks = defaultdict(list)
     for r in claims:
-        tracks[r["topic"]].append(r)
+        tracks[r["topic"], r["field"]].append(r)
     arcs = []
     reports = []
     queries = []
     expected = []
     checks = []
     signatures = []
-    for topic, xs in tracks.items():
+    for (topic, field), xs in tracks.items():
         slots = [r for r in xs if not r["revises"]]
         for a, b in itertools.pairwise(slots):
             if a["turn"] != b["turn"]:
@@ -95,9 +95,7 @@ def verify(scope, claims, apply, binary, grid=()):
         )
         prompts = [req(xs[-1], xs, d, k) for d, k in points]
         for (d, k), answer in zip(points, apply(prompts), strict=True):
-            queries.append(
-                {"subject": topic, "field": xs[0]["field"], "day": d, "known": k}
-            )
+            queries.append({"subject": topic, "field": field, "day": d, "known": k})
             visible = [r for r in xs if r["day"] <= d and r["turn"] <= k]
             best = max(visible, key=lambda x: (x["day"], x["turn"]), default=None)
             assert answer[1][1][1] == ([best["id"]] if best else [])

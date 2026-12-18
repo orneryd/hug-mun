@@ -1,0 +1,7 @@
+kind,questions,hit_turn,hit_clause,peer_outside_direct,change_in_peers_vs_report,packet_change_vs_report,packet_change_vs_base
+occ,200,3,0,0,0,0,0
+typed,200,6,0,0,0,0,0
+checked,200,0,0,0,0,0,0
+single_occ,200,2,0,0,0,0,0
+single_typed,200,5,0,0,0,0,0
+isolated,200,3,0,0,0,0,0

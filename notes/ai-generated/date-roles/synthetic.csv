@@ -1,0 +1,13 @@
+case,expected,batch,isolated
+0,O,O,O
+1,S,D,S
+2,D,S,D
+3,R,R,R
+4,C,C,C
+5,U,D,O
+6,S,S,S
+7,O,O,O
+8,D,D,D
+9,R,C,S
+10,C,R,C
+11,U,U,U

@@ -1,0 +1,6 @@
+width,numbered,labels,correct,changed_with_position
+1,False,12,10,0
+2,False,24,11,9
+3,False,36,17,10
+6,False,72,25,12
+6,True,72,66,2

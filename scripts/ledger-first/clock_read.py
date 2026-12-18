@@ -34,7 +34,7 @@ def neighbors(edges, seeds, spans):
     return extra
 
 
-def retrieve(data, hits, question):
+def retrieve(data, hits, question, *, kinds=KINDS):
     old, graph = data
     history = old[0]
     spans = history[2]
@@ -43,7 +43,7 @@ def retrieve(data, hits, question):
 
     def follow(_, p, rank):
         p.update(paths)
-        for group in KINDS:
+        for group in kinds:
             for arm, extra in neighbors(graph[group], set(direct), spans).items():
                 for k in extra:
                     p.setdefault(k, spans[k])

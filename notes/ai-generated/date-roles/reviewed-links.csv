@@ -1,0 +1,11 @@
+id_prefix,projection,assessment,reason,occ,typed,checked,single_occ,single_typed,isolated
+01867543,wide,reject,Configuration version and log timestamps do not establish a common incident,False,False,False,False,False,False
+0e115369,wide,unresolved,Study dates do not date the two difficulties,False,True,False,False,True,False
+14df8bb7,wide,reject,Different warnings and a release date,False,False,False,False,False,False
+29444788,wide,unresolved,Study dates may describe the topic rather than the confusion,False,True,False,False,False,False
+2a3c73df,wide,reject,Study start and goal deadline,False,False,False,False,False,False
+2feb39d5,wide,reject,Photo and purchase dates do not date the emotions,False,False,False,False,False,False
+3b570133,wide,reject,Study start and a target date,False,False,False,False,False,False
+55c07562,wide,reject,Data sample date and an interview date,False,False,False,False,False,False
+9eee34c2,local,unresolved,Two reported starts for a study topic could be competing accounts,False,False,False,False,True,True
+64827ae3,local,unresolved,Price movement and purchase dates need a verified common asset,False,False,False,False,False,False

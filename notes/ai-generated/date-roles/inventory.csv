@@ -1,0 +1,7 @@
+arm,inputs,rejected,conflicts,occurrences,starts,reads,precedes,revisions,wide_retained,new
+occ,1311,1059,5,247,0,502,8,0,6,2
+typed,1311,823,26,247,215,942,18,0,12,6
+checked,1311,1139,1,130,41,343,1,0,0,1
+single_occ,1311,1043,6,262,0,532,8,0,8,0
+single_typed,1311,831,26,262,192,927,19,0,14,5
+isolated,1311,1079,2,161,69,468,8,0,7,1

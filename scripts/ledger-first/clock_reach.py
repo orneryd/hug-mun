@@ -11,7 +11,7 @@ from measure import save
 from reader import load
 
 
-def reach(work, root, out):
+def reach(work, root, out, *, kinds=KINDS):
     checks = defaultdict(Counter)
     bases = {}
     for row in csv_rows(work / "coverage.csv"):
@@ -21,7 +21,7 @@ def reach(work, root, out):
         scope = path.stem
         results = load(root / "runs" / scope / "result.json")
         for group, graph in load(path).items():
-            assert group in KINDS
+            assert group in kinds
             steps = {(a, b) for k, a, b in graph["arcs"] if k == "PRECEDES"}
             reports = {tuple(e) for e in graph["report"]}
             counts = checks[group, "graph"]
@@ -67,7 +67,7 @@ def reach(work, root, out):
                 )
     for name in ("graph", "event_ordering", "knowledge_update"):
         save(
-            out / (name + "-reach.csv"), [{"kind": k, **checks[k, name]} for k in KINDS]
+            out / (name + "-reach.csv"), [{"kind": k, **checks[k, name]} for k in kinds]
         )
 
 

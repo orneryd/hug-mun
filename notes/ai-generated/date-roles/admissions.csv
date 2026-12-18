@@ -1,0 +1,13 @@
+sample,arm,n,possible,admitted,supported,unsupported
+uniform,occ,39,7,8,2,6
+uniform,typed,39,7,18,3,15
+uniform,checked,39,7,8,3,5
+uniform,single_occ,39,7,8,5,3
+uniform,single_typed,39,7,16,7,9
+uniform,isolated,39,7,10,7,3
+stratified,occ,37,5,5,2,3
+stratified,typed,37,5,11,3,8
+stratified,checked,37,5,5,3,2
+stratified,single_occ,37,5,6,3,3
+stratified,single_typed,37,5,13,5,8
+stratified,isolated,37,5,8,5,3
