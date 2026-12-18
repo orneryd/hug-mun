@@ -158,7 +158,9 @@ def grade(lab, base, overlay, arms):
 
 
 def compare(lab, arms):
-    control = "milestones" if "epoch" in arms else "rules"
+    control = (
+        "epoch" if "axes" in arms else ("milestones" if "epoch" in arms else "rules")
+    )
     output = []
     for file, fields in [
         (
@@ -230,7 +232,14 @@ def compare(lab, arms):
 if __name__ == "__main__":
     lab, base, hybrid, overlay = map(Path, sys.argv[2:6])
     arms = sys.argv[6:]
-    assert arms and set(arms) <= {"rules", "qwen", "luna", "milestones", "epoch"}
+    assert arms and set(arms) <= {
+        "rules",
+        "qwen",
+        "luna",
+        "milestones",
+        "epoch",
+        "axes",
+    }
     if sys.argv[1] == "read":
         read(lab, arms)
     elif sys.argv[1] == "grade":

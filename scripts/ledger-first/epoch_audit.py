@@ -64,8 +64,7 @@ def direct(lab, base, overlay):
     save(lab / "direct.csv", out)
 
 
-def paired(lab, prior, base, overlay):
-    arms = ["milestones", "epoch"]
+def paired(lab, prior, base, overlay, arms=("milestones", "epoch")):
     for f, n in [("coverage.csv", 200), ("grades.csv", 22)]:
         records = list(csv_rows(lab / f))
         assert Counter(r["arm"] for r in records) == {a: n for a in arms}

@@ -123,19 +123,19 @@ def extract(scope, turn, text):
     }
 
 
-def classify(c, folder, data):
+def classify(c, folder, data, *, prompt=PROMPT, alphabet="SHPRU"):
     props = c.get("/props").raise_for_status().json()
     assert (Path(props["model_path"]).name, props["build_info"]) == MODELS["reader"]
     payload = {
         "model": props["model_alias"],
         "messages": [
-            {"role": "system", "content": PROMPT},
+            {"role": "system", "content": prompt},
             {"role": "user", "content": json.dumps(data, ensure_ascii=False)},
         ],
         "seed": 20261217,
         "temperature": 0,
         "max_tokens": 4,
-        "grammar": "root ::= [SHPRU]",
+        "grammar": f"root ::= [{alphabet}]",
         "chat_template_kwargs": {"enable_thinking": False},
     }
     key = digest([MODELS["reader"], payload])
@@ -154,7 +154,7 @@ def classify(c, folder, data):
             json.dumps({"key": key, "role": v["message"]["content"].strip()})
         )
     result = load(path)
-    assert result["key"] == key and result["role"] in set("SHPRU")
+    assert result["key"] == key and result["role"] in set(alphabet)
     return result
 
 
