@@ -1,0 +1,9 @@
+# AI-generated protocol · What does each date modify?
+
+Codex · 18 December 2026 · Exposed BEAM temporal development panel · Independent review pending
+
+Before inference. Use [02f27a9](../temporal-partials/methods.md), its dates, inputs, frozen top 24 per endpoint and 16,000 Unicode character evidence limit. The 100 conversations and 200 questions include 195 with mapped reference turns. Score 390 mapped endpoints, including misses on unsplit questions. Use both original and corrected-v1 rubrics on the same byte-checked reader answers. No paid judge. Stop after one panel with a USD 2 incremental ceiling. No tuning on labels.
+
+Predict that keeping date mentions and attaching actions before joint selection beats 191/390 first-source matches without lowering both-first coverage below 61/195. First process the union of ranked source turns with no question text, labels or reference answers. This simulates lazy ingestion. Run Luna once per distinct marked date context. Keep actor, action and detail pointers, modality and literal precision. Include authored challenges with independent expected fields. Never infer a missing year. Unknown, withdrawn and denied links cannot become occurrences. No model link becomes verified from one report.
+
+Compare hybrid and previous details with joint Luna selection from date windows versus attached fields and with single-endpoint selection on the attachments. Restrict both to the same visible dates in the reader evidence. Hide date values from selection, preserve rank, fall back to hybrid on abstention. Keep the earlier chronological packet unchanged. Report wrong links as well as gains, paired intervals by conversation, ordered pair hits, day agreement where reference endpoints parse, status errors on controls, and descriptive coverage. A matching turn alone cannot establish a correct action or date. New answer generation and official BEAM scoring are outside this test.
