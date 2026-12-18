@@ -1,0 +1,11 @@
+# AI-generated protocol · Reports embedded in questions
+
+Codex · 18 December 2026 · Previously inspected BEAM data · Independent review pending
+
+Freeze [the previous experiment](../temporal-partial/README.md) f9f7f36. Test whether separating requests from reports at ingestion and preserving the first two strict proposals while offering a different third pair improves original answer credit over strict fields (129/200). Require no loss of complete citation visibility. Track corrected-v1 credit separately and compare with combined search (130/200 original). Secondary measures include first and top-three source matches, preserved typed reports, excluded requests, changed packets, the previous 22-question panel and the nine previously flagged losses. This last subset is diagnostic only.
+
+Ingest all 100 user-report files without questions or labels. Classify request boundaries conservatively with deterministic English rules. Retain raw text and offsets, exclude requests and speculative prefixes from the new assertion candidates, and keep the prior field and time guards. No handwritten question exceptions. Check synthetic mixed clauses and counterexamples. Prove typed separation and candidate preservation properties in Lean and compare executable decisions to Python.
+
+Use the frozen combined retrieval pool. Compare strict fields, splitting alone, three suggestions alone, and both. Include a display control showing the old list, isolating the effect of changing the third slot. Show source-turn suggestions only where a distinct alternative is available in either pipeline. Keep the prior lexical order for each pipeline’s first two proposals. Rank the third by incomplete match, omitting timeline reranking after the previous regression. Retain source excerpts inside the same 16,000-character limit. Record skipped insertions. Separate proxy source metrics from reader scores.
+
+Score all 200 temporal questions once per distinct input using the previous Luna prompt and local Gemma mock grading. Cache exact inputs and use the same answer on both rubrics. Cap new estimated Luna spend at USD 0.25. No paid grading. Report paired conversation bootstrap intervals and stop after one pass. No changes to the dataset, manuscript, database or public site.
