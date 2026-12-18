@@ -1,0 +1,9 @@
+# AI-generated protocol · Entity first
+
+Codex · 17 December 2026 · Exploratory · Independent review pending
+
+Freeze at Hug-Mun 56ce4f6 and NornicDB release/v1.5.6 164e2057b8ca4a3f3b9f1d22ad592ac0366278e5. Earlier results are known. Test whether hybrid entity lookup plus temporal traversal brings more cited ordering evidence into the same context than isolated_combined. Separate any gain from looking up just the latest item. Numeric evidence is a guardrail.
+
+Reuse individual Qwen date decisions only, without regeneration or new answer grading. Freeze the 96 original direct matches and earlier expansion. Add a second search of at most 24 entity candidates per question. This increases search work. Use identical entity hits for latest and chain controls. Use provisional conversation-scoped participant keys across all earlier candidate occurrences, including those without dates. Index the participant phrase and a normalized mean of distinct report vectors using the previous BGE-M3 cache. Rank with NornicDB db.retrieve and RRF. Keep lexical and vector controls. No benchmark labels, questions or scores at entity construction.
+
+The primary route starts with the latest accepted day per entity and role and follows PRECEDES backward, up to four positions including the head. Require visible versions and preserve field separation. Report a separate sensitivity route through the four latest occurrence mentions in report order, without treating this order as real-world chronology. Include head-only and combined controls. Keep the old quote ranking, 16,000 characters, all 400 prior questions, primary subset and 32 token budgets. Check Lean invariants, actual database paths, prior rows and paired intervals. Audit digest-selected added paths without labels and preserve counterexamples. Stop after these comparisons.
