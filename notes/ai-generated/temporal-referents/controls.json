@@ -1,0 +1,170 @@
+[
+ [
+  "same sentence",
+  "I phoned my mentor, Mara, and I met her at school on March 2, 2024.",
+  "mentor:mara"
+ ],
+ [
+  "adjacent",
+  "I visited my mother, Susan. I met her at home on March 2, 2024.",
+  "mother:susan"
+ ],
+ [
+  "across turn",
+  "My coach is Vera.|I met her at home on March 2, 2024.",
+  "coach:vera"
+ ],
+ [
+  "two back",
+  "My cousin is Dana. We spoke briefly. I met her at home on March 2, 2024.",
+  "cousin:dana"
+ ],
+ [
+  "no evidence",
+  "I met her at school on March 2, 2024.",
+  null
+ ],
+ [
+  "two roles",
+  "I visited my mother, Susan, and my aunt, Claire. I met her at home on March 2, 2024.",
+  null
+ ],
+ [
+  "same role",
+  "My friend is Luca. My friend is Owen. I met him at school on March 2, 2024.",
+  null
+ ],
+ [
+  "namesake",
+  "My friend is Avery. My cousin is Avery. I met them at school on March 2, 2024.",
+  null
+ ],
+ [
+  "competing name",
+  "My teacher is Irina. Nora came over. I met her at home on March 2, 2024.",
+  null
+ ],
+ [
+  "old report",
+  "My coach is Leo.|It rained all afternoon.|I met him at home on March 2, 2024.",
+  null
+ ],
+ [
+  "old assertion",
+  "My coach is Leo. The rain stopped. A bell rang. I met him at home on March 2, 2024.",
+  null
+ ],
+ [
+  "hypothetical",
+  "If my friend is Chris, we should talk. I met him at home on March 2, 2024.",
+  null
+ ],
+ [
+  "question",
+  "Is my tutor Sam? I met him at home on March 2, 2024.",
+  null
+ ],
+ [
+  "different owner",
+  "Their coach is Rita. I met her at home on March 2, 2024.",
+  null
+ ],
+ [
+  "later evidence",
+  "I met her at home on March 2, 2024. My mentor is Mara.",
+  null
+ ],
+ [
+  "one object",
+  "My red bicycle broke. I repaired it at home on March 2, 2024.",
+  "bicycle:red"
+ ],
+ [
+  "two objects",
+  "My red bicycle broke. My blue bicycle broke. I repaired it at home on March 2, 2024.",
+  null
+ ],
+ [
+  "different kinds",
+  "My van stopped. My red bike broke. I repaired it at home on March 2, 2024.",
+  null
+ ],
+ [
+  "typed person",
+  "My red bike broke. My tutor is Pablo. I met him at school on March 2, 2024.",
+  "tutor:pablo"
+ ],
+ [
+  "typed object",
+  "My tutor is Pablo. My blue bike broke. I repaired it at home on March 2, 2024.",
+  "bicycle:blue"
+ ],
+ [
+  "person only",
+  "My tutor is Pablo. I repaired it at home on March 2, 2024.",
+  null
+ ],
+ [
+  "object only",
+  "My red bike broke. I met her at school on March 2, 2024.",
+  null
+ ],
+ [
+  "object alias",
+  "My silver bike broke.|I repaired it at home on March 2, 2024.",
+  "bicycle:silver"
+ ],
+ [
+  "no merge",
+  "My red bike broke. Another red bike arrived. I repaired it at home on March 2, 2024.",
+  null
+ ],
+ [
+  "role edit",
+  "My tutor is Tessa. I met her at school on March 2, 2024.|Correction: I meant my tutor Nina, not my tutor Tessa.",
+  "tutor:tessa",
+  "tutor:nina"
+ ],
+ [
+  "object edit",
+  "My red bike broke. I repaired it at home on March 2, 2024.|Correction: I meant my blue bicycle, not my red bike.",
+  "bicycle:red",
+  "bicycle:blue"
+ ],
+ [
+  "wrong target",
+  "My tutor is Tessa. I met her at school on March 2, 2024.|Correction: I meant my tutor Nina, not my tutor Lea.",
+  "tutor:tessa",
+  "tutor:tessa"
+ ],
+ [
+  "wrong kind",
+  "My tutor is Tessa. I met her at school on March 2, 2024.|Correction: I meant my blue bicycle, not my tutor Tessa.",
+  "tutor:tessa",
+  "tutor:tessa"
+ ],
+ [
+  "revision chain",
+  "My tutor is Tessa. I met her at school on March 2, 2024.|Correction: I meant my tutor Nina, not my tutor Tessa.|Correction: I meant my tutor Ada, not my tutor Nina.",
+  "tutor:tessa",
+  "tutor:ada"
+ ],
+ [
+  "stale edit",
+  "My tutor is Tessa. I met her at school on March 2, 2024.|Correction: I meant my tutor Nina, not my tutor Tessa.|Correction: I meant my tutor Ada, not my tutor Tessa.",
+  "tutor:tessa",
+  "tutor:nina"
+ ],
+ [
+  "ambiguous edit",
+  "My tutor is Tessa. I met her at school on March 2, 2024. I called her on March 3, 2024.|Correction: I meant my tutor Nina, not my tutor Tessa.",
+  "tutor:tessa",
+  "tutor:tessa"
+ ],
+ [
+  "no retroactive guess",
+  "I met her at school on March 2, 2024.|Correction: I meant my tutor Nina, not my tutor Tessa.",
+  null,
+  null
+ ]
+]
