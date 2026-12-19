@@ -40,11 +40,11 @@ PAIRS = [
 ]
 
 
-def stress(out):
+def stress(out, identify=identity):
     rows = []
     cases = []
     for case, left, right, same in PAIRS:
-        shared = identity(1, 1, left) == identity(1, 2, right)
+        shared = identify(1, 1, left) == identify(1, 2, right)
         first = {"uid": 1, "event": 1, "role": 4, "stamp": 510, "fits": True}
         other = first | {"uid": 2, "event": 1 if shared else 2}
         q = {"xs": [first, other], "group": True, "focus": True, "lead": 1}

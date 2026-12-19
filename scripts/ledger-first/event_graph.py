@@ -12,7 +12,7 @@ WHERE v.since <= $tick AND (v.until IS NULL OR $tick < v.until)
 RETURN v.uid,e.eid,v.role,v.stamp,v.since"""
 
 
-def graph(lab, records):
+def graph(lab, records, *, identify=identity):
     spans = {}
     index = {}
     rows = []
@@ -24,7 +24,7 @@ def graph(lab, records):
         if not kinds:
             continue
         assert len(kinds) == 1
-        key = identity(r["scope"], uid, span)
+        key = identify(r["scope"], uid, span)
         event = index.setdefault(key, len(index) + 1)
         stamp = (r["year"] * 100 + r["month"]) * 100 + r["day"]
         rows.append(

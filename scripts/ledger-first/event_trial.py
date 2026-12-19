@@ -7,7 +7,7 @@ from answer_gate import pool, verify
 from answer_trial import stage
 from clauses import csv_rows
 from event_dispatch import apply
-from event_evidence import resolve, specific
+from event_evidence import identity, resolve, specific
 from event_graph import graph
 from measure import save, sha
 from neighbor_trial import proof
@@ -35,12 +35,12 @@ def reduce_pool(q, xs, group, focus, cases):
     return updated, remaining
 
 
-def run(base, sn, prev, gn, qi, lab, *, match=specific):
+def run(base, sn, prev, gn, qi, lab, *, match=specific, identify=identity):
     out = lab / "output"
     scratch = lab / "control"
     (scratch / "output").mkdir(parents=True)
     (scratch / "ledgerprobe").symlink_to(base / "ledgerprobe")
-    spans, events = graph(lab, load(base / "records.json"))
+    spans, events = graph(lab, load(base / "records.json"), identify=identify)
     queries = {}
 
     def observe(name, side, ref, sid, kind, facts):

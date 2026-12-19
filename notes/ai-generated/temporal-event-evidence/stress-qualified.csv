@@ -1,0 +1,9 @@
+case,expected_shared,grouped,resolved
+reminder,1,1,1
+paraphrase,1,0,0
+different venue,0,0,0
+different activity,0,0,0
+explicit repetition,0,0,0
+separate booking IDs,0,0,0
+separate start times,0,0,0
+modifier before date,0,0,0

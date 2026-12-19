@@ -163,3 +163,5 @@ The [original BibTeX](archive/nornicdb/docs/research/papers/persistence-semantic
 [Separating assertions before date extraction](notes/ai-generated/temporal-speech/README.md) · [Methods, sources and replay](notes/ai-generated/temporal-speech/methods.md) · 19 December 2026.
 
 [Question intent before temporal queries](notes/ai-generated/temporal-query-intent/README.md) · [Methods, sources and replay](notes/ai-generated/temporal-query-intent/methods.md) · 19 December 2026.
+
+[Separating event identity from evidence](notes/ai-generated/temporal-event-evidence/README.md) · [Methods, sources and replay](notes/ai-generated/temporal-event-evidence/methods.md) · 19 December 2026.
