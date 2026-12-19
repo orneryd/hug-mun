@@ -14,12 +14,16 @@ from resolve_audit import labels
 from speech_calendar import audit
 
 
-def evaluate(b, gn, base, out):
+def evaluate(b, gn, base, out, *, evidence=None, added_plans=()):
     score(b, gn, base, out)
     audit(b, base, out)
     rows = keyed(out / "decisions.csv", "name", "method", "arm")
-    requests = keyed(out / "requests.csv", "name", "side")
-    claims = keyed(out / "links.csv", "uid")
+    evidence = evidence or out
+    requests = keyed(evidence / "requests.csv", "name", "side")
+    claims = keyed(evidence / "links.csv", "uid")
+    for uid in added_plans:
+        assert (uid,) not in claims
+        claims[uid,] = {"role": "4"}
     rec = {r["uid"]: r for r in load(base / "records.json")}
     refs = {name: (groups, reference(q)) for name, q, _, groups in labels(b) if groups}
     comparisons = []

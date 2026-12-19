@@ -167,3 +167,5 @@ The [original BibTeX](archive/nornicdb/docs/research/papers/persistence-semantic
 [Separating event identity from evidence](notes/ai-generated/temporal-event-evidence/README.md) · [Methods, sources and replay](notes/ai-generated/temporal-event-evidence/methods.md) · 19 December 2026.
 
 [Participant roles and conflicting schedules](notes/ai-generated/temporal-participants/README.md) · [Methods, sources and replay](notes/ai-generated/temporal-participants/methods.md) · 19 December 2026.
+
+[Independent schedule revisions](notes/ai-generated/temporal-revisions/README.md) · [Methods, sources and replay](notes/ai-generated/temporal-revisions/methods.md) · 19 December 2026.
