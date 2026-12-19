@@ -131,11 +131,17 @@ class FactTimesTest(unittest.TestCase):
         q = classify("original essay deadline")
         self.assertTrue(
             supports(
-                q, read_claim(["The", "original", "essay", "deadline", "is", "TARGET"], 1, 1, 30)
+                q,
+                read_claim(
+                    ["The", "original", "essay", "deadline", "is", "TARGET"], 1, 1, 30
+                ),
             )
         )
         self.assertFalse(
             supports(
-                q, read_claim(["The", "revised", "essay", "deadline", "is", "TARGET"], 2, 2, 20)
+                q,
+                read_claim(
+                    ["The", "revised", "essay", "deadline", "is", "TARGET"], 2, 2, 20
+                ),
             )
         )
