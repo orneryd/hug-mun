@@ -1,0 +1,19 @@
+id,role,verb,text
+past,observed,repaired,I repaired my bike on TARGET.
+actor,observed,replaced,Mara replaced the chain on TARGET.
+plan,plan,,I will repair my bike on TARGET.
+due,deadline,,The repair is due by TARGET.
+no,denied,,I did not repair my bike on TARGET.
+ask,question,,Did Mara repair my bike on TARGET?
+maybe,hypothetical,,I might repair my bike on TARGET.
+relay,relay,,I am relaying r04. Mara repaired my bike on TARGET.
+two,observed,paid,I paid on TARGET and Mara collected the bike on OTHER.
+shared,observed,cleaned,I cleaned my bike on TARGET and repaired it on OTHER.
+ambiguous,unclear,,I repaired it on TARGET or OTHER.
+future,plan,,I booked an appointment for TARGET.
+cancelled,denied,,The visit planned for TARGET was cancelled.
+after,unclear,,I repaired my bike sometime after TARGET.
+same,observed,finished,I finished testing on TARGET before the deadline on OTHER.
+pronoun,observed,paid,Mara owns the bike. She paid on TARGET.
+corrected,denied,,Correction. I got that date wrong. It was OTHER instead of TARGET.
+misleading,unclear,,I agreed to repair the bike on TARGET.
