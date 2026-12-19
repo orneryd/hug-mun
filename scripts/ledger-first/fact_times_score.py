@@ -40,10 +40,11 @@ def police(notes, out):
     save(out / "lag.csv", [{"cut": k, **dict(c)} for k, c in totals.items()])
 
 
-def run(s, notes, lab, prior):
+def run(s, notes, lab, prior, primary=False):
+    folder = "results" if primary else "amended"
     out = lab / "output"
     assert (out / "frozen.csv").read_bytes() == (
-        notes / "temporal-fact-times/results/frozen.csv"
+        notes / "temporal-fact-times" / folder / "frozen.csv"
     ).read_bytes()
     for r in csv_rows(out / "frozen.csv"):
         assert sha(out / r["file"]) == r["sha256"]
@@ -180,4 +181,4 @@ def run(s, notes, lab, prior):
 
 
 if __name__ == "__main__":
-    run(*map(Path, sys.argv[1:]))
+    run(*map(Path, sys.argv[1:5]), primary=sys.argv[5:] == ["--primary"])
