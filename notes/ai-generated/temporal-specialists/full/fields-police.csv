@@ -1,0 +1,9 @@
+swap,arm,n,minute,place,pattern,color,origin
+identity,joint,20,20,20,20,20,20
+identity,checked,20,20,20,20,20,20
+activity,joint,20,20,20,16,20,6
+activity,checked,20,20,20,16,20,6
+time,joint,20,20,20,16,20,20
+time,checked,20,20,20,16,20,20
+full,joint,20,20,20,20,20,6
+full,checked,20,20,20,20,20,6

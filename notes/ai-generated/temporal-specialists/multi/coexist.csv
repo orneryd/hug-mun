@@ -1,0 +1,5 @@
+set,case,role,day,cue,source
+control,11,completed,2026-02-01,2,checked
+control,11,deadline,--02-08,11,checked
+extra,3,completed,--05-05,6,checked
+extra,3,deadline,--05-05,4,checked

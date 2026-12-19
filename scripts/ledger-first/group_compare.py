@@ -19,6 +19,10 @@ def keyed(path, *names):
 def compare(rn, lab):
     out = lab / "output"
     folders = {"individual": rn, "numbered": out, "literal": lab / "literal/output"}
+    compare_folders(folders, out, "individual")
+
+
+def compare_folders(folders, out, baseline):
     panel = {k: keyed(v / "pairs.csv", "name") for k, v in folders.items()}
     days = {
         k: keyed(v / "duration-positions.csv", "view", "name")
@@ -28,13 +32,13 @@ def compare(rn, lab):
     comparisons = []
     diagnostic = []
     for method, path in folders.items():
-        assert panel[method].keys() == panel["individual"].keys()
-        assert days[method].keys() == days["individual"].keys()
+        assert panel[method].keys() == panel[baseline].keys()
+        assert days[method].keys() == days[baseline].keys()
         assert all(
-            v["plain"] == panel["individual"][key]["plain"]
+            v["plain"] == panel[baseline][key]["plain"]
             for key, v in panel[method].items()
         )
-        if method != "individual":
+        if method != baseline:
             for r in csv_rows(path / "manifest.csv"):
                 assert sha(path.parent / r["file"]) == r["sha256"]
         rows = keyed(path / "scores.csv", "arm")
@@ -42,7 +46,7 @@ def compare(rn, lab):
             diffs = defaultdict(lambda: [0, 0])
             won = lost = 0
             for key, r in panel[method].items():
-                delta = int(r[arm]) - int(panel["individual"][key][arm])
+                delta = int(r[arm]) - int(panel[baseline][key][arm])
                 won += int(delta > 0)
                 lost += int(delta < 0)
                 scope = key[0].rsplit("-", 1)[0]
@@ -58,8 +62,8 @@ def compare(rn, lab):
                     "method": method,
                     "arm": arm,
                     "pairs": result["both_source_day"],
-                    "won_vs_individual": won,
-                    "lost_vs_individual": lost,
+                    f"won_vs_{baseline}": won,
+                    f"lost_vs_{baseline}": lost,
                     "low_pp": lo,
                     "high_pp": hi,
                 }
@@ -80,7 +84,7 @@ def compare(rn, lab):
         )
     for view in ("original", "corrected-v1"):
         subset = []
-        for key, r in days["individual"].items():
+        for key, r in days[baseline].items():
             if key[0] != view or not r["target_days"]:
                 continue
             assert all(

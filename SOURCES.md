@@ -155,3 +155,5 @@ The [original BibTeX](archive/nornicdb/docs/research/papers/persistence-semantic
 [Separating event roles from deadlines](notes/ai-generated/temporal-roles/README.md) · [Methods, sources and replay](notes/ai-generated/temporal-roles/methods.md) · 18 December 2026.
 
 [Joint activities, dates and fictional reports](notes/ai-generated/temporal-joint-roles/README.md) · [Methods, sources and replay](notes/ai-generated/temporal-joint-roles/methods.md) · 18 December 2026.
+
+[Separate identity, activity and time passes](notes/ai-generated/temporal-specialists/README.md) · [Methods, sources and replay](notes/ai-generated/temporal-specialists/methods.md) · 18 December 2026.

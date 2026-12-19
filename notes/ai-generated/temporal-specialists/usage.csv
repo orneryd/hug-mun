@@ -1,0 +1,11 @@
+panel,stage,status,calls,microdollars,input_tokens,output_tokens
+fiction,activity,ok,20,906.375,5479,443
+fiction,identity,ok,20,1807.0,11496,740
+fiction,time,ok,20,1315.125,8705,454
+passages,activity,incomplete,64,5041.375,30091,2560
+passages,activity,ok,2206,183076.25,1126350,84565
+passages,identity,incomplete,1,106.875,631,56
+passages,identity,ok,2269,239021.75,1473162,109753
+passages,time,ok,2270,232787.375,1409163,113284
+selector,full,ok,242,33714.25,254202,3878
+selector,multi,ok,119,21095.875,161151,1904

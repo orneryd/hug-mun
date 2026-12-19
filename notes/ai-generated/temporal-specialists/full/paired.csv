@@ -1,0 +1,10 @@
+method,arm,pairs,won_vs_literal,lost_vs_literal,low_pp,high_pp
+literal,plain,55,0,0,0.0,0.0
+literal,prior,55,0,0,0.0,0.0
+literal,constrained,58,0,0,0.0,0.0
+full,plain,55,0,0,0.0,0.0
+full,prior,66,15,4,1.515,10.152
+full,constrained,58,6,6,-3.093,3.109
+multi,plain,55,0,0,0.0,0.0
+multi,prior,59,6,2,-0.521,5.051
+multi,constrained,58,3,3,-2.564,2.551

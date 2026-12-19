@@ -1,0 +1,7 @@
+view,method,common,plain,prior,constrained
+original,literal,12,7,8,8
+original,full,12,7,8,7
+original,multi,12,7,8,8
+corrected-v1,literal,12,9,10,10
+corrected-v1,full,12,9,10,9
+corrected-v1,multi,12,9,10,10

@@ -87,7 +87,23 @@ def readings(args, lab):
     return outputs
 
 
-def run(mode, f, prior, part, pn, an, rn, hints, att, prev, lab, literal=False):
+def run(
+    mode,
+    f,
+    prior,
+    part,
+    pn,
+    an,
+    rn,
+    hints,
+    att,
+    prev,
+    lab,
+    literal=False,
+    *,
+    extra=(),
+    meter=None,
+):
     args = (f, prior, part, pn, an, rn)
     projected = readings(args, lab)
     records = ground(*args, hints, lab, readings=projected)
@@ -108,10 +124,15 @@ def run(mode, f, prior, part, pn, an, rn, hints, att, prev, lab, literal=False):
         assert not item["plain"] or item["plain"] in cached
     if literal:
         cached.update(read_codes(lab.parent / "changes.csv"))
+    for path in extra:
+        cached.update(read_codes(path))
     fresh = {k: v for k, v in jobs.items() if k not in cached}
     path = lab / "changes.csv"
     if mode == "live":
-        infer(lab.parent if literal else lab, fresh, path)
+        if fresh:
+            infer(meter or (lab.parent if literal else lab), fresh, path)
+        else:
+            path.write_text("request,code\n")
     else:
         assert mode == "replay"
     new = read_codes(path)

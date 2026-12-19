@@ -36,7 +36,8 @@ def resolve(req, code):
     props = req["text"]["format"]["schema"]["properties"]
     result = {}
     for (k, x), v in zip(props.items(), code.split("|"), strict=True):
-        assert int(v) >= 0
+        if x["type"] == "string":
+            assert int(v) >= 0
         result[k] = x["enum"][int(v)] if x["type"] == "string" else int(v)
     assert parse(req, json.dumps(result)) == result
     return result

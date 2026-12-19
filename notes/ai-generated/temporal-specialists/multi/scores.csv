@@ -1,0 +1,4 @@
+arm,picked,wrong_turn,source_day,mapped,first,both_first,both_source_day,won,lost,low_pp,high_pp,hints,peak_chars,fallback_packets
+plain,236,60,168,195,215,77,55,0,0,0.0,0.0,0,6838,0
+prior,244,62,173,195,217,82,59,16,12,-3.093,7.143,1517,8548,0
+constrained,238,59,171,195,218,81,58,10,7,-2.041,5.128,422,7239,0

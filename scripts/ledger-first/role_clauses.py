@@ -169,6 +169,9 @@ def run(f, prior, part, pn, an, n, lab, readings=None):
                 }
             )
     save(lab / "output" / "recovery.csv", summary)
+    if not examples:
+        (lab / "output/coexist.csv").write_text("set,case,role,day,cue,source\n")
+        return
     save(
         lab / "output" / "coexist.csv",
         sorted(examples, key=lambda x: (x["set"], x["case"], x["role"])),
