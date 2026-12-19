@@ -1,0 +1,8 @@
+'FactTimes.exactRole' depends on axioms: [propext]
+'FactTimes.noPromotion' depends on axioms: [propext, Quot.sound]
+'FactTimes.unavailable' depends on axioms: [propext]
+'FactTimes.ambiguous' depends on axioms: [propext]
+'FactTimes.endpoints' depends on axioms: [propext]
+'FactTimes.historical' depends on axioms: [propext]
+'FactTimes.abstain' depends on axioms: [propext]
+'FactTimes.distance' depends on axioms: [propext, Quot.sound]

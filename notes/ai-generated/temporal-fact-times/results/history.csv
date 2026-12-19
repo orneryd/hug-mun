@@ -1,0 +1,8 @@
+case,tick,days,answer
+deadline_decision_schedule_only,1,,unknown
+completed_and_due,1,2026-02-01,2026-02-01
+same_origin_overlap_rejected,2,2026-02-01,2026-02-01
+different_origin_conflict,2,2026-02-01 2026-02-03,disputed
+before_correction,2,2026-02-01 2026-02-03,disputed
+after_correction,3,2026-02-01,2026-02-01
+recorded_before,3,2026-02-01 2026-02-03,disputed
