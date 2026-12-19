@@ -1,0 +1,121 @@
+report,cut,arm,pool,answer,reason,support
+r01,arrival,baseline,v1 v2,v1,accepted,1
+r01,arrival,proposal,v1 v2,v1,accepted,1
+r01,arrival,checked,v1 v2,,unsupported,0
+r01,final,baseline,v1 v2,v1,accepted,1
+r01,final,proposal,v1 v2,v1,accepted,1
+r01,final,checked,v1 v2,,unsupported,0
+r02,arrival,baseline,v1 v2,v2,accepted,1
+r02,arrival,proposal,v1 v2,,unsupported,0
+r02,arrival,checked,v1 v2,,unsupported,0
+r02,final,baseline,v1 v2,v2,accepted,1
+r02,final,proposal,v1 v2,,unsupported,0
+r02,final,checked,v1 v2,,unsupported,0
+r03,arrival,baseline,v1 v2,v1,accepted,1
+r03,arrival,proposal,v1 v2,,unsupported,0
+r03,arrival,checked,v1 v2,,unsupported,0
+r03,final,baseline,v1 v2,v1,accepted,1
+r03,final,proposal,v1 v2,,unsupported,0
+r03,final,checked,v1 v2,,unsupported,0
+r04,arrival,baseline,v3,v3,accepted,1
+r04,arrival,proposal,v3,v3,accepted,1
+r04,arrival,checked,v3,v3,accepted,1
+r04,final,baseline,v3,v3,accepted,1
+r04,final,proposal,v3,v3,accepted,1
+r04,final,checked,v3,v3,accepted,1
+r05,arrival,baseline,v1,v1,accepted,1
+r05,arrival,proposal,v1,v1,accepted,1
+r05,arrival,checked,v1,v1,accepted,1
+r05,final,baseline,v1,v1,accepted,1
+r05,final,proposal,v1,v1,accepted,1
+r05,final,checked,v1,v1,accepted,1
+r06,arrival,baseline,v1 v2,,ambiguous,1
+r06,arrival,proposal,v1 v2,,ambiguous,0
+r06,arrival,checked,v1 v2,,ambiguous,0
+r06,final,baseline,v1 v2,,ambiguous,1
+r06,final,proposal,v1 v2,,ambiguous,0
+r06,final,checked,v1 v2,,ambiguous,0
+r07,arrival,baseline,v1 v2 v3,v2,accepted,1
+r07,arrival,proposal,v1 v2 v3,v2,accepted,1
+r07,arrival,checked,v1 v2 v3,,unsupported,0
+r07,final,baseline,v1 v2 v3,v2,accepted,1
+r07,final,proposal,v1 v2 v3,v2,accepted,1
+r07,final,checked,v1 v2 v3,,unsupported,0
+r08,arrival,baseline,v1 v2 v3,,ambiguous,1
+r08,arrival,proposal,v1 v2 v3,,ambiguous,1
+r08,arrival,checked,v1 v2 v3,,ambiguous,0
+r08,final,baseline,v1 v2 v3,,ambiguous,1
+r08,final,proposal,v1 v2 v3,,ambiguous,1
+r08,final,checked,v1 v2 v3,,ambiguous,0
+r09,arrival,baseline,v1 v3 v2,v3,accepted,1
+r09,arrival,proposal,v1 v3 v2,v3,accepted,1
+r09,arrival,checked,v1 v3 v2,,unsupported,0
+r09,final,baseline,v1 v3 v2,v3,accepted,1
+r09,final,proposal,v1 v3 v2,v3,accepted,1
+r09,final,checked,v1 v3 v2,,unsupported,0
+r10,arrival,baseline,v1 v2 v3,,ambiguous,1
+r10,arrival,proposal,v1 v2 v3,,ambiguous,0
+r10,arrival,checked,v1 v2 v3,,ambiguous,0
+r10,final,baseline,v1 v2 v3,v1,accepted,1
+r10,final,proposal,v1 v2 v3,,unsupported,0
+r10,final,checked,v1 v2 v3,,unsupported,0
+r11,arrival,baseline,v1 v2,,ambiguous,1
+r11,arrival,proposal,v1 v2,,ambiguous,1
+r11,arrival,checked,v1 v2,,ambiguous,0
+r11,final,baseline,v1 v2,v2,accepted,1
+r11,final,proposal,v1 v2,v2,accepted,1
+r11,final,checked,v1 v2,,unsupported,0
+r12,arrival,baseline,v1 v2 v3,,ambiguous,1
+r12,arrival,proposal,v1 v2 v3,,ambiguous,0
+r12,arrival,checked,v1 v2 v3,,ambiguous,0
+r12,final,baseline,v1 v2 v3,v1,accepted,1
+r12,final,proposal,v1 v2 v3,,unsupported,0
+r12,final,checked,v1 v2 v3,,unsupported,0
+r13,arrival,baseline,v1 v3 v2,v3,accepted,1
+r13,arrival,proposal,v1 v3 v2,v3,accepted,1
+r13,arrival,checked,v1 v3 v2,,unsupported,0
+r13,final,baseline,v1 v3 v2,v3,accepted,1
+r13,final,proposal,v1 v3 v2,v3,accepted,1
+r13,final,checked,v1 v3 v2,,unsupported,0
+r14,arrival,baseline,v1 v2,v1,accepted,1
+r14,arrival,proposal,v1 v2,v1,accepted,1
+r14,arrival,checked,v1 v2,,unsupported,0
+r14,final,baseline,v1 v2,v1,accepted,1
+r14,final,proposal,v1 v2,v1,accepted,1
+r14,final,checked,v1 v2,,unsupported,0
+r15,arrival,baseline,v2,,ambiguous,1
+r15,arrival,proposal,v2,,ambiguous,1
+r15,arrival,checked,v2,,ambiguous,0
+r15,final,baseline,v2,,conflict,1
+r15,final,proposal,v2,,conflict,1
+r15,final,checked,v2,,conflict,0
+r16,arrival,baseline,v1 v2,,ambiguous,1
+r16,arrival,proposal,v1 v2,,ambiguous,1
+r16,arrival,checked,v1 v2,,ambiguous,0
+r16,final,baseline,v1 v2,v2,accepted,1
+r16,final,proposal,v1 v2,v2,accepted,1
+r16,final,checked,v1 v2,,unsupported,0
+r17,arrival,baseline,v1 v2 v3,,ambiguous,1
+r17,arrival,proposal,v1 v2 v3,,ambiguous,1
+r17,arrival,checked,v1 v2 v3,,ambiguous,0
+r17,final,baseline,v1 v2 v3,v1,accepted,1
+r17,final,proposal,v1 v2 v3,v1,accepted,1
+r17,final,checked,v1 v2 v3,,unsupported,0
+r18,arrival,baseline,v1 v2 v3,,ambiguous,1
+r18,arrival,proposal,v1 v2 v3,,ambiguous,1
+r18,arrival,checked,v1 v2 v3,,ambiguous,1
+r18,final,baseline,v1 v3 v2,v3,accepted,1
+r18,final,proposal,v1 v3 v2,v3,accepted,1
+r18,final,checked,v1 v3 v2,v3,accepted,1
+r19,arrival,baseline,v1 v2,,ambiguous,1
+r19,arrival,proposal,v1 v2,,ambiguous,1
+r19,arrival,checked,v1 v2,,ambiguous,0
+r19,final,baseline,v1 v2,,ambiguous,1
+r19,final,proposal,v1 v2,,ambiguous,1
+r19,final,checked,v1 v2,,ambiguous,0
+r20,arrival,baseline,v1 v2 v3,,unknown,1
+r20,arrival,proposal,v1 v2 v3,,unknown,0
+r20,arrival,checked,v1 v2 v3,,unknown,0
+r20,final,baseline,v1 v2 v3,,unknown,1
+r20,final,proposal,v1 v2 v3,,unknown,0
+r20,final,checked,v1 v2 v3,,unknown,0

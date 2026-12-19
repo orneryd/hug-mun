@@ -1,0 +1,9 @@
+'Reconstruct.own' depends on axioms: [propext]
+'Reconstruct.oneOwner' depends on axioms: [propext]
+'Reconstruct.supported' depends on axioms: [propext]
+'Reconstruct.subjects' depends on axioms: [propext]
+'Reconstruct.nonOccurrence' depends on axioms: [propext]
+'Reconstruct.yearRequired' depends on axioms: [propext]
+'Reconstruct.noAliasVote' does not depend on any axioms
+'Reconstruct.noRelay' depends on axioms: [propext]
+'Reconstruct.positive' does not depend on any axioms
