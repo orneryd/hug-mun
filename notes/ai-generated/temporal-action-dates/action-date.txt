@@ -1,0 +1,5 @@
+'ActionDate.unique' depends on axioms: [propext]
+'ActionDate.preserve' depends on axioms: [propext]
+'ActionDate.separateActions' depends on axioms: [propext]
+'ActionDate.clarification' depends on axioms: [propext]
+'ActionDate.onlyPlan' depends on axioms: [propext]
