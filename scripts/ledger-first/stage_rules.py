@@ -173,20 +173,15 @@ def revised(pool):
     return [((points + bonus(t), fields), x, t) for (points, fields), x, t in pool]
 
 
-def reward(a, b, edges):
+def reward(a, b, edges, required):
     _, x, t = a
     _, y, u = b
     pair = tuple(sorted((x["uid"], y["uid"])))
-    return int(
-        pair in edges
-        and checks(t)["object"]
-        and checks(u)["object"]
-        and bonus(t) > 0
-        and bonus(u) > 0
-    )
+    matches = sum(checks(z)["object"] and bonus(z) > 0 for z in (t, u))
+    return int(pair in edges and matches >= required)
 
 
-def joint(left, right, edges):
+def joint(left, right, edges, required=2):
     # Retain a side only if all optimal distinct pairs agree on it.
     if not left or not right:
         return [select(left), select(right)], 0
@@ -195,7 +190,7 @@ def joint(left, right, edges):
     for a, b in product(left, right):
         if a[1]["uid"] == b[1]["uid"]:
             continue
-        extra = reward(a, b, edges)
+        extra = reward(a, b, edges, required)
         links += extra
         score = (a[0][0] + b[0][0] + extra, a[0][1] + b[0][1])
         for side, x in enumerate((a, b)):

@@ -112,6 +112,7 @@ def run(s, notes, lab, prior):
     }
     predictions = []
     diagnostic = []
+    exploratory = []
     for panel, (r, _, local) in enumerate(panels, 1):
         name = r["name"]
         items = [x for slots in local.values() for x in slots]
@@ -125,8 +126,11 @@ def run(s, notes, lab, prior):
         stages = [select(left), select(right)]
         distinct, _ = joint(left, right, set())
         linked, rewards = joint(left, right, edges)
+        one, partial = joint(left, right, edges, 1)
+        any_edge, weak = joint(left, right, edges, 0)
         cross = [(a[1]["uid"], b[1]["uid"]) for a, b in product(left, right)]
         options = sum(tuple(sorted(pair)) in edges for pair in cross)
+        assert weak == options
         diagnostic.append(
             {
                 "name": name,
@@ -139,7 +143,9 @@ def run(s, notes, lab, prior):
             }
         )
         for arm, selected in zip(
-            METHODS, (independent, stages, distinct, linked), strict=True
+            (*METHODS, "one", "any"),
+            (independent, stages, distinct, linked, one, any_edge),
+            strict=True,
         ):
             row = {"name": name, "arm": arm, "days": ""}
             for k, pick in zip("ab", selected, strict=True):
@@ -154,8 +160,18 @@ def run(s, notes, lab, prior):
                 row["days"] = elapsed(p) or ""
             if arm == "ties":
                 assert {k: str(v) for k, v in row.items()} == old[name]
-            predictions.append(row)
-    assert len(predictions) == 800
+            if arm in METHODS:
+                predictions.append(row)
+            else:
+                exploratory.append(
+                    row | {"rewarded": partial if arm == "one" else weak}
+                )
+    assert len(predictions) == 800 and len(exploratory) == 400
+    save(out / "exploratory.csv", exploratory)
+    save(
+        out / "sensitivity.csv",
+        [{"file": "exploratory.csv", "sha256": sha(out / "exploratory.csv")}],
+    )
     clocks = routes(s, notes, out)
     verify(tests, pairs)
     verify_stages(comparisons, picks, clocks)
