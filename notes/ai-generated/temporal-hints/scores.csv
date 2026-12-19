@@ -1,0 +1,5 @@
+method,mapped,picked,wrong_turn,correct_turn,collisions,day_comparable,day_match,turn_day,first,win,loss,different_first,pairs,both_first,both_turn_day,low_pp,high_pp,pair_low_pp,pair_high_pp
+historical,390,243,66,177,4,227,188,170,213,17,22,62,195,78,58,-4.082,1.531,-4.639,3.59
+plain,390,240,59,181,8,230,186,172,218,0,0,0,195,79,58,0.0,0.0,0.0,0.0
+prior,390,241,64,177,2,230,190,168,214,11,15,37,195,79,55,-3.368,1.276,-4.103,4.082
+constrained,390,222,58,164,8,212,177,157,215,14,17,48,195,79,50,-3.299,1.786,-4.616,4.639

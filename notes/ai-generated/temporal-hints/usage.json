@@ -1,0 +1,27 @@
+{
+  "estimated_usd": 0.353394125,
+  "fields": {
+    "cached_input_tokens": 0,
+    "distinct": 2564,
+    "input_tokens": 2008768,
+    "invalid_or_incomplete": 0,
+    "microdollars": 292128.5,
+    "models": [
+      "gpt-6-luna"
+    ],
+    "ok": 2564,
+    "output_tokens": 82065
+  },
+  "picks": {
+    "cached_input_tokens": 0,
+    "distinct": 472,
+    "input_tokens": 459845,
+    "invalid_or_incomplete": 0,
+    "microdollars": 61265.625,
+    "models": [
+      "gpt-6-luna"
+    ],
+    "ok": 472,
+    "output_tokens": 7570
+  }
+}

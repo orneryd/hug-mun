@@ -1,0 +1,3 @@
+version,controls,status,actor_matches,actor_n,action_matches,action_n,false_occurrence,sample,sample_status,sample_action
+earlier,26,20,16,19,16,19,4,20,8,5
+constrained,26,21,17,19,16,19,1,20,10,8

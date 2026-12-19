@@ -1,0 +1,11 @@
+'OptionalHints.literal' does not depend on any axioms
+'OptionalHints.invariant' does not depend on any axioms
+'OptionalHints.sameOrder' does not depend on any axioms
+'OptionalHints.sameLength' depends on axioms: [propext]
+'OptionalHints.missing' depends on axioms: [propext]
+'OptionalHints.oversized' depends on axioms: [propext]
+'OptionalHints.retained' depends on axioms: [propext]
+'OptionalHints.budget' does not depend on any axioms
+'OptionalHints.abstain' depends on axioms: [propext]
+'OptionalHints.stableIndex' depends on axioms: [propext]
+'OptionalHints.outside' depends on axioms: [propext, Quot.sound]
