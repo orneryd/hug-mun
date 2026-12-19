@@ -44,7 +44,7 @@ def populate(db, records, approved):
     return max(r["since"] for r in rows)
 
 
-def predict(base, sn, prev, gn, lab, *, parser=classify):
+def predict(base, sn, prev, gn, lab, *, parser=classify, observe=None):
     out = lab / "output"
     records = {r["uid"]: r for r in load(base / "records.json")}
     inputs, approved = projection(records, out)["agreement"]
@@ -102,6 +102,8 @@ def predict(base, sn, prev, gn, lab, *, parser=classify):
                     "returned": len(rows),
                 }
             )
+            if observe is not None and qualified:
+                observe(name, side, ref, sid, kind, facts)
             return {"scope": sid, "role": kind, "facts": facts}
 
         run(
