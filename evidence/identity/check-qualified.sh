@@ -5,4 +5,4 @@ cd "$(dirname "$0")"
 lean -DwarningAsError=true -o "$LEAN_PATH/Qualified.olean" Qualified.lean
 lean -DwarningAsError=true QualifiedMain.lean
 lean -DwarningAsError=true CheckQualified.lean > "$LEAN_PATH/qualified.txt"
-python3 check_proofs.py "$LEAN_PATH/qualified.txt" Qualified Qualified 8
+python3 check_proofs.py "$LEAN_PATH/qualified.txt" Qualified Qualified 9

@@ -101,6 +101,8 @@ def parse(text, query=False):
             pre,
         ):
             return unknown
+        if pre.endswith(" on") and re.search(r"\bneed to\b", pre):
+            return unknown
         if (
             pre.endswith(" by")
             and re.search(r"\bneed to \w+", pre)
@@ -112,6 +114,11 @@ def parse(text, query=False):
         else:
             return unknown
     if re.search(LOOSE, t) or not re.fullmatch(r"[a-z0-9' ]+", t):
+        return unknown
+    if re.search(
+        r"\b(?:had|have|has) (?:planned|intended|expected|wanted|hoped|scheduled|proposed)\b",
+        t,
+    ):
         return unknown
     duty = re.fullmatch(r"(i|we) need to ([a-z]+) (.+)", t)
     if duty:
@@ -152,6 +159,16 @@ def parse(text, query=False):
 def mention(scope, turn, month, day, year, ws):
     t = " ".join(ws)
     role, key, condition = parse(t)
+    # A title may match a question but distinct named people cannot share a year.
+    clause = re.split(
+        r"[!?;.] ",
+        re.sub(r"\b(dr|ms|mr|mrs|prof) \.", r"\1", clean(t.partition("TARGET")[0])),
+    )[-1]
+    named = re.match(r"^(?:my|our) [a-z]+ , ((?:dr|ms|mr|mrs|prof) [a-z ]+) , ", clause)
+    if key and named:
+        key += "|" + named[1]
+    # A different follow-up question is not independent wording.
+    clause = re.split(r" , (?:so|and|but) ", clause)[-1]
     try:
         date(year or 2000, month, day)
         code = 100 * month + day
@@ -163,7 +180,7 @@ def mention(scope, turn, month, day, year, ws):
         "day": code,
         "year": year,
         "turn": turn,
-        "wording": " ".join(re.findall(r"\w+", clean(t))),
+        "wording": " ".join(re.findall(r"\w+", clause)),
         "condition": condition,
     }
 
@@ -172,7 +189,7 @@ def matches(m, scope, request):
     role, key, _ = request
     if not key or role != m["role"]:
         return False
-    return m["event"] == scope + "/" + key or (
+    return m["event"].partition("|")[0] == scope + "/" + key or (
         role == OCCURRED and m["event"].startswith(scope + "/" + key + " for ")
     )
 

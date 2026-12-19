@@ -1,0 +1,11 @@
+view,arm,supported,wrong,withheld,n,wins,losses,low_pp,high_pp
+original,baseline,1,0,149,150,0,0,0.0,0.0
+original,local,2,0,148,150,1,0,0.0,2.07
+original,years,2,0,148,150,1,0,0.0,2.07
+original,plans,2,0,148,150,1,0,0.0,2.07
+original,joint,2,0,148,150,1,0,0.0,2.07
+corrected-v1,baseline,1,0,149,150,0,0,0.0,0.0
+corrected-v1,local,2,0,148,150,1,0,0.0,2.07
+corrected-v1,years,2,0,148,150,1,0,0.0,2.07
+corrected-v1,plans,2,0,148,150,1,0,0.0,2.07
+corrected-v1,joint,2,0,148,150,1,0,0.0,2.07

@@ -78,6 +78,13 @@ theorem consensus (c : Check) (m : c.source.year = 0) (h : resolve c ≠ 0)
     · rfl
     · exact h.1 x hs
 
+theorem conflict (c : Check) (m : c.source.year = 0) (a b : Mention)
+    (ha : a ∈ donors c) (hb : b ∈ donors c) (different : a.year ≠ b.year) :
+    resolve c = 0 := by
+  by_cases h : resolve c = 0
+  · exact h
+  · exact False.elim (different ((consensus c m h a ha).trans (consensus c m h b hb).symm))
+
 theorem donorBounds (s d : Mention) (t : Nat) (h : eligible s d t) :
     s.event = d.event ∧ s.role = d.role ∧ s.day = d.day ∧ d.turn ≤ t ∧
     s.turn ≠ d.turn ∧ s.wording ≠ d.wording ∧ 0 < d.year := by

@@ -1,0 +1,6 @@
+name,side,uid,same_day,distinct_years,overlap_slots,promoted
+100K-14-2,b,353,2,1,,0
+500K-23-1,b,1697,1,1,,0
+500K-30-2,a,1897,1,1,1894,0
+1M-22-2,a,982,4,1,978,0
+1M-25-1,a,1061,3,1,1051 1052,0
