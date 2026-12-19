@@ -1,0 +1,7 @@
+# AI-generated extension · Can routes separate similar reports?
+
+Codex · 18 December 2026 · Fictional dispatch development fixture · Independent review pending
+
+Create fictional roads, invented five-character tags, two similar moving objects and a distractor. No real persons, vehicles or incident data. Keep invented route truth separate from input. A driving observation cannot establish impairment. Use portable primitives including scope, alias, partial identifier, reported properties, occurrence interval, receipt time, provenance and a minimum travel time relation. Treat all links as hypotheses.
+
+Before scoring, predict that adding travel feasibility to partial-tag compatibility reduces ambiguous candidates and increases correct unique assignments without adding wrong assignments. Evaluate independent firsthand reports once, conditional on the authored reference sightings. Compare arrival-time and final views. Include wrong readings, uncertainty, unresolvable mentions, quoted reports and delayed references. Evaluate extraction and linking separately using a deterministic transcription control and strict Luna extraction, one call per report. No route truth, anchor IDs, labels or other reports in extraction. Run the same linker on both sets. Record unknowns, lost true candidates and false joins. Cap this additional synthetic run at USD 0.25, no paid grading. Reproducible offline replay. This tiny fixture cannot validate a public safety system or estimate field accuracy.

@@ -1,0 +1,117 @@
+{
+ "fictional": true,
+ "reference": "2026-01-15T21:00:00-07:00",
+ "zone": "America/Phoenix",
+ "places": {
+  "Ash": "A",
+  "Old Mill": "A",
+  "Birch": "B",
+  "Canal": "C",
+  "Glass Bridge": "C",
+  "Depot": "D",
+  "East Gate": "E",
+  "Hill": "H",
+  "Junction": "J",
+  "Lake": "L",
+  "Quay": "Q",
+  "Ferry": "Q"
+ },
+ "minimum_minutes_undirected": [
+  [
+   "A",
+   "B",
+   4
+  ],
+  [
+   "B",
+   "C",
+   4
+  ],
+  [
+   "C",
+   "D",
+   4
+  ],
+  [
+   "D",
+   "E",
+   4
+  ],
+  [
+   "H",
+   "J",
+   4
+  ],
+  [
+   "J",
+   "C",
+   4
+  ],
+  [
+   "C",
+   "Q",
+   5
+  ],
+  [
+   "Q",
+   "L",
+   5
+  ],
+  [
+   "B",
+   "J",
+   6
+  ]
+ ],
+ "anchors": [
+  [
+   "v1",
+   "Q7M42",
+   "A",
+   0,
+   0
+  ],
+  [
+   "v2",
+   "Q7N49",
+   "H",
+   0,
+   0
+  ],
+  [
+   "v3",
+   "R2P18",
+   "L",
+   0,
+   0
+  ],
+  [
+   "v1",
+   "Q7M42",
+   "E",
+   24,
+   29
+  ],
+  [
+   "v2",
+   "Q7N49",
+   "L",
+   24,
+   30
+  ],
+  [
+   "v3",
+   "R2P18",
+   "A",
+   24,
+   31
+  ]
+ ],
+ "anchor_fields": [
+  "entity",
+  "tag",
+  "location",
+  "minute",
+  "received"
+ ]
+}
