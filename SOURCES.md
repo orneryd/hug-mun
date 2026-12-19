@@ -173,3 +173,5 @@ The [original BibTeX](archive/nornicdb/docs/research/papers/persistence-semantic
 [Implicit schedules in noun phrases](notes/ai-generated/temporal-nominals/README.md) · [Methods, sources and replay](notes/ai-generated/temporal-nominals/methods.md) · 19 December 2026.
 
 [Which action owns the date?](notes/ai-generated/temporal-action-dates/README.md) · 19 December 2026.
+
+[Linked actions and Luna question readings](notes/ai-generated/temporal-actions/README.md) · [Methods and sources](notes/ai-generated/temporal-actions/methods.md) · 19 December 2026.
