@@ -1,0 +1,12 @@
+arm,selected,hit,wrong,opposite,abstain,both,date_hit,usable
+pooled,162,84,78,15,228,16,79,2
+strict,20,13,7,1,370,0,13,2
+no_actor,29,19,10,2,361,0,19,2
+no_role,20,14,6,1,370,0,14,2
+no_action,30,15,15,3,360,0,15,2
+no_object,31,15,16,3,359,0,15,2
+no_time,33,21,12,2,357,0,21,2
+compatible,38,26,12,2,352,0,25,2
+baseline,50,35,15,0,340,0,,
+proposal,85,44,41,3,305,3,,
+checked,55,32,23,1,335,0,,

@@ -1,0 +1,5 @@
+arm,cut,reports,witness_role,mover_role,correct,wrong,abstain,ambiguous,unknown,conflict,mismatch,unsupported
+independent,arrival,18,2,1,8,0,10,9,1,0,0,0
+required,arrival,18,2,1,2,0,16,9,1,0,0,6
+independent,final,18,2,1,13,0,5,3,1,1,0,0
+required,final,18,2,1,3,0,15,3,1,1,0,10

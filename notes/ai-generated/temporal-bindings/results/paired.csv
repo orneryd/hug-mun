@@ -1,0 +1,10 @@
+base,metric,n,wins,losses,low_pp,high_pp
+pooled,hit,195,6,62,-23.45,-13.2
+pooled,wrong,195,3,65,-22.42,-14.1
+pooled,both,195,0,16,-12.69,-4.17
+checked,hit,195,8,27,-7.95,-1.79
+checked,wrong,195,6,21,-6.85,-1.54
+checked,both,195,0,0,0.0,0.0
+compatible,hit,195,0,13,-5.41,-1.54
+compatible,wrong,195,1,5,-3.08,0.26
+compatible,both,195,0,0,0.0,0.0
