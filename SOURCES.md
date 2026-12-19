@@ -179,3 +179,5 @@ The [original BibTeX](archive/nornicdb/docs/research/papers/persistence-semantic
 [Parallel initial retrieval](notes/ai-generated/temporal-parallel/README.md) · [Methods and sources](notes/ai-generated/temporal-parallel/methods.md) · 19 December 2026.
 
 [Reconstructing individual assertions](notes/ai-generated/temporal-reconstruction/README.md) · [Methods and sources](notes/ai-generated/temporal-reconstruction/methods.md) · 19 December 2026.
+
+[Participant, action, object and temporal matching](notes/ai-generated/temporal-bindings/README.md) · [Methods and sources](notes/ai-generated/temporal-bindings/methods.md) · 19 December 2026.
