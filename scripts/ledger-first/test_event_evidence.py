@@ -87,3 +87,10 @@ class EventTest(unittest.TestCase):
             xs = [evidence(fits=True), evidence(2, event, role, stamp, fit)]
             cases.append({"xs": xs, "group": group, "focus": focus, "lead": lead})
         self.assertEqual(proof("EventEvidence", cases), [resolve(**c) for c in cases])
+
+    def test_diacritics(self):
+        from event_spelling import folded
+
+        self.assertTrue(folded("the festival in Bogotá", "the festival in Bogota"))
+        self.assertTrue(folded("the festival in Bogota", "the festival in Bogotá"))
+        self.assertFalse(folded("the festival in Bogotá", "the festival in Brasília"))

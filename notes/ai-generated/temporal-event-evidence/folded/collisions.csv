@@ -1,0 +1,109 @@
+name,arm,method,side,offered,specific,retained,events,dates,stage
+100K-01-1,plain,group,B,11 15,,11 15,2,1,no_role
+100K-01-1,prior,group,B,11 15,,11 15,2,1,no_role
+100K-01-1,constrained,group,B,11 15,,11 15,2,1,no_role
+100K-03-1,plain,group,A,42 47,42,42 47,2,2,ambiguous
+100K-03-1,prior,group,A,42 47,42,42 47,2,2,no_lead
+100K-03-1,constrained,group,A,42 47,42,42 47,2,2,ambiguous
+100K-07-2,plain,group,B,149 160,149,149 160,2,2,ambiguous
+100K-07-2,prior,group,B,149 160,149,149 160,2,2,ambiguous
+100K-07-2,constrained,group,B,149 160,149,149 160,2,2,ambiguous
+100K-09-1,plain,group,B,215 248,215,215 248,2,2,ambiguous
+100K-09-1,prior,group,B,215 248,215,215 248,2,2,ambiguous
+100K-09-1,constrained,group,B,215 248,215,215 248,2,2,ambiguous
+100K-11-1,plain,group,B,346 339,,346 339,2,1,no_role
+100K-11-1,prior,group,B,346 339,,346 339,2,1,no_role
+100K-11-1,constrained,group,B,346 339,,346 339,2,1,no_role
+100K-19-2,plain,group,A,570 566,570,570 566,2,1,ambiguous
+100K-19-2,prior,group,A,570 566,570,570 566,2,1,ambiguous
+100K-19-2,constrained,group,A,570 566,570,570 566,2,1,ambiguous
+10M-07-1,plain,group,A,729 731,729 731,729 731,2,1,ambiguous
+10M-07-1,prior,group,A,729 731,729 731,729 731,2,1,ambiguous
+10M-07-1,constrained,group,A,729 731,729 731,729 731,2,1,ambiguous
+1M-03-2,plain,group,B,831 832 834,,831 832 834,3,3,no_role
+1M-03-2,prior,group,B,831 832 834,,831 832 834,3,3,no_role
+1M-03-2,constrained,group,B,831 832 834,,831 832 834,3,3,no_role
+1M-24-1,plain,group,A,1308 1310,1308 1310,1308 1310,1,1,partial
+1M-24-1,plain,group,B,1328 1341,1328 1341,1328 1341,2,2,ambiguous
+1M-24-1,prior,group,A,1308 1310,1308 1310,1308 1310,1,1,partial
+1M-24-1,prior,group,B,1328 1341,1328 1341,1328 1341,2,2,ambiguous
+1M-24-1,constrained,group,A,1308 1310,1308 1310,1308 1310,1,1,partial
+1M-24-1,constrained,group,B,1328 1341,1328 1341,1328 1341,2,2,ambiguous
+500K-27-2,plain,group,B,2272 2286 2281,2272,2272 2286 2281,3,3,ambiguous
+500K-27-2,prior,group,B,2272 2286 2281,2272,2272 2286 2281,3,3,ambiguous
+500K-27-2,constrained,group,B,2272 2286 2281,2272,2272 2286 2281,3,3,ambiguous
+500K-28-2,plain,group,A,2290 2312,,2290 2312,2,2,no_lead
+500K-28-2,prior,group,A,2290 2312,,2290 2312,2,2,no_role
+500K-28-2,constrained,group,A,2290 2312,,2290 2312,2,2,no_role
+100K-01-1,plain,words,B,11 15,,11 15,2,1,no_role
+100K-01-1,prior,words,B,11 15,,11 15,2,1,no_role
+100K-01-1,constrained,words,B,11 15,,11 15,2,1,no_role
+100K-03-1,plain,words,A,42 47,42,42,1,1,full
+100K-03-1,prior,words,A,42 47,42,42,1,1,no_lead
+100K-03-1,constrained,words,A,42 47,42,42,1,1,full
+100K-07-2,plain,words,B,149 160,149,149,1,1,partial
+100K-07-2,prior,words,B,149 160,149,149,1,1,partial
+100K-07-2,constrained,words,B,149 160,149,149,1,1,partial
+100K-09-1,plain,words,B,215 248,215,215,1,1,full
+100K-09-1,prior,words,B,215 248,215,215,1,1,full
+100K-09-1,constrained,words,B,215 248,215,215,1,1,full
+100K-11-1,plain,words,B,346 339,,346 339,2,1,no_role
+100K-11-1,prior,words,B,346 339,,346 339,2,1,no_role
+100K-11-1,constrained,words,B,346 339,,346 339,2,1,no_role
+100K-19-2,plain,words,A,570 566,570,570,1,1,partial
+100K-19-2,prior,words,A,570 566,570,570,1,1,partial
+100K-19-2,constrained,words,A,570 566,570,570,1,1,partial
+10M-07-1,plain,words,A,729 731,729 731,729 731,2,1,ambiguous
+10M-07-1,prior,words,A,729 731,729 731,729 731,2,1,ambiguous
+10M-07-1,constrained,words,A,729 731,729 731,729 731,2,1,ambiguous
+1M-03-2,plain,words,B,831 832 834,,831 832 834,3,3,no_role
+1M-03-2,prior,words,B,831 832 834,,831 832 834,3,3,no_role
+1M-03-2,constrained,words,B,831 832 834,,831 832 834,3,3,no_role
+1M-24-1,plain,words,A,1308 1310,1308 1310,1308 1310,1,1,ambiguous
+1M-24-1,plain,words,B,1328 1341,1328 1341,1328 1341,2,2,ambiguous
+1M-24-1,prior,words,A,1308 1310,1308 1310,1308 1310,1,1,ambiguous
+1M-24-1,prior,words,B,1328 1341,1328 1341,1328 1341,2,2,ambiguous
+1M-24-1,constrained,words,A,1308 1310,1308 1310,1308 1310,1,1,ambiguous
+1M-24-1,constrained,words,B,1328 1341,1328 1341,1328 1341,2,2,ambiguous
+500K-27-2,plain,words,B,2272 2286 2281,2272,2272,1,1,partial
+500K-27-2,prior,words,B,2272 2286 2281,2272,2272,1,1,partial
+500K-27-2,constrained,words,B,2272 2286 2281,2272,2272,1,1,partial
+500K-28-2,plain,words,A,2290 2312,,2290 2312,2,2,no_lead
+500K-28-2,prior,words,A,2290 2312,,2290 2312,2,2,no_role
+500K-28-2,constrained,words,A,2290 2312,,2290 2312,2,2,no_role
+100K-01-1,plain,both,B,11 15,,11 15,2,1,no_role
+100K-01-1,prior,both,B,11 15,,11 15,2,1,no_role
+100K-01-1,constrained,both,B,11 15,,11 15,2,1,no_role
+100K-03-1,plain,both,A,42 47,42,42,1,1,full
+100K-03-1,prior,both,A,42 47,42,42,1,1,no_lead
+100K-03-1,constrained,both,A,42 47,42,42,1,1,full
+100K-07-2,plain,both,B,149 160,149,149,1,1,partial
+100K-07-2,prior,both,B,149 160,149,149,1,1,partial
+100K-07-2,constrained,both,B,149 160,149,149,1,1,partial
+100K-09-1,plain,both,B,215 248,215,215,1,1,full
+100K-09-1,prior,both,B,215 248,215,215,1,1,full
+100K-09-1,constrained,both,B,215 248,215,215,1,1,full
+100K-11-1,plain,both,B,346 339,,346 339,2,1,no_role
+100K-11-1,prior,both,B,346 339,,346 339,2,1,no_role
+100K-11-1,constrained,both,B,346 339,,346 339,2,1,no_role
+100K-19-2,plain,both,A,570 566,570,570,1,1,partial
+100K-19-2,prior,both,A,570 566,570,570,1,1,partial
+100K-19-2,constrained,both,A,570 566,570,570,1,1,partial
+10M-07-1,plain,both,A,729 731,729 731,729 731,2,1,ambiguous
+10M-07-1,prior,both,A,729 731,729 731,729 731,2,1,ambiguous
+10M-07-1,constrained,both,A,729 731,729 731,729 731,2,1,ambiguous
+1M-03-2,plain,both,B,831 832 834,,831 832 834,3,3,no_role
+1M-03-2,prior,both,B,831 832 834,,831 832 834,3,3,no_role
+1M-03-2,constrained,both,B,831 832 834,,831 832 834,3,3,no_role
+1M-24-1,plain,both,A,1308 1310,1308 1310,1308 1310,1,1,partial
+1M-24-1,plain,both,B,1328 1341,1328 1341,1328 1341,2,2,ambiguous
+1M-24-1,prior,both,A,1308 1310,1308 1310,1308 1310,1,1,partial
+1M-24-1,prior,both,B,1328 1341,1328 1341,1328 1341,2,2,ambiguous
+1M-24-1,constrained,both,A,1308 1310,1308 1310,1308 1310,1,1,partial
+1M-24-1,constrained,both,B,1328 1341,1328 1341,1328 1341,2,2,ambiguous
+500K-27-2,plain,both,B,2272 2286 2281,2272,2272,1,1,partial
+500K-27-2,prior,both,B,2272 2286 2281,2272,2272,1,1,partial
+500K-27-2,constrained,both,B,2272 2286 2281,2272,2272,1,1,partial
+500K-28-2,plain,both,A,2290 2312,,2290 2312,2,2,no_lead
+500K-28-2,prior,both,A,2290 2312,,2290 2312,2,2,no_role
+500K-28-2,constrained,both,A,2290 2312,,2290 2312,2,2,no_role

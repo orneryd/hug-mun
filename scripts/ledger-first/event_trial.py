@@ -35,7 +35,7 @@ def reduce_pool(q, xs, group, focus, cases):
     return updated, remaining
 
 
-def run(base, sn, prev, gn, qi, lab):
+def run(base, sn, prev, gn, qi, lab, *, match=specific):
     out = lab / "output"
     scratch = lab / "control"
     (scratch / "output").mkdir(parents=True)
@@ -51,7 +51,7 @@ def run(base, sn, prev, gn, qi, lab):
             claim = events[uid]
             assert claim["role"] == kind or (kind == 1 and claim["role"] == 2)
             assert bool(fact["value"]) == (claim["stamp"] >= 10000)
-            xs.append(claim | {"fits": specific(ref, spans[uid])})
+            xs.append(claim | {"fits": match(ref, spans[uid])})
         queries[name, "AB"[side]] = (q, xs)
 
     replay(base, sn, prev, gn, scratch, parser=planning, observe=observe)
