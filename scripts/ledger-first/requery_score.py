@@ -173,7 +173,9 @@ def score(s, notes, out, prior, arms):
 
 
 def seal(notes, out, folder):
-    assert sha(out / "frozen.csv") == sha(notes / "temporal-requery" / folder / "frozen.csv")
+    assert sha(out / "frozen.csv") == sha(
+        notes / "temporal-requery" / folder / "frozen.csv"
+    )
     for r in csv_rows(out / "frozen.csv"):
         assert sha(out / r["file"]) == r["sha256"]
 
