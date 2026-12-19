@@ -1,0 +1,81 @@
+report,cut,arm,options,links,answer,reason
+r01,arrival,first,v1,0,v1,accepted
+r01,arrival,event,v1,0,v1,accepted
+r01,final,first,v1,0,v1,accepted
+r01,final,event,v1,1,v1,accepted
+r02,arrival,first,v2,0,v2,accepted
+r02,arrival,event,v2,0,v2,accepted
+r02,final,first,v2,0,v2,accepted
+r02,final,event,v2,1,v2,accepted
+r03,arrival,first,v1,0,v1,accepted
+r03,arrival,event,v1,0,v1,accepted
+r03,final,first,v1,0,v1,accepted
+r03,final,event,v1,1,v1,accepted
+r04,arrival,first,v3,0,v3,accepted
+r04,arrival,event,v3,0,v3,accepted
+r04,final,first,v3,0,v3,accepted
+r04,final,event,v3,1,v3,accepted
+r05,arrival,first,v1,0,v1,accepted
+r05,arrival,event,v1,0,v1,accepted
+r05,final,first,v1,0,v1,accepted
+r05,final,event,v1,0,v1,accepted
+r06,arrival,first,v1 v2,0,,ambiguous
+r06,arrival,event,v1 v2,1,,ambiguous
+r06,final,first,v1 v2,0,,ambiguous
+r06,final,event,v1 v2,2,,ambiguous
+r07,arrival,first,v2,0,v2,accepted
+r07,arrival,event,v2,0,v2,accepted
+r07,final,first,v2,0,v2,accepted
+r07,final,event,v2,0,v2,accepted
+r08,arrival,first,v1 v2 v3,0,,ambiguous
+r08,arrival,event,v1 v2 v3,3,,ambiguous
+r08,final,first,v1 v2 v3,0,,ambiguous
+r08,final,event,v1 v2 v3,4,,ambiguous
+r09,arrival,first,v3,0,v3,accepted
+r09,arrival,event,v3,1,v3,accepted
+r09,final,first,v3,0,v3,accepted
+r09,final,event,v3,1,v3,accepted
+r10,arrival,first,v1 v2 v3,0,,ambiguous
+r10,arrival,event,v1 v2 v3,4,,ambiguous
+r10,final,first,v1,0,v1,accepted
+r10,final,event,v1,1,v1,accepted
+r11,arrival,first,v1 v2 v3,0,,ambiguous
+r11,arrival,event,v1 v2 v3,4,,ambiguous
+r11,final,first,v2,0,v2,accepted
+r11,final,event,v2,1,v2,accepted
+r12,arrival,first,v1 v2 v3,0,,ambiguous
+r12,arrival,event,v1 v2 v3,4,,ambiguous
+r12,final,first,v1,0,v1,accepted
+r12,final,event,v1,1,v1,accepted
+r13,arrival,first,v3,0,v3,accepted
+r13,arrival,event,v3,2,v3,accepted
+r13,final,first,v3,0,v3,accepted
+r13,final,event,v3,2,v3,accepted
+r14,arrival,first,v1,0,v1,accepted
+r14,arrival,event,v1,1,v1,accepted
+r14,final,first,v1,0,v1,accepted
+r14,final,event,v1,1,v1,accepted
+r15,arrival,first,v1 v2 v3,0,,ambiguous
+r15,arrival,event,v1 v2 v3,4,,ambiguous
+r15,final,first,v1,0,v1,accepted
+r15,final,event,v1,1,v1,accepted
+r16,arrival,first,v1 v2 v3,0,,ambiguous
+r16,arrival,event,v1 v2 v3,4,,ambiguous
+r16,final,first,v2,0,v2,accepted
+r16,final,event,v2,1,v2,accepted
+r17,arrival,first,v1 v2 v3,0,,ambiguous
+r17,arrival,event,v1 v2 v3,4,,ambiguous
+r17,final,first,v1,0,v1,accepted
+r17,final,event,v1,1,v1,accepted
+r18,arrival,first,v1 v2 v3,0,,ambiguous
+r18,arrival,event,v1 v2 v3,4,,ambiguous
+r18,final,first,v3,0,v3,accepted
+r18,final,event,v3,2,v3,accepted
+r19,arrival,first,v1 v2,0,,ambiguous
+r19,arrival,event,v1 v2,2,,ambiguous
+r19,final,first,v1 v2,0,,ambiguous
+r19,final,event,v1 v2,2,,ambiguous
+r20,arrival,first,,0,,unknown
+r20,arrival,event,,0,,unknown
+r20,final,first,,0,,unknown
+r20,final,event,,0,,unknown

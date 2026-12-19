@@ -1,0 +1,6 @@
+'Requery.limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Requery.preserve' depends on axioms: [propext, Quot.sound]
+'Requery.bounded' depends on axioms: [propext, Quot.sound]
+'Requery.traceable' depends on axioms: [propext, Quot.sound]
+'Requery.independent' depends on axioms: [propext]
+'Requery.noInvention' depends on axioms: [propext, Quot.sound]
