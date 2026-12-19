@@ -1,0 +1,10 @@
+method,arm,panel,mapped,retrieved,accepted_mapped,matching,missing_reference,wrong_source,two_candidates,both,answers
+group,plain,200,195,55,16,13,0,3,2,1,0
+group,prior,200,195,66,16,13,0,3,2,1,0
+group,constrained,200,195,58,15,12,0,3,2,1,0
+words,plain,200,195,55,21,18,0,3,3,1,0
+words,prior,200,195,66,20,17,0,3,3,1,0
+words,constrained,200,195,58,20,17,0,3,3,1,0
+both,plain,200,195,55,22,19,0,3,4,2,0
+both,prior,200,195,66,21,18,0,3,4,2,0
+both,constrained,200,195,58,21,18,0,3,4,2,0

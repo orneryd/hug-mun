@@ -1,0 +1,7 @@
+'EventEvidence.originalEvidence' depends on axioms: [propext, Quot.sound]
+'EventEvidence.noHiddenDispute' depends on axioms: [propext]
+'EventEvidence.unanimous' depends on axioms: [propext, Quot.sound]
+'EventEvidence.differentEvents' depends on axioms: [propext, Quot.sound]
+'EventEvidence.conflictVeto' depends on axioms: [propext, Quot.sound]
+'EventEvidence.repeatedAgreement' depends on axioms: [propext, Quot.sound]
+'EventEvidence.noSelfInterval' depends on axioms: [propext]
