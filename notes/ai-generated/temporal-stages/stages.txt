@@ -1,0 +1,8 @@
+'Stages.separate' depends on axioms: [propext]
+'Stages.shared' depends on axioms: [propext]
+'Stages.veto' depends on axioms: [propext]
+'Stages.owned' depends on axioms: [propext]
+'Stages.noPlan' depends on axioms: [propext, Quot.sound]
+'Stages.bothDates' depends on axioms: [propext]
+'Stages.asOf' does not depend on any axioms
+'Stages.noSubstitution' depends on axioms: [propext]

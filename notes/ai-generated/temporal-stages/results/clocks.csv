@@ -1,0 +1,81 @@
+report,cut,clock,minute,options,answer,reason
+r01,arrival,observed,5,v1,v1,accepted
+r01,arrival,receipt,6,v1,v1,accepted
+r01,final,observed,5,v1,v1,accepted
+r01,final,receipt,6,v1,v1,accepted
+r02,arrival,observed,5,v2,v2,accepted
+r02,arrival,receipt,7,v2,v2,accepted
+r02,final,observed,5,v2,v2,accepted
+r02,final,receipt,7,v2,v2,accepted
+r03,arrival,observed,5,v1,v1,accepted
+r03,arrival,receipt,8,v1,v1,accepted
+r03,final,observed,5,v1,v1,accepted
+r03,final,receipt,8,v1,v1,accepted
+r04,arrival,observed,6,v3,v3,accepted
+r04,arrival,receipt,8,v3,v3,accepted
+r04,final,observed,6,v3,v3,accepted
+r04,final,receipt,8,v3,v3,accepted
+r05,arrival,observed,6,v1,v1,accepted
+r05,arrival,receipt,9,v1,v1,accepted
+r05,final,observed,6,v1,v1,accepted
+r05,final,receipt,9,v1,v1,accepted
+r06,arrival,observed,10,v1 v2,,ambiguous
+r06,arrival,receipt,11,v1 v2,,ambiguous
+r06,final,observed,10,v1 v2,,ambiguous
+r06,final,receipt,11,v1 v2,,ambiguous
+r07,arrival,observed,10,v2,v2,accepted
+r07,arrival,receipt,12,v2,v2,accepted
+r07,final,observed,10,v2,v2,accepted
+r07,final,receipt,12,v2,v2,accepted
+r08,arrival,observed,10,v1 v2 v3,,ambiguous
+r08,arrival,receipt,13,v1 v2 v3,,ambiguous
+r08,final,observed,10,v1 v2 v3,,ambiguous
+r08,final,receipt,13,v1 v2 v3,,ambiguous
+r09,arrival,observed,12,v3,v3,accepted
+r09,arrival,receipt,14,v3,v3,accepted
+r09,final,observed,12,v3,v3,accepted
+r09,final,receipt,14,v3,v3,accepted
+r10,arrival,observed,15,v1 v2 v3,,ambiguous
+r10,arrival,receipt,16,v1 v2 v3,,ambiguous
+r10,final,observed,15,v1,v1,accepted
+r10,final,receipt,16,v1,v1,accepted
+r11,arrival,observed,15,v1 v2 v3,,ambiguous
+r11,arrival,receipt,17,v1 v2 v3,,ambiguous
+r11,final,observed,15,v2,v2,accepted
+r11,final,receipt,17,v2,v2,accepted
+r12,arrival,observed,15,v1 v2 v3,,ambiguous
+r12,arrival,receipt,18,v1 v2 v3,,ambiguous
+r12,final,observed,15,v1,v1,accepted
+r12,final,receipt,18,v1,v1,accepted
+r13,arrival,observed,17,v3,v3,accepted
+r13,arrival,receipt,19,v3,v3,accepted
+r13,final,observed,17,v3,v3,accepted
+r13,final,receipt,19,v3,v3,accepted
+r14,arrival,observed,1,v1,v1,accepted
+r14,arrival,receipt,20,v1 v2,,ambiguous
+r14,final,observed,1,v1,v1,accepted
+r14,final,receipt,20,,,conflict
+r15,arrival,observed,16,v1 v2 v3,,ambiguous
+r15,arrival,receipt,21,v1 v2 v3,,ambiguous
+r15,final,observed,16,v1,v1,accepted
+r15,final,receipt,21,v1,v1,accepted
+r16,arrival,observed,21,v1 v2 v3,,ambiguous
+r16,arrival,receipt,22,v1 v2 v3,,ambiguous
+r16,final,observed,21,v2,v2,accepted
+r16,final,receipt,22,v2,v2,accepted
+r17,arrival,observed,22,v1 v2 v3,,ambiguous
+r17,arrival,receipt,23,v1 v2 v3,,ambiguous
+r17,final,observed,22,v1,v1,accepted
+r17,final,receipt,23,v1,v1,accepted
+r18,arrival,observed,23,v1 v2 v3,,ambiguous
+r18,arrival,receipt,24,v1 v2 v3,,ambiguous
+r18,final,observed,23,v3,v3,accepted
+r18,final,receipt,24,v3,v3,accepted
+r19,arrival,observed,10,v1 v2,,ambiguous
+r19,arrival,receipt,25,v1 v2,,ambiguous
+r19,final,observed,10,v1 v2,,ambiguous
+r19,final,receipt,25,,,conflict
+r20,arrival,observed,-1,,,unknown
+r20,arrival,receipt,26,v1 v2 v3,,ambiguous
+r20,final,observed,-1,,,unknown
+r20,final,receipt,26,,,conflict
