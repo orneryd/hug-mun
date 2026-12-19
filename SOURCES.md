@@ -177,3 +177,5 @@ The [original BibTeX](archive/nornicdb/docs/research/papers/persistence-semantic
 [Linked actions and Luna question readings](notes/ai-generated/temporal-actions/README.md) · [Methods and sources](notes/ai-generated/temporal-actions/methods.md) · 19 December 2026.
 
 [Parallel initial retrieval](notes/ai-generated/temporal-parallel/README.md) · [Methods and sources](notes/ai-generated/temporal-parallel/methods.md) · 19 December 2026.
+
+[Reconstructing individual assertions](notes/ai-generated/temporal-reconstruction/README.md) · [Methods and sources](notes/ai-generated/temporal-reconstruction/methods.md) · 19 December 2026.
