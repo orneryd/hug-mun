@@ -181,3 +181,5 @@ The [original BibTeX](archive/nornicdb/docs/research/papers/persistence-semantic
 [Reconstructing individual assertions](notes/ai-generated/temporal-reconstruction/README.md) · [Methods and sources](notes/ai-generated/temporal-reconstruction/methods.md) · 19 December 2026.
 
 [Participant, action, object and temporal matching](notes/ai-generated/temporal-bindings/README.md) · [Methods and sources](notes/ai-generated/temporal-bindings/methods.md) · 19 December 2026.
+
+[Event stages and sighting clocks](notes/ai-generated/temporal-stages/README.md) · [Methods and sources](notes/ai-generated/temporal-stages/methods.md) · 19 December 2026.
