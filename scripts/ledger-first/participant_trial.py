@@ -94,7 +94,7 @@ def police(gn, out, checks):
     save(out / "sightings.csv", details)
 
 
-def run(base, sn, prev, gn, qi, old, lab):
+def run(base, sn, prev, gn, qi, old, lab, *, parse=request):
     out = lab / "output"
     scratch = lab / "control"
     (scratch / "output").mkdir(parents=True)
@@ -107,7 +107,7 @@ def run(base, sn, prev, gn, qi, old, lab):
 
     def observe(name, side, ref, sid, kind, facts):
         q = {"scope": sid, "role": kind, "facts": facts}
-        want = request(ref)
+        want = parse(ref)
         actor = people.names.get((name.rsplit("-", 1)[0], want[0]), 0) if want else 0
         rows = []
         allowed = set()
