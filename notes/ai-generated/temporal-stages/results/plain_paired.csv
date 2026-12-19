@@ -1,0 +1,4 @@
+before,after,metric,n,wins,losses,low_pp,high_pp
+ties,plain,both,195,3,1,-1.02,3.09
+ties,plain,both_dated,195,3,0,0.0,3.57
+ties,plain,wrong,195,7,10,-5.38,0.52

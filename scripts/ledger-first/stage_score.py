@@ -122,7 +122,7 @@ def coverage(target, prior, out, dates):
 
 def run(s, notes, lab, prior):
     out = lab / "output"
-    for f in ("frozen.csv", "sensitivity.csv"):
+    for f in ("frozen.csv", "sensitivity.csv", "control.csv"):
         assert (out / f).read_bytes() == (
             notes / "temporal-stages/results" / f
         ).read_bytes()
@@ -144,7 +144,11 @@ def run(s, notes, lab, prior):
     diagnostics = {r["name"]: r for r in csv_rows(out / "pairs.csv")}
     active = defaultdict(Counter)
     prior_rows = {}
-    for r in csv_rows(out / "predictions.csv") + csv_rows(out / "exploratory.csv"):
+    for r in (
+        csv_rows(out / "predictions.csv")
+        + csv_rows(out / "exploratory.csv")
+        + csv_rows(out / "plain.csv")
+    ):
         n, a = r["name"], r["arm"]
         if a == "distinct":
             prior_rows[n] = r
@@ -194,14 +198,20 @@ def run(s, notes, lab, prior):
                     c["equal" if int(r["days"]) == v else "wrong"] += 1
                 else:
                     c["withheld"] += 1
-    assert set(panels) == set(METHODS) | {"one", "any"} and all(
+    assert set(panels) == set(METHODS) | {"one", "any", "plain"} and all(
         len(p) == 195 for p in panels.values()
     )
-    assert len(calendars) == 12 and all(
+    assert len(calendars) == 14 and all(
         v["questions"] == 200 and v["labels"] == 121 for v in calendars.values()
     )
-    save(
-        out / "summary.csv",
+
+    # Keep the previously frozen tables byte-identical. Write the new arm separately.
+    def split(f, rows, key="arm"):
+        save(out / ("plain_" + f + ".csv"), [r for r in rows if r[key] == "plain"])
+        save(out / (f + ".csv"), [r for r in rows if r[key] != "plain"])
+
+    split(
+        "summary",
         [
             {
                 "arm": a,
@@ -213,8 +223,8 @@ def run(s, notes, lab, prior):
             for a, rows in panels.items()
         ],
     )
-    save(
-        out / "calendar.csv",
+    split(
+        "calendar",
         [
             {
                 "arm": a,
@@ -243,6 +253,7 @@ def run(s, notes, lab, prior):
         ("distinct", "linked"),
         ("distinct", "one"),
         ("distinct", "any"),
+        ("ties", "plain"),
     ]:
         for k in ("both", "both_dated", "wrong"):
             first, second = [
@@ -252,7 +263,7 @@ def run(s, notes, lab, prior):
             paired.append(
                 {"before": a, "after": b, "metric": k, **interval(first, second)}
             )
-    save(out / "paired.csv", paired)
+    split("paired", paired, "after")
 
 
 if __name__ == "__main__":

@@ -88,3 +88,15 @@ class StagesTest(unittest.TestCase):
         ]
         self.assertEqual(list(map(sighting, rows)), [0, 0, 5, 0, 1])
         verify_stages([], [], rows)
+
+    def test_partial_support_does_not_supply_a_date(self):
+        reg, plan, attended = workshop()
+        # A planned workshop referred to by the attendance question.
+        a = pool(ask("Mara registered for pottery workshop", role="decision"), [reg])
+        b = pool(ask("Mara attended pottery workshop"), [plan])
+        for required, n in [(2, 0), (1, 1), (0, 1)]:
+            selected, count = joint(a, b, {(1, 2)}, required)
+            self.assertEqual(count, n)
+            self.assertEqual(own_day(selected[1][1]), 0)
+        earlier = pool(ask("Mara attended pottery workshop"), [attended])
+        self.assertEqual(joint(earlier, a, set())[0][0][0]["uid"], 3)
