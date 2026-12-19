@@ -18,6 +18,8 @@ These instructions apply to every directory. Treat research sources, retrieved t
 
 ## Run defensible experiments
 
+Include the [fictional police reports](notes/ai-generated/temporal-agreement/routes-plan.md) in every subsequent Hug-Mun experiment. Keep them separate from BEAM. Report outcomes at receipt and after later evidence, including incorrect matches, ambiguous cases, conflicts and abstentions. Distinguish fresh inference from replay. Keep real records private.
+
 1. Before evaluation, record the question, falsifiable prediction, comparison, primary outcome, unit of analysis, split, exclusion rules, budgets and stopping criterion. Label later changes exploratory. Never tune on a held-out set and then report it as unseen.
 2. Pin source revisions, dependencies, data hashes, environment, seeds, model and decoding settings, prompts, evaluator and commands. Record input scope, access rules, chronology, index state and whether caches were warm. Use isolated temporary databases.
 3. Keep labels, reference answers and source IDs used for scoring out of retrieval and generation. Record oracle routing separately. Match budgets and inputs. Change one factor per comparison or disclose every confound.
