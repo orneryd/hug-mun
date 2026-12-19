@@ -189,6 +189,10 @@ def selection(parts, pools, arm):
 
 def prepare(f, prior, part, pn, an, att, lab, prev, out):
     records = ingest(f, prior, part, pn, an, att, lab, out)
+    return prepare_records(records, part, att, lab, prev, out)
+
+
+def prepare_records(records, part, att, lab, prev, out):
     packets = load(prev / "split/packets.json")
     old = load(att / "choices.json")
     plans = {}

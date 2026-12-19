@@ -1,0 +1,7 @@
+set,version,total,correct,false,observations,recovered,lost_previous,action
+control,raw,26,21,1,13,9,2,
+control,guarded,26,18,0,13,8,3,
+extra,raw,20,15,5,8,8,,
+extra,guarded,20,16,1,8,8,,
+spot,raw,20,13,0,5,3,,11
+spot,guarded,20,5,0,5,1,,5

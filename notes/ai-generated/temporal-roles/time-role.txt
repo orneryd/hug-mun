@@ -1,0 +1,10 @@
+'TimeRole.provenance' depends on axioms: [propext]
+'TimeRole.actual' depends on axioms: [propext]
+'TimeRole.nonOccurrence' depends on axioms: [propext, Quot.sound]
+'TimeRole.decisionSeparate' depends on axioms: [propext]
+'TimeRole.coexist' does not depend on any axioms
+'TimeRole.origins' does not depend on any axioms
+'TimeRole.boundary' depends on axioms: [propext, Quot.sound]
+'TimeRole.exclusive' depends on axioms: [propext, Quot.sound]
+'TimeRole.deadlineInert' depends on axioms: [propext, Quot.sound]
+'TimeRole.witness' depends on axioms: [propext, Quot.sound]

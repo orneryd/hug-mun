@@ -1,0 +1,93 @@
+set,case,offset,slot,event_token,raw,guarded
+control,1,22,0,4,status=O role=occurred event=bike action=fixed cue=fixed link=on,status=O role=occurred event=bike action=fixed cue=fixed link=on
+control,1,22,1,0,,
+control,2,24,0,3,status=P role=scheduled event=pick action=pick cue=will link=on,status=P role=scheduled event=pick action=pick cue=will link=on
+control,2,24,1,0,,
+control,3,17,0,3,status=D role=deadline event=pay action=pay cue=must link=by,status=D role=deadline event=pay action=pay cue=must link=by
+control,3,17,1,0,,
+control,4,22,0,3,status=N role=denied event=arrived action=arrived cue=never link=on,status=N role=denied event=arrived action=arrived cue=never link=on
+control,4,22,1,0,,
+control,5,16,0,2,status=O role=occurred event=arrived action=arrived cue=arrived link=on,status=O role=occurred event=arrived action=arrived cue=arrived link=on
+control,5,16,1,0,,
+control,5,36,0,7,status=O role=occurred event=paid action=paid cue=paid link=on,status=O role=occurred event=paid action=paid cue=paid link=on
+control,5,36,1,0,,
+control,6,3,0,7,status=P role=scheduled event=arrive action=scheduled cue=scheduled link=on,
+control,6,3,1,0,,
+control,6,40,0,7,status=P role=scheduled event=arrive action=scheduled cue=scheduled link=on,status=P role=scheduled event=arrive action=scheduled cue=scheduled link=on
+control,6,40,1,0,,
+control,7,25,0,4,status=O role=occurred event=application action=sent cue=sent link=on,status=O role=occurred event=application action=sent cue=sent link=on
+control,7,25,1,0,,
+control,7,51,0,4,status=O role=occurred event=application action=sent cue=sent link=on,
+control,7,51,1,0,,
+control,8,23,0,5,,
+control,8,23,1,0,,
+control,9,24,0,4,status=N role=denied event=trip action=cancelled cue=cancelled link=on,status=N role=denied event=trip action=cancelled cue=cancelled link=on
+control,9,24,1,0,,
+control,9,58,0,4,status=N role=denied event=trip action=cancelled cue=cancelled link=for,
+control,9,58,1,0,,
+control,10,16,0,2,status=O role=decision event=fixed action=fixed cue=fixed link=on,status=O role=decision event=fixed action=fixed cue=fixed link=on
+control,10,16,1,0,,
+control,11,22,0,3,status=O role=completed event=testing action=finished cue=finished link=on,status=O role=completed event=testing action=finished cue=finished link=on
+control,11,22,1,0,,
+control,11,47,0,3,status=O role=completed event=testing action=finished cue=finished link=on,
+control,11,47,1,0,,
+control,12,13,0,0,,
+control,12,13,1,0,,
+control,12,42,0,0,,
+control,12,42,1,0,,
+control,13,13,0,2,status=O role=occurred event=paid action=paid cue=paid link=on,status=O role=occurred event=paid action=paid cue=paid link=on
+control,13,13,1,0,,
+control,13,43,0,9,status=P role=scheduled event=pay action=plan cue=plan link=on,status=P role=scheduled event=pay action=plan cue=plan link=on
+control,13,43,1,0,,
+control,14,18,0,2,status=O role=occurred event=sold action=sold cue=sold link=on,status=O role=occurred event=sold action=sold cue=sold link=on
+control,14,18,1,0,,
+control,14,60,0,0,,
+control,14,60,1,0,,
+control,15,17,0,4,status=N role=denied event=pay action=pay cue=not link=on,status=N role=denied event=pay action=pay cue=not link=on
+control,15,17,1,0,,
+control,15,37,0,4,status=N role=denied event=pay action=pay cue=not link=on,
+control,15,37,1,0,,
+control,16,28,0,4,status=N role=denied event=meeting action=moved cue=moved link=from,status=N role=denied event=meeting action=moved cue=moved link=from
+control,16,28,1,0,,
+control,16,39,0,4,status=P role=scheduled event=meeting action=moved cue=moved link=to,
+control,16,39,1,0,,
+extra,1,22,0,3,status=O role=completed event=packing action=finished cue=finished link=on,status=O role=completed event=packing action=finished cue=finished link=on
+extra,1,22,1,0,,
+extra,1,41,0,3,status=O role=completed event=packing action=finished cue=finished link=on,
+extra,1,41,1,0,,
+extra,2,20,0,1,status=D role=deadline event=Repairs action=due cue=due link=on,status=D role=deadline event=Repairs action=due cue=due link=on
+extra,2,20,1,0,,
+extra,2,45,0,1,status=O role=completed event=Repairs action=finished cue=finished link=on,status=O role=completed event=Repairs action=finished cue=finished link=on
+extra,2,45,1,0,,
+extra,3,35,0,2,status=O role=completed event=audit action=completed cue=completed link=on,status=O role=completed event=audit action=completed cue=completed link=on
+extra,3,35,1,2,status=D role=deadline event=audit action=due cue=due link=due,status=D role=deadline event=audit action=due cue=due link=due
+extra,4,28,0,5,status=N role=denied event=testing action=finish cue=not link=by,status=N role=denied event=testing action=finish cue=not link=by
+extra,4,28,1,0,,
+extra,5,34,0,6,,
+extra,5,34,1,0,,
+extra,6,27,0,5,,
+extra,6,27,1,0,,
+extra,7,3,0,6,status=O role=decision event=deploy action=decided cue=decided,status=O role=decision event=deploy action=decided cue=decided
+extra,7,3,1,0,,
+extra,7,34,0,6,status=O role=decision event=deploy action=decided cue=decided link=on,status=O role=decision event=deploy action=decided cue=decided link=on
+extra,7,34,1,0,,
+extra,8,14,0,9,status=O role=completed event=work action=finished cue=finished link=on,status=O role=completed event=work action=finished cue=finished link=on
+extra,8,14,1,0,,
+extra,8,50,0,9,status=O role=completed event=work action=finished cue=finished link=on,status=O role=completed event=work action=finished cue=finished link=on
+extra,8,50,1,0,,
+extra,9,24,0,4,status=O role=decision event=changed action=changed cue=changed link=on,status=O role=decision event=changed action=changed cue=changed link=on
+extra,9,24,1,0,,
+extra,9,35,0,3,status=O role=decision event=date action=changed cue=changed link=on,
+extra,9,35,1,3,status=N role=denied event=date action=changed cue=changed link=on,
+extra,9,44,0,3,status=O role=decision event=date action=changed cue=changed link=to,
+extra,9,44,1,0,,
+extra,10,23,0,0,,
+extra,10,23,1,0,,
+extra,10,49,0,0,,
+extra,10,49,1,0,,
+extra,11,22,0,4,status=O role=completed event=lock action=fixed cue=fixed link=by,
+extra,11,22,1,0,,
+extra,12,21,0,2,status=D role=deadline event=report action=due cue=due link=on,status=D role=deadline event=report action=due cue=due link=on
+extra,12,21,1,0,,
+extra,12,52,0,9,status=O role=occurred event=meeting action=happened cue=happened link=on,status=O role=occurred event=meeting action=happened cue=happened link=on
+extra,12,52,1,0,,

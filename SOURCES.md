@@ -151,3 +151,5 @@ The [original BibTeX](archive/nornicdb/docs/research/papers/persistence-semantic
 [Optional event hints with intact passages](notes/ai-generated/temporal-hints/README.md) · [Methods, sources and replay](notes/ai-generated/temporal-hints/methods.md) · 18 December 2026.
 
 [Temporal agreement, aliases and Seattle dispatch](notes/ai-generated/temporal-agreement/README.md) · [Methods, sources and replay](notes/ai-generated/temporal-agreement/methods.md) · 18 December 2026.
+
+[Separating event roles from deadlines](notes/ai-generated/temporal-roles/README.md) · [Methods, sources and replay](notes/ai-generated/temporal-roles/methods.md) · 18 December 2026.
