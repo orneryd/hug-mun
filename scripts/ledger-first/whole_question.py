@@ -77,7 +77,44 @@ def decode(words, answer):
     return data
 
 
-def acquire(packets, lab):
+def literal(text):
+    words = tokens(text)
+    request = question(text)
+    request["instructions"] += """
+Select exact index:word entries. Find both event spans even when no explicit dates are present. Use the main verb or noun rather than a helper like was, did or have. The span must contain the chosen action and ordinal. For 'when I booked' use decision, for 'booked for' use schedule, for 'finished' use completion. Duration is for a single length, never a time endpoint. Pronouns can refer to an earlier event noun or object, never an auxiliary. With multiple plausible referents use 0. Use the original argument order even after 'after' or 'before'."""
+    choices = ["0"] + [f"{i}:{w}" for i, w in enumerate(words, 1)]
+
+    def entry(k):
+        return {"type": "string", "enum": choices[:k]}
+
+    props = request["text"]["format"]["schema"]["properties"]
+    for i in refs(words):
+        props[f"p{i}"] = entry(i)
+    for side in "ab":
+        for field in ("lo", "hi", "actor", "action", "ordinal"):
+            props[side]["properties"][field] = entry(len(choices))
+    return request
+
+
+def numbered(words, raw):
+    def index(s):
+        if s == "0":
+            return 0
+        i, w = s.split(":", 1)
+        if not 1 <= int(i) <= len(words) or words[int(i) - 1] != w:
+            raise ValueError("token drift")
+        return int(i)
+
+    x = json.loads(raw)
+    for i in refs(words):
+        x[f"p{i}"] = index(x[f"p{i}"])
+    for side in "ab":
+        for key in ("lo", "hi", "actor", "action", "ordinal"):
+            x[side][key] = index(x[side][key])
+    return json.dumps(x)
+
+
+def acquire(packets, lab, *, refined=False):
     if os.getenv("ALLOW_LUNA") != "1":
         raise RuntimeError("explicit opt-in required for fresh inference")
     sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "beam-full"))
@@ -90,7 +127,7 @@ def acquire(packets, lab):
 
     def call(item):
         name, x = item
-        req = question(x["question"])
+        req = (literal if refined else question)(x["question"])
         raw = client.complete(identity(req), req)
         words = tokens(x["question"])
         return {
@@ -98,7 +135,9 @@ def acquire(packets, lab):
             "tokens": digest(words),
             "request": identity(req),
             "prediction": json.dumps(
-                decode(words, raw), sort_keys=True, separators=(",", ":")
+                decode(words, numbered(words, raw) if refined else raw),
+                sort_keys=True,
+                separators=(",", ":"),
             ),
         }
 
@@ -110,7 +149,7 @@ def acquire(packets, lab):
                 rows.append(r)
                 if len(rows) % 25 == 0:
                     print(len(rows), flush=True)
-        save(lab / "questions.csv", rows)
+        save(lab / ("literal.csv" if refined else "questions.csv"), rows)
         calls = client.conn.execute("SELECT status,cost,info FROM calls").fetchall()
         info = [json.loads(i) for status, cost, i in calls if status == "ok"]
         report = {
@@ -121,11 +160,13 @@ def acquire(packets, lab):
             "output": sum(i["usage"]["output_tokens"] for i in info),
             "estimated_usd": round(sum(c for _, c, _ in calls) / 1e6, 9),
         }
-        (lab / "usage.json").write_text(json.dumps(report, indent=2) + "\n")
+        (lab / ("cumulative.json" if refined else "usage.json")).write_text(
+            json.dumps(report, indent=2) + "\n"
+        )
     finally:
         client.http.close()
         client.conn.close()
 
 
 if __name__ == "__main__":
-    acquire(*map(Path, sys.argv[1:]))
+    acquire(*map(Path, sys.argv[1:3]), refined=sys.argv[3:] == ["--literal"])

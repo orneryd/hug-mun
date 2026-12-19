@@ -1,0 +1,13 @@
+view,method,arm,panel,labels,new_labels,raw_available,raw_correct,issued,equal,supported
+original,baseline,plain,200,153,32,24,14,0,0,0
+original,actions,plain,200,153,32,24,14,0,0,0
+original,baseline,prior,200,153,32,26,16,0,0,0
+original,actions,prior,200,153,32,26,16,0,0,0
+original,baseline,constrained,200,153,32,26,16,0,0,0
+original,actions,constrained,200,153,32,26,16,0,0,0
+corrected-v1,baseline,plain,200,153,32,24,16,0,0,0
+corrected-v1,actions,plain,200,153,32,24,16,0,0,0
+corrected-v1,baseline,prior,200,153,32,26,18,0,0,0
+corrected-v1,actions,prior,200,153,32,26,18,0,0,0
+corrected-v1,baseline,constrained,200,153,32,26,19,0,0,0
+corrected-v1,actions,constrained,200,153,32,26,19,0,0,0

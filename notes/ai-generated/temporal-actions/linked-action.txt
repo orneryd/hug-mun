@@ -1,0 +1,8 @@
+'LinkedAction.noBorrowing' depends on axioms: [propext]
+'LinkedAction.role' depends on axioms: [propext]
+'LinkedAction.sameScope' depends on axioms: [propext]
+'LinkedAction.sequence' depends on axioms: [propext]
+'LinkedAction.supported' depends on axioms: [propext]
+'LinkedAction.preserve' depends on axioms: [propext]
+'LinkedAction.ambiguous' depends on axioms: [propext]
+'LinkedAction.one' depends on axioms: [propext]
