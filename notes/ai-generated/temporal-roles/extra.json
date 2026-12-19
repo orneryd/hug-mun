@@ -1,0 +1,14 @@
+[
+ ["I finished packing on April 2 before the April 8 deadline.",["O","D"]],
+ ["Repairs were due on August 9 but finished on August 11.",["D","O"]],
+ ["The audit was due and completed on May 5.",["DO"]],
+ ["I did not finish testing by May 5.",["N"]],
+ ["I might have finished the form on May 6.",["U"]],
+ ["Did you finish the test on April 4?",["U"]],
+ ["On July 1 we decided to deploy on July 7.",["O","P"]],
+ ["I reported on May 1 that she finished the work on April 27.",["O","O"]],
+ ["The due date changed on May 1 from May 4 to May 8.",["O","N","D"]],
+ ["If testing finishes on April 8, we can deploy on April 9.",["U","U"]],
+ ["She fixed the lock by August 4.",["U"]],
+ ["The report is due on May 8. The meeting happened on May 8.",["D","O"]]
+]
