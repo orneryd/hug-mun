@@ -1,0 +1,121 @@
+report,cut,arm,pool,answer,reason
+r01,arrival,whole,v1 v2,v1,accepted
+r01,arrival,luna,v1,v1,accepted
+r01,arrival,parallel,v1 v2,v1,accepted
+r01,final,whole,v1 v2,v1,accepted
+r01,final,luna,v1,v1,accepted
+r01,final,parallel,v1 v2,v1,accepted
+r02,arrival,whole,v1 v2,v2,accepted
+r02,arrival,luna,v2,v2,accepted
+r02,arrival,parallel,v1 v2,v2,accepted
+r02,final,whole,v1 v2,v2,accepted
+r02,final,luna,v2,v2,accepted
+r02,final,parallel,v1 v2,v2,accepted
+r03,arrival,whole,v1 v2,v1,accepted
+r03,arrival,luna,v1,v1,accepted
+r03,arrival,parallel,v1 v2,v1,accepted
+r03,final,whole,v1 v2,v1,accepted
+r03,final,luna,v1,v1,accepted
+r03,final,parallel,v1 v2,v1,accepted
+r04,arrival,whole,v3,v3,accepted
+r04,arrival,luna,v3,v3,accepted
+r04,arrival,parallel,v3,v3,accepted
+r04,final,whole,v3,v3,accepted
+r04,final,luna,v3,v3,accepted
+r04,final,parallel,v3,v3,accepted
+r05,arrival,whole,v1,v1,accepted
+r05,arrival,luna,v1,v1,accepted
+r05,arrival,parallel,v1,v1,accepted
+r05,final,whole,v1,v1,accepted
+r05,final,luna,v1,v1,accepted
+r05,final,parallel,v1,v1,accepted
+r06,arrival,whole,v1 v2,,ambiguous
+r06,arrival,luna,v1 v2,,ambiguous
+r06,arrival,parallel,v1 v2,,ambiguous
+r06,final,whole,v1 v2,,ambiguous
+r06,final,luna,v1 v2,,ambiguous
+r06,final,parallel,v1 v2,,ambiguous
+r07,arrival,whole,v1 v2 v3,v2,accepted
+r07,arrival,luna,v2,v2,accepted
+r07,arrival,parallel,v1 v2 v3,v2,accepted
+r07,final,whole,v1 v2 v3,v2,accepted
+r07,final,luna,v2,v2,accepted
+r07,final,parallel,v1 v2 v3,v2,accepted
+r08,arrival,whole,v1 v2 v3,,ambiguous
+r08,arrival,luna,v1,,ambiguous
+r08,arrival,parallel,v1 v2 v3,,ambiguous
+r08,final,whole,v1 v2 v3,,ambiguous
+r08,final,luna,v1,,ambiguous
+r08,final,parallel,v1 v2 v3,,ambiguous
+r09,arrival,whole,v1 v2 v3,v3,accepted
+r09,arrival,luna,v3,v3,accepted
+r09,arrival,parallel,v1 v3 v2,v3,accepted
+r09,final,whole,v1 v2 v3,v3,accepted
+r09,final,luna,v3,v3,accepted
+r09,final,parallel,v1 v3 v2,v3,accepted
+r10,arrival,whole,v1 v2 v3,,ambiguous
+r10,arrival,luna,v1 v2 v3,,ambiguous
+r10,arrival,parallel,v1 v2 v3,,ambiguous
+r10,final,whole,v1 v2 v3,v1,accepted
+r10,final,luna,v1,v1,accepted
+r10,final,parallel,v1 v2 v3,v1,accepted
+r11,arrival,whole,v1 v2,,ambiguous
+r11,arrival,luna,v1 v2,,ambiguous
+r11,arrival,parallel,v1 v2,,ambiguous
+r11,final,whole,v1 v2,v2,accepted
+r11,final,luna,v2,v2,accepted
+r11,final,parallel,v1 v2,v2,accepted
+r12,arrival,whole,v1 v2 v3,,ambiguous
+r12,arrival,luna,v1 v2 v3,,ambiguous
+r12,arrival,parallel,v1 v2 v3,,ambiguous
+r12,final,whole,v1 v2 v3,v1,accepted
+r12,final,luna,v1,v1,accepted
+r12,final,parallel,v1 v2 v3,v1,accepted
+r13,arrival,whole,v1 v2 v3,v3,accepted
+r13,arrival,luna,v3,v3,accepted
+r13,arrival,parallel,v1 v3 v2,v3,accepted
+r13,final,whole,v1 v2 v3,v3,accepted
+r13,final,luna,v3,v3,accepted
+r13,final,parallel,v1 v3 v2,v3,accepted
+r14,arrival,whole,v1 v2,v1,accepted
+r14,arrival,luna,v1,v1,accepted
+r14,arrival,parallel,v1 v2,v1,accepted
+r14,final,whole,v1 v2,v1,accepted
+r14,final,luna,v1,v1,accepted
+r14,final,parallel,v1 v2,v1,accepted
+r15,arrival,whole,v2,,ambiguous
+r15,arrival,luna,v2,,ambiguous
+r15,arrival,parallel,v2,,ambiguous
+r15,final,whole,v2,,mismatch
+r15,final,luna,,,conflict
+r15,final,parallel,v2,,conflict
+r16,arrival,whole,v1 v2,,ambiguous
+r16,arrival,luna,v1 v2,,ambiguous
+r16,arrival,parallel,v1 v2,,ambiguous
+r16,final,whole,v1 v2,v2,accepted
+r16,final,luna,v2,v2,accepted
+r16,final,parallel,v1 v2,v2,accepted
+r17,arrival,whole,v1 v2 v3,,ambiguous
+r17,arrival,luna,v1,,ambiguous
+r17,arrival,parallel,v1 v2 v3,,ambiguous
+r17,final,whole,v1 v2 v3,v1,accepted
+r17,final,luna,v1,v1,accepted
+r17,final,parallel,v1 v2 v3,v1,accepted
+r18,arrival,whole,v1 v2 v3,,ambiguous
+r18,arrival,luna,v1 v2 v3,,ambiguous
+r18,arrival,parallel,v1 v2 v3,,ambiguous
+r18,final,whole,v1 v2 v3,v3,accepted
+r18,final,luna,v3,v3,accepted
+r18,final,parallel,v1 v3 v2,v3,accepted
+r19,arrival,whole,v1 v2,,ambiguous
+r19,arrival,luna,v1 v2,,ambiguous
+r19,arrival,parallel,v1 v2,,ambiguous
+r19,final,whole,v1 v2,,ambiguous
+r19,final,luna,v1 v2,,ambiguous
+r19,final,parallel,v1 v2,,ambiguous
+r20,arrival,whole,v1 v2 v3,,unknown
+r20,arrival,luna,,,unknown
+r20,arrival,parallel,v1 v2 v3,,unknown
+r20,final,whole,v1 v2 v3,,unknown
+r20,final,luna,,,unknown
+r20,final,parallel,v1 v2 v3,,unknown

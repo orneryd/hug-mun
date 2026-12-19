@@ -1,0 +1,8 @@
+'ParallelSearch.channels' depends on axioms: [propext]
+'ParallelSearch.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ParallelSearch.origin' depends on axioms: [propext, Quot.sound]
+'ParallelSearch.unique' depends on axioms: [propext, Quot.sound]
+'ParallelSearch.retrieved' depends on axioms: [propext, Quot.sound]
+'ParallelSearch.priority' depends on axioms: [propext, Quot.sound]
+'ParallelSearch.verified' depends on axioms: [propext, Quot.sound]
+'ParallelSearch.ambiguous' depends on axioms: [propext, Quot.sound]
