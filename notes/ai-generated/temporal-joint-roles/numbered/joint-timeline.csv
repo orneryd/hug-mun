@@ -1,0 +1,21 @@
+id,received,minute,place,pattern,color,origin,tag,arrival,final
+r14,20,1,A,Q7???,blue,r14,v1 v2,v1,v1
+r18,24,2,A,?????,white,r18,v1 v2 v3,v1,v1
+r02,7,5,J,Q7???,green,r02,v1 v2,v2,v2
+r03,8,5,B,Q7???,blue,r01,v1 v2,v1,v1
+r04,8,6,Q,?????,white,r04,v1 v2 v3,v3,v3
+r05,9,6,B,Q7M??,green,r05,v1,v1,v1
+r06,11,10,C,Q7???,blue,r06,v1 v2,v1 v2,v1 v2
+r07,12,10,C,???49,green,r07,v2,v2,v2
+r19,25,10,C,Q7???,unknown,r19,v1 v2,v1 v2,v1 v2
+r09,14,12,C,?????,white,r09,v1 v2 v3,v1 v2 v3,v1 v2 v3
+r10,16,15,D,?????,green,r10,v1 v2 v3,v1 v2 v3,v1
+r11,17,15,Q,Q7???,green,r11,v1 v2,v1 v2,v2
+r12,18,15,D,?????,green,r10,v1 v2 v3,v1 v2 v3,v1
+r15,21,16,D,Q7N49,blue,r15,v2,v2,
+r13,19,17,B,R????,white,r13,v3,v3,v3
+r16,22,21,L,Q7???,green,r16,v1 v2,v1 v2,v2
+r17,23,22,E,?????,blue,r17,v1 v2 v3,v1 v2 v3,v1
+r01,6,-1,B,Q7???,blue,r01,v1 v2,unknown,unknown
+r08,13,-1,C,?????,blue,r08,v1 v2 v3,unknown,unknown
+r20,26,-1,C,?????,dark,r20,v1 v2 v3,unknown,unknown

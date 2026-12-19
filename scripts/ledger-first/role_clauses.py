@@ -10,7 +10,7 @@ from hint_panel import read_codes
 from leads_luna import identity
 from measure import save
 from reader import digest, load
-from role_epochs import materialize
+from role_epochs import distinct_roles, materialize
 from role_extract import KINDS, entries, task
 from role_panel import target_index
 from role_rules import decode, project
@@ -60,9 +60,9 @@ def recover(data):
     return new
 
 
-def run(f, prior, part, pn, an, n, lab):
+def run(f, prior, part, pn, an, n, lab, readings=None):
     indexed = {(r["scope"], r["turn"], r["start"]) for r in load(lab / "records.json")}
-    codes = read_codes(lab / "fields.csv")
+    codes = read_codes(lab / "fields.csv") if readings is None else None
     groups = defaultdict(list)
     raw = defaultdict(set)
     kept = defaultdict(set)
@@ -74,7 +74,11 @@ def run(f, prior, part, pn, an, n, lab):
         if not expected and (scope, t, start) not in indexed:
             continue
         req = task(words)
-        slots = project(words, decode(req, codes[identity(req)]))
+        slots = (
+            project(words, decode(req, codes[identity(req)]))
+            if readings is None
+            else readings[i]
+        )
         target = target_index(text, start)
         mid = words.index("TARGET")
         base = target - (mid + 1)
@@ -119,7 +123,9 @@ def run(f, prior, part, pn, an, n, lab):
                     }
                 )
         groups[group, scope, t].append(rec)
-    base_rows = [x for rows in groups.values() for r in rows for x in r["verified"]]
+    base_rows = distinct_roles(
+        [x for rows in groups.values() for r in rows for x in r["verified"]]
+    )
     extra = [x for rows in groups.values() for x in recover(rows)]
     before = materialize(lab, base_rows, "before.log")
     after = materialize(lab, base_rows + extra, "after.log")

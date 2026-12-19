@@ -1,0 +1,7 @@
+view,arm,panel,full_dates,day_week_label,comparable,equal,different
+original,plain,200,26,121,18,10,8
+original,prior,200,26,121,17,11,6
+original,constrained,200,26,121,17,12,5
+corrected-v1,plain,200,26,121,18,12,6
+corrected-v1,prior,200,26,121,17,13,4
+corrected-v1,constrained,200,26,121,17,14,3

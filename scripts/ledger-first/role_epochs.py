@@ -139,3 +139,13 @@ if __name__ == "__main__":
     from pathlib import Path
 
     fixture(Path(sys.argv[1]))
+
+
+def distinct_roles(rows):
+    """Retain the first pointer set for each claim in a single ingestion snapshot."""
+    unique = {}
+    for row in rows:
+        original = unique.setdefault((row["event"], row["role"], row["origin"]), row)
+        if any(original[k] != row[k] for k in ("day", "since")):
+            raise ValueError("conflicting dates or versions for one mention")
+    return list(unique.values())

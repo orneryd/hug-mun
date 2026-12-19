@@ -1,0 +1,10 @@
+mode,arm,n,correct,wrong,ambiguous,conflict,unknown,lost
+previous,tag,18,7,1,10,0,0,1
+previous,arrival,18,10,1,6,0,1,1
+previous,final,18,14,0,2,1,1,1
+joint,tag,18,5,1,11,1,0,2
+joint,arrival,18,8,1,7,1,1,2
+joint,final,18,12,0,3,2,1,2
+checked,tag,18,5,1,11,1,0,2
+checked,arrival,18,8,1,7,1,1,2
+checked,final,18,12,0,3,2,1,2

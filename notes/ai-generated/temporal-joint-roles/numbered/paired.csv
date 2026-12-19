@@ -1,0 +1,10 @@
+method,arm,pairs,won_vs_individual,lost_vs_individual,low_pp,high_pp
+individual,plain,55,0,0,0.0,0.0
+individual,prior,55,0,0,0.0,0.0
+individual,constrained,55,0,0,0.0,0.0
+numbered,plain,55,0,0,0.0,0.0
+numbered,prior,55,6,6,-3.571,3.553
+numbered,constrained,58,5,2,-1.026,4.124
+literal,plain,55,0,0,0.0,0.0
+literal,prior,55,4,4,-2.642,3.046
+literal,constrained,58,5,2,-1.026,4.145

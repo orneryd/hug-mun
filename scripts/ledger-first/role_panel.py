@@ -13,7 +13,7 @@ from leads_luna import identity
 from measure import save, sha
 from neighbor_trial import proof
 from reader import digest, load
-from role_epochs import materialize
+from role_epochs import distinct_roles, materialize
 from role_extract import KINDS, entries, task
 from role_rules import CLASS, decode, project
 
@@ -30,13 +30,13 @@ def target_index(text, start):
     raise ValueError("missing date")
 
 
-def ground(f, prior, part, pn, an, n, hints, lab):
+def ground(f, prior, part, pn, an, n, hints, lab, readings=None):
     out = lab / "output"
     for r in csv_rows(n.parent / "temporal-hints" / "manifest.csv"):
         assert sha(hints / r["file"]) == r["sha256"]
     records = load(hints / "records.json")
     bykey = {(r["scope"], r["turn"], r["start"]): r for r in records}
-    codes = read_codes(lab / "fields.csv")
+    codes = read_codes(lab / "fields.csv") if readings is None else None
     seen = set()
     checked = []
     prepared = []
@@ -53,7 +53,9 @@ def ground(f, prior, part, pn, an, n, hints, lab):
         seen.add(h)
         start, _end, m, day, y = stamp
         rec = bykey.get((scope, t, start))
-        proposals = project(words, decode(req, codes[h]))
+        proposals = (
+            project(words, decode(req, codes[h])) if readings is None else readings[i]
+        )
         mid = words.index("TARGET")
         base = target_index(text, start) - (mid + 1)
         if rec:
@@ -150,15 +152,17 @@ def ground(f, prior, part, pn, an, n, hints, lab):
                     )
                 )
             cases.append(item)
-    assert seen == set(codes) and len(used) == len(records) == len(bykey)
+    assert len(used) == len(records) == len(bykey)
+    if readings is None:
+        assert seen == set(codes)
+    else:
+        assert len(readings) == i
     assert sum(r["set"] == "spot" for r in cases) == len(spot) == 20
     assert proof("TimeRole", [x["facts"] for x in checked]) == [
         x["accepted"] for x in checked
     ]
-    unique = {}
-    for r in prepared:
-        unique.setdefault((r["event"], r["role"], r["origin"]), r)
-    result = materialize(lab, list(unique.values()))
+    unique = distinct_roles(prepared)
+    result = materialize(lab, unique)
     grouped = defaultdict(list)
     tracks = defaultdict(set)
     for anchor, k, origin, day, c, a, l, slot, note in result:

@@ -1,0 +1,7 @@
+view,method,common,plain,prior,constrained
+original,individual,12,7,8,8
+original,numbered,12,7,8,8
+original,literal,12,7,8,8
+corrected-v1,individual,12,9,10,10
+corrected-v1,numbered,12,9,10,10
+corrected-v1,literal,12,9,10,10
