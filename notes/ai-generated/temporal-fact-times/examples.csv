@@ -1,0 +1,17 @@
+case,source_a,day_a,source_b,day_b,ask_a,ask_b,expected
+two_deadlines,The design deadline is TARGET,13,The printing deadline is TARGET,17,design deadline,printing deadline,4
+two_schedules,The concert is scheduled for TARGET,20,The rehearsal is scheduled for TARGET,15,scheduled concert,scheduled rehearsal,5
+mixed,The repairs are scheduled for TARGET,10,The inspection deadline is TARGET,16,scheduled repairs,inspection deadline,6
+earlier,The original essay deadline is TARGET,24,The revised essay deadline is TARGET,18,original essay deadline,revised essay deadline,6
+reversed,The first draft deadline is TARGET,8,The updated draft deadline is TARGET,12,updated draft deadline,first draft deadline,4
+same_day,The photo deadline is TARGET,18,The exhibit deadline is TARGET,18,photo deadline,exhibit deadline,0
+cancelled,The concert scheduled for TARGET was cancelled,20,The rehearsal is scheduled for TARGET,15,scheduled concert,scheduled rehearsal,
+tentative,The concert is tentatively scheduled for TARGET,20,The rehearsal is scheduled for TARGET,15,scheduled concert,scheduled rehearsal,
+attendance,The concert is scheduled for TARGET,20,The rehearsal is scheduled for TARGET,15,when I attended the concert,scheduled rehearsal,
+unknown_year,The concert is scheduled for TARGET,0,The rehearsal is scheduled for TARGET,15,scheduled concert,scheduled rehearsal,
+repeated,The first review deadline is TARGET,20,The second review deadline is TARGET,23,first review deadline,updated review deadline,
+different_project,The first library draft deadline is TARGET,6,The updated museum draft deadline is TARGET,10,first library draft deadline,updated museum draft deadline,
+distinct_people,Mara booked repairs for TARGET,5,Lee booked pickup for TARGET,8,repairs scheduled for Lee,pickup scheduled for Mara,
+ownership,The first report deadline is TARGET for Mara,7,The updated report deadline is TARGET for Lee,9,first report deadline,updated report deadline,
+separate_projects,The first review deadline is TARGET for project Alpha,7,The updated review deadline is TARGET for project Beta,9,first review deadline,updated review deadline,
+proposal,The team wants the draft deadline moved to TARGET,8,The inspection deadline is TARGET,11,draft deadline,inspection deadline,
