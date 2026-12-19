@@ -5,7 +5,6 @@ from itertools import zip_longest
 from pathlib import Path
 
 import pyarrow.parquet as pq
-
 from clauses import csv_rows
 from endpoint_refs import fragments
 from independent_search import (
