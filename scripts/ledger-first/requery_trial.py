@@ -64,7 +64,7 @@ def audit_side(visible, bank, src, scope, ask, cut):
     return len(same), len(same & visible.keys()), len(matches_here)
 
 
-def run(s, notes, lab, prior):
+def run(s, notes, lab, prior, protect=False):
     out = lab / "output"
     stage = prior / "prior/prior"
     probe = stage / "prior/prior"
@@ -113,6 +113,8 @@ def run(s, notes, lab, prior):
         anchors = seeds(before, selected, available, docs, bank, weights)
         protected = set(before[:8]) | {t for t, *_ in anchors.values()}
         protected.update(int(selected[k]) for k in "ab" if int(selected[k + "_slot"]))
+        if protect:
+            protected.update(w.turn for w in bank.values() if w.turn in before)
         for arm in ARMS:
             ranked = [
                 candidates(scope, arm, k, anchors[k], bank, weights, before, max(docs))
@@ -196,4 +198,5 @@ def run(s, notes, lab, prior):
 
 
 if __name__ == "__main__":
-    run(*map(Path, sys.argv[1:]))
+    assert sys.argv[5:] in ([], ["--protect"])
+    run(*map(Path, sys.argv[1:5]), protect=bool(sys.argv[5:]))
