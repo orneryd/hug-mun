@@ -12,7 +12,7 @@ from measure import save
 from resolve_audit import labels
 
 
-def examples(notes, lab, prior):
+def examples(notes, lab, prior, primary):
     cases = csv_rows(notes / "temporal-fact-times/examples.csv")
     panels = {}
     checks = []
@@ -21,10 +21,16 @@ def examples(notes, lab, prior):
         requests = []
         slots = {}
         for i, k in enumerate("ab", 1):
-            c = read_claim(item["source_" + k].split(), i, i, int(item["day_" + k]))
+            c = read_claim(
+                item["source_" + k].split(),
+                i,
+                i,
+                int(item["day_" + k]),
+                primary=primary,
+            )
             if c:
                 claims[i] = c
-            requests.append(classify(item["ask_" + k]))
+            requests.append(classify(item["ask_" + k], primary=primary))
             j = 3 - i if item["ask_a"].startswith("updated ") else i
             slots[k] = str(j)
             slots[k + "_slot"] = str(2 * j)
@@ -94,6 +100,6 @@ def inspect(s, lab, prior):
 
 
 if __name__ == "__main__":
-    s, notes, lab, prior = map(Path, sys.argv[1:])
-    examples(notes, lab, prior)
+    s, notes, lab, prior = map(Path, sys.argv[1:5])
+    examples(notes, lab, prior, sys.argv[5:] == ["--primary"])
     inspect(s, lab, prior)

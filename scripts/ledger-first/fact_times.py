@@ -130,9 +130,10 @@ class Ask:
     terms: frozenset
     order: str
     revision: bool
+    original: bool = False
 
 
-def classify(text, hint="unknown"):
+def classify(text, hint="unknown", *, primary=False):
     text = text.lower()
     if re.search(r"\b(?:if|not|might|maybe|would|could|or)\b", text):
         return Ask(0, frozenset(), "", False)
@@ -165,10 +166,11 @@ def classify(text, hint="unknown"):
         frozenset(tokens(text)),
         next(iter(orders)) if len(orders) == 1 else "",
         bool(re.search(REV, text)),
+        not primary and "original" in words(text),
     )
 
 
-def read_claim(ws, uid, turn, value):
+def read_claim(ws, uid, turn, value, *, primary=False):
     if ws.count("TARGET") != 1:
         return None
     j = ws.index("TARGET")
@@ -180,6 +182,17 @@ def read_claim(ws, uid, turn, value):
     )
     pre = " ".join(ws[start:j]).lower()
     post = " ".join(ws[j + 1 : stop]).lower()
+    # Preserve the pre-audit branch only to reproduce the frozen primary comparison.
+    if not primary and (
+        re.search(
+            r"\b(?:want(?:s|ed)?|hope(?:s|d)?|wish(?:es|ed)?|request(?:s|ed)?|propos(?:e|es|ed|ing)|suggest(?:ed|s)?|pending|considering)\b",
+            pre,
+        )
+        or re.search(
+            r"\b(?:pending|unconfirmed|subject to approval|tentative|proposed)\b", post
+        )
+    ):
+        return None
     if "other" in pre:
         parts = re.split(r", with |, and | and |, but ", pre)
         if len(parts) < 2 or "other" in parts[-1]:
@@ -265,6 +278,7 @@ def supports(q, c):
         and q.terms <= c.description
         and (not q.order or q.order == c.order)
         and (not q.revision or c.revision)
+        and (not q.original or not c.revision)
     )
 
 

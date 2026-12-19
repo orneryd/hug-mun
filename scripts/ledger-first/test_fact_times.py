@@ -119,3 +119,23 @@ class FactTimesTest(unittest.TestCase):
         self.assertEqual(history([a, replace(b, revision=False)]), {})
         c = replace(b, uid=3, value=45, turn=11)
         self.assertEqual(history([c, b, a]), {2: 1, 3: 2})
+
+    def test_proposed_or_original(self):
+        for text in (
+            "The team wants the draft deadline moved to TARGET",
+            "Mara requested a design deadline of TARGET",
+            "We hope the review deadline is TARGET",
+            "The inspection deadline is TARGET pending approval",
+        ):
+            self.assertIsNone(read_claim(text.split(), 1, 1, 30), text)
+        q = classify("original essay deadline")
+        self.assertTrue(
+            supports(
+                q, read_claim(["The", "original", "essay", "deadline", "is", "TARGET"], 1, 1, 30)
+            )
+        )
+        self.assertFalse(
+            supports(
+                q, read_claim(["The", "revised", "essay", "deadline", "is", "TARGET"], 2, 2, 20)
+            )
+        )

@@ -52,21 +52,21 @@ def pair(a, b, cut, duration, parents=None, revision=False):
     }
 
 
-def claims_by_turn(s, notes):
+def claims_by_turn(s, notes, primary):
     by_turn = defaultdict(list)
     for i, (key, ws) in enumerate(inputs(s, notes), 1):
         if key[0] != "beam":
             continue
         _, scope, turn, _, _, month, day, year = key
         value = date(year, month, day).toordinal() if year else 0
-        c = read_claim(ws, i, turn, value)
+        c = read_claim(ws, i, turn, value, primary=primary)
         if c:
             by_turn[scope, turn].append(c)
     assert i == 2015
     return by_turn
 
 
-def questions(s, notes):
+def questions(s, notes, primary):
     for n, q, words, x in proposals(
         s / "temporal-independent-v1/split/packets.json",
         notes / "temporal-actions/literal.csv",
@@ -75,7 +75,9 @@ def questions(s, notes):
         for side in "ab":
             z = x[side]
             span = " ".join(words[z["lo"] - 1 : z["hi"]]) if valid(z) else ""
-            requests.append(classify(span, z["role"]) if span else classify(""))
+            requests.append(
+                classify(span, z["role"], primary=primary) if span else classify("")
+            )
         # Only a single scalar difference. A positive distance carries no direction.
         scalar = bool(
             re.search(r"\bhow many (?:days|weeks)\b", q, re.IGNORECASE)
@@ -137,15 +139,15 @@ def prior_verified(s, notes, prior, lab):
     }
 
 
-def run(s, notes, lab, prior):
+def run(s, notes, lab, prior, primary=False):
     out = lab / "output"
     probe = prior / "prior/prior"
     # Isolated, synthetic snapshot and overlap checks.
     (lab / "ledgerprobe").symlink_to(probe / "ledgerprobe")
     fixture(lab)
     dates = prior_verified(s, notes, prior, lab)
-    bank = claims_by_turn(s, notes)
-    qs = dict(questions(s, notes))
+    bank = claims_by_turn(s, notes, primary)
+    qs = dict(questions(s, notes, primary))
     old = {r["name"]: r for r in csv_rows(prior / "output/plain.csv")}
     panels = {}
     checks = []
@@ -270,4 +272,4 @@ def run(s, notes, lab, prior):
 
 
 if __name__ == "__main__":
-    run(*map(Path, sys.argv[1:]))
+    run(*map(Path, sys.argv[1:5]), primary=sys.argv[5:] == ["--primary"])
