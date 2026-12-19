@@ -1,0 +1,81 @@
+report,cut,arm,pool,answer,reason,role
+r01,arrival,independent,v1 v2,v1,accepted,unknown
+r01,arrival,required,v1 v2,,unsupported,unknown
+r01,final,independent,v1 v2,v1,accepted,unknown
+r01,final,required,v1 v2,,unsupported,unknown
+r02,arrival,independent,v1 v2,v2,accepted,unknown
+r02,arrival,required,v1 v2,,unsupported,unknown
+r02,final,independent,v1 v2,v2,accepted,unknown
+r02,final,required,v1 v2,,unsupported,unknown
+r03,arrival,independent,v1 v2,,unsupported,relay
+r03,arrival,required,v1 v2,,unsupported,relay
+r03,final,independent,v1 v2,,unsupported,relay
+r03,final,required,v1 v2,,unsupported,relay
+r04,arrival,independent,v3,v3,accepted,witness
+r04,arrival,required,v3,v3,accepted,witness
+r04,final,independent,v3,v3,accepted,witness
+r04,final,required,v3,v3,accepted,witness
+r05,arrival,independent,v1,v1,accepted,witness
+r05,arrival,required,v1,v1,accepted,witness
+r05,final,independent,v1,v1,accepted,witness
+r05,final,required,v1,v1,accepted,witness
+r06,arrival,independent,v1 v2,,ambiguous,unknown
+r06,arrival,required,v1 v2,,ambiguous,unknown
+r06,final,independent,v1 v2,,ambiguous,unknown
+r06,final,required,v1 v2,,ambiguous,unknown
+r07,arrival,independent,v1 v2 v3,v2,accepted,unknown
+r07,arrival,required,v1 v2 v3,,unsupported,unknown
+r07,final,independent,v1 v2 v3,v2,accepted,unknown
+r07,final,required,v1 v2 v3,,unsupported,unknown
+r08,arrival,independent,v1 v2 v3,,ambiguous,unknown
+r08,arrival,required,v1 v2 v3,,ambiguous,unknown
+r08,final,independent,v1 v2 v3,,ambiguous,unknown
+r08,final,required,v1 v2 v3,,ambiguous,unknown
+r09,arrival,independent,v1 v3 v2,v3,accepted,unknown
+r09,arrival,required,v1 v3 v2,,unsupported,unknown
+r09,final,independent,v1 v3 v2,v3,accepted,unknown
+r09,final,required,v1 v3 v2,,unsupported,unknown
+r10,arrival,independent,v1 v2 v3,,ambiguous,unknown
+r10,arrival,required,v1 v2 v3,,ambiguous,unknown
+r10,final,independent,v1 v2 v3,v1,accepted,unknown
+r10,final,required,v1 v2 v3,,unsupported,unknown
+r11,arrival,independent,v1 v2,,ambiguous,unknown
+r11,arrival,required,v1 v2,,ambiguous,unknown
+r11,final,independent,v1 v2,v2,accepted,unknown
+r11,final,required,v1 v2,,unsupported,unknown
+r12,arrival,independent,v1 v2 v3,,ambiguous,relay
+r12,arrival,required,v1 v2 v3,,ambiguous,relay
+r12,final,independent,v1 v2 v3,,unsupported,relay
+r12,final,required,v1 v2 v3,,unsupported,relay
+r13,arrival,independent,v1 v3 v2,v3,accepted,unknown
+r13,arrival,required,v1 v3 v2,,unsupported,unknown
+r13,final,independent,v1 v3 v2,v3,accepted,unknown
+r13,final,required,v1 v3 v2,,unsupported,unknown
+r14,arrival,independent,v1 v2,v1,accepted,unknown
+r14,arrival,required,v1 v2,,unsupported,unknown
+r14,final,independent,v1 v2,v1,accepted,unknown
+r14,final,required,v1 v2,,unsupported,unknown
+r15,arrival,independent,v2,,ambiguous,unknown
+r15,arrival,required,v2,,ambiguous,unknown
+r15,final,independent,v2,,conflict,unknown
+r15,final,required,v2,,conflict,unknown
+r16,arrival,independent,v1 v2,,ambiguous,unknown
+r16,arrival,required,v1 v2,,ambiguous,unknown
+r16,final,independent,v1 v2,v2,accepted,unknown
+r16,final,required,v1 v2,,unsupported,unknown
+r17,arrival,independent,v1 v2 v3,,ambiguous,unknown
+r17,arrival,required,v1 v2 v3,,ambiguous,unknown
+r17,final,independent,v1 v2 v3,v1,accepted,unknown
+r17,final,required,v1 v2 v3,,unsupported,unknown
+r18,arrival,independent,v1 v2 v3,,ambiguous,mover
+r18,arrival,required,v1 v2 v3,,ambiguous,mover
+r18,final,independent,v1 v3 v2,v3,accepted,mover
+r18,final,required,v1 v3 v2,v3,accepted,mover
+r19,arrival,independent,v1 v2,,ambiguous,unknown
+r19,arrival,required,v1 v2,,ambiguous,unknown
+r19,final,independent,v1 v2,,ambiguous,unknown
+r19,final,required,v1 v2,,ambiguous,unknown
+r20,arrival,independent,v1 v2 v3,,unknown,unknown
+r20,arrival,required,v1 v2 v3,,unknown,unknown
+r20,final,independent,v1 v2 v3,,unknown,unknown
+r20,final,required,v1 v2 v3,,unknown,unknown

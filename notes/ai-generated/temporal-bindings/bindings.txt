@@ -1,0 +1,8 @@
+'Bindings.participant' depends on axioms: [propext]
+'Bindings.activity' depends on axioms: [propext]
+'Bindings.timing' depends on axioms: [propext]
+'Bindings.uniqueOwner' depends on axioms: [propext]
+'Bindings.incomplete' depends on axioms: [propext]
+'Bindings.constraints' depends on axioms: [propext, Quot.sound]
+'Bindings.grounded' depends on axioms: [propext]
+'Bindings.arithmetic' depends on axioms: [propext, Quot.sound]
