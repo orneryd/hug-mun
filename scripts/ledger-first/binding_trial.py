@@ -218,7 +218,42 @@ def verify(tests, pairs):
     print(len(tests), "comparisons and", len(pairs), "pairs matched Lean", flush=True)
 
 
-def run(s, notes, lab, prior):
+def explore(pool):
+    for arm in ("ties", "bonus"):
+        revised = []
+        for points, x, t in pool["pooled"]:
+            matches = sum(checks(t).values()) - int(not t["ordinal"])
+            revised.append(
+                ((points, matches) if arm == "ties" else points + matches, x, t)
+            )
+        pool[arm] = revised
+
+
+def available(t):
+    pairs = {
+        "actor": ("who", "actor"),
+        "role": ("wanted", "role"),
+        "action": ("verb", "action"),
+        "object": ("objects", "head"),
+        "time": ("kind", "timeRole"),
+    }
+    result = {}
+    for field, (wanted, actual) in pairs.items():
+        result[field + "_state"] = (
+            "both"
+            if not t[wanted] and not t[actual]
+            else "query"
+            if not t[wanted]
+            else "source"
+            if not t[actual]
+            else "different"
+            if not checks(t)[field]
+            else "match"
+        )
+    return result
+
+
+def run(s, notes, lab, prior, extension=False):
     out = lab / "output"
     tests, pairs = [], []
     records = ingest(s, notes, lab, tests)
@@ -233,6 +268,7 @@ def run(s, notes, lab, prior):
     }
     predictions = []
     inventory = []
+    availability = []
     trace = []
     for panel, (r, _, local) in enumerate(panels, 1):
         name = r["name"]
@@ -240,6 +276,12 @@ def run(s, notes, lab, prior):
         queries = readings[name]
         pools = [rank(q, items, tests) for q in queries]
         for side, q, pool in zip("ab", queries, pools, strict=True):
+            if extension:
+                explore(pool)
+                for _, x, t in pool["pooled"]:
+                    availability.append(
+                        {"name": name, "side": side, "slot": x["uid"], **available(t)}
+                    )
             included = {x["uid"] for _, x, _ in pool["pooled"]}
             for x in items:
                 t = q[0] | x["fields"] if q else None
@@ -280,7 +322,9 @@ def run(s, notes, lab, prior):
                     ),
                 }
             )
-        for arm in ARMS:
+        for arm in (
+            ("pooled", "ties", "bonus", "strict", "compatible") if extension else ARMS
+        ):
             picks = [select(pool[arm]) for pool in pools]
             result = {"name": name, "arm": arm, "days": ""}
             for side, pick in zip("ab", picks, strict=True):
@@ -308,6 +352,8 @@ def run(s, notes, lab, prior):
         ],
     )
     save(lab / "trace.csv", trace)
+    if extension:
+        save(lab / "availability.csv", availability)
     save(
         out / "frozen.csv",
         [
@@ -318,10 +364,11 @@ def run(s, notes, lab, prior):
                 out / "predictions.csv",
                 lab / "dates.csv",
                 lab / "trace.csv",
+                *((lab / "availability.csv",) if extension else ()),
             )
         ],
     )
 
 
 if __name__ == "__main__":
-    run(*map(Path, sys.argv[1:]))
+    run(*map(Path, sys.argv[1:5]), extension=sys.argv[5:] == ["--explore"])
