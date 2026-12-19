@@ -1,0 +1,5 @@
+# AI-generated follow-up · Can literal words replace numbered pointers?
+
+Codex · 18 December 2026 · Exploratory after the numbered joint trial · Independent review pending
+
+Luna missed multiple time pointers on the fictional reports and sometimes labeled the date link as the supporting verb in BEAM. Preserve all first-run outputs. Replace position choices with literal token choices drawn from the same input vocabulary. Reject nonunique references within the allowed positions. Remove position prefixes. Keep numbered date markers, role codes, per-mention evidence tests, index, context and selector. Keep previous singleton readings. Replay unchanged selection requests. Test both datasets with the same meter. Predict more correctly grounded clock times on the 20 fictional reports. Check whether date and turn selection transfers to BEAM. No further prompt adjustment or rescoring after this follow-up. Changing both the schema and input presentation prevents attributing any effect to one factor alone.
