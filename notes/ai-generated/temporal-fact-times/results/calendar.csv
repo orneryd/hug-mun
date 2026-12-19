@@ -1,0 +1,13 @@
+arm,view,split,panel,labels,correct,both_sources_correct,wrong,withheld,unscorable_issued
+plain,original,all,200,121,0,0,0,121,0
+plain,original,without_known,199,120,0,0,0,120,0
+plain,corrected-v1,all,200,121,0,0,0,121,0
+plain,corrected-v1,without_known,199,120,0,0,0,120,0
+typed,original,all,200,121,0,0,0,121,0
+typed,original,without_known,199,120,0,0,0,120,0
+typed,corrected-v1,all,200,121,0,0,0,121,0
+typed,corrected-v1,without_known,199,120,0,0,0,120,0
+versions,original,all,200,121,1,1,0,120,0
+versions,original,without_known,199,120,0,0,0,120,0
+versions,corrected-v1,all,200,121,1,1,0,120,0
+versions,corrected-v1,without_known,199,120,0,0,0,120,0

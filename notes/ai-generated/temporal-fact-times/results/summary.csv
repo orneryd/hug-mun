@@ -1,0 +1,4 @@
+arm,questions,mapped,issued,ready_dated,sources,dates,ready,paired_sources,paired_dates,paired_ready
+plain,200,195,0,2,123,109,2,32,29,0
+typed,200,195,0,5,123,109,5,32,29,1
+versions,200,195,1,5,123,109,5,32,29,1

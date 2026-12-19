@@ -1,0 +1,5 @@
+view,split,n,wins,losses,low_pp,high_pp
+original,all,121,1,0,0.0,2.54
+original,without_known,120,0,0,0.0,0.0
+corrected-v1,all,121,1,0,0.0,2.54
+corrected-v1,without_known,120,0,0,0.0,0.0
