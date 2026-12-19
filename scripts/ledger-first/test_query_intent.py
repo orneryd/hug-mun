@@ -77,3 +77,21 @@ class QueryTest(unittest.TestCase):
                     self.assertEqual(kinds, (4,))
                 if ask == Ask.UNKNOWN:
                     self.assertFalse(kinds)
+
+    def test_planning(self):
+        from query_planning import planning
+
+        for text, want in [
+            ("when I’m planning to visit", Ask.SCHEDULE),
+            ("we plan to attend the workshop", Ask.SCHEDULE),
+            ("the workshop I booked", Ask.NOMINAL),
+            ("when I booked the workshop", Ask.DECISION),
+            ("when I planned to finish the book", Ask.NOMINAL),
+            ("when did I plan to attend", Ask.NOMINAL),
+            ("when I attended the workshop", Ask.ACTUAL),
+            ("if I plan to attend", Ask.UNKNOWN),
+            ("I am not planning to leave", Ask.UNKNOWN),
+            ("when I completed the project", Ask.COMPLETE),
+        ]:
+            with self.subTest(text=text):
+                self.assertEqual(planning(text), want)

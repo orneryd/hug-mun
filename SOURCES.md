@@ -161,3 +161,5 @@ The [original BibTeX](archive/nornicdb/docs/research/papers/persistence-semantic
 [Provisional retrieval and verified answers](notes/ai-generated/temporal-answer-gate/README.md) · [Methods, sources and replay](notes/ai-generated/temporal-answer-gate/methods.md) · 18 December 2026.
 
 [Separating assertions before date extraction](notes/ai-generated/temporal-speech/README.md) · [Methods, sources and replay](notes/ai-generated/temporal-speech/methods.md) · 19 December 2026.
+
+[Question intent before temporal queries](notes/ai-generated/temporal-query-intent/README.md) · [Methods, sources and replay](notes/ai-generated/temporal-query-intent/methods.md) · 19 December 2026.

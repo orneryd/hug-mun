@@ -1,0 +1,13 @@
+view,method,arm,panel,labels,new_labels,raw_available,raw_correct,issued,equal,supported
+original,strict,plain,200,153,32,24,14,0,0,0
+original,strict,prior,200,153,32,26,16,0,0,0
+original,strict,constrained,200,153,32,26,16,0,0,0
+original,qualified,plain,200,153,32,24,14,0,0,0
+original,qualified,prior,200,153,32,26,16,0,0,0
+original,qualified,constrained,200,153,32,26,16,0,0,0
+corrected-v1,strict,plain,200,153,32,24,16,0,0,0
+corrected-v1,strict,prior,200,153,32,26,18,0,0,0
+corrected-v1,strict,constrained,200,153,32,26,19,0,0,0
+corrected-v1,qualified,plain,200,153,32,24,16,0,0,0
+corrected-v1,qualified,prior,200,153,32,26,18,0,0,0
+corrected-v1,qualified,constrained,200,153,32,26,19,0,0,0
