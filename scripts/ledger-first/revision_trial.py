@@ -149,7 +149,7 @@ def dispatch(gn, base, previous, out):
         save(out / name, csv_rows(previous / name))
 
 
-def run(base, sn, prev, gn, qi, old, pt, lab):
+def run(base, sn, prev, gn, qi, old, pt, lab, *, observe_pool=None):
     out = lab / "output"
     records = load(base / "records.json")
     checks = []
@@ -208,6 +208,8 @@ def run(base, sn, prev, gn, qi, old, pt, lab):
                         offers,
                         trace if arm == "prior" and method == "reported" else None,
                     )
+                if observe_pool is not None and method == "reported":
+                    observe_pool(name, arm, side, q, xs)
                 updated, _ = reduce_pool(q, xs, True, True, cases)
                 row["eligible" + side] = len(pool(updated))
                 row["stage" + side] = stage(updated)
