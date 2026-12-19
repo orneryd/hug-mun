@@ -6,7 +6,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 from attach_score import compatible, reference
-from binding_rules import ARMS
+from binding_rules import ARMS, CONTRACTIONS
 from clauses import csv_rows
 from competing_audit import interval
 from hint_duration import days
@@ -25,12 +25,14 @@ def actor_audit(s, notes, missing, out):
         for r in csv_rows(notes / "temporal-reconstruction/proposals.csv")
     }
     reasons = {}
+    contracted = {}
     for uid, (key, words) in enumerate(inputs(s, notes), 1):
         if key[0] != "beam":
             continue
         ws, code = isolate(words, bank[identity(packet(words))])
         for k, (_, _, i, j, *_) in enumerate(code):
             w = ws[i - 1].lower() if i else ""
+            contracted[uid * 2 + k] = w.replace("’", "'") in CONTRACTIONS
             if not i:
                 cause = "no_pointer"
             elif i == j:
@@ -45,6 +47,13 @@ def actor_audit(s, notes, missing, out):
                 cause = "other"
             reasons[uid * 2 + k] = cause
     counts = Counter(reasons[uid] for uid in missing)
+    print(
+        len(missing),
+        "missing source examples including",
+        sum(contracted[i] for i in missing),
+        "first-person contractions",
+        flush=True,
+    )
     save(
         out / "actor_audit.csv",
         [{"reason": k, "endpoints": v} for k, v in sorted(counts.items())],
@@ -90,9 +99,10 @@ def dispatch(notes, out):
     )
 
 
-def run(s, notes, lab, prior, extension=False):
+def run(s, notes, lab, prior, extension=False, contractions=False):
+    extension = extension or contractions
     arms = ("pooled", "ties", "bonus", "strict", "compatible") if extension else ARMS
-    folder = "extension" if extension else "results"
+    folder = "contractions" if contractions else "extension" if extension else "results"
     out = lab / "output"
     assert (out / "frozen.csv").read_bytes() == (
         notes / "temporal-bindings" / folder / "frozen.csv"
@@ -277,6 +287,21 @@ def run(s, notes, lab, prior, extension=False):
         if extension
         else [(k, "strict") for k in ("pooled", "checked", "compatible")]
     )
+    if contractions:
+        comparisons = []
+        for row in csv_rows(notes / "temporal-bindings/extension/predictions.csv"):
+            name = row["name"]
+            if name not in target:
+                continue
+            groups = target[name][0]
+            turns = [int(row[k]) for k in "ab"]
+            hit = sum(bool(t and t in g) for t, g in zip(turns, groups, strict=True))
+            panels["before_" + row["arm"]][name] = {
+                "hit": hit,
+                "wrong": sum(map(bool, turns)) - hit,
+                "both": int(hit == 2),
+            }
+        comparisons = [("before_" + a, a) for a in arms]
     for arm, variant in comparisons:
         for metric in ("hit", "wrong", "both"):
             a, b1 = [
@@ -298,4 +323,8 @@ def run(s, notes, lab, prior, extension=False):
 
 
 if __name__ == "__main__":
-    run(*map(Path, sys.argv[1:5]), extension=sys.argv[5:] == ["--explore"])
+    run(
+        *map(Path, sys.argv[1:5]),
+        extension=sys.argv[5:] == ["--explore"],
+        contractions=sys.argv[5:] == ["--contractions"],
+    )

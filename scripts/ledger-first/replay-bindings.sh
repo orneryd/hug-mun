@@ -26,4 +26,11 @@ cmp "$n/extension/frozen.csv" "$ext/output/frozen.csv"
 python3 "$d/binding_score.py" "$s" "$notes" "$ext" "$lab/prior" --explore
 for f in "$n/extension/"*.csv; do cmp "$f" "$ext/output/${f##*/}"; done
 for f in vehicles candidates dispatch coverage audit; do cmp "$n/results/$f.csv" "$ext/output/$f.csv"; done
-echo "Matched primary and exploratory results on both rubrics and fictional reports."
+follow="$lab/follow"
+mkdir "$follow" "$follow/output"
+python3 "$d/binding_trial.py" "$s" "$notes" "$follow" "$lab/prior" --contractions
+cmp "$n/contractions/frozen.csv" "$follow/output/frozen.csv"
+python3 "$d/binding_score.py" "$s" "$notes" "$follow" "$lab/prior" --contractions
+for f in "$n/contractions/"*.csv; do cmp "$f" "$follow/output/${f##*/}"; done
+for f in vehicles dispatch calendar; do cmp "$ext/output/$f.csv" "$follow/output/$f.csv"; done
+echo "Matched original, exploratory and contraction runs on both rubrics and fictional reports."

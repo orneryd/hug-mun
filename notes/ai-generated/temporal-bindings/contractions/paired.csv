@@ -1,0 +1,16 @@
+base,variant,metric,n,wins,losses,low_pp,high_pp
+before_pooled,pooled,hit,195,0,0,0.0,0.0
+before_pooled,pooled,wrong,195,0,0,0.0,0.0
+before_pooled,pooled,both,195,0,0,0.0,0.0
+before_ties,ties,hit,195,2,0,0.0,1.29
+before_ties,ties,wrong,195,5,11,-3.83,0.51
+before_ties,ties,both,195,0,0,0.0,0.0
+before_bonus,bonus,hit,195,7,0,0.76,3.11
+before_bonus,bonus,wrong,195,8,17,-5.08,0.26
+before_bonus,bonus,both,195,4,0,0.51,4.12
+before_strict,strict,hit,195,5,0,0.26,2.53
+before_strict,strict,wrong,195,2,0,0.0,1.56
+before_strict,strict,both,195,0,0,0.0,0.0
+before_compatible,compatible,hit,195,0,0,0.0,0.0
+before_compatible,compatible,wrong,195,0,0,0.0,0.0
+before_compatible,compatible,both,195,0,0,0.0,0.0
