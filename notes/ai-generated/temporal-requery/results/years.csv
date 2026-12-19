@@ -1,0 +1,10 @@
+arm,split,questions_x2,selected,seeded,missing,available,retained,filled,ambiguous,ready
+first,all,400,242,352,130,13,5,0,0,9
+first,remaining,362,204,314,99,11,4,0,0,9
+question,all,400,242,352,130,13,5,0,0,9
+question,remaining,362,204,314,99,11,4,0,0,9
+event,all,400,242,352,130,13,10,0,0,9
+event,remaining,362,204,314,99,11,8,0,0,9
+first,partial,38,38,38,31,2,1,0,0,0
+question,partial,38,38,38,31,2,1,0,0,0
+event,partial,38,38,38,31,2,2,0,0,0

@@ -1,0 +1,5 @@
+arm,cut,reports,with_links,true_in_pool,correct,wrong,withheld,ambiguous,conflict,unknown
+first,arrival,18,0,17,8,0,10,9,0,1
+event,arrival,18,12,17,8,0,10,9,0,1
+first,final,18,0,17,14,0,4,3,0,1
+event,final,18,15,17,14,0,4,3,0,1

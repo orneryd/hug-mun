@@ -113,7 +113,7 @@ def seeds(before, selected, queries, docs, bank, weights):
             t, near, src = win.turn, win.desc, win.src
         else:
             # No selected date. Anchor to the most distinctive matching first-pass passage.
-            def match(turn):
+            def match(turn, q=q):
                 return sum(
                     weights.get(w, 0) for w in sorted(q & terms(docs[turn]).keys())
                 )

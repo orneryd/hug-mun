@@ -1,0 +1,13 @@
+arm,view,mode,outside,labels,right,supported,wrong,withheld
+first,original,strict,1,121,1,1,0,120
+first,original,expanded,0,150,2,2,0,148
+first,corrected-v1,strict,1,121,1,1,0,120
+first,corrected-v1,expanded,0,150,2,2,0,148
+question,original,strict,1,121,1,1,0,120
+question,original,expanded,0,150,2,2,0,148
+question,corrected-v1,strict,1,121,1,1,0,120
+question,corrected-v1,expanded,0,150,2,2,0,148
+event,original,strict,1,121,1,1,0,120
+event,original,expanded,0,150,2,2,0,148
+event,corrected-v1,strict,1,121,1,1,0,120
+event,corrected-v1,expanded,0,150,2,2,0,148
