@@ -1,0 +1,17 @@
+case,expected,actual,outcome
+two_deadlines,4,4,pass
+two_schedules,5,5,pass
+mixed,6,6,pass
+earlier,6,,missed
+reversed,4,4,pass
+same_day,0,0,pass
+cancelled,,,pass
+tentative,,,pass
+attendance,,,pass
+unknown_year,,,pass
+repeated,,,pass
+different_project,,,pass
+distinct_people,,,pass
+ownership,,,pass
+separate_projects,,,pass
+proposal,,3,wrong
