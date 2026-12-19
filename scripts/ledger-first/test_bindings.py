@@ -160,3 +160,44 @@ class TestBindings(unittest.TestCase):
             ),
             "unknown",
         )
+
+    def test_contractions(self):
+        for word, who in [
+            ("I've", "speaker"),
+            ("I’m", "speaker"),
+            ("I'll", "speaker"),
+            ("we’ve", "group"),
+            ("We’ve", "group"),
+            ("we're", "group"),
+            ("he's", ""),
+            ("my", ""),
+        ]:
+            ws = [word, "completed", "repairs", "on", "TARGET"]
+            q = query(
+                ws[:3],
+                {
+                    "lo": 1,
+                    "hi": 3,
+                    "actor": 1,
+                    "action": 2,
+                    "ordinal": 0,
+                    "role": "completion",
+                },
+                True,
+            )
+            self.assertEqual(q[0]["who"], who)
+            ((c, _),) = judge(ws, [[1, 1, 1, 2, 3, 4, 0]], 2026)
+            old, terms, prior_safe = source(ws, c, 3)
+            new, after, safe = source(ws, c, 3, True)
+            self.assertEqual(new, old | {"actor": who})
+            self.assertEqual(terms, after)
+            if who:
+                self.assertEqual(safe, word in ("I've", "We’ve"))
+                self.assertFalse(safe and not prior_safe)
+        for word, verb in [("I'm", "planning"), ("I'll", "complete")]:
+            ws = [word, verb, "repairs", "on", "TARGET"]
+            ((c, _),) = judge(ws, [[2, 1, 1, 2, 3, 4, 0]], 2026)
+            fields, _, safe = source(ws, c, 3, True)
+            self.assertEqual(fields["actor"], "speaker")
+            self.assertEqual(fields["timeRole"], 3)
+            self.assertFalse(safe)

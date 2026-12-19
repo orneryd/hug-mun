@@ -109,11 +109,25 @@ def action(w):
     return "" if w in IGNORED or not w.isalpha() else VERBS.get(w, stem(w))
 
 
-def participant(ws, i, j):
+CONTRACTIONS = {
+    "i'm": "speaker",
+    "i've": "speaker",
+    "i'll": "speaker",
+    "i'd": "speaker",
+    "we're": "group",
+    "we've": "group",
+    "we'll": "group",
+    "we'd": "group",
+}
+
+
+def participant(ws, i, j, contractions=False):
     if not i or not j or i == j:
         return "", ""
     w = token(ws, i)
     who = {"i": "speaker", "we": "group"}.get(w, "")
+    if contractions:
+        who = CONTRACTIONS.get(w.replace("’", "'"), who)
     if not who and w not in IGNORED and ws[i - 1].istitle() and w.isalpha():
         who = w
     verb = action(token(ws, j))
@@ -136,11 +150,11 @@ def ordinal(words):
     return next(iter(found)) if len(found) == 1 else "ambiguous" if found else ""
 
 
-def query(ws, r):
+def query(ws, r, contractions=False):
     if not valid(r):
         return None
     i, j = r["actor"], r["action"]
-    who, role = participant(ws, i, j)
+    who, role = participant(ws, i, j, contractions)
     verb = action(token(ws, j))
     span = ws[r["lo"] - 1 : r["hi"]]
     objs = sorted(
@@ -165,10 +179,10 @@ def query(ws, r):
     }, features(" ".join(span))
 
 
-def source(ws, c, obj):
+def source(ws, c, obj, contractions=False):
     span, lo, hi, _, _ = window(ws)
     i, j = c["actor"], c["action"]
-    who, role = participant(ws, i, j)
+    who, role = participant(ws, i, j, contractions)
     verb = action(token(ws, j))
     head = token(ws, obj)
     if (
@@ -209,8 +223,10 @@ def source(ws, c, obj):
         and c["grounded"]
         and not c["relay"]
     )
+    auxiliary = token(ws, i).replace("’", "'")
     safe = (
-        (eligible(c) or explicit_booking)
+        (not contractions or auxiliary not in CONTRACTIONS or auxiliary.endswith("'ve"))
+        and (eligible(c) or explicit_booking)
         and bool(head)
         and kind in (1, 2)
         and c["role"] == 1

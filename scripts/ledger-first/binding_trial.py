@@ -32,7 +32,7 @@ VEHICLES = ["car", "compact", "van", "vehicle", "hatchback"]
 MOTION = {"drifted", "crossed", "passed", "pulled", "went", "weaved", "swerved"}
 
 
-def activity(ws, code, minute, clock, tests):
+def activity(ws, code, minute, clock, tests, contractions=False):
     # Distinguish the observer from the moving vehicle. No driver inference.
     relay = any(slot[0] == 7 for slot in code) or any(
         w.lower() in ("relaying", "repeating", "quoting") for w in ws
@@ -49,7 +49,7 @@ def activity(ws, code, minute, clock, tests):
         ):
             continue
         obj = code[c["key"] - 1][4]
-        fields, _, _ = source(ws, c, obj)
+        fields, _, _ = source(ws, c, obj, contractions)
         j = c["action"]
         verb = token(ws, j)
         timed = minute == clock and minute >= 0 and c["direct"]
@@ -78,7 +78,7 @@ def activity(ws, code, minute, clock, tests):
     return "relay" if relay else found[0] if len(found) == 1 else "unknown"
 
 
-def ingest(s, notes, lab, tests):
+def ingest(s, notes, lab, tests, contractions=False):
     bank = {
         r["request"]: json.loads(r["code"])
         for r in csv_rows(notes / "temporal-reconstruction/proposals.csv")
@@ -94,7 +94,9 @@ def ingest(s, notes, lab, tests):
     for uid, (key, ws) in enumerate(inputs(s, notes), 1):
         code = bank[identity(packet(ws))]
         if key[0] == "fiction":
-            police[key[1]] = activity(ws, code, key[2], clocks[key[1]], tests)
+            police[key[1]] = activity(
+                ws, code, key[2], clocks[key[1]], tests, contractions
+            )
         if key[0] != "beam":
             continue
         _, scope, turn, _, _, month, day, year = key
@@ -102,7 +104,7 @@ def ingest(s, notes, lab, tests):
         for c, valid in judge(ws, code, year):
             if not valid:
                 continue
-            fields, terms, safe = source(ws, c, code[c["key"] - 1][4])
+            fields, terms, safe = source(ws, c, code[c["key"] - 1][4], contractions)
             slot = uid * 2 + c["key"] - 1
             records[slot] = {
                 "uid": slot,
@@ -253,14 +255,15 @@ def available(t):
     return result
 
 
-def run(s, notes, lab, prior, extension=False):
+def run(s, notes, lab, prior, extension=False, contractions=False):
+    extension = extension or contractions
     out = lab / "output"
     tests, pairs = [], []
-    records = ingest(s, notes, lab, tests)
+    records = ingest(s, notes, lab, tests, contractions)
     panels = contexts(s, notes, lab, prior, records)
     chains = graph(prior, lab, panels)
     readings = {
-        name: [query(ws, x[k]) for k in "ab"]
+        name: [query(ws, x[k], contractions) for k in "ab"]
         for name, _, ws, x in proposals(
             s / "temporal-independent-v1/split/packets.json",
             notes / "temporal-actions/literal.csv",
@@ -371,4 +374,8 @@ def run(s, notes, lab, prior, extension=False):
 
 
 if __name__ == "__main__":
-    run(*map(Path, sys.argv[1:5]), extension=sys.argv[5:] == ["--explore"])
+    run(
+        *map(Path, sys.argv[1:5]),
+        extension=sys.argv[5:] == ["--explore"],
+        contractions=sys.argv[5:] == ["--contractions"],
+    )
