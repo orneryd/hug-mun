@@ -165,3 +165,5 @@ The [original BibTeX](archive/nornicdb/docs/research/papers/persistence-semantic
 [Question intent before temporal queries](notes/ai-generated/temporal-query-intent/README.md) · [Methods, sources and replay](notes/ai-generated/temporal-query-intent/methods.md) · 19 December 2026.
 
 [Separating event identity from evidence](notes/ai-generated/temporal-event-evidence/README.md) · [Methods, sources and replay](notes/ai-generated/temporal-event-evidence/methods.md) · 19 December 2026.
+
+[Participant roles and conflicting schedules](notes/ai-generated/temporal-participants/README.md) · [Methods, sources and replay](notes/ai-generated/temporal-participants/methods.md) · 19 December 2026.

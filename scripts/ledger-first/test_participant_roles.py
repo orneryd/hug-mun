@@ -138,3 +138,39 @@ class ParticipantTest(unittest.TestCase):
         self.assertEqual(
             disputed([a, b | {"revision": False}], "current booking"), {1, 2}
         )
+
+    def test_multiple_sources(self):
+        from participant_sensitivity import explicit
+        from participant_trial import allows
+
+        claims = [
+            "Mara organized booking Q8 on TARGET",
+            "Leo intends to attend booking Q8 on TARGET",
+            "Tess reported booking Q8 on TARGET",
+        ]
+        ids = {"mara": 1, "leo": 2, "tess": 3}
+        edges = [
+            (ids[name], k, mode) for text in claims for name, k, mode in extract(text)
+        ]
+        checks = []
+        self.assertTrue(allows(edges, (1, K.ORGANIZER), True, checks))
+        self.assertTrue(allows(edges, (2, K.ATTENDEE), False, checks))
+        self.assertTrue(allows(edges, (3, K.REPORTER), True, checks))
+        for person in ids.values():
+            self.assertFalse(allows(edges, (person, K.ATTENDEE), True, checks))
+        verify(checks, [])
+        self.assertIsNone(explicit("my exhibition schedule"))
+        self.assertEqual(explicit("when I first scheduled a ride"), ("i", K.SCHEDULER))
+
+    def test_consistent_booking(self):
+        from participant_sensitivity import descriptor
+
+        a = record("Al will host event S8 on TARGET", 20260601, 4, 1)
+        b = record("Bea plans to attend event S8 on TARGET", 20260601, 4, 2)
+        self.assertEqual(relation(pair(a, b)), R.COMPATIBLE)
+        self.assertEqual(relation(pair(a, b | {"stamp": 20260602})), R.CONFLICT)
+        self.assertIsNone(descriptor("I will attend on TARGET"))
+        self.assertEqual(
+            descriptor("I will host a paint class at Hill Hall on TARGET"),
+            descriptor("I will attend a paint class at Hill Hall on TARGET"),
+        )
