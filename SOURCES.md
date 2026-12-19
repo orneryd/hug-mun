@@ -169,3 +169,5 @@ The [original BibTeX](archive/nornicdb/docs/research/papers/persistence-semantic
 [Participant roles and conflicting schedules](notes/ai-generated/temporal-participants/README.md) · [Methods, sources and replay](notes/ai-generated/temporal-participants/methods.md) · 19 December 2026.
 
 [Independent schedule revisions](notes/ai-generated/temporal-revisions/README.md) · [Methods, sources and replay](notes/ai-generated/temporal-revisions/methods.md) · 19 December 2026.
+
+[Implicit schedules in noun phrases](notes/ai-generated/temporal-nominals/README.md) · [Methods, sources and replay](notes/ai-generated/temporal-nominals/methods.md) · 19 December 2026.
