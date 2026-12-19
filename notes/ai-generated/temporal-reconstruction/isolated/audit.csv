@@ -1,0 +1,8 @@
+name,side,arm,rejected,retained,observed,full,recovered,accepted,source,wrong_source,new_pick
+500K-03-1,b,checked,0,1,0,0,0,1,1,0,0
+500K-04-2,b,checked,0,1,0,0,0,1,1,0,0
+500K-18-2,b,checked,1,0,0,0,0,1,0,1,0
+500K-21-2,a,checked,0,1,1,0,0,1,1,0,0
+500K-27-1,b,checked,1,0,0,0,0,1,0,1,0
+500K-27-2,b,checked,0,1,0,0,0,1,1,0,0
+1M-25-1,a,checked,0,1,0,0,0,1,1,0,0

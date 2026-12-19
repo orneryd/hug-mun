@@ -1,0 +1,20 @@
+report,cut,arm,pool,answer,reason,support
+r01,arrival,checked,v1 v2,v1,accepted,0
+r01,final,checked,v1 v2,v1,accepted,0
+r02,arrival,checked,v1 v2,v2,accepted,0
+r02,final,checked,v1 v2,v2,accepted,0
+r03,arrival,checked,v1 v2,v1,accepted,0
+r03,final,checked,v1 v2,v1,accepted,0
+r07,arrival,checked,v1 v2 v3,v2,accepted,0
+r07,final,checked,v1 v2 v3,v2,accepted,0
+r09,arrival,checked,v1 v3 v2,v3,accepted,0
+r09,final,checked,v1 v3 v2,v3,accepted,0
+r10,final,checked,v1 v2 v3,v1,accepted,0
+r11,final,checked,v1 v2,v2,accepted,0
+r12,final,checked,v1 v2 v3,v1,accepted,0
+r13,arrival,checked,v1 v3 v2,v3,accepted,0
+r13,final,checked,v1 v3 v2,v3,accepted,0
+r14,arrival,checked,v1 v2,v1,accepted,0
+r14,final,checked,v1 v2,v1,accepted,0
+r16,final,checked,v1 v2,v2,accepted,0
+r17,final,checked,v1 v2 v3,v1,accepted,0

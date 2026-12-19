@@ -1,0 +1,5 @@
+run,arm,ordered,opposite,outside,displaced,new_ordered,new_opposite,new_outside
+primary,baseline,35,0,15,0,0,0,0
+primary,proposal,44,3,38,15,17,3,30
+primary,checked,32,1,22,4,0,1,8
+isolated,checked,35,1,23,0,0,1,8
