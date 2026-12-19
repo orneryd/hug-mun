@@ -1,5 +1,6 @@
 """Evaluate frozen choices and count which independent checks lose dated sources."""
 
+import json
 import sys
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -11,7 +12,43 @@ from competing_audit import interval
 from hint_duration import days
 from measure import save, sha
 from reader import load
+from reconstruct_luna import identity, inputs, packet
+from reconstruct_rules import isolate
 from resolve_audit import labels
+from whole_question import PRONOUNS
+
+
+def actor_audit(s, notes, missing, out):
+    """Post-score audit. One lowest-slot example per endpoint lacking a source actor."""
+    bank = {
+        r["request"]: json.loads(r["code"])
+        for r in csv_rows(notes / "temporal-reconstruction/proposals.csv")
+    }
+    reasons = {}
+    for uid, (key, words) in enumerate(inputs(s, notes), 1):
+        if key[0] != "beam":
+            continue
+        ws, code = isolate(words, bank[identity(packet(words))])
+        for k, (_, _, i, j, *_) in enumerate(code):
+            w = ws[i - 1].lower() if i else ""
+            if not i:
+                cause = "no_pointer"
+            elif i == j:
+                cause = "same_as_action"
+            elif w in ("my", "our", "your", "his", "her", "their", "its"):
+                cause = "possessive_form"
+            elif w in PRONOUNS or w in ("me", "us", "you"):
+                cause = "other_pronoun"
+            elif not ws[i - 1].istitle():
+                cause = "not_title_case"
+            else:
+                cause = "other"
+            reasons[uid * 2 + k] = cause
+    counts = Counter(reasons[uid] for uid in missing)
+    save(
+        out / "actor_audit.csv",
+        [{"reason": k, "endpoints": v} for k, v in sorted(counts.items())],
+    )
 
 
 def dispatch(notes, out):
@@ -90,6 +127,7 @@ def run(s, notes, lab, prior, extension=False):
             for r in csv_rows(lab / "availability.csv")
         }
         availability = defaultdict(Counter)
+        missing = []
     audit = []
     for name, (groups, points) in target.items():
         for side, g, point in zip("ab", groups, points, strict=True):
@@ -108,6 +146,14 @@ def run(s, notes, lab, prior, extension=False):
                         if v in states
                     )
                     availability[k][state] += 1
+                    if k == "actor" and state in ("source", "both"):
+                        missing.append(
+                            min(
+                                int(x["slot"])
+                                for x in candidates
+                                if status[name, side, x["slot"]]["actor_state"] == state
+                            )
+                        )
             good = [x for x in candidates if all(int(x[k]) for k in gates)]
             audit.append(
                 {
@@ -130,6 +176,7 @@ def run(s, notes, lab, prior, extension=False):
         [{k: sum(r[k] for r in audit) for k in audit[0] if k not in ("name", "side")}],
     )
     if extension:
+        actor_audit(s, notes, missing, out)
         assert all(sum(c.values()) == 195 for c in availability.values())
         save(
             out / "availability.csv",
