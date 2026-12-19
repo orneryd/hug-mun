@@ -1,0 +1,7 @@
+base,variant,metric,n,wins,losses,low_pp,high_pp
+pooled,ties,hit,195,38,0,7.14,14.06
+pooled,ties,wrong,195,44,0,9.6,17.44
+pooled,ties,both,195,14,0,3.59,11.17
+pooled,bonus,hit,195,33,10,3.06,10.41
+pooled,bonus,wrong,195,45,10,7.36,15.48
+pooled,bonus,both,195,10,6,-2.03,6.12

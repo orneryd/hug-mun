@@ -53,14 +53,23 @@ def dispatch(notes, out):
     )
 
 
-def run(s, notes, lab, prior):
+def run(s, notes, lab, prior, extension=False):
+    arms = ("pooled", "ties", "bonus", "strict", "compatible") if extension else ARMS
+    folder = "extension" if extension else "results"
     out = lab / "output"
     assert (out / "frozen.csv").read_bytes() == (
-        notes / "temporal-bindings/results/frozen.csv"
+        notes / "temporal-bindings" / folder / "frozen.csv"
     ).read_bytes()
     for r in csv_rows(out / "frozen.csv"):
         assert (
-            sha((lab if r["file"] in ("trace.csv", "dates.csv") else out) / r["file"])
+            sha(
+                (
+                    lab
+                    if r["file"] in ("trace.csv", "dates.csv", "availability.csv")
+                    else out
+                )
+                / r["file"]
+            )
             == r["sha256"]
         )
     dispatch(notes, out)
@@ -75,6 +84,12 @@ def run(s, notes, lab, prior):
     for t in csv_rows(lab / "trace.csv"):
         trace[t["name"], t["side"]].append(t)
     gates = ["actor", "role", "action", "object", "time", "order"]
+    if extension:
+        status = {
+            (r["name"], r["side"], r["slot"]): r
+            for r in csv_rows(lab / "availability.csv")
+        }
+        availability = defaultdict(Counter)
     audit = []
     for name, (groups, points) in target.items():
         for side, g, point in zip("ab", groups, points, strict=True):
@@ -82,6 +97,17 @@ def run(s, notes, lab, prior):
             source = [x for x in pool if int(x["turn"]) in g]
             dated = [x for x in source if compatible(dates[x["slot"]], point)]
             candidates = [x for x in dated if int(x["pooled"])]
+            if extension and candidates:
+                for k in gates[:-1]:
+                    states = {
+                        status[name, side, x["slot"]][k + "_state"] for x in candidates
+                    }
+                    state = next(
+                        v
+                        for v in ("match", "different", "source", "query", "both")
+                        if v in states
+                    )
+                    availability[k][state] += 1
             good = [x for x in candidates if all(int(x[k]) for k in gates)]
             audit.append(
                 {
@@ -103,6 +129,21 @@ def run(s, notes, lab, prior):
         out / "coverage.csv",
         [{k: sum(r[k] for r in audit) for k in audit[0] if k not in ("name", "side")}],
     )
+    if extension:
+        assert all(sum(c.values()) == 195 for c in availability.values())
+        save(
+            out / "availability.csv",
+            [
+                {
+                    "field": field,
+                    **{
+                        k: c[k]
+                        for k in ("match", "different", "source", "query", "both")
+                    },
+                }
+                for field, c in availability.items()
+            ],
+        )
     panels = defaultdict(dict)
     calendar = defaultdict(Counter)
     predictions = csv_rows(out / "predictions.csv")
@@ -120,7 +161,7 @@ def run(s, notes, lab, prior):
                 metrics["wrong"] += bool(t and not hit)
                 metrics["opposite"] += bool(t and not hit and t in groups[1 - i])
                 metrics["abstain"] += not t
-                if arm in ARMS:
+                if arm in arms:
                     metrics["date_hit"] += bool(
                         hit and compatible(dates[row[side + "_slot"]], points[i])
                     )
@@ -147,7 +188,7 @@ def run(s, notes, lab, prior):
                     c["equal" if int(row["days"]) == val else "wrong"] += 1
                 else:
                     c["abstain"] += 1
-    assert len(panels) == len(ARMS) + 3 and all(
+    assert len(panels) == len(arms) + 3 and all(
         len(values) == 195 for values in panels.values()
     )
     assert all(c["questions"] == 200 and c["labels"] == 121 for c in calendar.values())
@@ -184,18 +225,30 @@ def run(s, notes, lab, prior):
         ],
     )
     paired = []
-    for arm in ("pooled", "checked", "compatible"):
+    comparisons = (
+        [("pooled", "ties"), ("pooled", "bonus")]
+        if extension
+        else [(k, "strict") for k in ("pooled", "checked", "compatible")]
+    )
+    for arm, variant in comparisons:
         for metric in ("hit", "wrong", "both"):
             a, b1 = [
                 {
                     name: r[metric] / (1 if metric == "both" else 2)
                     for name, r in panels[k].items()
                 }
-                for k in (arm, "strict")
+                for k in (arm, variant)
             ]
-            paired.append({"base": arm, "metric": metric, **interval(a, b1)})
+            paired.append(
+                {
+                    "base": arm,
+                    **({"variant": variant} if extension else {}),
+                    "metric": metric,
+                    **interval(a, b1),
+                }
+            )
     save(out / "paired.csv", paired)
 
 
 if __name__ == "__main__":
-    run(*map(Path, sys.argv[1:]))
+    run(*map(Path, sys.argv[1:5]), extension=sys.argv[5:] == ["--explore"])

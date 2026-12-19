@@ -1,0 +1,17 @@
+arm,view,questions,all_issued,labels,equal,wrong,abstain
+pooled,original,200,0,121,0,0,121
+pooled,corrected-v1,200,0,121,0,0,121
+ties,original,200,0,121,0,0,121
+ties,corrected-v1,200,0,121,0,0,121
+bonus,original,200,0,121,0,0,121
+bonus,corrected-v1,200,0,121,0,0,121
+strict,original,200,0,121,0,0,121
+strict,corrected-v1,200,0,121,0,0,121
+compatible,original,200,0,121,0,0,121
+compatible,corrected-v1,200,0,121,0,0,121
+baseline,original,200,0,121,0,0,121
+baseline,corrected-v1,200,0,121,0,0,121
+proposal,original,200,0,121,0,0,121
+proposal,corrected-v1,200,0,121,0,0,121
+checked,original,200,0,121,0,0,121
+checked,corrected-v1,200,0,121,0,0,121
