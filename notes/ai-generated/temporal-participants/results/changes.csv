@@ -1,0 +1,7 @@
+name,side,method,arm,role,before,after,source,day
+500K-18-2,B,participants,plain,scheduler,1996,0,0,1
+500K-18-2,B,participants,prior,scheduler,1996,0,0,1
+500K-18-2,B,participants,constrained,scheduler,1996,0,0,1
+500K-18-2,B,combined,plain,scheduler,1996,0,0,1
+500K-18-2,B,combined,prior,scheduler,1996,0,0,1
+500K-18-2,B,combined,constrained,scheduler,1996,0,0,1

@@ -1,0 +1,9 @@
+'Participant.subjectRequired' depends on axioms: [propext]
+'Participant.noRoleTransfer' depends on axioms: [propext]
+'Participant.noIntentAsFact' depends on axioms: [propext]
+'Participant.replacement' depends on axioms: [propext]
+'Participant.noImplicitChange' depends on axioms: [propext]
+'Participant.distinct' depends on axioms: [propext]
+'Participant.noMissingKey' does not depend on any axioms
+'Participant.incomplete' depends on axioms: [propext]
+'Participant.dispute' depends on axioms: [propext]
