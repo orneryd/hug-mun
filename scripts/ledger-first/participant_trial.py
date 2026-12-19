@@ -94,7 +94,7 @@ def police(gn, out, checks):
     save(out / "sightings.csv", details)
 
 
-def run(base, sn, prev, gn, qi, old, lab, *, parse=request):
+def run(base, sn, prev, gn, qi, old, lab, *, parse=request, observe_pool=None):
     out = lab / "output"
     scratch = lab / "control"
     (scratch / "output").mkdir(parents=True)
@@ -165,6 +165,8 @@ def run(base, sn, prev, gn, qi, old, lab, *, parse=request):
                     )
                 ]
                 current = q | {"lead": int(r["lead" + s])}
+                if observe_pool is not None and method == "combined":
+                    observe_pool(r["name"], r["arm"], s, current, xs)
                 updated, _ = reduce_pool(current, xs, True, True, cases)
                 trial[k] = updated
                 result["eligible" + s] = len(pool(updated))
