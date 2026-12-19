@@ -12,7 +12,7 @@ WHERE v.since <= $tick AND (v.until IS NULL OR $tick < v.until)
 RETURN v.uid,e.eid,v.role,v.stamp,v.since"""
 
 
-def graph(lab, records, *, identify=identity):
+def graph(lab, records, *, identify=identity, enrich=None):
     spans = {}
     index = {}
     rows = []
@@ -59,6 +59,8 @@ def graph(lab, records, *, identify=identity):
             assert sorted(read) == sorted(
                 [list(x.values()) for x in rows if x["since"] <= cut]
             )
+        if enrich is not None:
+            enrich(db, spans, rows)
     data = {
         uid: {"uid": uid, "event": eid, "role": role, "stamp": stamp}
         for uid, eid, role, stamp, _ in read
