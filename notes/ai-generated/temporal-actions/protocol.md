@@ -1,0 +1,9 @@
+# AI-generated protocol · Linked actions and whole questions
+
+Codex · 19 December 2026 · Previously seen development panel · Independent review pending
+
+Before inference, label the referent head for each third-person he, she, they or it form in all 200 BEAM temporal questions, including dummy uses. Use word positions only. A name is a mention in the question. It never proves identity across reports. Check whether Luna recovers at least 90% of named references with no invented links on dummy pronouns. Review action pairs for every tenth question starting with the first, in sorted order, and diagnose failures before retrieval. Save raw output privately and a public, reproducible pointer dataset. Separate missing fields from malformed responses. One whole question per request. No answers, source windows or history supplied. Cap this pass at USD 2. No paid judge.
+
+Represent each action by its own scoped key. Connect actions to their target activities, preserve date ownership and require direct evidence for use. Test same-scope binding, role, ordinal, ambiguity, provenance and non-transfer of dates using Lean, synthetic contrasts and NornicDB. Apply to original and corrected-v1 BEAM and all 20 fictional reports at both cuts. Compare existing nominations with direct action matching and Luna-supported question readings. Separate the effect of adding referenced terms. Keep the previous 29-token local windows within 129, original ranked inputs and 16,000-character selector ceiling. Do not supply additional passages or change saved nominations. Count related evidence, newly selected endpoints, source and date errors, and elapsed answers separately.
+
+Expect improvements to contextual identification before verified answers. Preserve null results. Freeze before scoring, rerun deterministic outputs from saved predictions. Correlated exposed cases are diagnostic. Source and controls follow the [previous study](../temporal-action-dates/README.md).
