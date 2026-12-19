@@ -157,3 +157,5 @@ The [original BibTeX](archive/nornicdb/docs/research/papers/persistence-semantic
 [Joint activities, dates and fictional reports](notes/ai-generated/temporal-joint-roles/README.md) · [Methods, sources and replay](notes/ai-generated/temporal-joint-roles/methods.md) · 18 December 2026.
 
 [Separate identity, activity and time passes](notes/ai-generated/temporal-specialists/README.md) · [Methods, sources and replay](notes/ai-generated/temporal-specialists/methods.md) · 18 December 2026.
+
+[Provisional retrieval and verified answers](notes/ai-generated/temporal-answer-gate/README.md) · [Methods, sources and replay](notes/ai-generated/temporal-answer-gate/methods.md) · 18 December 2026.

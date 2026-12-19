@@ -1,0 +1,13 @@
+method,arm,view,panel,labels,unguarded,unguarded_equal,answered,outside,correct,supported_equal,wrong,abstained
+stored,plain,original,200,121,18,10,0,0,0,0,0,121
+stored,plain,corrected-v1,200,121,18,12,0,0,0,0,0,121
+stored,prior,original,200,121,19,12,0,0,0,0,0,121
+stored,prior,corrected-v1,200,121,19,14,0,0,0,0,0,121
+stored,constrained,original,200,121,19,11,0,0,0,0,0,121
+stored,constrained,corrected-v1,200,121,19,14,0,0,0,0,0,121
+explicit,plain,original,200,121,18,10,0,0,0,0,0,121
+explicit,plain,corrected-v1,200,121,18,12,0,0,0,0,0,121
+explicit,prior,original,200,121,19,12,0,0,0,0,0,121
+explicit,prior,corrected-v1,200,121,19,14,0,0,0,0,0,121
+explicit,constrained,original,200,121,19,11,0,0,0,0,0,121
+explicit,constrained,corrected-v1,200,121,19,14,0,0,0,0,0,121

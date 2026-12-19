@@ -1,0 +1,9 @@
+'AnswerGate.leadCannotChangePool' does not depend on any axioms
+'AnswerGate.singleton' does not depend on any axioms
+'AnswerGate.evidence' depends on axioms: [propext]
+'AnswerGate.supported' depends on axioms: [propext]
+'AnswerGate.ambiguous' depends on axioms: [propext]
+'AnswerGate.sameAnswer' depends on axioms: [propext]
+'AnswerGate.noDeadlineAsOccurrence' depends on axioms: [propext]
+'AnswerGate.endpoints' does not depend on any axioms
+'AnswerGate.symmetric' depends on axioms: [propext]
