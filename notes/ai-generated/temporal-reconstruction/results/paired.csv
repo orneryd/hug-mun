@@ -1,0 +1,9 @@
+arm,per_question,n,wins,losses,low_pp,high_pp
+proposal,retained,195,118,0,74.49,98.46
+proposal,both_retained,195,85,0,36.08,51.03
+proposal,source,195,17,8,0.0,9.28
+proposal,wrong_source,195,30,7,6.63,20.3
+checked,retained,195,15,0,5.08,13.92
+checked,both_retained,195,9,0,2.04,7.61
+checked,source,195,0,3,-3.57,0.0
+checked,wrong_source,195,9,1,1.04,7.22

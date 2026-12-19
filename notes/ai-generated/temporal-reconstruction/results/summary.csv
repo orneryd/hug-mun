@@ -1,0 +1,4 @@
+arm,panel,issued,mapped,rejected,retained,observed,full,recovered,accepted,source,wrong_source,new_pick,both_retained,both_observed,both_full,both_accepted,both_source
+baseline,200,0,195,170,74,36,13,0,50,35,15,0,7,1,0,2,0
+proposal,200,0,195,170,243,93,32,134,85,44,41,57,92,19,5,14,3
+checked,200,0,195,170,92,38,14,17,55,32,23,12,16,1,0,3,0

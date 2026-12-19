@@ -1,0 +1,7 @@
+arm,cut,reports,support,correct,wrong,abstain,ambiguous,unknown,conflict,mismatch,unsupported
+baseline,arrival,18,18,8,0,10,9,1,0,0,0
+proposal,arrival,18,14,7,0,11,9,1,0,0,1
+checked,arrival,18,3,2,0,16,9,1,0,0,6
+baseline,final,18,18,13,0,5,3,1,1,0,0
+proposal,final,18,14,11,0,7,3,1,1,0,2
+checked,final,18,3,3,0,15,3,1,1,0,10

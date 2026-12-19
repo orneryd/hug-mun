@@ -1,0 +1,7 @@
+# AI-generated amendment · Inspect ordering and clause boundaries
+
+Codex · 19 December 2026 · Exploratory after primary outcomes · Independent review pending
+
+Review showed source order can differ from question order. Keep the original scores. Count selections in the other group and outside both groups separately. Do not reverse pairs for credit. [Review](review.csv) covers 20 checked occurrence proposals, including possible repeats of existing assertions. [Inspection](inspection.csv) covers all 17 recovered source and day matches. Both are Codex readings without independent adjudication.
+
+The checked rules lost all three compound positive fixtures and blocked ten previously accepted final vehicle assignments. Test a narrower local boundary. Separate a following action only if another masked date is on the far side of a conjunction or an explicit deadline clause. Disallow ambiguous alternatives. Recheck ownership in the smaller clause. Preserve existing endpoint nominations in a separate comparison. For reports, a failure to identify the driver or specific movement should not revoke independent vehicle evidence. Keep the existing vehicle decisions and attach optional, provenance-checked activity evidence separately. Test this as a noninterference control, with no possible gain in vehicle accuracy. Retain the initial negative findings. Same contexts, calls and scoring, no new labels or API requests.
