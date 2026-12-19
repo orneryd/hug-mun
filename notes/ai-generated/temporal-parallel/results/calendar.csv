@@ -1,0 +1,9 @@
+arm,view,panel,labels,issued,equal,both_sources_equal,wrong,abstained
+whole,original,200,121,0,0,0,0,121
+whole,corrected-v1,200,121,0,0,0,0,121
+split,original,200,121,0,0,0,0,121
+split,corrected-v1,200,121,0,0,0,0,121
+spans,original,200,121,0,0,0,0,121
+spans,corrected-v1,200,121,0,0,0,0,121
+parallel,original,200,121,0,0,0,0,121
+parallel,corrected-v1,200,121,0,0,0,0,121

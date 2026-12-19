@@ -1,0 +1,11 @@
+control,arm,metric,delta_pp,n,wins,losses,low_pp,high_pp
+whole,parallel,both,3.59,195,7,0,1.52,6.57
+whole,parallel,both_dates,2.56,195,5,0,0.52,5.1
+whole,split,both,3.59,195,8,1,1.02,6.67
+whole,split,both_dates,2.56,195,5,0,0.52,5.08
+split,parallel,both,0.0,195,1,1,-1.54,1.53
+split,parallel,both_dates,0.0,195,1,1,-1.53,1.53
+spans,parallel,both,0.0,195,0,0,0.0,0.0
+spans,parallel,both_dates,0.0,195,0,0,0.0,0.0
+historical,parallel,both,0.51,195,5,4,-2.55,3.59
+historical,parallel,both_dates,-0.51,195,1,2,-2.12,1.03

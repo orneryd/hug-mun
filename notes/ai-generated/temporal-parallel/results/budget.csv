@@ -1,0 +1,5 @@
+arm,panel,chars,max_chars,turns,accepted,issued,correct_source,mapped_accept
+whole,200,1360535,15919,4767,51,0,33,51
+split,200,1338151,15973,4780,51,0,36,51
+spans,200,1335372,15973,4778,50,0,35,50
+parallel,200,1334110,15973,4778,50,0,35,50

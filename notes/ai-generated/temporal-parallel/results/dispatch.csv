@@ -1,0 +1,7 @@
+arm,cut,reports,slots,first,retrieved,correct,wrong,abstain,ambiguous,conflict,unknown,mismatch
+whole,arrival,18,41,8,17,8,0,10,9,0,1,0
+luna,arrival,18,25,12,16,8,0,10,9,0,1,0
+parallel,arrival,18,41,8,17,8,0,10,9,0,1,0
+whole,final,18,41,8,17,13,0,5,3,0,1,1
+luna,final,18,18,15,16,13,0,5,3,1,1,0
+parallel,final,18,41,8,17,13,0,5,3,1,1,0
