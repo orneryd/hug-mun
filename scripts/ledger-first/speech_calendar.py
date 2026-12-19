@@ -94,7 +94,12 @@ def audit(b, base, out):
             for (v, m, a), c in summaries.items()
         ],
     )
-    save(out / "intervals.csv", details)
+    if details:
+        save(out / "intervals.csv", details)
+    else:
+        (out / "intervals.csv").write_text(
+            "view,name,arm,method,elapsed,target,both_sources_dates\n"
+        )
 
 
 if __name__ == "__main__":

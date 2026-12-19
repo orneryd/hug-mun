@@ -1,0 +1,5 @@
+'QueryIntent.actualRequiresEvidence' depends on axioms: [propext]
+'QueryIntent.completionRequiresEvidence' depends on axioms: [propext]
+'QueryIntent.planStaysPlan' does not depend on any axioms
+'QueryIntent.nominalOnlyQualified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QueryIntent.unknownAbstains' does not depend on any axioms

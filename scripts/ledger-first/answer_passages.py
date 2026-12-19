@@ -150,9 +150,9 @@ def linked(ref, s):
     )
 
 
-def fact(r, scope, scope_id, ref, packet, ledger):
+def fact(r, scope, scope_id, ref, packet, ledger, *, requested=None):
     uid = r["uid"]
-    kind = request(ref)
+    kind = request(ref) if requested is None else requested
     s = clause(r["window"])
     stamp = (r["start"], r["end"], r["month"], r["day"], r["year"])
     evidence = r["text"] in excerpt(

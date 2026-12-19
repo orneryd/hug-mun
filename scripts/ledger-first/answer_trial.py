@@ -31,7 +31,9 @@ def stage(q):
     return "full" if f["value"] else "partial"
 
 
-def run(base, sn, prev, gn, lab, *, projections=None, route=dispatch):
+def run(
+    base, sn, prev, gn, lab, *, projections=None, route=dispatch, compile_endpoint=None
+):
     out = lab / "output"
     for r in csv_rows(sn / "full/manifest.csv"):
         assert sha(base / r["file"]) == r["sha256"]
@@ -60,6 +62,21 @@ def run(base, sn, prev, gn, lab, *, projections=None, route=dispatch):
             queries = []
             for ids, ref in zip(plans[name]["ids"], parts, strict=True):
                 assert len(ids) == len(set(ids))
+                if compile_endpoint is not None:
+                    queries.append(
+                        compile_endpoint(
+                            method,
+                            name,
+                            len(queries),
+                            ids,
+                            ref,
+                            scope,
+                            sid,
+                            packet,
+                            claims,
+                        )
+                    )
+                    continue
                 facts = [fact(inputs[u], scope, sid, ref, packet, claims) for u in ids]
                 queries.append({"scope": sid, "role": request(ref), "facts": facts})
             for arm in ARMS:

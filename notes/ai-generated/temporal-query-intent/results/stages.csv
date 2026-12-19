@@ -1,0 +1,13 @@
+method,arm,subset,no_lead,source,no_role,wrong_role,identity,ambiguous,partial,full
+strict,plain,all,160,0,187,38,2,4,3,6
+strict,prior,all,156,0,196,36,1,3,3,5
+strict,constrained,all,161,0,194,32,1,4,3,5
+strict,plain,retrieved,0,0,89,19,0,0,0,2
+strict,prior,retrieved,0,0,108,19,1,2,1,1
+strict,constrained,retrieved,0,0,97,18,0,0,0,1
+qualified,plain,all,160,0,187,32,3,7,3,8
+qualified,prior,all,156,0,196,29,2,6,3,8
+qualified,constrained,all,161,0,194,26,2,7,3,7
+qualified,plain,retrieved,0,0,89,16,0,2,0,3
+qualified,prior,retrieved,0,0,108,14,1,4,1,4
+qualified,constrained,retrieved,0,0,97,15,0,2,0,2
