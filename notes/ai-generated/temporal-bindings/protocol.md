@@ -1,0 +1,9 @@
+# AI-generated protocol · Who did what to which object, and when?
+
+Codex · 19 December 2026 · Exposed development data · Independent review pending
+
+Can separate participant, role, action, object and date checks improve endpoint selection? Test a strict conjunction against a pooled match on identical candidates. Predict fewer selections outside the requested source group **and** at least as many correct selections. Fewer errors through silence alone fails. Secondary diagnostics remove individual checks and compare the [prior reconstruction](../temporal-reconstruction/README.md). Count hits, errors, abstentions, paired changes by conversation, date agreement, both endpoints and issued elapsed answers. Source membership is a proxy, not proof of event identity.
+
+Reuse the frozen Luna readings and [parallel packets](../temporal-parallel/results/retrieval.csv) at revision e1b5268. No fresh inference, expanded retrieval, label access during selection or extra passages. Up to 24 user turns and 16,000 characters per question. Keep all 200 BEAM temporal questions. Score ordered sources only on the 195 with two mapped groups. Score identical predictions under original and corrected-v1 exact duration rubrics separately. Missing fields and ties may abstain. Freeze outputs before loading keys.
+
+Test role reversal, shared objects, different actions, decision versus scheduled versus actual time, missing years and competing dates on constructed sentences. Check the acceptance and arithmetic rules in Lean and compare executed decisions. Run all 20 [fictional reports](../temporal-agreement/reports.csv) separately at receipt and after later evidence. Compare independent vehicle and activity evidence with a required activity match, excluding relays from accuracy. Count ambiguous, unknown, conflict, wrong and withheld cases. Stop after one fixed panel and reproducibility check. Label any changes after scoring exploratory.
