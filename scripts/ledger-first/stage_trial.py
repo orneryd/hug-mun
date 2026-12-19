@@ -113,6 +113,7 @@ def run(s, notes, lab, prior):
     predictions = []
     diagnostic = []
     exploratory = []
+    control = []
     for panel, (r, _, local) in enumerate(panels, 1):
         name = r["name"]
         items = [x for slots in local.values() for x in slots]
@@ -122,6 +123,7 @@ def run(s, notes, lab, prior):
             explore(pool)
             pools.append(pool["ties"])
         left, right = map(revised, pools)
+        plain, _ = joint(*pools, set())
         independent = [select(x) for x in pools]
         stages = [select(left), select(right)]
         distinct, _ = joint(left, right, set())
@@ -143,8 +145,8 @@ def run(s, notes, lab, prior):
             }
         )
         for arm, selected in zip(
-            (*METHODS, "one", "any"),
-            (independent, stages, distinct, linked, one, any_edge),
+            (*METHODS, "one", "any", "plain"),
+            (independent, stages, distinct, linked, one, any_edge, plain),
             strict=True,
         ):
             row = {"name": name, "arm": arm, "days": ""}
@@ -160,13 +162,18 @@ def run(s, notes, lab, prior):
                 row["days"] = elapsed(p) or ""
             if arm == "ties":
                 assert {k: str(v) for k, v in row.items()} == old[name]
-            if arm in METHODS:
+            if arm == "plain":
+                control.append(row)
+            elif arm in METHODS:
                 predictions.append(row)
             else:
                 exploratory.append(
                     row | {"rewarded": partial if arm == "one" else weak}
                 )
     assert len(predictions) == 800 and len(exploratory) == 400
+    assert len(control) == 200
+    save(out / "plain.csv", control)
+    save(out / "control.csv", [{"file": "plain.csv", "sha256": sha(out / "plain.csv")}])
     save(out / "exploratory.csv", exploratory)
     save(
         out / "sensitivity.csv",
