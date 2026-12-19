@@ -1,0 +1,5 @@
+name,side,expected_source,compatible_day,occurrence,planned,year
+100K-20-2,a,0,0,1,0,1
+100K-20-2,b,1,1,0,1,0
+500K-31-1,a,0,0,1,0,0
+500K-31-1,b,1,1,1,0,1
