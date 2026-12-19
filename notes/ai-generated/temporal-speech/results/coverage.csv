@@ -1,0 +1,10 @@
+method,arm,panel,mapped,retrieved,accepted_mapped,matching,missing_reference,wrong_source,two_candidates,both,answers
+split,plain,200,195,55,8,6,0,2,0,0,0
+split,prior,200,195,66,8,6,0,2,0,0,0
+split,constrained,200,195,58,8,6,0,2,0,0,0
+fields,plain,200,195,55,25,18,0,7,3,1,1
+fields,prior,200,195,66,22,18,0,4,3,1,1
+fields,constrained,200,195,58,24,17,0,7,3,1,1
+agreement,plain,200,195,55,14,11,0,3,0,0,0
+agreement,prior,200,195,66,13,10,0,3,0,0,0
+agreement,constrained,200,195,58,13,10,0,3,0,0,0

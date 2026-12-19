@@ -1,0 +1,9 @@
+'SpeechRole.grounded' depends on axioms: [propext]
+'SpeechRole.observed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpeechRole.noQuestion' depends on axioms: [propext]
+'SpeechRole.noInventedYear' depends on axioms: [propext]
+'SpeechRole.yearIndependent' does not depend on any axioms
+'SpeechRole.actorIndependent' does not depend on any axioms
+'SpeechRole.uncertaintyPreservesFields' depends on axioms: [propext]
+'SpeechRole.requiresAgreement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpeechRole.cannotAdd' depends on axioms: [propext]

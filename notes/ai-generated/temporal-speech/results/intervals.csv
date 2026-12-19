@@ -1,0 +1,7 @@
+view,name,arm,method,elapsed,target,both_sources_dates
+original,500K-31-1,plain,fields,13,13,1
+original,500K-31-1,prior,fields,13,13,1
+original,500K-31-1,constrained,fields,13,13,1
+corrected-v1,500K-31-1,plain,fields,13,13,1
+corrected-v1,500K-31-1,prior,fields,13,13,1
+corrected-v1,500K-31-1,constrained,fields,13,13,1

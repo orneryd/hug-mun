@@ -159,3 +159,5 @@ The [original BibTeX](archive/nornicdb/docs/research/papers/persistence-semantic
 [Separate identity, activity and time passes](notes/ai-generated/temporal-specialists/README.md) · [Methods, sources and replay](notes/ai-generated/temporal-specialists/methods.md) · 18 December 2026.
 
 [Provisional retrieval and verified answers](notes/ai-generated/temporal-answer-gate/README.md) · [Methods, sources and replay](notes/ai-generated/temporal-answer-gate/methods.md) · 18 December 2026.
+
+[Separating assertions before date extraction](notes/ai-generated/temporal-speech/README.md) · [Methods, sources and replay](notes/ai-generated/temporal-speech/methods.md) · 19 December 2026.

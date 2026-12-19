@@ -92,14 +92,18 @@ def parts(window):
     conditional = has(
         r"\b(?:if|unless|assuming|provided that|whether|supposing)\b", sentence
     )
-    question = bool(re.match(QUESTION, sentence, re.I))
+    question = bool(re.match(QUESTION, sentence, re.IGNORECASE))
     cuts = [start]
     for i in range(start + 1, end - 1):
         word = tokens[i].lower()
         tail = " ".join(tokens[i + 1 : end])
-        if word == "," and re.match(r"(?:(?:and|so|but) )?" + QUESTION, tail, re.I):
+        if word == "," and re.match(
+            r"(?:(?:and|so|but) )?" + QUESTION, tail, re.IGNORECASE
+        ):
             cuts.append(i + 1)
-        elif word in {"and", "but", ",", "then"} and re.match(SUBJECT, tail, re.I):
+        elif word in {"and", "but", ",", "then"} and re.match(
+            SUBJECT, tail, re.IGNORECASE
+        ):
             before = " ".join(tokens[start:i])
             if has(r"\b(?:OTHER|TARGET)\b", before) and (
                 has(r"\b(?:OTHER|TARGET)\b", tail) or word == "but"
@@ -121,7 +125,7 @@ def parts(window):
         a,
         b,
         conditional,
-        question or bool(re.match(QUESTION, span, re.I)) or "?" in span,
+        question or bool(re.match(QUESTION, span, re.IGNORECASE)) or "?" in span,
     )
 
 
@@ -180,9 +184,13 @@ def classify(r):
         role = 5
     elif intent and plan_link and not deadline:
         role = 4
-    elif verb and local and not (deadline or intent):
-        if cue < j and j - cue <= 14 or cue > j and j <= 1:
-            role = 2 if verb in DONE else 3 if verb in DECISION else 1
+    elif (
+        verb
+        and local
+        and not (deadline or intent)
+        and (cue < j and j - cue <= 14 or cue > j and j <= 1)
+    ):
+        role = 2 if verb in DONE else 3 if verb in DECISION else 1
     if role in (1, 2, 3) and (
         has(
             r"\b(?:to be|supposed|considering|trying|expect|wish|or|that|until|apparently|alleged|hypothetical)\b",
@@ -271,7 +279,13 @@ def project(r):
     )
     return (
         span,
-        {"split": split, "fields": {k} if k else set()},
+        {
+            "split": split,
+            "fields": {k} if k else set(),
+            "agreement": {k}
+            if k and (k > 3 or (split and split <= {1, 2, 3}))
+            else set(),
+        },
         x,
         {"start": a, "stop": b, "speech": speech},
     )

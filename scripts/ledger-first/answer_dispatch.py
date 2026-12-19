@@ -63,7 +63,7 @@ def place(text, places):
     return next(iter(seen)) if len(seen) == 1 else ""
 
 
-def run(gn, base, out):
+def run(gn, base, out, *, inspect=None):
     reports, spec = fictional(gn)
     root = base / "police/full/output"
     old = {x["id"]: x for x in csv_rows(root / "checked-timeline.csv")}
@@ -95,7 +95,11 @@ def run(gn, base, out):
             and place(text, spec["places"]) == obs["place"]
             and bool(obs["place"])
         )
-        tag = positions(text, obs["pattern"])
+        if inspect is None:
+            tag = positions(text, obs["pattern"])
+        else:
+            tag, usable = inspect(r, obs, x)
+            valid = valid and usable
         source = (
             "unresolved"
             if s in blocked

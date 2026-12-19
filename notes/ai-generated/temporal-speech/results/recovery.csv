@@ -1,0 +1,4 @@
+method,n,distinct,promoted,matching,matching_missing_year,accepted,accepted_matching,accepted_full_matching,observed,false_observed,scopes,low_pct,high_pct
+split,124,124,3,2,2,2,2,0,3,1,53,0.0,4.132
+fields,124,124,29,26,14,10,8,2,10,2,53,13.043,29.915
+agreement,124,124,21,20,11,4,4,0,2,0,53,9.153,24.167

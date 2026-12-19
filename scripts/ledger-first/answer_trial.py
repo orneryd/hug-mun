@@ -31,7 +31,7 @@ def stage(q):
     return "full" if f["value"] else "partial"
 
 
-def run(base, sn, prev, gn, lab):
+def run(base, sn, prev, gn, lab, *, projections=None, route=dispatch):
     out = lab / "output"
     for r in csv_rows(sn / "full/manifest.csv"):
         assert sha(base / r["file"]) == r["sha256"]
@@ -44,8 +44,11 @@ def run(base, sn, prev, gn, lab):
         s: i for i, s in enumerate(sorted({r["scope"] for r in records.values()}), 1)
     }
     rows = []
-    for method in ("stored", "explicit"):
-        claims = ledger(records, lab, method)
+    if projections is None:
+        projections = {name: (records, None) for name in ("stored", "explicit")}
+    for method, (inputs, approved) in projections.items():
+        assert inputs.keys() == records.keys()
+        claims = ledger(inputs, lab, method, approved=approved)
         trials = []
         group = []
         for row in selected:
@@ -57,7 +60,7 @@ def run(base, sn, prev, gn, lab):
             queries = []
             for ids, ref in zip(plans[name]["ids"], parts, strict=True):
                 assert len(ids) == len(set(ids))
-                facts = [fact(records[u], scope, sid, ref, packet, claims) for u in ids]
+                facts = [fact(inputs[u], scope, sid, ref, packet, claims) for u in ids]
                 queries.append({"scope": sid, "role": request(ref), "facts": facts})
             for arm in ARMS:
                 left, right = [
@@ -77,7 +80,7 @@ def run(base, sn, prev, gn, lab):
             assert bool(b) == (r["stageB"] in ("full", "partial"))
             rows.append(r | {"idA": a, "idB": b, "elapsed": v - 1 if v else ""})
     save(out / "decisions.csv", rows)
-    dispatch(gn, base, out)
+    route(gn, base, out)
     save(
         out / "frozen.csv",
         [{"file": k, "sha256": sha(out / k)} for k in ("decisions.csv", "routes.csv")],

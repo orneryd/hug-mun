@@ -108,10 +108,11 @@ def roles(r, extra):
     return checked
 
 
-def ledger(records, lab, method):
+def ledger(records, lab, method, *, approved=None):
     rows = []
     for uid, r in records.items():
-        for role in sorted(roles(r, method == "explicit")):
+        accepted = roles(r, method == "explicit") if approved is None else approved[uid]
+        for role in sorted(accepted):
             rows.append(
                 {
                     "event": str(uid),

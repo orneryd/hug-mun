@@ -1,0 +1,13 @@
+panel,method,n,observations,kept,false,new_false
+control,explicit,26,13,6,0,0
+control,split,26,13,8,0,0
+control,fields,26,13,8,0,0
+control,agreement,26,13,8,0,0
+extra,explicit,20,8,1,0,0
+extra,split,20,8,2,0,0
+extra,fields,20,8,2,0,0
+extra,agreement,20,8,2,0,0
+spot,explicit,20,5,0,0,0
+spot,split,20,5,0,0,0
+spot,fields,20,5,0,0,0
+spot,agreement,20,5,0,0,0
