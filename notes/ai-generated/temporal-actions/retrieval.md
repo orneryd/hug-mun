@@ -1,0 +1,7 @@
+# AI-generated retrieval design · Frozen nominations and candidate ranks
+
+Codex · 19 December 2026 · Exploratory · Independent review pending
+
+The first pass matched all 13 name pointers. Literal choices matched 12 and improved non-name references. Evaluate both. Compare a common word and action representation with the seven-character heuristic on the same ordered lists of date mentions. With Luna, add a small vote for the predicted action and independently for a grounded pronoun target in that endpoint. Align each proposed action to the original endpoint by its token position, ignoring ambiguous alignment. No promotion from hints alone. Preserve all original query tokens. Report first-choice reference source and calendar matches separately from the frozen answer gate. The old score on today's pool is an ablation, not a historical rerun.
+
+Each masked source window is a local scope within one conversation. Label action heads and task nouns separately. Connect a unique preceding action to a single following activity in the same clause as a proposed relationship. Keep reported dates bound locally. No cross-report merge. Use only independently explicit single-action assertions as new answer evidence, plus the previous gates and nominations. Check fictional reports as report actions, cited relays and distinct observations, preserving the existing vehicle choices when their origins agree.

@@ -1,0 +1,10 @@
+{
+  "models": [
+    "gpt-6-luna"
+  ],
+  "attempts": 400,
+  "ok": 400,
+  "input": 399404,
+  "output": 28349,
+  "estimated_usd": 0.0641
+}
