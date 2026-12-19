@@ -1,13 +1,13 @@
 """Decode grounded proposals. Review labels never enter retrieval."""
 
-from whole_question import literal
 import sys
 from collections import Counter
 from pathlib import Path
+
 from clauses import csv_rows
 from measure import save
 from reader import digest, load
-from whole_question import decode, identity, question, refs, tokens, PRONOUNS
+from whole_question import PRONOUNS, decode, identity, literal, question, refs, tokens
 
 
 def proposals(packets, predictions):
@@ -56,7 +56,7 @@ def run(packets, study, lab, filename="questions.csv"):
     for idx, (name, text, words, x) in enumerate(proposals(packets, study / filename)):
         links = anchors(words, x)
 
-        def word(i):
+        def word(i, words=words):
             return words[i - 1] if i else ""
 
         detail = {

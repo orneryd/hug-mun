@@ -10,9 +10,22 @@ from frame_infer import tokens
 from hint_luna import schema
 from leads_luna import body, identity
 from measure import save
-from reader import load, digest
+from reader import digest, load
 
-PRONOUNS = set("he his she her him hers they their them theirs it its".split())
+PRONOUNS = {
+    "he",
+    "his",
+    "she",
+    "her",
+    "him",
+    "hers",
+    "they",
+    "their",
+    "them",
+    "theirs",
+    "it",
+    "its",
+}
 KINDS = [
     "unknown",
     "occurrence",
