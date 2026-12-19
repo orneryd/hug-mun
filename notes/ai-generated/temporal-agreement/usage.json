@@ -1,0 +1,10 @@
+{
+  "requests": 20,
+  "estimated_usd": 0.0027285,
+  "ok": 20,
+  "models": [
+    "gpt-6-luna"
+  ],
+  "input_tokens": 17756,
+  "output_tokens": 1018
+}

@@ -1,0 +1,7 @@
+mode,arm,n,correct,wrong,ambiguous,conflict,unknown,lost
+transcribed,tag,18,7,1,10,0,0,1
+transcribed,arrival,18,10,1,6,0,1,1
+transcribed,final,18,14,0,2,1,1,1
+luna,tag,18,7,1,10,0,0,1
+luna,arrival,18,10,1,6,0,1,1
+luna,final,18,14,0,2,1,1,1

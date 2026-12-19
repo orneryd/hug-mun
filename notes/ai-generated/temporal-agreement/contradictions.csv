@@ -1,0 +1,201 @@
+name,kind,mapping,first,second
+100K-01-1,never_statement_violation,1,59,25
+100K-01-2,never_statement_violation,1,67,67
+100K-02-1,never_statement_violation,1,33 35 37,71
+100K-02-2,never_statement_violation,1,89,133
+100K-03-1,never_statement_violation,1,37,57
+100K-03-2,never_statement_violation,1,73,121
+100K-04-1,never_statement_violation,1,59,59
+100K-04-2,never_statement_violation,1,135,135
+100K-05-1,never_statement_violation,1,37,67
+100K-05-2,never_statement_violation,1,85 87 89,135 137
+100K-06-1,never_statement_violation,1,23,49
+100K-06-2,never_statement_violation,1,83,97
+100K-07-1,never_statement_violation,1,39,53
+100K-07-2,never_statement_violation,1,81,115
+100K-08-1,never_statement_violation,1,17 19,51
+100K-08-2,never_statement_violation,1,87,105
+100K-09-1,never_statement_violation,1,5,51
+100K-09-2,never_statement_violation,1,93,103
+100K-10-1,never_statement_violation,1,57 59,69
+100K-10-2,never_statement_violation,1,83,175
+100K-11-1,never_statement_violation,1,25,93
+100K-11-2,never_statement_violation,1,143,181 183
+100K-12-1,never_statement_violation,1,33,69
+100K-12-2,never_statement_violation,1,75,141
+100K-13-1,never_statement_violation,1,17,65
+100K-13-2,never_statement_violation,1,123,141
+100K-14-1,never_statement_violation,1,51,73
+100K-14-2,never_statement_violation,1,109,149
+100K-15-1,never_statement_violation,1,15,61
+100K-15-2,never_statement_violation,1,71,115
+100K-16-1,never_statement_violation,1,33,63
+100K-16-2,never_statement_violation,1,67,119
+100K-17-1,never_statement_violation,1,67,87
+100K-17-2,never_statement_violation,1,103,139
+100K-18-1,never_statement_violation,1,127,129 103 105 107
+100K-18-2,never_statement_violation,1,189,151
+100K-19-1,never_statement_violation,1,35,65
+100K-19-2,never_statement_violation,1,81,123
+100K-20-1,never_statement_violation,1,27,69
+100K-20-2,never_statement_violation,1,93,121
+500K-01-1,never_statement_violation,1,399,331
+500K-01-2,never_statement_violation,1,161,113
+500K-02-1,never_statement_violation,1,191,193 195
+500K-02-2,never_statement_violation,1,201,203 269
+500K-03-1,never_statement_violation,1,543,515
+500K-03-2,never_statement_violation,1,619,565
+500K-04-1,never_statement_violation,1,79,25
+500K-04-2,never_statement_violation,1,593,483
+500K-05-1,never_statement_violation,1,323,375
+500K-05-2,never_statement_violation,1,381,455
+500K-06-1,never_statement_violation,1,539,551
+500K-06-2,never_statement_violation,1,817,829
+500K-07-1,never_statement_violation,1,23,205
+500K-07-2,never_statement_violation,1,727,823
+500K-08-1,never_statement_violation,1,251,147 149
+500K-08-2,never_statement_violation,1,935,843
+500K-09-1,never_statement_violation,1,105 107 109,213
+500K-09-2,never_statement_violation,1,411,489
+500K-10-1,never_statement_violation,1,407,411
+500K-10-2,never_statement_violation,1,1005,1005
+500K-11-1,never_statement_violation,1,5,135
+500K-11-2,never_statement_violation,1,903,877
+500K-12-1,never_statement_violation,1,31,125
+500K-12-2,never_statement_violation,1,173,239
+500K-13-1,never_statement_violation,1,143,31
+500K-13-2,never_statement_violation,1,399,325 327 329
+500K-14-1,never_statement_violation,1,175,65
+500K-14-2,never_statement_violation,1,1071,1009
+500K-15-1,never_statement_violation,1,215,119
+500K-15-2,never_statement_violation,1,795,689
+500K-16-1,never_statement_violation,1,57,103
+500K-16-2,never_statement_violation,1,437,449
+500K-17-1,never_statement_violation,1,209,171
+500K-17-2,never_statement_violation,1,307,211
+500K-18-1,never_statement_violation,1,21,99
+500K-18-2,never_statement_violation,1,483 487,537
+500K-19-1,never_statement_violation,1,7 9 11,131
+500K-19-2,never_statement_violation,1,423,483
+500K-20-1,never_statement_violation,1,207,109
+500K-20-2,never_statement_violation,1,519,443
+500K-21-1,never_statement_violation,1,23,135
+500K-21-2,never_statement_violation,1,337,417
+500K-22-1,never_statement_violation,1,25,125
+500K-22-2,never_statement_violation,1,493,523
+500K-23-1,never_statement_violation,1,239,299
+500K-23-2,never_statement_violation,1,693,801
+500K-24-1,never_statement_violation,1,131,203
+500K-24-2,never_statement_violation,1,425,517
+500K-25-1,never_statement_violation,1,189,127
+500K-25-2,never_statement_violation,1,299,209
+500K-26-1,never_statement_violation,1,143,211
+500K-26-2,never_statement_violation,1,471,563
+500K-27-1,never_statement_violation,1,467,297 299 301
+500K-27-2,never_statement_violation,1,695,661
+500K-28-1,never_statement_violation,1,407,495
+500K-28-2,never_statement_violation,1,583,669
+500K-29-1,never_statement_violation,1,179,107
+500K-29-2,never_statement_violation,1,637,555
+500K-30-1,never_statement_violation,1,191,121
+500K-30-2,never_statement_violation,1,495,403
+500K-31-1,never_statement_violation,1,347,407
+500K-31-2,never_statement_violation,1,693,785
+500K-32-1,never_statement_violation,1,109 111 113,155
+500K-32-2,never_statement_violation,1,623 629,705
+500K-33-1,never_statement_violation,1,127,187
+500K-33-2,never_statement_violation,1,305,377
+500K-34-1,never_statement_violation,1,141,223
+500K-34-2,never_statement_violation,1,683,765
+500K-35-1,never_statement_violation,1,123,225
+500K-35-2,never_statement_violation,1,515 517 519,603
+1M-01-1,never_statement_violation,1,161 163 165 167 169 171 173 175 185,325 327 329
+1M-01-2,never_statement_violation,0,,
+1M-02-1,never_statement_violation,1,247,249
+1M-02-2,never_statement_violation,1,411 417,411 417
+1M-03-1,never_statement_violation,1,157,167
+1M-03-2,never_statement_violation,1,319,221
+1M-04-1,never_statement_violation,1,65 67,57
+1M-04-2,never_statement_violation,1,319,189 195
+1M-05-1,never_statement_violation,1,535 537,333 335 345 347
+1M-05-2,never_statement_violation,1,731,731
+1M-06-1,never_statement_violation,1,131,123
+1M-06-2,never_statement_violation,1,647,641
+1M-07-1,never_statement_violation,1,29,147
+1M-07-2,never_statement_violation,1,663,793
+1M-08-1,never_statement_violation,1,379 381,271 273
+1M-08-2,never_statement_violation,1,573,679
+1M-09-1,never_statement_violation,1,17,155
+1M-09-2,never_statement_violation,1,343,515
+1M-10-1,never_statement_violation,1,159,47 53
+1M-10-2,never_statement_violation,1,363,231 243 365
+1M-11-1,never_statement_violation,1,261 263,17 19
+1M-11-2,never_statement_violation,1,689,501 509
+1M-12-1,never_statement_violation,1,173 183,217
+1M-12-2,never_statement_violation,1,219,491
+1M-13-1,never_statement_violation,1,247,167 171 181
+1M-13-2,never_statement_violation,1,579 581,329 331 341 343 347 349 367 369
+1M-14-1,never_statement_violation,1,105 111 117,219 221
+1M-14-2,never_statement_violation,1,825,999
+1M-15-1,never_statement_violation,1,67 73 79,197
+1M-15-2,never_statement_violation,1,257,387
+1M-16-1,never_statement_violation,1,33 37 41,219
+1M-16-2,never_statement_violation,1,245 251 257,433
+1M-17-1,never_statement_violation,1,203,49 61 69
+1M-17-2,never_statement_violation,1,423,423
+1M-18-1,never_statement_violation,1,363,243 251 257
+1M-18-2,never_statement_violation,1,823,633 657
+1M-19-1,never_statement_violation,1,427 437 443,607
+1M-19-2,never_statement_violation,1,863 869 871 877,1003
+1M-20-1,never_statement_violation,1,261,261
+1M-20-2,never_statement_violation,1,859,523
+1M-21-1,never_statement_violation,1,311 321 331 333 335,497
+1M-21-2,never_statement_violation,1,975 979 983 987 989,999
+1M-22-1,never_statement_violation,1,785,957
+1M-22-2,never_statement_violation,1,1297,1381
+1M-23-1,never_statement_violation,1,187,41 49 55
+1M-23-2,never_statement_violation,1,587,427 433 437
+1M-24-1,never_statement_violation,1,183,3
+1M-24-2,never_statement_violation,1,375,263 271 277
+1M-25-1,never_statement_violation,1,617 629 643,729
+1M-25-2,never_statement_violation,1,989 999,1279
+1M-26-1,never_statement_violation,0,,
+1M-26-2,never_statement_violation,1,759 761 763,613 627 645
+1M-27-1,never_statement_violation,1,201,223 227 229 231
+1M-27-2,never_statement_violation,1,613 615 617,575 581 585
+1M-28-1,never_statement_violation,1,279 285 287 293,401 403
+1M-28-2,never_statement_violation,1,515 521 523 527 529,681 683
+1M-29-1,never_statement_violation,1,413,307 313 321
+1M-29-2,never_statement_violation,1,611,443 449 453
+1M-30-1,never_statement_violation,1,359 373,497
+1M-30-2,never_statement_violation,1,967 977 993 999,1063
+1M-31-1,never_statement_violation,1,407,233 245
+1M-31-2,never_statement_violation,1,799,607 613 617
+1M-32-1,never_statement_violation,1,441,349 355 357
+1M-32-2,never_statement_violation,1,645,481 489
+1M-33-1,never_statement_violation,1,325 339 341,531
+1M-33-2,never_statement_violation,1,557 563 569,755
+1M-34-1,never_statement_violation,0,,
+1M-34-2,never_statement_violation,0,,
+1M-35-1,never_statement_violation,1,9,215
+1M-35-2,never_statement_violation,1,441 443,441
+10M-01-1,never_statement_violation,1,11887 11893,12039
+10M-01-2,never_statement_violation,1,6403,6405
+10M-02-1,never_statement_violation,1,15452,15438 15444
+10M-02-2,never_statement_violation,1,2145 2153,2219
+10M-03-1,never_statement_violation,1,10079,10079
+10M-03-2,never_statement_violation,1,10293,10295 10305
+10M-04-1,never_statement_violation,1,7211,7213
+10M-04-2,never_statement_violation,1,10929 10939 10947,11109
+10M-05-1,never_statement_violation,1,3591 3597,3685
+10M-05-2,never_statement_violation,1,16667 16681,16675
+10M-06-1,never_statement_violation,1,4035,4165
+10M-06-2,never_statement_violation,1,215,137 149
+10M-07-1,never_statement_violation,1,9665 9671,9819
+10M-07-2,never_statement_violation,1,11943,11821 11835
+10M-08-1,never_statement_violation,1,7585 7589 7595,7695
+10M-08-2,never_statement_violation,1,7919 7927 7929 7933,8097
+10M-09-1,never_statement_violation,1,3111 3113 3115,2875 2891
+10M-09-2,never_statement_violation,1,15943,15809 15811 15813 15815 15817
+10M-10-1,never_statement_violation,1,7503 7505 7507,7253 7255 7261 7267
+10M-10-2,never_statement_violation,1,9757,9989

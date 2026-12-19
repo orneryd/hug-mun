@@ -1,0 +1,57 @@
+scope,subject,role,field,valid,known,values,state
+home,sasha,designation,person,10,1,,absent
+home,sasha,designation,person,10,2,person-1,unique
+home,sasha,designation,person,10,3,person-1 person-2,disputed
+home,sasha,designation,person,10,4,person-1,unique
+home,sasha,designation,person,20,1,,absent
+home,sasha,designation,person,20,2,person-1,unique
+home,sasha,designation,person,20,3,person-1 person-2,disputed
+home,sasha,designation,person,20,4,person-1,unique
+home,alexander,designation,person,10,1,person-1,unique
+home,alexander,designation,person,10,2,person-1,unique
+home,alexander,designation,person,10,3,person-1,unique
+home,alexander,designation,person,10,4,person-1,unique
+home,alexander,designation,person,20,1,person-1,unique
+home,alexander,designation,person,20,2,person-1,unique
+home,alexander,designation,person,20,3,person-1,unique
+home,alexander,designation,person,20,4,person-1,unique
+work,sasha,designation,person,10,1,person-3,unique
+work,sasha,designation,person,10,2,person-3,unique
+work,sasha,designation,person,10,3,person-3,unique
+work,sasha,designation,person,10,4,person-3,unique
+work,sasha,designation,person,20,1,person-3,unique
+work,sasha,designation,person,20,2,person-3,unique
+work,sasha,designation,person,20,3,person-3,unique
+work,sasha,designation,person,20,4,person-3,unique
+home,lex,designation,person,10,1,person-2,unique
+home,lex,designation,person,10,2,person-2,unique
+home,lex,designation,person,10,3,person-2,unique
+home,lex,designation,person,10,4,person-2,unique
+home,lex,designation,person,20,1,person-2,unique
+home,lex,designation,person,20,2,person-2,unique
+home,lex,designation,person,20,3,person-2,unique
+home,lex,designation,person,20,4,person-2,unique
+home,item-1,observed,color,10,1,green,unique
+home,item-1,observed,color,10,2,blue green,disputed
+home,item-1,observed,color,10,3,blue green,disputed
+home,item-1,observed,color,10,4,green,unique
+home,item-1,observed,color,20,1,,absent
+home,item-1,observed,color,20,2,blue,unique
+home,item-1,observed,color,20,3,blue,unique
+home,item-1,observed,color,20,4,blue,unique
+home,item-2,observed,color,10,1,blue,unique
+home,item-2,observed,color,10,2,blue,unique
+home,item-2,observed,color,10,3,blue,unique
+home,item-2,observed,color,10,4,blue,unique
+home,item-2,observed,color,20,1,,absent
+home,item-2,observed,color,20,2,,absent
+home,item-2,observed,color,20,3,,absent
+home,item-2,observed,color,20,4,,absent
+home,item-1,observed,place,10,1,shop,unique
+home,item-1,observed,place,10,2,shop,unique
+home,item-1,observed,place,10,3,park shop,disputed
+home,item-1,observed,place,10,4,park shop,disputed
+home,item-1,observed,place,20,1,,absent
+home,item-1,observed,place,20,2,,absent
+home,item-1,observed,place,20,3,,absent
+home,item-1,observed,place,20,4,,absent

@@ -1,0 +1,7 @@
+tier,questions,mapped,testable,original_flags,corrected_flags,plain_first,plain_both,plain_computed,plain_original,plain_corrected,prior_first,prior_both,prior_computed,prior_original,prior_corrected,constrained_first,constrained_both,constrained_computed,constrained_original,constrained_corrected
+all,200,195,35,3,0,218,79,11,4,6,214,79,11,5,6,215,79,8,3,5
+full_dates,36,36,22,3,0,43,13,10,3,5,41,13,10,4,5,41,12,7,2,4
+needs_review,63,63,8,0,0,41,12,1,1,1,41,13,1,1,1,42,13,1,1,1
+partial_year,96,96,4,0,0,134,54,0,0,0,132,53,0,0,0,132,54,0,0,0
+poc_subset,22,22,22,3,0,25,7,10,3,5,23,6,10,4,5,22,5,7,2,4
+unmapped,5,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0

@@ -149,3 +149,5 @@ The [original BibTeX](archive/nornicdb/docs/research/papers/persistence-semantic
 [Date attachment and joint selection](notes/ai-generated/temporal-attachments/README.md) · [Methods, sources and replay](notes/ai-generated/temporal-attachments/methods.md) · 18 December 2026.
 
 [Optional event hints with intact passages](notes/ai-generated/temporal-hints/README.md) · [Methods, sources and replay](notes/ai-generated/temporal-hints/methods.md) · 18 December 2026.
+
+[Temporal agreement, aliases and Seattle dispatch](notes/ai-generated/temporal-agreement/README.md) · [Methods, sources and replay](notes/ai-generated/temporal-agreement/methods.md) · 18 December 2026.

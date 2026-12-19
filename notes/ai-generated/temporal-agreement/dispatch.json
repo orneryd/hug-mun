@@ -1,0 +1,37 @@
+{
+  "sha256": {
+    "calls.csv": "50cbdbdeff84e9faee2f87c247bdf07f6b315b3d6b1270d2bc05a4847a156147",
+    "sir.html": "e2abcc80b9cfae0c9654c768bc8361cd294e9e1be06180041991a69b1042e9d0",
+    "meta.json": "b85b1246beaec4a0bc176f19e9ab9f6dd35ecc98f9d3a5c9944e5e52eb705452",
+    "units.csv": "41696ea356aef8406a954a90917a4fb3be9a83eb98546683d72660653210af72"
+  },
+  "unit_check": {
+    "rows": 11029,
+    "complete": 8447,
+    "before_dispatch_event_clock": 1177,
+    "before_dispatch_unit_clock": 0,
+    "only_event_clock_flags": 1177,
+    "only_unit_clock_flags": 0,
+    "both_clocks_flag": 0,
+    "incomplete": 2582
+  },
+  "dispatch": {
+    "rows": 11029,
+    "events": 6156,
+    "multiple_rows": 2399,
+    "multiple_dispatch_times": 1923,
+    "multiple_queue_times": 0,
+    "multiple_arrival_times": 0,
+    "no_arrival": 626,
+    "no_dispatch": 0,
+    "single_initial_and_final": 6156,
+    "different_labels": 5759,
+    "arrival_before_queue": 0,
+    "arrival_before_any_dispatch": 1,
+    "some_dispatch_after_arrival": 784
+  },
+  "narratives": {
+    "headers": 4,
+    "time_markers": 4
+  }
+}

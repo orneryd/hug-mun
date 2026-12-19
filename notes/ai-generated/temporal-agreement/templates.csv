@@ -1,0 +1,13 @@
+file,line,template,bullet_inserted,turn_inserted,plural_remaining
+beam/main.py,2383,temporal_reasoning_probing_question_easy_prompt,0,1,1
+beam/main.py,2389,temporal_reasoning_probing_question_medium_prompt,0,1,1
+beam/main.py,2395,temporal_reasoning_probing_question_hard_prompt,0,1,1
+beam/main.py,2426,event_ordering_probing_question_easy_prompt,0,1,1
+beam/main.py,2432,event_ordering_probing_question_medium_prompt,0,1,1
+beam/main.py,2438,event_ordering_probing_question_hard_prompt,0,1,1
+beam/ten_milion_pipeline.py,1515,temporal_reasoning_probing_question_easy_prompt,1,1,0
+beam/ten_milion_pipeline.py,1519,temporal_reasoning_probing_question_medium_prompt,1,1,0
+beam/ten_milion_pipeline.py,1523,temporal_reasoning_probing_question_hard_prompt,1,1,0
+beam/ten_milion_pipeline.py,1529,event_ordering_probing_question_easy_prompt,1,1,0
+beam/ten_milion_pipeline.py,1533,event_ordering_probing_question_medium_prompt,1,1,0
+beam/ten_milion_pipeline.py,1537,event_ordering_probing_question_hard_prompt,1,1,0
