@@ -7,19 +7,19 @@ from pathlib import Path
 
 from clauses import csv_rows
 from endpoint_refs import fragments
-from independent_gate import evaluate, follow, ledger, resolve
+from independent_gate import accepts, evaluate, follow, ledger, resolve
 from measure import save, sha
 from neighbor_trial import proof
 from parallel_search import passage
 from parallel_trial import graph
 from reader import digest, load
 from reconstruct_luna import ROLES, identity, inputs, packet
-from reconstruct_rules import claim, judge, states, verify
+from reconstruct_rules import claim, isolate, judge, states, verify
 
 ARMS = ("baseline", "proposal", "checked")
 
 
-def ingest(s, notes, lab):
+def ingest(s, notes, lab, amended=False):
     n = notes / "temporal-reconstruction"
     items = csv_rows(n / "proposals.csv")
     requests = {r["request"]: r for r in items}
@@ -49,6 +49,8 @@ def ingest(s, notes, lab):
         fiction = key[0] == "fiction"
         year = key[-1] if beam else 0
         stage = {"proposal": False, "checked": False}
+        if amended:
+            ws, code = isolate(ws, code)
         for c, valid in judge(ws, code, year, fiction):
             checks.append(c)
             accepted, observed, dated = states(c)
@@ -111,7 +113,7 @@ def ingest(s, notes, lab):
     return additions, police
 
 
-def reports(s, notes, lab, police):
+def reports(s, notes, lab, police, amended=False):
     # Hold all vehicle evidence fixed. Additional claim support can only veto.
     times = {
         r["id"]: int(r["minute"])
@@ -130,20 +132,20 @@ def reports(s, notes, lab, police):
                 minute >= 0 and minute == times[report] and valid[arm]
             )
             row = r | {"arm": arm, "support": int(support)}
-            if r["answer"] and not support:
+            if r["answer"] and not support and not (amended and arm == "checked"):
                 row.update(answer="", reason="unsupported")
             decisions.append(row)
     assert len(decisions) == 120
     save(lab / "output/vehicles.csv", decisions)
 
 
-def run(s, notes, lab):
+def run(s, notes, lab, amended=False):
     out = lab / "output"
     prev = notes / "temporal-parallel/results"
     for r in csv_rows(prev / "frozen.csv"):
         assert sha(prev / r["file"]) == r["sha256"]
-    additions, police = ingest(s, notes, lab)
-    reports(s, notes, lab, police)
+    additions, police = ingest(s, notes, lab, amended)
+    reports(s, notes, lab, police, amended)
     fields = s / "temporal-fields-v1"
     inventory = {x["scope"]: x for x in csv_rows(fields / "inventory.csv")}
     packets = load(s / "temporal-independent-v1/split/packets.json")
@@ -205,6 +207,7 @@ def run(s, notes, lab):
     chains = graph(lab, lab, panels)
     cases = []
     pred = []
+    saved = {}
     for panel, (r, turns, local) in enumerate(panels, 1):
         name = r["name"]
         scope = name.rsplit("-", 1)[0]
@@ -222,6 +225,15 @@ def run(s, notes, lab):
             (a, left), (b, right) = [
                 resolve(scope, ref, turns, local, True) for ref in refs
             ]
+            if r["arm"] == "baseline":
+                saved[name] = ((a, left), (b, right))
+            if amended and r["arm"] == "checked":
+                (a, left), (b, right) = [
+                    prior_pair if accepts(prior_pair[0]) else new
+                    for prior_pair, new in zip(
+                        saved[name], ((a, left), (b, right)), strict=True
+                    )
+                ]
             path = follow(a, b, chains[panel])
             checked = evaluate(a, b, path)
             cases.append({"a": a, "b": b, "path": path})
@@ -252,4 +264,4 @@ def run(s, notes, lab):
 
 
 if __name__ == "__main__":
-    run(*map(Path, sys.argv[1:]))
+    run(*map(Path, sys.argv[1:4]), amended=sys.argv[4:] == ["--isolated"])

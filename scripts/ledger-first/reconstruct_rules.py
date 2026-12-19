@@ -75,6 +75,40 @@ def window(ws):
     return parts(" ".join(ws))
 
 
+def isolate(ws, code):
+    """Keep positions stable. Split only a later clause with its own time marker."""
+    if "TARGET" not in ws or "OTHER" not in ws:
+        return ws, code
+    j = ws.index("TARGET")
+    if j + 2 >= len(ws) or ws[j + 1].lower() not in {
+        "and",
+        "but",
+        "then",
+        "before",
+        "after",
+    }:
+        return ws, code
+    tail = ws[j + 2 :]
+    if "OTHER" not in tail or any(
+        x.lower() in {"or", "instead", "not", "rather"} for x in tail
+    ):
+        return ws, code
+    following = j + 2 + tail.index("OTHER")
+    if not any(j + 2 < x[3] <= following for x in code):
+        return ws, code
+    # Never cut away a condition, question or correction applying to the report.
+    _, _, _, conditional, question = window(ws)
+    if question or conditional or has(NEG + "|" + UNCLEAR + "|" + RELAY, " ".join(ws)):
+        return ws, code
+    shortened = []
+    for row in code:
+        if row[3] > j + 1:
+            shortened.append([0] * 7)
+        else:
+            shortened.append([*row[:2], *(i if i <= j + 1 else 0 for i in row[2:])])
+    return ws[: j + 1], shortened
+
+
 def judge(ws, code, year, fiction=False):
     span, lo, hi, conditional, question = window(ws)
     text = " ".join(ws)
