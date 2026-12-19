@@ -1,0 +1,9 @@
+# AI-generated protocol · Does linking event stages recover the right pair of sources?
+
+Codex · 19 December 2026 · Previously examined development panel · Independent review pending
+
+Test whether linking stages of a possible shared event improves selection beyond [field tie-breaking with contractions](../temporal-bindings/contractions/summary.csv) at f5867c2. Predict more questions with both ordered sources and no increase in wrong endpoint selections. Compare independent stage ranking, joint selection of distinct slots, then a bonus for a shared event link. Report the separate contribution of links. Keep the previous verification gate. A scheduled date cannot establish attendance. A rank bonus cannot authorize a date transfer.
+
+Reuse the same frozen Luna readings, 200 parallel BEAM temporal contexts, 24 user turns and 16,000 characters maximum each. No paid calls. Freeze all predictions before scoring. Include all questions, use only the 195 with paired mappings for source metrics, count compatible dates and report both original and corrected-v1 exact duration results. Record abstentions, opposite-side selections and paired uncertainty clustered by conversation. Keep ties unresolved. Test repeated activities, swapped question order, known conflicts and incomplete dates on constructed examples. Check typed rules in Lean.
+
+Separately compare observation and report receipt times on all 20 fictional reports with the same anchors, plate evidence, uncertainty and three-vehicle limit at receipt and later. Keep missing observation times unknown in the primary arm. Exclude the two relays from accuracy. Count wrong, ambiguous, unknown, conflicting and withheld cases. Stop after the fixed comparison and reproducibility check. Any subsequent variant needs a separate exploratory label.
