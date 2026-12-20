@@ -1,0 +1,9 @@
+stage,method,possible,right,wrong,ambiguous,none,conflict
+arrival,vehicle,18,11,0,7,0,0
+arrival,history,15,10,0,0,8,0
+arrival,qwen,15,12,2,0,4,0
+arrival,qwen_safe,15,6,0,0,12,0
+final,vehicle,18,15,0,3,0,0
+final,history,18,15,0,0,3,0
+final,qwen,18,15,3,0,0,0
+final,qwen_safe,18,12,0,0,6,0

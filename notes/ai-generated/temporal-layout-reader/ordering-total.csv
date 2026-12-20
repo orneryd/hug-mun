@@ -1,0 +1,5 @@
+method,lines,assigned,targets,paired,eligible,linked,best,rotated,other
+first,1530,1518,1536,621,783,49,163,4,1536
+qwen,1530,1403,1536,621,783,51,151,6,1536
+retain,1530,1518,1536,621,783,51,155,6,1536
+three,1530,1518,1536,621,783,73,296,13,1536

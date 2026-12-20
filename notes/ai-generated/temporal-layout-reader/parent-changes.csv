@@ -1,0 +1,17 @@
+method,name,item,stage,old,new
+two,100K-04-6,8,supported,1,0
+one,100K-04-6,8,supported,1,0
+two,100K-18-5,2,other_turn,0,1
+one,100K-18-5,2,other_turn,0,1
+two,500K-06-6,4,other_turn,0,1
+one,500K-06-6,4,other_turn,0,1
+two,500K-07-5,1,other_turn,0,1
+one,500K-07-5,1,other_turn,0,1
+two,500K-22-6,5,misselected,1,0
+one,500K-22-6,5,misselected,1,0
+two,500K-31-6,4,misselected,1,0
+one,500K-31-6,4,misselected,1,0
+two,1M-01-5,4,misselected,1,0
+one,1M-01-5,4,misselected,1,0
+two,1M-15-6,8,misselected,1,0
+one,1M-15-6,8,misselected,1,0

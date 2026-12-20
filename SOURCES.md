@@ -259,3 +259,5 @@ The [original BibTeX](archive/nornicdb/docs/research/papers/persistence-semantic
 [Actor context study bibliography and software versions](notes/ai-generated/temporal-actor-context/methods.md) · 20 December 2026.
 
 [Repeated event study bibliography and software versions](notes/ai-generated/temporal-repeated-events/methods.md) · 20 December 2026.
+
+[Isolated event selection, answer layouts and fictional follow-ups](notes/ai-generated/temporal-layout-reader/README.md) · [Sources, methods and proof limits](notes/ai-generated/temporal-layout-reader/methods.md) · 20 December 2026.
