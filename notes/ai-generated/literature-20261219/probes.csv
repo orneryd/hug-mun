@@ -1,0 +1,11 @@
+query,first,page,matched_ids_at_5,matched_scores_at_5
+Why should the truth of factual knowledge remain independent of time based memory decay?,2604.11364v2,4,4,5
+Can two coreferential mentions of one event have different realis labels?,W16-1005,4,5,5
+Does keeping an event log and projecting memory at decision time support deterministic replay?,2604.20158v1,6,5,5
+Hierarchical time summaries and timestamped relationships for retrieval over evolving knowledge,2510.13590v1,2,5,5
+How should an agent remember unchanged properties after a correction?,2611.20927v1,1,5,5
+"Which agent database derives materialized current state and evidence from events, then hydrates projections?",2612.07772v1,4,5,5
+When does history labeling help Qwen3.5-9B recover the correct historical value?,2610.21900v1,8,5,5
+How do we find evidence from every part of a conversation for event ordering?,2510.27246v2,62,5,5
+"What controls retrieval visibility, suppression and reveal in NornicDB?",May 2026,2,5,5
+How can a source disagree about whether an event happened?,J12-2002,8,5,5
