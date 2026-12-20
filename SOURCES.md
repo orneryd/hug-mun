@@ -189,3 +189,5 @@ The [original BibTeX](archive/nornicdb/docs/research/papers/persistence-semantic
 [Year evidence and conditional schedules](notes/ai-generated/temporal-qualified/README.md) · [Methods and sources](notes/ai-generated/temporal-qualified/methods.md) · 19 December 2026.
 
 [Event identity and second retrieval](notes/ai-generated/temporal-requery/README.md) · [Methods and sources](notes/ai-generated/temporal-requery/methods.md) · 19 December 2026.
+
+[Reopening provisional event choices](notes/ai-generated/temporal-reconsider/README.md) · [Methods and sources](notes/ai-generated/temporal-reconsider/methods.md) · 19 December 2026.
