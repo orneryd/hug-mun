@@ -1,0 +1,7 @@
+import PreserveEvidence
+#print axioms PreserveEvidence.removal_widens
+#print axioms PreserveEvidence.retain_sufficient
+#print axioms PreserveEvidence.sequential_removal
+#print axioms PreserveEvidence.true_option_survives
+#print axioms PreserveEvidence.unique_preserved
+#print axioms PreserveEvidence.parallel_deletion_unsafe

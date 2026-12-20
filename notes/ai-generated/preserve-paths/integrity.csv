@@ -1,0 +1,7 @@
+trial,method,values_old,calendar_old,values_added,calendar_added
+.,Pair,167687,118945,832,390
+minimal,narrow,167687,118945,747,360
+minimal,Pair,167687,118945,861,356
+retry,narrow,167687,118945,751,360
+retry,Pair,167687,118945,954,438
+retry,flat,167687,118945,953,439
