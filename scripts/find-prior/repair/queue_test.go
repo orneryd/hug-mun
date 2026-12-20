@@ -52,22 +52,85 @@ func initialize(g storage.Engine) {
 	check(g.CreateEdge(ctx, edge("live", "slot", "base", "CURRENT", props{})))
 }
 
-func receive(g storage.Engine, a amendment, d int) {
+var conflictingReceipt = errors.New("report ID already bound to a different payload")
+
+// Keep a restart cursor alongside the untrusted report. Redelivery never
+// changes either the original receipt time or the version it challenged.
+func remember(g storage.Engine, a amendment, d int) {
 	assert(regexp.MustCompile("^[a-z]+$").MatchString(a.ID))
-	atomicWrite(g, func(view storage.Engine) { report(view, a, d) })
-	v := current(g)
-	// A legal addition must never be attempted against an immutable published
-	// version. Only collisions and invalid periods go to the rejection path.
+	key := "receipt-" + a.ID
+	_, err := g.GetNode(ctx, storage.NodeID(key))
+	if err == nil {
+		if load(g, a.ID) != a {
+			panic(conflictingReceipt)
+		}
+		return
+	}
+	if !errors.Is(err, storage.ErrNotFound) {
+		check(err)
+	}
+	atomicWrite(g, func(view storage.Engine) {
+		report(view, a, d)
+		node(view, key, "Receipt", props{"version": current(view), "received": day(d)}, 0)
+		check(view.CreateEdge(ctx, edge("received-"+a.ID, key, a.ID, "RECEIVED", props{})))
+	})
+}
+
+func receive(g storage.Engine, a amendment, d int) {
+	remember(g, a, d)
+	route(g, a.ID, d)
+}
+
+func routed(g storage.Engine, id string) bool {
+	_, err := g.GetEdge(ctx, storage.EdgeID("route-"+id))
+	if errors.Is(err, storage.ErrNotFound) {
+		return false
+	}
+	check(err)
+	return true
+}
+
+func resumeIntake(g storage.Engine, d int) {
+	rows, err := g.GetNodesByLabel(ctx, "Receipt")
+	check(err)
+	sort.Slice(rows, func(i, j int) bool {
+		a, b := rows[i], rows[j]
+		if a.Properties["received"] != b.Properties["received"] {
+			return a.Properties["received"].(string) < b.Properties["received"].(string)
+		}
+		return a.ID < b.ID
+	})
+	for _, r := range rows {
+		route(g, strings.TrimPrefix(string(r.ID), "receipt-"), d)
+	}
+}
+
+// The cursor advances in the transaction that publishes its destination.
+// An unexpected storage error leaves the receipt open for the next worker.
+func route(g storage.Engine, id string, d int) {
+	if routed(g, id) {
+		return
+	}
+	key := "receipt-" + id
+	receipt := property(g, key)
+	received := receipt["received"].(string)
+	v := receipt["version"].(string)
+	assert(received <= day(d))
+	a := load(g, id)
+	finish := func(view storage.Engine, to string) {
+		check(view.CreateEdge(ctx, edge("route-"+id, key, to, "ROUTED", props{"recorded": day(d)})))
+	}
 	if !a.Pointer && a.Lo < a.Hi && len(contextRows(g, v, a)) == 0 {
 		atomicWrite(g, func(view storage.Engine) {
 			live := current(view)
 			slot := property(view, "slot")
-			if live != v || !a.Authorized || a.Subject != slot["subject"] || a.Facet != slot["facet"] || a.Value == "" || a.Old != "" || a.Explicit || a.Hi > d {
-				node(view, "hold-"+a.ID, "Hold", props{"reason": "unverified addition", "recorded": day(d)}, 0)
-				check(view.CreateEdge(ctx, edge("holds-"+a.ID, "hold-"+a.ID, a.ID, "HOLDS", props{})))
+			if live != v || !a.Authorized || a.Subject != slot["subject"] || a.Facet != slot["facet"] || a.Value == "" || a.Old != "" || a.Explicit || day(a.Hi) > received {
+				node(view, "hold-"+id, "Hold", props{"reason": "unverified addition", "recorded": day(d)}, 0)
+				check(view.CreateEdge(ctx, edge("holds-"+id, "hold-"+id, id, "HOLDS", props{})))
+				finish(view, "hold-"+id)
 				return
 			}
-			publish(view, live, a, nil, d)
+			finish(view, publish(view, live, a, nil, d))
 		})
 		return
 	}
@@ -79,15 +142,19 @@ func receive(g storage.Engine, a amendment, d int) {
 	}
 	err := g.CreateEdge(ctx, attempt)
 	var violation *storage.ConstraintViolationError
-	if !errors.As(err, &violation) || violation.Type != want {
+	if err != nil && !errors.As(err, &violation) {
+		check(err)
+	}
+	if violation == nil || violation.Type != want {
 		panic(fmt.Sprintf("expected %s for %s, got %v", want, a.ID, err))
 	}
 	_, err = g.GetEdge(ctx, attempt.ID)
 	assert(errors.Is(err, storage.ErrNotFound))
 	atomicWrite(g, func(g storage.Engine) {
 		key := "failure-" + a.ID
-		node(g, key, "RejectedWrite", props{"reason": string(violation.Type), "detail": violation.Error(), "received": day(d), "version": v}, 0)
+		node(g, key, "RejectedWrite", props{"reason": string(violation.Type), "detail": violation.Error(), "received": received, "recorded": day(d), "version": v}, 0)
 		check(g.CreateEdge(ctx, edge("failed-"+a.ID, key, a.ID, "REJECTED", props{"validFrom": day(d), "validTo": day(31)})))
+		finish(g, key)
 	})
 }
 
@@ -388,7 +455,9 @@ func TestReviewQueue(t *testing.T) {
 	}
 	for i, a := range stream {
 		d := 10 + i
-		stage(path, func(g storage.Engine) { receive(g, a, d) })
+		// Simulate losing the intake worker after receipt, before any check.
+		stage(path, func(g storage.Engine) { remember(g, a, d) })
+		stage(path, func(g storage.Engine) { resumeIntake(g, d); receive(g, a, d); assert(routed(g, a.ID)) })
 		stage(path, func(g storage.Engine) {
 			ids := pending(g)
 			assert(len(ids) == 1 && ids[0] == a.ID)

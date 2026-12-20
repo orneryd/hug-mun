@@ -43,10 +43,12 @@ func interrupt(t *testing.T, work func()) {
 }
 
 func seedVote(g storage.Engine, id string) {
-	a := amendment{ID: id, Subject: "Bike X", Facet: "status", Old: "testing", Value: "paused", Lo: 5, Hi: 7, Authorized: true, Explicit: true, Text: "Correct testing to paused for Jan 5 and 6."}
-	receive(g, a, 10)
+	receive(g, correction(id), 10)
+	forceVote(g, id, 10)
+}
+func forceVote(g storage.Engine, id string, d int) {
 	// Fixed approval isolates publication from inference.
-	node(g, "review-"+id, "Review", props{"target": "past", "vote": "CORRECT", "recorded": day(10), "evidence": "testing", "reviewer": "forced", "policy": "fixture"}, 0)
+	node(g, "review-"+id, "Review", props{"target": "past", "vote": "CORRECT", "recorded": day(d), "evidence": "testing", "reviewer": "forced", "policy": "fixture"}, 0)
 	check(g.CreateEdge(ctx, edge("reviews-"+id, "review-"+id, "failure-"+id, "REVIEWS", props{})))
 }
 
@@ -88,7 +90,7 @@ func TestInterruptedDecision(t *testing.T) {
 func TestInterruptedLateAddition(t *testing.T) {
 	path := t.TempDir()
 	a := amendment{ID: "late", Authorized: true, Subject: "Bike X", Facet: "status", Value: "new", Lo: 1, Hi: 2, Text: "New on Jan 1."}
-	stage(path, func(g storage.Engine) { initialize(g); report(g, a, 15) })
+	stage(path, func(g storage.Engine) { initialize(g); remember(g, a, 15) })
 	stage(path, func(g storage.Engine) {
 		interrupt(t, func() {
 			atomicWrite(g, func(v storage.Engine) { publish(interruption{v, "CURRENT"}, current(v), a, nil, 15) })
@@ -97,7 +99,9 @@ func TestInterruptedLateAddition(t *testing.T) {
 	stage(path, func(g storage.Engine) {
 		assert(current(g) == "base" && len(spans(g, "revision-late")) == 0)
 		assert(property(g, "late")["received"] == day(15))
-		atomicWrite(g, func(v storage.Engine) { publish(v, current(v), load(v, "late"), nil, 16) })
+		resumeIntake(g, 16)
+		receive(g, a, 17)
+		assert(fact(g, "route-late").EndNode == "revision-late" && fact(g, "route-late").Properties["recorded"] == day(16))
 	})
 	stage(path, func(g storage.Engine) {
 		assert(knownAt(g, 15) == "base" && knownAt(g, 16) == "revision-late")
@@ -173,7 +177,75 @@ func TestUntrustedGap(t *testing.T) {
 		assert(current(g) == "base" && len(spans(g, "base")) == 3 && len(pending(g)) == 0)
 		for _, id := range []string{"unnamed", "orphan"} {
 			assert(property(g, "hold-"+id)["recorded"] == day(15))
+			assert(string(fact(g, "route-"+id).EndNode) == "hold-"+id)
 			assert(string(fact(g, "holds-"+id).EndNode) == id && len(spans(g, "revision-"+id)) == 0)
 		}
+	})
+}
+
+func TestLostIntake(t *testing.T) {
+	path := t.TempDir()
+	a := correction("late")
+	stage(path, func(g storage.Engine) {
+		initialize(g)
+		remember(g, a, 10)
+	})
+	stage(path, func(g storage.Engine) {
+		assert(!routed(g, a.ID) && len(pending(g)) == 0)
+		interrupt(t, func() { route(interruption{g, "STATE"}, a.ID, 11) })
+		assert(!routed(g, a.ID) && len(pending(g)) == 0)
+	})
+	stage(path, func(g storage.Engine) {
+		receive(g, a, 12)
+		assert(property(g, "failure-late")["recorded"] == day(12))
+		assert(property(g, "failure-late")["reason"] == string(storage.ConstraintTemporal))
+		assert(current(g) == "base")
+	})
+	stage(path, func(g storage.Engine) {
+		resumeIntake(g, 13)
+		receive(g, a, 13)
+		assert(fact(g, "route-late").EndNode == "failure-late" && fact(g, "route-late").Properties["recorded"] == day(12))
+		changed := a
+		changed.Value = "invented"
+		func() {
+			defer func() {
+				if e := recover(); e != conflictingReceipt {
+					t.Fatalf("mismatched redelivery returned %v", e)
+				}
+			}()
+			receive(g, changed, 13)
+		}()
+		assert(load(g, a.ID) == a)
+	})
+	stage(path, func(g storage.Engine) {
+		if len(pending(g)) != 1 || property(g, "late")["received"] != day(10) || property(g, "failure-late")["received"] != day(10) {
+			t.Fatal("lost review or receipt timestamp")
+		}
+	})
+}
+
+func correction(id string) amendment {
+	return amendment{ID: id, Subject: "Bike X", Facet: "status", Old: "testing", Value: "paused", Lo: 5, Hi: 7, Authorized: true, Explicit: true, Text: "Correct testing to paused for Jan 5 and 6."}
+}
+
+func TestStaleReceipt(t *testing.T) {
+	path := t.TempDir()
+	stage(path, func(g storage.Engine) {
+		initialize(g)
+		remember(g, correction("late"), 10)
+		remember(g, amendment{ID: "gap", Authorized: true, Subject: "Bike X", Facet: "status", Lo: 1, Hi: 2, Value: "new", Text: "New on Jan 1."}, 10)
+		seedVote(g, "other")
+		resolve(g, "other", 11)
+	})
+	stage(path, func(g storage.Engine) {
+		resumeIntake(g, 12)
+		assert(property(g, "failure-late")["version"] == "base")
+		assert(fact(g, "route-gap").EndNode == "hold-gap")
+		forceVote(g, "late", 12)
+		resolve(g, "late", 12)
+	})
+	stage(path, func(g storage.Engine) {
+		assert(property(g, "decision-late")["reason"] == "stale" && current(g) == "revision-other")
+		assert(len(spans(g, "revision-late")) == 0 && len(spans(g, "revision-gap")) == 0)
 	})
 }

@@ -15,10 +15,10 @@ cd "$root/evidence"
 args=(-mod=readonly -modfile="$old/run.mod" -tags noui,nolocalllm)
 files=("$code/main.go" "$code/main_test.go" "$code/queue_test.go" "$code/transaction_test.go" "$code/atomic_test.go")
 export QUEUE_TEST="$out/queue.test"
-go test "${args[@]}" -count=1 -run 'Test(CandidatePeriod|SurvivingSegment|LateGap|InterruptedDecision|InterruptedStale|InterruptedLateAddition|TransactionalAdmission|UntrustedGap)$' "${files[@]}"
+go test "${args[@]}" -count=1 -run 'Test(CandidatePeriod|SurvivingSegment|LateGap|InterruptedDecision|InterruptedStale|InterruptedLateAddition|TransactionalAdmission|UntrustedGap|LostIntake|StaleReceipt)$' "${files[@]}"
 go vet "${args[@]}" "${files[@]}"
 go test "${args[@]}" -race -c -o "$QUEUE_TEST" "${files[@]}"
-"$QUEUE_TEST" -test.run 'Test(CandidatePeriod|SurvivingSegment|LateGap|InterruptedDecision|InterruptedStale|InterruptedLateAddition|TransactionalAdmission|UntrustedGap)$'
+"$QUEUE_TEST" -test.run 'Test(CandidatePeriod|SurvivingSegment|LateGap|InterruptedDecision|InterruptedStale|InterruptedLateAddition|TransactionalAdmission|UntrustedGap|LostIntake|StaleReceipt)$'
 python3 "$code/queue.py" "$code/queue.sh" "$out/stream" "${3:-$pub}"
 for name in binary segments;do
     cmp "$pub/$name.csv" "$out/stream/$name/review/results.csv"
@@ -34,4 +34,7 @@ python3 check_proofs.py "$out/axioms.txt" ReviewQueue ReviewQueue 8
 lean -DwarningAsError=true -o "$out/AtomicReview.olean" AtomicReview.lean
 lean -DwarningAsError=true CheckAtomicReview.lean > "$out/atomic.txt"
 python3 check_proofs.py "$out/atomic.txt" AtomicReview AtomicReview 4
-echo "Four review streams matched and twelve theorems checked."
+lean -DwarningAsError=true -o "$out/ReviewIntake.olean" ReviewIntake.lean
+lean -DwarningAsError=true CheckReviewIntake.lean > "$out/intake.txt"
+python3 check_proofs.py "$out/intake.txt" ReviewIntake ReviewIntake 5
+echo "Four review streams matched and seventeen theorems checked."
