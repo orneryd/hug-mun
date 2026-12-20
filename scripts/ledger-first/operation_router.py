@@ -47,14 +47,19 @@ def route(question):
     return "other"
 
 
-def fragment(text, limit, want):
+def fragment(text, limit, want, weights=None):
     if len(text) <= limit:
         return 0, len(text)
     # Keep the highest-overlap contiguous window, ending at a whole word if possible.
     words = list(re.finditer(r"\S+", text))
     if not words:
         return 0, 0
-    scores = [int(bool(want & bag(w[0]))) for w in words]
+    scores = [
+        int(bool(want & bag(w[0])))
+        if weights is None
+        else sum(weights.get(term, 0) for term in bag(w[0]))
+        for w in words
+    ]
     best = (-1, 0, 0)
     pos = total = 0
     for i, w in enumerate(words):
@@ -69,7 +74,11 @@ def fragment(text, limit, want):
     return -offset, size - offset
 
 
-def spread(bank, keys, question):
+def full_label(key, start, end):
+    return f"[{key}@{start}:{end}] "
+
+
+def spread(bank, keys, question, label=full_label, weights=None):
     """Allocate one useful source slice per report, then restore neighbouring statements."""
     want = bag(question)
     choices = {}
@@ -89,15 +98,15 @@ def spread(bank, keys, question):
             lo, hi, text = bank[k][idx][:3]
             assert hi - lo == len(text)
             cap = remaining if depth else remaining // (len(choices) - rank)
-            budget = cap - len(f"[{k}@{hi}:{hi}] \n")
+            budget = cap - len(label(k, hi, hi)) - 1
             if budget < 1:
                 continue
             if depth and len(text) > budget:
                 continue
-            a, b = fragment(text, budget, want)
+            a, b = fragment(text, budget, want, weights)
             if b <= a or not any(c.isalnum() for c in text[a:b]):
                 continue
-            cost = len(f"[{k}@{lo + a}:{lo + b}] {text[a:b]}\n")
+            cost = len(label(k, lo + a, lo + b)) + b - a + 1
             assert 0 < cost <= cap
             remaining -= cost
             out[k].append((idx, a, b))

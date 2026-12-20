@@ -90,3 +90,12 @@ class RouterTests(unittest.TestCase):
         self.assertEqual(order((4, 4), (4, 4)), 0)
         self.assertEqual(order(None, (4, 4)), "U")
         self.assertEqual(order((8, 9), (4, 6)), 1)
+
+    def test_source_address(self):
+        from operation_router_dense import restore_compact
+
+        text = "One line.\nA second line."
+        bank = {"u12345": [(40, 40 + len(text), text)]}
+        cost, x = restore_compact(bank, {"u12345": [(0, 3, 12)]})
+        self.assertEqual(x["u12345"], [(43, 52, text[3:12])])
+        self.assertEqual(cost, len("9ix.17 ") + 10)
