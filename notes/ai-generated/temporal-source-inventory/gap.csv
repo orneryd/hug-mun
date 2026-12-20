@@ -1,0 +1,9 @@
+prior,label,n,unmapped,no_signal,graph,draft_only,chain_only,both,neither,combined
+paired,M,46,21,8,17,2,0,12,3,13
+paired,P,148,78,22,48,13,5,18,12,29
+paired,S,341,176,34,131,20,15,64,32,88
+paired,X,86,36,8,42,7,4,10,21,16
+unpaired,M,17,8,3,6,1,0,3,2,4
+unpaired,P,201,104,19,78,8,5,25,40,34
+unpaired,S,112,67,12,33,5,2,16,10,19
+unpaired,X,585,263,66,256,24,26,31,175,54
