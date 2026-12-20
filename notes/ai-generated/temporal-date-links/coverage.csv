@@ -1,0 +1,7 @@
+arm,mode,competing,options,hit,distinct,years,miss,n,wins,losses,low_pp,high_pp
+reserve,single,30,165,53,53,17,142,195,0,0,0.0,0.0
+reserve,linked,36,188,60,59,18,135,195,7,0,1.52,6.25
+reserve,priority,38,190,60,59,18,135,195,7,0,1.52,6.25
+recursive,single,28,163,53,53,17,142,195,0,0,0.0,0.0
+recursive,linked,32,184,60,59,18,135,195,7,0,1.52,6.25
+recursive,priority,34,186,60,59,18,135,195,7,0,1.52,6.25
