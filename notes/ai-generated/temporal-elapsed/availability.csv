@@ -1,0 +1,17 @@
+arm,mode,n,eligible,same_handles,has_value,multiple_gaps,no_path,eligible_value,rival_answers,different_from_same
+reserve,explicit,42,9,18,0,0,42,0,0,0
+reserve,evidence,42,9,18,0,0,42,0,0,0
+reserve,same,42,9,18,42,0,0,9,0,0
+reserve,d7,42,9,18,13,0,29,3,0,0
+reserve,d31,42,9,18,25,0,17,6,0,0
+reserve,d90,42,9,18,38,0,4,9,0,0
+reserve,d180,42,9,18,41,1,0,9,0,0
+reserve,d365,42,9,18,0,42,0,0,0,0
+recursive,explicit,42,8,16,0,0,42,0,0,0
+recursive,evidence,42,8,16,0,0,42,0,0,0
+recursive,same,42,8,16,42,0,0,8,0,0
+recursive,d7,42,8,16,14,0,28,3,0,0
+recursive,d31,42,8,16,26,0,16,6,0,0
+recursive,d90,42,8,16,37,0,5,8,0,0
+recursive,d180,42,8,16,41,1,0,8,0,0
+recursive,d365,42,8,16,0,42,0,0,0,0
