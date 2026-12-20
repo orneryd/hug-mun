@@ -1,0 +1,6 @@
+method,used,removed,freed,lost,changed,maximum,extra_cited,lost_cited,new_support,lost_support
+single,4876,5869,307034,0,1014,32000,9,0,1,6
+flat,4355,5892,309711,0,965,32000,9,0,1,6
+spare,285,0,0,0,250,32000,0,0,0,0
+exchange,22969,37555,2005528,34534,1591,32000,42,70,7,11
+Pair,4336,5890,309799,0,965,32000,9,0,1,6

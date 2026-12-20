@@ -110,6 +110,11 @@ class Bound(Numbers):
 
 
 def totals(out, content, arms):
+    value_totals(out, content, arms)
+    usage(out)
+
+
+def value_totals(out, content, arms):
     save(out / "bound-detail.csv", content.typed)
     save(out / "changed.csv", content.changed)
     save(
@@ -158,6 +163,9 @@ def totals(out, content, arms):
             )
     save(out / "bound.csv", results)
     save(out / "contrasts.csv", contrasts)
+
+
+def usage(out):
     if out.name == "combo":
         costs = list(csv_rows(out / "costs.csv"))
         save(

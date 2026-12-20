@@ -1,0 +1,4 @@
+method,decoded,literal,lost,improved,regressed
+single,797,795,2,5,2
+flat,796,794,2,3,1
+Pair,796,794,2,3,1

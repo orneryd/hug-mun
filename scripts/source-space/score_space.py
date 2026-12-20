@@ -4,7 +4,7 @@ import sys
 from pathlib import Path
 
 from clauses import csv_rows
-from grade_measures import Bound, totals
+from grade_measures import Bound, usage, value_totals
 from identity_slots_dates import verify
 from intact_score import paired
 from inventory_score import measure_packets
@@ -24,6 +24,7 @@ def before(m):
 
 
 def compare(out, aligned, methods, fields):
+    usage(out)
     changes = []
     summary = []
     for version in ("original", "corrected"):
@@ -105,7 +106,20 @@ def compare(out, aligned, methods, fields):
     save(out / "allocation.csv", metrics)
 
 
-def grade(s, notes, previous, out, study, arms, controls, reference, fields):
+def grade(
+    s,
+    notes,
+    previous,
+    out,
+    study,
+    arms,
+    controls,
+    reference,
+    fields,
+    *,
+    report=compare,
+    unpack_view=unpack_page,
+):
     verify(notes, out, "seal.csv", study)
     verify(notes, out, "inventory.csv", "measure-paths")
     base = s / "event-spans-v1"
@@ -144,17 +158,17 @@ def grade(s, notes, previous, out, study, arms, controls, reference, fields):
         ("linked",),
         (),
         inspect=observe,
-        unpack_page=unpack_page,
+        unpack_page=unpack_view,
     )
     summarize(out, content.details, seq, arms)
-    totals(out, content, arms)
+    value_totals(out, content, arms)
     for file in ("numeric.csv", "bound.csv", "ordering-summary.csv", "suite.csv"):
         prior = csv_rows(notes / reference / file)
         for row in csv_rows(out / file):
             if row["method"] in controls:
                 row["method"] = controls[row["method"]]
                 assert row in prior
-    compare(out, aligned, arms[len(controls) :], fields)
+    report(out, aligned, arms[len(controls) :], fields)
 
 
 def run(s, notes, previous, out):

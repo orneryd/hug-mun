@@ -1,0 +1,433 @@
+policy,errors,stage,cut,subject,method,worlds,possible,strict,mixed
+initial,0,arrival,6,r01,single,1,v1,,
+initial,0,arrival,6,r01,Pair,1,v1,,
+initial,0,arrival,6,r01,flat,1,v1,,
+initial,0,arrival,7,r02,single,1,v2,,
+initial,0,arrival,7,r02,Pair,1,v2,,
+initial,0,arrival,7,r02,flat,1,v2,,
+initial,0,arrival,8,r04,single,1,v3,,
+initial,0,arrival,8,r04,Pair,1,v3,,
+initial,0,arrival,8,r04,flat,1,v3,,
+initial,0,arrival,9,r05,single,5,v1,r01,r01
+initial,0,arrival,9,r05,Pair,5,v1,r01,r01
+initial,0,arrival,9,r05,flat,5,v1,r01,r01
+initial,0,arrival,11,r06,single,8,v1 v2,,r01 r02 r05
+initial,0,arrival,11,r06,Pair,8,v1 v2,,r01 r02 r05
+initial,0,arrival,11,r06,flat,8,v1 v2,,r01 r02 r05
+initial,0,arrival,12,r07,single,8,v2,r02,r02 r06
+initial,0,arrival,12,r07,Pair,8,v2,r02,r02 r06
+initial,0,arrival,12,r07,flat,8,v2,r02,r02 r06
+initial,0,arrival,13,r08,single,6,v1,r01 r05,r01 r05 r06
+initial,0,arrival,13,r08,Pair,6,v1,r01 r05,r01 r05 r06
+initial,0,arrival,13,r08,flat,6,v1,r01 r05,r01 r05 r06
+initial,0,arrival,14,r09,single,6,v3,r04,r04
+initial,0,arrival,14,r09,Pair,6,v3,r04,r04
+initial,0,arrival,14,r09,flat,6,v3,r04,r04
+initial,0,arrival,16,r10,single,12,v1 v2,,r08 r05 r07 r01 r02 r06
+initial,0,arrival,16,r10,Pair,12,v1 v2,,r08 r05 r07 r01 r02 r06
+initial,0,arrival,16,r10,flat,12,v1 v2,,r08 r05 r01 r02 r07 r06
+initial,0,arrival,17,r11,single,12,v1 v2,,r02 r05 r07 r08 r01 r06
+initial,0,arrival,17,r11,Pair,12,v1 v2,,r02 r05 r07 r08 r01 r06
+initial,0,arrival,17,r11,flat,12,v1 v2,,r02 r05 r07 r01 r08 r06
+initial,0,arrival,19,r13,single,12,v3,r04 r09,r04 r09
+initial,0,arrival,19,r13,Pair,12,v3,r04 r09,r04 r09
+initial,0,arrival,19,r13,flat,12,v3,r04 r09,r04 r09
+initial,0,arrival,20,r14,single,8,v1,r01 r08 r05,r01 r08 r05 r10 r11 r06
+initial,0,arrival,20,r14,Pair,8,v1,r01 r08 r05,r01 r08 r05 r10 r11 r06
+initial,0,arrival,20,r14,flat,8,v1,r01 r08 r05,r01 r08 r05 r11 r10 r06
+initial,0,arrival,21,r15,single,8,v1 v2,r10,r10 r14 r06 r01 r08 r05 r02 r07
+initial,0,arrival,21,r15,Pair,8,v1 v2,r10,r10 r14 r06 r01 r08 r05 r02 r07
+initial,0,arrival,21,r15,flat,8,v1 v2,r10,r10 r14 r06 r01 r08 r05 r02 r07
+initial,0,arrival,22,r16,single,24,v1 v2,r11,r11 r05 r08 r07 r01 r14 r02 r06
+initial,0,arrival,22,r16,Pair,24,v1 v2,r11,r11 r08 r01 r06 r05 r07 r02 r14
+initial,0,arrival,22,r16,flat,24,v1 v2,r11,r11 r08 r01 r05 r06 r07 r14 r02
+initial,0,arrival,23,r17,single,12,v1,r14 r08 r01 r15 r05 r10,r14 r08 r01 r15 r05 r10 r06
+initial,0,arrival,23,r17,Pair,12,v1,r14 r08 r01 r15 r05 r10,r14 r08 r01 r15 r05 r10 r06
+initial,0,arrival,23,r17,flat,12,v1,r14 r08 r01 r15 r05 r10,r14 r08 r01 r15 r05 r10 r06
+initial,0,arrival,24,r18,single,12,v3,r13 r04 r09,r13 r04 r09
+initial,0,arrival,24,r18,Pair,12,v3,r13 r04 r09,r13 r04 r09
+initial,0,arrival,24,r18,flat,12,v3,r13 r04 r09,r13 r04 r09
+initial,0,arrival,25,r19,single,24,v1 v2,,r08 r06 r15 r10 r01 r02 r05 r14 r17 r11 r07 r16
+initial,0,arrival,25,r19,Pair,24,v1 v2,,r08 r15 r10 r06 r17 r02 r14 r16 r07 r11 r05 r01
+initial,0,arrival,25,r19,flat,24,v1 v2,,r08 r15 r10 r06 r17 r02 r16 r14 r07 r11 r05 r01
+initial,0,arrival,26,r20,single,180,v1 v2 v3,,r06 r01 r10 r15 r02 r11 r16 r09 r13 r18 r19 r04 r05 r08 r07 r17 r14
+initial,0,arrival,26,r20,Pair,180,v1 v2 v3,,r06 r01 r10 r15 r02 r11 r16 r09 r13 r18 r19 r04 r05 r08 r07 r17 r14
+initial,0,arrival,26,r20,flat,180,v1 v2 v3,,r06 r10 r01 r02 r11 r15 r16 r09 r13 r18 r19 r04 r05 r08 r07 r17 r14
+initial,0,final,31,r01,single,180,v1,r05 r14 r15 r17 r10 r08,r05 r14 r15 r17 r10 r08 r06 r20 r19
+initial,0,final,31,r01,Pair,180,v1,r05 r17 r15 r10 r08 r14,r05 r17 r15 r10 r08 r14 r06 r20 r19
+initial,0,final,31,r01,flat,180,v1,r05 r17 r15 r10 r08 r14,r05 r17 r15 r10 r08 r14 r06 r20 r19
+initial,0,final,31,r02,single,180,v2,r11 r07 r16,r11 r07 r16 r19 r20 r06
+initial,0,final,31,r02,Pair,180,v2,r11 r07 r16,r11 r07 r16 r19 r20 r06
+initial,0,final,31,r02,flat,180,v2,r11 r07 r16,r11 r07 r16 r19 r20 r06
+initial,0,final,31,r04,single,180,v3,r13 r18 r09,r13 r18 r09 r20
+initial,0,final,31,r04,Pair,180,v3,r13 r18 r09,r13 r18 r09 r20
+initial,0,final,31,r04,flat,180,v3,r13 r18 r09,r13 r18 r09 r20
+initial,0,final,31,r05,single,180,v1,r01 r17 r08 r10 r15 r14,r01 r17 r08 r10 r15 r14 r06 r19 r20
+initial,0,final,31,r05,Pair,180,v1,r01 r17 r08 r10 r15 r14,r01 r17 r08 r10 r15 r14 r06 r19 r20
+initial,0,final,31,r05,flat,180,v1,r01 r17 r08 r10 r15 r14,r01 r17 r08 r10 r15 r14 r06 r19 r20
+initial,0,final,31,r06,single,180,v1 v2,,r01 r16 r15 r20 r19 r17 r07 r02 r08 r14 r05 r11 r10
+initial,0,final,31,r06,Pair,180,v1 v2,,r01 r16 r15 r20 r19 r17 r07 r02 r08 r14 r05 r11 r10
+initial,0,final,31,r06,flat,180,v1 v2,,r01 r20 r16 r19 r15 r07 r17 r02 r05 r08 r14 r11 r10
+initial,0,final,31,r07,single,180,v2,r11 r02 r16,r11 r02 r16 r06 r19 r20
+initial,0,final,31,r07,Pair,180,v2,r11 r02 r16,r11 r02 r16 r06 r19 r20
+initial,0,final,31,r07,flat,180,v2,r11 r02 r16,r11 r02 r16 r06 r19 r20
+initial,0,final,31,r08,single,180,v1,r14 r10 r15 r17 r05 r01,r14 r10 r15 r17 r05 r01 r19 r06 r20
+initial,0,final,31,r08,Pair,180,v1,r14 r10 r17 r15 r05 r01,r14 r10 r17 r15 r05 r01 r19 r06 r20
+initial,0,final,31,r08,flat,180,v1,r14 r10 r17 r15 r05 r01,r14 r10 r17 r15 r05 r01 r19 r06 r20
+initial,0,final,31,r09,single,180,v3,r13 r18 r04,r13 r18 r04 r20
+initial,0,final,31,r09,Pair,180,v3,r13 r18 r04,r13 r18 r04 r20
+initial,0,final,31,r09,flat,180,v3,r13 r18 r04,r13 r18 r04 r20
+initial,0,final,31,r10,single,180,v1,r08 r15 r05 r01 r17 r14,r08 r15 r05 r01 r17 r14 r20 r19 r06
+initial,0,final,31,r10,Pair,180,v1,r08 r15 r05 r01 r17 r14,r08 r15 r05 r01 r17 r14 r20 r19 r06
+initial,0,final,31,r10,flat,180,v1,r08 r15 r05 r01 r17 r14,r08 r15 r05 r01 r17 r14 r20 r19 r06
+initial,0,final,31,r11,single,180,v2,r02 r07 r16,r02 r07 r16 r19 r20 r06
+initial,0,final,31,r11,Pair,180,v2,r02 r07 r16,r02 r07 r16 r19 r20 r06
+initial,0,final,31,r11,flat,180,v2,r02 r07 r16,r02 r07 r16 r20 r19 r06
+initial,0,final,31,r13,single,180,v3,r18 r04 r09,r18 r04 r09 r20
+initial,0,final,31,r13,Pair,180,v3,r18 r04 r09,r18 r04 r09 r20
+initial,0,final,31,r13,flat,180,v3,r18 r04 r09,r18 r04 r09 r20
+initial,0,final,31,r14,single,180,v1,r01 r08 r17 r15 r10 r05,r01 r08 r17 r15 r10 r05 r06 r19 r20
+initial,0,final,31,r14,Pair,180,v1,r01 r08 r17 r15 r10 r05,r01 r08 r17 r15 r10 r05 r06 r19 r20
+initial,0,final,31,r14,flat,180,v1,r01 r08 r17 r15 r05 r10,r01 r08 r17 r15 r05 r10 r06 r19 r20
+initial,0,final,31,r15,single,180,v1,r10 r14 r08 r01 r17 r05,r10 r14 r08 r01 r17 r05 r06 r20 r19
+initial,0,final,31,r15,Pair,180,v1,r10 r14 r08 r01 r17 r05,r10 r14 r08 r01 r17 r05 r06 r20 r19
+initial,0,final,31,r15,flat,180,v1,r10 r14 r08 r01 r17 r05,r10 r14 r08 r01 r17 r05 r06 r20 r19
+initial,0,final,31,r16,single,180,v2,r11 r07 r02,r11 r07 r02 r19 r06 r20
+initial,0,final,31,r16,Pair,180,v2,r11 r07 r02,r11 r07 r02 r06 r19 r20
+initial,0,final,31,r16,flat,180,v2,r11 r07 r02,r11 r07 r02 r06 r19 r20
+initial,0,final,31,r17,single,180,v1,r14 r08 r01 r15 r05 r10,r14 r08 r01 r15 r05 r10 r19 r06 r20
+initial,0,final,31,r17,Pair,180,v1,r14 r08 r01 r15 r05 r10,r14 r08 r01 r15 r05 r10 r19 r06 r20
+initial,0,final,31,r17,flat,180,v1,r14 r08 r01 r15 r05 r10,r14 r08 r01 r15 r05 r10 r19 r06 r20
+initial,0,final,31,r18,single,180,v3,r13 r04 r09,r13 r04 r09 r20
+initial,0,final,31,r18,Pair,180,v3,r13 r04 r09,r13 r04 r09 r20
+initial,0,final,31,r18,flat,180,v3,r13 r04 r09,r13 r04 r09 r20
+initial,0,final,31,r19,single,180,v1 v2,,r08 r06 r15 r10 r02 r01 r14 r05 r17 r11 r07 r20 r16
+initial,0,final,31,r19,Pair,180,v1 v2,,r08 r15 r06 r10 r17 r02 r14 r16 r07 r11 r05 r20 r01
+initial,0,final,31,r19,flat,180,v1 v2,,r08 r15 r06 r10 r17 r02 r16 r14 r07 r11 r05 r20 r01
+initial,0,final,31,r20,single,180,v1 v2 v3,,r06 r01 r10 r15 r02 r11 r16 r09 r13 r18 r19 r04 r05 r08 r07 r17 r14
+initial,0,final,31,r20,Pair,180,v1 v2 v3,,r06 r01 r10 r15 r02 r11 r16 r09 r13 r18 r19 r04 r05 r08 r07 r17 r14
+initial,0,final,31,r20,flat,180,v1 v2 v3,,r06 r10 r01 r02 r11 r15 r16 r09 r13 r18 r19 r04 r05 r08 r07 r17 r14
+initial,1,arrival,6,r01,single,1,v1,,
+initial,1,arrival,6,r01,Pair,1,v1,,
+initial,1,arrival,6,r01,flat,1,v1,,
+initial,1,arrival,7,r02,single,1,v2,,
+initial,1,arrival,7,r02,Pair,1,v2,,
+initial,1,arrival,7,r02,flat,1,v2,,
+initial,1,arrival,8,r04,single,1,v3,,
+initial,1,arrival,8,r04,Pair,1,v3,,
+initial,1,arrival,8,r04,flat,1,v3,,
+initial,1,arrival,9,r05,single,5,v1,r01,r01
+initial,1,arrival,9,r05,Pair,5,v1,r01,r01
+initial,1,arrival,9,r05,flat,5,v1,r01,r01
+initial,1,arrival,11,r06,single,8,v1 v2,,r01 r02 r05
+initial,1,arrival,11,r06,Pair,8,v1 v2,,r01 r02 r05
+initial,1,arrival,11,r06,flat,8,v1 v2,,r01 r02 r05
+initial,1,arrival,12,r07,single,14,v1 v2,,r02 r06 r01 r05
+initial,1,arrival,12,r07,Pair,14,v1 v2,,r02 r06 r01 r05
+initial,1,arrival,12,r07,flat,14,v1 v2,,r02 r01 r05 r06
+initial,1,arrival,13,r08,single,20,v1 v2,,r01 r07 r06 r05 r02
+initial,1,arrival,13,r08,Pair,20,v1 v2,,r01 r07 r06 r05 r02
+initial,1,arrival,13,r08,flat,20,v1 v2,,r01 r07 r06 r05 r02
+initial,1,arrival,14,r09,single,32,v1 v2 v3,,r04 r08 r05 r07 r01 r02 r06
+initial,1,arrival,14,r09,Pair,32,v1 v2 v3,,r04 r08 r05 r07 r01 r02 r06
+initial,1,arrival,14,r09,flat,32,v1 v2 v3,,r04 r08 r05 r01 r07 r02 r06
+initial,1,arrival,16,r10,single,63,v1 v2 v3,,r08 r04 r05 r07 r01 r02 r06
+initial,1,arrival,16,r10,Pair,63,v1 v2 v3,,r08 r04 r05 r07 r01 r02 r06
+initial,1,arrival,16,r10,flat,63,v1 v2 v3,,r08 r04 r05 r01 r02 r07 r06
+initial,1,arrival,17,r11,single,49,v1 v2,,r02 r05 r07 r08 r01 r06
+initial,1,arrival,17,r11,Pair,49,v1 v2,,r02 r05 r07 r08 r01 r06
+initial,1,arrival,17,r11,flat,49,v1 v2,,r02 r05 r07 r01 r08 r06
+initial,1,arrival,19,r13,single,37,v3,r04 r09,r04 r09
+initial,1,arrival,19,r13,Pair,37,v3,r04 r09,r04 r09
+initial,1,arrival,19,r13,flat,37,v3,r04 r09,r04 r09
+initial,1,arrival,20,r14,single,25,v1,r01 r05,r01 r05 r08 r10 r11 r06 r07
+initial,1,arrival,20,r14,Pair,25,v1,r01 r05,r01 r05 r08 r10 r11 r06 r07
+initial,1,arrival,20,r14,flat,25,v1,r01 r05,r01 r05 r08 r11 r10 r06 r07
+initial,1,arrival,21,r15,single,25,v1 v2,r10,r10 r14 r06 r01 r08 r05 r02 r07
+initial,1,arrival,21,r15,Pair,25,v1 v2,r10,r10 r14 r06 r01 r08 r05 r02 r07
+initial,1,arrival,21,r15,flat,25,v1 v2,r10,r10 r14 r06 r01 r08 r05 r02 r07
+initial,1,arrival,22,r16,single,75,v1 v2,r11,r11 r05 r08 r07 r01 r14 r02 r06
+initial,1,arrival,22,r16,Pair,75,v1 v2,r11,r11 r08 r01 r06 r05 r07 r02 r14
+initial,1,arrival,22,r16,flat,75,v1 v2,r11,r11 r08 r01 r05 r06 r07 r14 r02
+initial,1,arrival,23,r17,single,51,v1 v2,r15 r10,r15 r10 r14 r08 r01 r05 r07 r06 r02
+initial,1,arrival,23,r17,Pair,51,v1 v2,r15 r10,r15 r10 r14 r08 r01 r05 r07 r06 r02
+initial,1,arrival,23,r17,flat,51,v1 v2,r15 r10,r15 r10 r14 r08 r01 r05 r07 r06 r02
+initial,1,arrival,24,r18,single,51,v3,r13 r04 r09,r13 r04 r09
+initial,1,arrival,24,r18,Pair,51,v3,r13 r04 r09,r13 r04 r09
+initial,1,arrival,24,r18,flat,51,v3,r13 r04 r09,r13 r04 r09
+initial,1,arrival,25,r19,single,99,v1 v2,,r08 r06 r15 r10 r01 r02 r05 r14 r17 r11 r07 r16
+initial,1,arrival,25,r19,Pair,99,v1 v2,,r08 r15 r10 r06 r17 r02 r14 r16 r07 r11 r05 r01
+initial,1,arrival,25,r19,flat,99,v1 v2,,r08 r15 r10 r06 r17 r02 r16 r14 r07 r11 r05 r01
+initial,1,arrival,26,r20,single,738,v1 v2 v3,,r06 r01 r10 r15 r02 r11 r16 r09 r13 r18 r19 r04 r05 r08 r07 r17 r14
+initial,1,arrival,26,r20,Pair,738,v1 v2 v3,,r06 r01 r10 r15 r02 r11 r16 r09 r13 r18 r19 r04 r05 r08 r07 r17 r14
+initial,1,arrival,26,r20,flat,738,v1 v2 v3,,r06 r10 r01 r02 r11 r15 r16 r09 r13 r18 r19 r04 r05 r08 r07 r17 r14
+initial,1,final,31,r01,single,738,v1,r05 r14,r05 r14 r11 r06 r15 r17 r10 r16 r07 r20 r08 r19
+initial,1,final,31,r01,Pair,738,v1,r05 r14,r05 r14 r17 r06 r15 r10 r16 r07 r20 r08 r19 r11
+initial,1,final,31,r01,flat,738,v1,r05 r14,r05 r14 r17 r06 r15 r10 r16 r07 r20 r08 r19 r11
+initial,1,final,31,r02,single,738,v2,,r11 r07 r16 r08 r10 r19 r20 r06 r15 r17
+initial,1,final,31,r02,Pair,738,v2,,r11 r07 r16 r08 r10 r19 r20 r06 r15 r17
+initial,1,final,31,r02,flat,738,v2,,r11 r07 r16 r08 r10 r19 r20 r06 r15 r17
+initial,1,final,31,r04,single,738,v3,r13 r18 r09,r13 r18 r09 r20
+initial,1,final,31,r04,Pair,738,v3,r13 r18 r09,r13 r18 r09 r20
+initial,1,final,31,r04,flat,738,v3,r13 r18 r09,r13 r18 r09 r20
+initial,1,final,31,r05,single,738,v1,r01 r14,r01 r14 r11 r16 r17 r08 r07 r10 r15 r06 r19 r20
+initial,1,final,31,r05,Pair,738,v1,r01 r14,r01 r14 r11 r16 r17 r08 r07 r10 r15 r06 r19 r20
+initial,1,final,31,r05,flat,738,v1,r01 r14,r01 r14 r11 r16 r17 r08 r07 r10 r15 r06 r19 r20
+initial,1,final,31,r06,single,738,v1 v2,,r01 r16 r15 r20 r19 r17 r07 r02 r08 r14 r05 r11 r10
+initial,1,final,31,r06,Pair,738,v1 v2,,r01 r16 r15 r20 r19 r17 r07 r02 r08 r14 r05 r11 r10
+initial,1,final,31,r06,flat,738,v1 v2,,r01 r20 r16 r19 r15 r07 r17 r02 r05 r08 r14 r11 r10
+initial,1,final,31,r07,single,738,v1 v2,,r11 r02 r10 r16 r01 r08 r05 r06 r19 r14 r17 r15 r20
+initial,1,final,31,r07,Pair,738,v1 v2,,r11 r02 r10 r16 r01 r08 r05 r06 r19 r14 r17 r15 r20
+initial,1,final,31,r07,flat,738,v1 v2,,r11 r02 r10 r16 r01 r08 r05 r06 r19 r14 r17 r15 r20
+initial,1,final,31,r08,single,738,v1 v2,,r14 r16 r10 r19 r11 r07 r15 r17 r06 r05 r02 r01 r20
+initial,1,final,31,r08,Pair,738,v1 v2,,r14 r16 r19 r10 r11 r17 r15 r07 r06 r05 r02 r01 r20
+initial,1,final,31,r08,flat,738,v1 v2,,r16 r14 r19 r10 r11 r17 r15 r07 r06 r05 r02 r01 r20
+initial,1,final,31,r09,single,738,v3,r13 r18 r04,r13 r18 r04 r20
+initial,1,final,31,r09,Pair,738,v3,r13 r18 r04,r13 r18 r04 r20
+initial,1,final,31,r09,flat,738,v3,r13 r18 r04,r13 r18 r04 r20
+initial,1,final,31,r10,single,738,v1 v2,r15 r17,r15 r17 r08 r20 r19 r05 r01 r02 r07 r06 r14
+initial,1,final,31,r10,Pair,738,v1 v2,r15 r17,r15 r17 r08 r20 r19 r05 r01 r02 r07 r06 r14
+initial,1,final,31,r10,flat,738,v1 v2,r15 r17,r15 r17 r08 r20 r19 r05 r01 r02 r07 r06 r14
+initial,1,final,31,r11,single,738,v1 v2,r16,r16 r02 r05 r14 r07 r01 r08 r19 r20 r06
+initial,1,final,31,r11,Pair,738,v1 v2,r16,r16 r02 r05 r14 r07 r01 r08 r19 r20 r06
+initial,1,final,31,r11,flat,738,v1 v2,r16,r16 r02 r05 r14 r07 r01 r08 r20 r19 r06
+initial,1,final,31,r13,single,738,v3,r18 r04 r09,r18 r04 r09 r20
+initial,1,final,31,r13,Pair,738,v3,r18 r04 r09,r18 r04 r09 r20
+initial,1,final,31,r13,flat,738,v3,r18 r04 r09,r18 r04 r09 r20
+initial,1,final,31,r14,single,738,v1,r01 r05,r01 r05 r08 r17 r15 r10 r06 r11 r16 r07 r19 r20
+initial,1,final,31,r14,Pair,738,v1,r01 r05,r01 r05 r08 r17 r15 r10 r06 r11 r16 r07 r19 r20
+initial,1,final,31,r14,flat,738,v1,r01 r05,r01 r05 r08 r17 r15 r11 r10 r06 r16 r07 r19 r20
+initial,1,final,31,r15,single,738,v1 v2,r10 r17,r10 r17 r14 r08 r06 r01 r20 r19 r05 r02 r07
+initial,1,final,31,r15,Pair,738,v1 v2,r10 r17,r10 r17 r14 r08 r06 r01 r20 r19 r05 r02 r07
+initial,1,final,31,r15,flat,738,v1 v2,r10 r17,r10 r17 r14 r08 r06 r01 r20 r19 r05 r02 r07
+initial,1,final,31,r16,single,738,v1 v2,r11,r11 r05 r08 r07 r01 r14 r02 r19 r06 r20
+initial,1,final,31,r16,Pair,738,v1 v2,r11,r11 r08 r01 r06 r05 r07 r14 r02 r19 r20
+initial,1,final,31,r16,flat,738,v1 v2,r11,r11 r08 r01 r06 r05 r07 r14 r02 r19 r20
+initial,1,final,31,r17,single,738,v1 v2,r15 r10,r15 r10 r14 r08 r01 r05 r07 r19 r06 r02 r20
+initial,1,final,31,r17,Pair,738,v1 v2,r15 r10,r15 r10 r14 r08 r01 r05 r07 r19 r06 r02 r20
+initial,1,final,31,r17,flat,738,v1 v2,r15 r10,r15 r10 r14 r08 r01 r05 r07 r19 r06 r02 r20
+initial,1,final,31,r18,single,738,v3,r13 r04 r09,r13 r04 r09 r20
+initial,1,final,31,r18,Pair,738,v3,r13 r04 r09,r13 r04 r09 r20
+initial,1,final,31,r18,flat,738,v3,r13 r04 r09,r13 r04 r09 r20
+initial,1,final,31,r19,single,738,v1 v2,,r08 r06 r15 r10 r02 r01 r14 r05 r17 r11 r07 r20 r16
+initial,1,final,31,r19,Pair,738,v1 v2,,r08 r15 r06 r10 r17 r02 r14 r16 r07 r11 r05 r20 r01
+initial,1,final,31,r19,flat,738,v1 v2,,r08 r15 r06 r10 r17 r02 r16 r14 r07 r11 r05 r20 r01
+initial,1,final,31,r20,single,738,v1 v2 v3,,r06 r01 r10 r15 r02 r11 r16 r09 r13 r18 r19 r04 r05 r08 r07 r17 r14
+initial,1,final,31,r20,Pair,738,v1 v2 v3,,r06 r01 r10 r15 r02 r11 r16 r09 r13 r18 r19 r04 r05 r08 r07 r17 r14
+initial,1,final,31,r20,flat,738,v1 v2 v3,,r06 r10 r01 r02 r11 r15 r16 r09 r13 r18 r19 r04 r05 r08 r07 r17 r14
+late,0,arrival,6,r01,single,1,v1,,
+late,0,arrival,6,r01,Pair,1,v1,,
+late,0,arrival,6,r01,flat,1,v1,,
+late,0,arrival,7,r02,single,1,v2,,
+late,0,arrival,7,r02,Pair,1,v2,,
+late,0,arrival,7,r02,flat,1,v2,,
+late,0,arrival,8,r04,single,1,v3,,
+late,0,arrival,8,r04,Pair,1,v3,,
+late,0,arrival,8,r04,flat,1,v3,,
+late,0,arrival,9,r05,single,5,v1,r01,r01
+late,0,arrival,9,r05,Pair,5,v1,r01,r01
+late,0,arrival,9,r05,flat,5,v1,r01,r01
+late,0,arrival,11,r06,single,8,v1 v2,,r01 r02 r05
+late,0,arrival,11,r06,Pair,8,v1 v2,,r01 r02 r05
+late,0,arrival,11,r06,flat,8,v1 v2,,r01 r02 r05
+late,0,arrival,12,r07,single,8,v2,r02,r02 r06
+late,0,arrival,12,r07,Pair,8,v2,r02,r02 r06
+late,0,arrival,12,r07,flat,8,v2,r02,r02 r06
+late,0,arrival,13,r08,single,6,v1,r01 r05,r01 r05 r06
+late,0,arrival,13,r08,Pair,6,v1,r01 r05,r01 r05 r06
+late,0,arrival,13,r08,flat,6,v1,r01 r05,r01 r05 r06
+late,0,arrival,14,r09,single,6,v3,r04,r04
+late,0,arrival,14,r09,Pair,6,v3,r04,r04
+late,0,arrival,14,r09,flat,6,v3,r04,r04
+late,0,arrival,16,r10,single,12,v1 v2,,r08 r05 r07 r01 r02 r06
+late,0,arrival,16,r10,Pair,12,v1 v2,,r08 r05 r07 r01 r02 r06
+late,0,arrival,16,r10,flat,12,v1 v2,,r08 r05 r01 r02 r07 r06
+late,0,arrival,17,r11,single,12,v1 v2,,r02 r05 r07 r08 r01 r06
+late,0,arrival,17,r11,Pair,12,v1 v2,,r02 r05 r07 r08 r01 r06
+late,0,arrival,17,r11,flat,12,v1 v2,,r02 r05 r07 r01 r08 r06
+late,0,arrival,19,r13,single,12,v3,r04 r09,r04 r09
+late,0,arrival,19,r13,Pair,12,v3,r04 r09,r04 r09
+late,0,arrival,19,r13,flat,12,v3,r04 r09,r04 r09
+late,0,arrival,20,r14,single,8,v1,r01 r08 r05,r01 r08 r05 r10 r11 r06
+late,0,arrival,20,r14,Pair,8,v1,r01 r08 r05,r01 r08 r05 r10 r11 r06
+late,0,arrival,20,r14,flat,8,v1,r01 r08 r05,r01 r08 r05 r11 r10 r06
+late,0,arrival,21,r15,single,8,v1 v2,r10,r10 r14 r06 r01 r08 r05 r02 r07
+late,0,arrival,21,r15,Pair,8,v1 v2,r10,r10 r14 r06 r01 r08 r05 r02 r07
+late,0,arrival,21,r15,flat,8,v1 v2,r10,r10 r14 r06 r01 r08 r05 r02 r07
+late,0,arrival,22,r16,single,24,v1 v2,r11,r11 r05 r08 r07 r01 r14 r02 r06
+late,0,arrival,22,r16,Pair,24,v1 v2,r11,r11 r08 r01 r06 r05 r07 r02 r14
+late,0,arrival,22,r16,flat,24,v1 v2,r11,r11 r08 r01 r05 r06 r07 r14 r02
+late,0,arrival,23,r17,single,12,v1,r14 r08 r01 r15 r05 r10,r14 r08 r01 r15 r05 r10 r06
+late,0,arrival,23,r17,Pair,12,v1,r14 r08 r01 r15 r05 r10,r14 r08 r01 r15 r05 r10 r06
+late,0,arrival,23,r17,flat,12,v1,r14 r08 r01 r15 r05 r10,r14 r08 r01 r15 r05 r10 r06
+late,0,arrival,24,r18,single,12,v3,r13 r04 r09,r13 r04 r09
+late,0,arrival,24,r18,Pair,12,v3,r13 r04 r09,r13 r04 r09
+late,0,arrival,24,r18,flat,12,v3,r13 r04 r09,r13 r04 r09
+late,0,arrival,25,r19,single,24,v1 v2,,r08 r06 r15 r10 r01 r02 r05 r14 r17 r11 r07 r16
+late,0,arrival,25,r19,Pair,24,v1 v2,,r08 r15 r10 r06 r17 r02 r14 r16 r07 r11 r05 r01
+late,0,arrival,25,r19,flat,24,v1 v2,,r08 r15 r10 r06 r17 r02 r16 r14 r07 r11 r05 r01
+late,0,arrival,26,r20,single,180,v1 v2 v3,,r06 r01 r10 r15 r02 r11 r16 r09 r13 r18 r19 r04 r05 r08 r07 r17 r14
+late,0,arrival,26,r20,Pair,180,v1 v2 v3,,r06 r01 r10 r15 r02 r11 r16 r09 r13 r18 r19 r04 r05 r08 r07 r17 r14
+late,0,arrival,26,r20,flat,180,v1 v2 v3,,r06 r10 r01 r02 r11 r15 r16 r09 r13 r18 r19 r04 r05 r08 r07 r17 r14
+late,0,final,31,r01,single,180,v1,r05 r14 r15 r17 r10 r08,r05 r14 r15 r17 r10 r08 r06 r20 r19
+late,0,final,31,r01,Pair,180,v1,r05 r17 r15 r10 r08 r14,r05 r17 r15 r10 r08 r14 r06 r20 r19
+late,0,final,31,r01,flat,180,v1,r05 r17 r15 r10 r08 r14,r05 r17 r15 r10 r08 r14 r06 r20 r19
+late,0,final,31,r02,single,180,v2,r11 r07 r16,r11 r07 r16 r19 r20 r06
+late,0,final,31,r02,Pair,180,v2,r11 r07 r16,r11 r07 r16 r19 r20 r06
+late,0,final,31,r02,flat,180,v2,r11 r07 r16,r11 r07 r16 r19 r20 r06
+late,0,final,31,r04,single,180,v3,r13 r18 r09,r13 r18 r09 r20
+late,0,final,31,r04,Pair,180,v3,r13 r18 r09,r13 r18 r09 r20
+late,0,final,31,r04,flat,180,v3,r13 r18 r09,r13 r18 r09 r20
+late,0,final,31,r05,single,180,v1,r01 r17 r08 r10 r15 r14,r01 r17 r08 r10 r15 r14 r06 r19 r20
+late,0,final,31,r05,Pair,180,v1,r01 r17 r08 r10 r15 r14,r01 r17 r08 r10 r15 r14 r06 r19 r20
+late,0,final,31,r05,flat,180,v1,r01 r17 r08 r10 r15 r14,r01 r17 r08 r10 r15 r14 r06 r19 r20
+late,0,final,31,r06,single,180,v1 v2,,r01 r16 r15 r20 r19 r17 r07 r02 r08 r14 r05 r11 r10
+late,0,final,31,r06,Pair,180,v1 v2,,r01 r16 r15 r20 r19 r17 r07 r02 r08 r14 r05 r11 r10
+late,0,final,31,r06,flat,180,v1 v2,,r01 r20 r16 r19 r15 r07 r17 r02 r05 r08 r14 r11 r10
+late,0,final,31,r07,single,180,v2,r11 r02 r16,r11 r02 r16 r06 r19 r20
+late,0,final,31,r07,Pair,180,v2,r11 r02 r16,r11 r02 r16 r06 r19 r20
+late,0,final,31,r07,flat,180,v2,r11 r02 r16,r11 r02 r16 r06 r19 r20
+late,0,final,31,r08,single,180,v1,r14 r10 r15 r17 r05 r01,r14 r10 r15 r17 r05 r01 r19 r06 r20
+late,0,final,31,r08,Pair,180,v1,r14 r10 r17 r15 r05 r01,r14 r10 r17 r15 r05 r01 r19 r06 r20
+late,0,final,31,r08,flat,180,v1,r14 r10 r17 r15 r05 r01,r14 r10 r17 r15 r05 r01 r19 r06 r20
+late,0,final,31,r09,single,180,v3,r13 r18 r04,r13 r18 r04 r20
+late,0,final,31,r09,Pair,180,v3,r13 r18 r04,r13 r18 r04 r20
+late,0,final,31,r09,flat,180,v3,r13 r18 r04,r13 r18 r04 r20
+late,0,final,31,r10,single,180,v1,r08 r15 r05 r01 r17 r14,r08 r15 r05 r01 r17 r14 r20 r19 r06
+late,0,final,31,r10,Pair,180,v1,r08 r15 r05 r01 r17 r14,r08 r15 r05 r01 r17 r14 r20 r19 r06
+late,0,final,31,r10,flat,180,v1,r08 r15 r05 r01 r17 r14,r08 r15 r05 r01 r17 r14 r20 r19 r06
+late,0,final,31,r11,single,180,v2,r02 r07 r16,r02 r07 r16 r19 r20 r06
+late,0,final,31,r11,Pair,180,v2,r02 r07 r16,r02 r07 r16 r19 r20 r06
+late,0,final,31,r11,flat,180,v2,r02 r07 r16,r02 r07 r16 r20 r19 r06
+late,0,final,31,r13,single,180,v3,r18 r04 r09,r18 r04 r09 r20
+late,0,final,31,r13,Pair,180,v3,r18 r04 r09,r18 r04 r09 r20
+late,0,final,31,r13,flat,180,v3,r18 r04 r09,r18 r04 r09 r20
+late,0,final,31,r14,single,180,v1,r01 r08 r17 r15 r10 r05,r01 r08 r17 r15 r10 r05 r06 r19 r20
+late,0,final,31,r14,Pair,180,v1,r01 r08 r17 r15 r10 r05,r01 r08 r17 r15 r10 r05 r06 r19 r20
+late,0,final,31,r14,flat,180,v1,r01 r08 r17 r15 r05 r10,r01 r08 r17 r15 r05 r10 r06 r19 r20
+late,0,final,31,r15,single,180,v1,r10 r14 r08 r01 r17 r05,r10 r14 r08 r01 r17 r05 r06 r20 r19
+late,0,final,31,r15,Pair,180,v1,r10 r14 r08 r01 r17 r05,r10 r14 r08 r01 r17 r05 r06 r20 r19
+late,0,final,31,r15,flat,180,v1,r10 r14 r08 r01 r17 r05,r10 r14 r08 r01 r17 r05 r06 r20 r19
+late,0,final,31,r16,single,180,v2,r11 r07 r02,r11 r07 r02 r19 r06 r20
+late,0,final,31,r16,Pair,180,v2,r11 r07 r02,r11 r07 r02 r06 r19 r20
+late,0,final,31,r16,flat,180,v2,r11 r07 r02,r11 r07 r02 r06 r19 r20
+late,0,final,31,r17,single,180,v1,r14 r08 r01 r15 r05 r10,r14 r08 r01 r15 r05 r10 r19 r06 r20
+late,0,final,31,r17,Pair,180,v1,r14 r08 r01 r15 r05 r10,r14 r08 r01 r15 r05 r10 r19 r06 r20
+late,0,final,31,r17,flat,180,v1,r14 r08 r01 r15 r05 r10,r14 r08 r01 r15 r05 r10 r19 r06 r20
+late,0,final,31,r18,single,180,v3,r13 r04 r09,r13 r04 r09 r20
+late,0,final,31,r18,Pair,180,v3,r13 r04 r09,r13 r04 r09 r20
+late,0,final,31,r18,flat,180,v3,r13 r04 r09,r13 r04 r09 r20
+late,0,final,31,r19,single,180,v1 v2,,r08 r06 r15 r10 r02 r01 r14 r05 r17 r11 r07 r20 r16
+late,0,final,31,r19,Pair,180,v1 v2,,r08 r15 r06 r10 r17 r02 r14 r16 r07 r11 r05 r20 r01
+late,0,final,31,r19,flat,180,v1 v2,,r08 r15 r06 r10 r17 r02 r16 r14 r07 r11 r05 r20 r01
+late,0,final,31,r20,single,180,v1 v2 v3,,r06 r01 r10 r15 r02 r11 r16 r09 r13 r18 r19 r04 r05 r08 r07 r17 r14
+late,0,final,31,r20,Pair,180,v1 v2 v3,,r06 r01 r10 r15 r02 r11 r16 r09 r13 r18 r19 r04 r05 r08 r07 r17 r14
+late,0,final,31,r20,flat,180,v1 v2 v3,,r06 r10 r01 r02 r11 r15 r16 r09 r13 r18 r19 r04 r05 r08 r07 r17 r14
+late,1,arrival,6,r01,single,1,v1,,
+late,1,arrival,6,r01,Pair,1,v1,,
+late,1,arrival,6,r01,flat,1,v1,,
+late,1,arrival,7,r02,single,1,v2,,
+late,1,arrival,7,r02,Pair,1,v2,,
+late,1,arrival,7,r02,flat,1,v2,,
+late,1,arrival,8,r04,single,1,v3,,
+late,1,arrival,8,r04,Pair,1,v3,,
+late,1,arrival,8,r04,flat,1,v3,,
+late,1,arrival,9,r05,single,5,v1,r01,r01
+late,1,arrival,9,r05,Pair,5,v1,r01,r01
+late,1,arrival,9,r05,flat,5,v1,r01,r01
+late,1,arrival,11,r06,single,8,v1 v2,,r01 r02 r05
+late,1,arrival,11,r06,Pair,8,v1 v2,,r01 r02 r05
+late,1,arrival,11,r06,flat,8,v1 v2,,r01 r02 r05
+late,1,arrival,12,r07,single,14,v1 v2,,r02 r06 r01 r05
+late,1,arrival,12,r07,Pair,14,v1 v2,,r02 r06 r01 r05
+late,1,arrival,12,r07,flat,14,v1 v2,,r02 r01 r05 r06
+late,1,arrival,13,r08,single,20,v1 v2,,r01 r07 r06 r05 r02
+late,1,arrival,13,r08,Pair,20,v1 v2,,r01 r07 r06 r05 r02
+late,1,arrival,13,r08,flat,20,v1 v2,,r01 r07 r06 r05 r02
+late,1,arrival,14,r09,single,32,v1 v2 v3,,r04 r08 r05 r07 r01 r02 r06
+late,1,arrival,14,r09,Pair,32,v1 v2 v3,,r04 r08 r05 r07 r01 r02 r06
+late,1,arrival,14,r09,flat,32,v1 v2 v3,,r04 r08 r05 r01 r07 r02 r06
+late,1,arrival,16,r10,single,63,v1 v2 v3,,r08 r04 r05 r07 r01 r02 r06
+late,1,arrival,16,r10,Pair,63,v1 v2 v3,,r08 r04 r05 r07 r01 r02 r06
+late,1,arrival,16,r10,flat,63,v1 v2 v3,,r08 r04 r05 r01 r02 r07 r06
+late,1,arrival,17,r11,single,49,v1 v2,,r02 r05 r07 r08 r01 r06
+late,1,arrival,17,r11,Pair,49,v1 v2,,r02 r05 r07 r08 r01 r06
+late,1,arrival,17,r11,flat,49,v1 v2,,r02 r05 r07 r01 r08 r06
+late,1,arrival,19,r13,single,37,v3,r04 r09,r04 r09
+late,1,arrival,19,r13,Pair,37,v3,r04 r09,r04 r09
+late,1,arrival,19,r13,flat,37,v3,r04 r09,r04 r09
+late,1,arrival,20,r14,single,25,v1,r01 r05,r01 r05 r08 r10 r11 r06 r07
+late,1,arrival,20,r14,Pair,25,v1,r01 r05,r01 r05 r08 r10 r11 r06 r07
+late,1,arrival,20,r14,flat,25,v1,r01 r05,r01 r05 r08 r11 r10 r06 r07
+late,1,arrival,21,r15,single,25,v1 v2,r10,r10 r14 r06 r01 r08 r05 r02 r07
+late,1,arrival,21,r15,Pair,25,v1 v2,r10,r10 r14 r06 r01 r08 r05 r02 r07
+late,1,arrival,21,r15,flat,25,v1 v2,r10,r10 r14 r06 r01 r08 r05 r02 r07
+late,1,arrival,22,r16,single,75,v1 v2,r11,r11 r05 r08 r07 r01 r14 r02 r06
+late,1,arrival,22,r16,Pair,75,v1 v2,r11,r11 r08 r01 r06 r05 r07 r02 r14
+late,1,arrival,22,r16,flat,75,v1 v2,r11,r11 r08 r01 r05 r06 r07 r14 r02
+late,1,arrival,23,r17,single,51,v1 v2,r15 r10,r15 r10 r14 r08 r01 r05 r07 r06 r02
+late,1,arrival,23,r17,Pair,51,v1 v2,r15 r10,r15 r10 r14 r08 r01 r05 r07 r06 r02
+late,1,arrival,23,r17,flat,51,v1 v2,r15 r10,r15 r10 r14 r08 r01 r05 r07 r06 r02
+late,1,arrival,24,r18,single,51,v3,r13 r04 r09,r13 r04 r09
+late,1,arrival,24,r18,Pair,51,v3,r13 r04 r09,r13 r04 r09
+late,1,arrival,24,r18,flat,51,v3,r13 r04 r09,r13 r04 r09
+late,1,arrival,25,r19,single,99,v1 v2,,r08 r06 r15 r10 r01 r02 r05 r14 r17 r11 r07 r16
+late,1,arrival,25,r19,Pair,99,v1 v2,,r08 r15 r10 r06 r17 r02 r14 r16 r07 r11 r05 r01
+late,1,arrival,25,r19,flat,99,v1 v2,,r08 r15 r10 r06 r17 r02 r16 r14 r07 r11 r05 r01
+late,1,arrival,26,r20,single,738,v1 v2 v3,,r06 r01 r10 r15 r02 r11 r16 r09 r13 r18 r19 r04 r05 r08 r07 r17 r14
+late,1,arrival,26,r20,Pair,738,v1 v2 v3,,r06 r01 r10 r15 r02 r11 r16 r09 r13 r18 r19 r04 r05 r08 r07 r17 r14
+late,1,arrival,26,r20,flat,738,v1 v2 v3,,r06 r10 r01 r02 r11 r15 r16 r09 r13 r18 r19 r04 r05 r08 r07 r17 r14
+late,1,final,31,r01,single,558,v1,r05 r14 r15 r17 r10,r05 r14 r15 r17 r10 r06 r07 r20 r08 r19
+late,1,final,31,r01,Pair,558,v1,r05 r17 r15 r10 r14,r05 r17 r15 r10 r14 r06 r07 r20 r08 r19
+late,1,final,31,r01,flat,558,v1,r05 r17 r15 r10 r14,r05 r17 r15 r10 r14 r06 r07 r20 r08 r19
+late,1,final,31,r02,single,558,v2,r11 r16,r11 r16 r07 r08 r19 r20 r06
+late,1,final,31,r02,Pair,558,v2,r11 r16,r11 r16 r07 r08 r19 r20 r06
+late,1,final,31,r02,flat,558,v2,r11 r16,r11 r16 r07 r08 r19 r20 r06
+late,1,final,31,r04,single,558,v3,r13 r18 r09,r13 r18 r09 r20
+late,1,final,31,r04,Pair,558,v3,r13 r18 r09,r13 r18 r09 r20
+late,1,final,31,r04,flat,558,v3,r13 r18 r09,r13 r18 r09 r20
+late,1,final,31,r05,single,558,v1,r01 r17 r10 r15 r14,r01 r17 r10 r15 r14 r08 r07 r06 r19 r20
+late,1,final,31,r05,Pair,558,v1,r01 r17 r10 r15 r14,r01 r17 r10 r15 r14 r08 r07 r06 r19 r20
+late,1,final,31,r05,flat,558,v1,r01 r17 r10 r15 r14,r01 r17 r10 r15 r14 r08 r07 r06 r19 r20
+late,1,final,31,r06,single,558,v1 v2,,r01 r16 r15 r20 r19 r17 r07 r02 r08 r14 r05 r11 r10
+late,1,final,31,r06,Pair,558,v1 v2,,r01 r16 r15 r20 r19 r17 r07 r02 r08 r14 r05 r11 r10
+late,1,final,31,r06,flat,558,v1 v2,,r01 r20 r16 r19 r15 r07 r17 r02 r05 r08 r14 r11 r10
+late,1,final,31,r07,single,558,v1 v2,,r11 r02 r10 r16 r01 r08 r05 r06 r19 r14 r17 r15 r20
+late,1,final,31,r07,Pair,558,v1 v2,,r11 r02 r10 r16 r01 r08 r05 r06 r19 r14 r17 r15 r20
+late,1,final,31,r07,flat,558,v1 v2,,r11 r02 r10 r16 r01 r08 r05 r06 r19 r14 r17 r15 r20
+late,1,final,31,r08,single,558,v1 v2,,r14 r16 r10 r19 r11 r07 r15 r17 r06 r05 r02 r01 r20
+late,1,final,31,r08,Pair,558,v1 v2,,r14 r16 r19 r10 r11 r17 r15 r07 r06 r05 r02 r01 r20
+late,1,final,31,r08,flat,558,v1 v2,,r16 r14 r19 r10 r11 r17 r15 r07 r06 r05 r02 r01 r20
+late,1,final,31,r09,single,558,v3,r13 r18 r04,r13 r18 r04 r20
+late,1,final,31,r09,Pair,558,v3,r13 r18 r04,r13 r18 r04 r20
+late,1,final,31,r09,flat,558,v3,r13 r18 r04,r13 r18 r04 r20
+late,1,final,31,r10,single,558,v1,r15 r05 r01 r17 r14,r15 r05 r01 r17 r14 r08 r20 r19 r07 r06
+late,1,final,31,r10,Pair,558,v1,r15 r05 r01 r17 r14,r15 r05 r01 r17 r14 r08 r20 r19 r07 r06
+late,1,final,31,r10,flat,558,v1,r15 r05 r01 r17 r14,r15 r05 r01 r17 r14 r08 r20 r19 r07 r06
+late,1,final,31,r11,single,558,v2,r02 r16,r02 r16 r07 r08 r19 r20 r06
+late,1,final,31,r11,Pair,558,v2,r02 r16,r02 r16 r07 r08 r19 r20 r06
+late,1,final,31,r11,flat,558,v2,r02 r16,r02 r16 r07 r08 r20 r19 r06
+late,1,final,31,r13,single,558,v3,r18 r04 r09,r18 r04 r09 r20
+late,1,final,31,r13,Pair,558,v3,r18 r04 r09,r18 r04 r09 r20
+late,1,final,31,r13,flat,558,v3,r18 r04 r09,r18 r04 r09 r20
+late,1,final,31,r14,single,558,v1,r01 r17 r15 r10 r05,r01 r17 r15 r10 r05 r08 r06 r07 r19 r20
+late,1,final,31,r14,Pair,558,v1,r01 r17 r15 r10 r05,r01 r17 r15 r10 r05 r08 r06 r07 r19 r20
+late,1,final,31,r14,flat,558,v1,r01 r17 r15 r05 r10,r01 r17 r15 r05 r10 r08 r06 r07 r19 r20
+late,1,final,31,r15,single,558,v1,r10 r14 r01 r17 r05,r10 r14 r01 r17 r05 r08 r06 r20 r19 r07
+late,1,final,31,r15,Pair,558,v1,r10 r14 r01 r17 r05,r10 r14 r01 r17 r05 r08 r06 r20 r19 r07
+late,1,final,31,r15,flat,558,v1,r10 r14 r01 r17 r05,r10 r14 r01 r17 r05 r08 r06 r20 r19 r07
+late,1,final,31,r16,single,558,v2,r11 r02,r11 r02 r08 r07 r19 r06 r20
+late,1,final,31,r16,Pair,558,v2,r11 r02,r11 r02 r08 r06 r07 r19 r20
+late,1,final,31,r16,flat,558,v2,r11 r02,r11 r02 r08 r06 r07 r19 r20
+late,1,final,31,r17,single,558,v1,r14 r01 r15 r05 r10,r14 r01 r15 r05 r10 r08 r07 r19 r06 r20
+late,1,final,31,r17,Pair,558,v1,r14 r01 r15 r05 r10,r14 r01 r15 r05 r10 r08 r07 r19 r06 r20
+late,1,final,31,r17,flat,558,v1,r14 r01 r15 r05 r10,r14 r01 r15 r05 r10 r08 r07 r19 r06 r20
+late,1,final,31,r18,single,558,v3,r13 r04 r09,r13 r04 r09 r20
+late,1,final,31,r18,Pair,558,v3,r13 r04 r09,r13 r04 r09 r20
+late,1,final,31,r18,flat,558,v3,r13 r04 r09,r13 r04 r09 r20
+late,1,final,31,r19,single,558,v1 v2,,r08 r06 r15 r10 r02 r01 r14 r05 r17 r11 r07 r20 r16
+late,1,final,31,r19,Pair,558,v1 v2,,r08 r15 r06 r10 r17 r02 r14 r16 r07 r11 r05 r20 r01
+late,1,final,31,r19,flat,558,v1 v2,,r08 r15 r06 r10 r17 r02 r16 r14 r07 r11 r05 r20 r01
+late,1,final,31,r20,single,558,v1 v2 v3,,r06 r01 r10 r15 r02 r11 r16 r09 r13 r18 r19 r04 r05 r08 r07 r17 r14
+late,1,final,31,r20,Pair,558,v1 v2 v3,,r06 r01 r10 r15 r02 r11 r16 r09 r13 r18 r19 r04 r05 r08 r07 r17 r14
+late,1,final,31,r20,flat,558,v1 v2 v3,,r06 r10 r01 r02 r11 r15 r16 r09 r13 r18 r19 r04 r05 r08 r07 r17 r14
