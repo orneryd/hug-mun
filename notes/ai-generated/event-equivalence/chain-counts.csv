@@ -1,0 +1,13 @@
+stage,result,paths,end_pairs,true_paths
+final,shared,21,9,3
+final,impossible,7,5,0
+final,separate,0,0,0
+later29,shared,21,9,3
+later29,impossible,7,5,0
+later29,separate,0,0,0
+later30,shared,21,9,3
+later30,impossible,7,5,0
+later30,separate,0,0,0
+later31,shared,21,9,3
+later31,impossible,7,5,0
+later31,separate,0,0,0

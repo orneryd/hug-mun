@@ -1,0 +1,7 @@
+import SightingAgreement
+#print axioms SightingAgreement.actual_recalled
+#print axioms SightingAgreement.certain_sound
+#print axioms SightingAgreement.candidate_implies_possible_identity
+#print axioms SightingAgreement.conflicting_histories_block
+#print axioms SightingAgreement.certain_transitive
+#print axioms SightingAgreement.candidates_not_transitive

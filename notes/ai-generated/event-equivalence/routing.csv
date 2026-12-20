@@ -1,0 +1,9 @@
+arm,method,lines,questions,fallback,changed
+prior,lexical,2117,295,0,0
+prior,support,2117,295,1623,123
+prior,guarded,2117,295,1660,123
+prior,mutual,2117,295,2020,22
+direct,lexical,2117,295,0,0
+direct,support,2117,295,1607,120
+direct,guarded,2117,295,1644,115
+direct,mutual,2117,295,2004,24
