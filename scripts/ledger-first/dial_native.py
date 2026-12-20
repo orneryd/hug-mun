@@ -1,0 +1,151 @@
+"""Replay the release search service on the frozen per-question candidate windows."""
+
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+import numpy as np
+from activity_fields import fields, LABELS
+from activity_vectors import frames, unit
+from clauses import csv_rows
+from contradiction_trial import records
+from dial_train import logits
+from measure import save, sha
+from question_audit import proposals
+from reader import digest, load
+
+
+def compare(proc, text, q, docs, p):
+    if not text.strip() or not q.any() or not docs:
+        return dict(
+            candidates=0,
+            native=0,
+            stage2=0,
+            order="",
+            reason="no_query" if not q.any() else "no_docs",
+        )
+    rows = []
+    for uid, words, x, role, old in docs:
+        rows.append(
+            dict(
+                ID=str(uid),
+                Text=words,
+                Vector=unit(x.sum(axis=0)).tolist(),
+                Features=[*(q * x).sum(axis=1).tolist(), role, int(old)],
+            )
+        )
+    args = dict(
+        Text=text, Vector=unit(q.sum(axis=0)).tolist(), Documents=rows, Weights=p
+    )
+    proc.stdin.write(json.dumps(args) + "\n")
+    proc.stdin.flush()
+    line = proc.stdout.readline()
+    while line and not line.startswith('{"Native":'):
+        line = proc.stdout.readline()
+    if not line:
+        raise RuntimeError("native run stopped, see native.log")
+    result = json.loads(line)
+    ids = result["Native"] or []
+    if not ids:
+        return dict(candidates=0, native=0, stage2=0, order="", reason="empty")
+    features = {r["ID"]: r["Features"] for r in rows}
+    x = np.array(
+        [[*features[j], v * 61 / 2] for j, v in zip(ids, result["Fusion"], strict=True)]
+    )
+    _, score, _ = logits(x, np.array(p))
+    assert np.allclose(score, result["Logits"], rtol=0, atol=1e-9)
+    assert sorted(ids) == sorted(result["Adapted"]) and len(set(ids)) == len(ids)
+    order = [ids.index(i) for i in result["Adapted"]]
+    assert all(score[j] <= score[i] + 1e-9 for i, j in zip(order, order[1:]))
+    return dict(
+        candidates=len(ids),
+        native=ids[0],
+        stage2=result["Adapted"][0],
+        order=" ".join(ids),
+        reason="ranked",
+    )
+
+
+def run(s, notes, cache, base, lab, exe):
+    out = lab / "output"
+    assert sha(out / "sealed.csv") == sha(
+        notes / "temporal-attention-dials/results/sealed.csv"
+    )
+    for r in csv_rows(out / "sealed.csv"):
+        assert sha(out / r["file"]) == r["sha256"]
+    assert csv_rows(out / "events.csv")[0]["matching_weights"] == "19"
+    p = load(out / "adapted.json")["weights"]
+    sources, queries = frames(s, notes, cache)
+    text = fields(s, notes)
+    keys = {
+        n: digest(words)
+        for n, _, words, _ in proposals(
+            s / "temporal-independent-v1/split/packets.json",
+            notes / "temporal-actions/literal.csv",
+        )
+    }
+    prior = {
+        (r["name"], r["side"]): r
+        for r in csv_rows(base / "output/decisions.csv")
+        if r["arm"] == "prior"
+    }
+    motion = []
+    rows = []
+    with (
+        (lab / "native.log").open("w") as log,
+        subprocess.Popen(
+            [str(exe)],
+            stdin=subprocess.PIPE,
+            stdout=subprocess.PIPE,
+            stderr=log,
+            text=True,
+        ) as proc,
+    ):
+        for r in csv_rows(notes / "temporal-agreement/reports.csv"):
+            x, _ = sources["report", r["id"]]
+            docs = [
+                (i, label, queries["label", label, "a"], 0, False)
+                for i, label in enumerate(LABELS, 1)
+            ]
+            picks = compare(proc, text["report", r["id"], "a"][0], x, docs, p)
+            for cut in ("arrival", "final"):
+                motion.append(dict(report=r["id"], cut=cut, **picks))
+        for n, _, ctx, _, bank in records(
+            s, notes, base.joinpath("base", *(["prior"] * 6))
+        ):
+            for k in "ab":
+                qkey = ("question", keys[n], k)
+                wanted = int(prior[n, k]["wanted"])
+                old = int(prior[n, k]["uid"]) // 2
+                docs = []
+                for j, w in sorted(bank.items()):
+                    x, _ = sources["source", digest(w.words)]
+                    role = (
+                        0
+                        if not wanted or not w.src["role"] or w.src["condition"]
+                        else 1
+                        if wanted == w.src["role"]
+                        else -1
+                    )
+                    docs.append((j, " ".join(w.words), x, role, j == old))
+                picks = compare(proc, " ".join(text[qkey]), queries[qkey], docs, p)
+                rows.append(dict(name=n, side=k, context=ctx, **picks))
+            if len(rows) % 80 == 0:
+                print(len(rows), flush=True)
+        proc.stdin.close()
+        assert proc.wait() == 0
+    assert len(rows) == 400 and len(motion) == 40
+    save(out / "native.csv", rows)
+    save(out / "native-motion.csv", motion)
+    save(
+        out / "native-seal.csv",
+        [
+            dict(file=f, sha256=sha(out / f))
+            for f in ("events.csv", "native.csv", "native-motion.csv")
+        ],
+    )
+
+
+if __name__ == "__main__":
+    run(*map(Path, sys.argv[1:]))
