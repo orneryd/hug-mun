@@ -1,0 +1,5 @@
+cut,mode,n,relays,correct,wrong,ambiguous,unknown,conflict,withheld,time_right,time_wrong,time_withheld,time_conflict,joint_right,joint_wrong
+arrival,explicit,18,2,6,0,10,2,0,12,6,0,12,0,2,0
+arrival,bounded,18,2,6,0,10,2,0,12,15,0,3,0,5,0
+final,explicit,18,2,11,0,5,2,0,7,6,0,12,0,4,0
+final,bounded,18,2,11,0,5,2,0,7,15,0,3,0,9,0

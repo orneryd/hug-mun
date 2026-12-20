@@ -1,0 +1,9 @@
+arm,method,group,missing,full,day,related,exact,conflict,role,uncertain,partial,anchored
+reserve,qwen,all,117,106,5,2,0,0,28,35,54,0
+reserve,qwen,matched,39,33,1,1,0,0,10,12,17,0
+reserve,first,all,167,152,9,1,0,0,31,84,52,0
+reserve,first,matched,59,54,4,1,0,0,11,22,26,0
+recursive,qwen,all,120,103,8,4,0,0,33,33,54,0
+recursive,qwen,matched,36,30,1,1,0,0,9,10,17,0
+recursive,first,all,164,140,9,1,0,0,29,83,52,0
+recursive,first,matched,59,52,4,1,0,0,11,24,24,0
