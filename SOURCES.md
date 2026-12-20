@@ -197,3 +197,5 @@ The [original BibTeX](archive/nornicdb/docs/research/papers/persistence-semantic
 [Comparable Luna identities for questions and assertions](notes/ai-generated/temporal-comparable/README.md) · [Methods and sources](notes/ai-generated/temporal-comparable/methods.md) · 19 December 2026.
 
 [Event claims and evidence spans](notes/ai-generated/temporal-claim-links/README.md) · [Methods and sources](notes/ai-generated/temporal-claim-links/methods.md) · 19 December 2026.
+
+[Uncertainty attached to assertions and time relationships](notes/ai-generated/temporal-qualifier-scope/README.md) · [Methods and sources](notes/ai-generated/temporal-qualifier-scope/methods.md) · 19 December 2026.
