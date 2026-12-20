@@ -1,0 +1,13 @@
+arm,split,n,selected,verified,new,matches,checked_matches,checked_misses,role_proposed,role_grounded,requested_grounded,query_added,pairs,checked_pairs
+prior,panel,400,274,9,0,,,,,,,,,
+prior,mapped,390,270,9,0,121,9,0,253,15,10,1,36,2
+boundary,panel,400,274,9,0,,,,,,,,,
+boundary,mapped,390,270,9,0,121,9,0,253,21,15,1,36,2
+luna,panel,400,274,9,0,,,,,,,,,
+luna,mapped,390,270,9,0,121,9,0,253,15,13,1,36,2
+both,panel,400,274,9,0,,,,,,,,,
+both,mapped,390,270,9,0,121,9,0,253,15,13,1,36,2
+prior,recent_fills,8,8,0,0,4,0,0,7,0,0,0,,
+boundary,recent_fills,8,8,0,0,4,0,0,7,1,0,0,,
+luna,recent_fills,8,8,0,0,4,0,0,7,1,0,0,,
+both,recent_fills,8,8,0,0,4,0,0,7,1,0,0,,

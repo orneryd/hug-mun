@@ -1,0 +1,14 @@
+split,first,n,matches
+mapped,missing_identity,180,72
+mapped,missing_uid,120,0
+mapped,no_matching_claim,9,4
+mapped,already_verified,9,9
+mapped,missing_safe,23,6
+mapped,missing_unique,15,8
+mapped,missing_wanted,4,4
+recent_fills,missing_wanted,1,1
+mapped,missing_full,23,13
+recent_fills,missing_full,5,3
+mapped,other_known_role,1,1
+recent_fills,no_matching_claim,2,0
+mapped,unconfirmed_or_multiple,6,4

@@ -32,14 +32,18 @@ def first(r):
     return "pass_disabled"
 
 
-def score(s, notes, lab, prior):
-    study = notes / "temporal-claim-links"
+def score(s, notes, lab, prior, *, experiment=None):
+    study = notes / (experiment.study if experiment else "temporal-claim-links")
+    arms = experiment.arms if experiment else ARMS
     out = lab / "output"
-    for folder, ref in [(out, "results"), (lab / "fragment", "fragment")]:
+    folders = [(out, "results")]
+    if not experiment:
+        folders.append((lab / "fragment", "fragment"))
+    for folder, ref in folders:
         assert sha(folder / "frozen.csv") == sha(study / ref / "frozen.csv")
         for r in csv_rows(folder / "frozen.csv"):
             assert sha(folder / r["file"]) == r["sha256"]
-    for folder in [out, lab / "fragment"]:
+    for folder, _ in folders:
         police(notes, folder)
     b = s / "beam-full-2026-12-17"
     labels_by_name = {n: (g, reference(q)) for n, q, _, g in labels(b) if g}
@@ -63,7 +67,7 @@ def score(s, notes, lab, prior):
     contexts = {}
     for n, _, context, _, bank in records(s, notes, prior / "prior/prior"):
         contexts[n] = context
-        for a in ARMS:
+        for a in arms:
             for i, k in enumerate("ab"):
                 r = decisions[n, a, k]
                 old = before[n, k]
@@ -122,6 +126,8 @@ def score(s, notes, lab, prior):
                         t = reasons[group, first(r)]
                         t["n"] += 1
                         t["matches"] += day
+    if experiment:
+        experiment.diagnostics(s, notes, lab, prior, decisions, metrics)
     cols = [
         "n",
         "selected",
@@ -141,7 +147,7 @@ def score(s, notes, lab, prior):
         counts[a, "mapped"]["n"] == 390
         and counts[a, "panel"]["n"] == 400
         and counts[a, "recent_fills"]["n"] == 8
-        for a in ARMS
+        for a in arms
     )
     assert [counts["prior", "mapped"][k] for k in ("matches", "pairs", "verified")] == [
         121,
@@ -173,7 +179,7 @@ def score(s, notes, lab, prior):
         out / "paired.csv",
         [
             {"arm": a, "measure": k, **interval(metrics["prior", k], metrics[a, k])}
-            for a in ARMS[1:]
+            for a in arms[1:]
             for k in ("checked_day", "checked_day_pair")
         ],
     )

@@ -1,0 +1,14 @@
+original,next,positions,matches
+other_date_or_word,still_blocked,18,6
+other_date_or_word,connector_or_role,4,2
+blocked,connector_or_role,6,4
+blocked,still_blocked,36,17
+other_date_or_word,action_mismatch,3,1
+trailing_question,still_blocked,19,6
+trailing_question,connector_or_role,2,0
+coordination,still_blocked,3,0
+leading_question,still_blocked,1,0
+blocked,action_mismatch,3,1
+blocked,accepted,4,3
+other_date_or_word,model_scope,1,0
+crosses_boundary,still_blocked,2,1
