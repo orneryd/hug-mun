@@ -1,0 +1,241 @@
+report,cut,arm,direct,time,site,precision,sites,tolerance,options,reason,answer
+r01,arrival,explicit,1,2,,0,0,1,,unknown,0
+r01,arrival,point,1,2,B,1,1,1,1,accepted,1
+r01,arrival,near,1,2,B,1,4,1,1 2,ambiguous,0
+r01,arrival,range,1,2,B,1,4,1,1 2,ambiguous,0
+r01,arrival,unbounded,1,2,B,1,9,1,1 2,ambiguous,0
+r01,arrival,augmented,1,2,B,1,4,1,1 2,ambiguous,0
+r01,final,explicit,1,2,,0,0,1,,unknown,0
+r01,final,point,1,2,B,1,1,1,1,accepted,1
+r01,final,near,1,2,B,1,4,1,1 2,ambiguous,0
+r01,final,range,1,2,B,1,4,1,1 2,ambiguous,0
+r01,final,unbounded,1,2,B,1,9,1,1 2,ambiguous,0
+r01,final,augmented,1,2,B,1,4,1,1 2,ambiguous,0
+r02,arrival,explicit,1,2,J,2,1,1,2,accepted,2
+r02,arrival,point,1,2,J,2,1,1,2,accepted,2
+r02,arrival,near,1,2,J,2,1,1,2,accepted,2
+r02,arrival,range,1,2,J,2,1,1,2,accepted,2
+r02,arrival,unbounded,1,2,J,2,1,1,2,accepted,2
+r02,arrival,augmented,1,2,J,2,1,1,2,accepted,2
+r02,final,explicit,1,2,J,2,1,1,2,accepted,2
+r02,final,point,1,2,J,2,1,1,2,accepted,2
+r02,final,near,1,2,J,2,1,1,2,accepted,2
+r02,final,range,1,2,J,2,1,1,2,accepted,2
+r02,final,unbounded,1,2,J,2,1,1,2,accepted,2
+r02,final,augmented,1,2,J,2,1,1,2,accepted,2
+r03,arrival,explicit,0,2,B,2,1,1,,unknown,0
+r03,arrival,point,0,2,B,2,1,1,,unknown,0
+r03,arrival,near,0,2,B,2,1,1,,unknown,0
+r03,arrival,range,0,2,B,2,1,1,,unknown,0
+r03,arrival,unbounded,0,2,B,2,1,1,,unknown,0
+r03,arrival,augmented,0,2,B,2,1,1,,unknown,0
+r03,final,explicit,0,2,B,2,1,1,,unknown,0
+r03,final,point,0,2,B,2,1,1,,unknown,0
+r03,final,near,0,2,B,2,1,1,,unknown,0
+r03,final,range,0,2,B,2,1,1,,unknown,0
+r03,final,unbounded,0,2,B,2,1,1,,unknown,0
+r03,final,augmented,0,2,B,2,1,1,,unknown,0
+r04,arrival,explicit,1,2,Q,2,1,1,3,accepted,3
+r04,arrival,point,1,2,Q,2,1,1,3,accepted,3
+r04,arrival,near,1,2,Q,2,1,1,3,accepted,3
+r04,arrival,range,1,2,Q,2,1,1,3,accepted,3
+r04,arrival,unbounded,1,2,Q,2,1,1,3,accepted,3
+r04,arrival,augmented,1,2,Q,2,1,1,3,accepted,3
+r04,final,explicit,1,2,Q,2,1,1,3,accepted,3
+r04,final,point,1,2,Q,2,1,1,3,accepted,3
+r04,final,near,1,2,Q,2,1,1,3,accepted,3
+r04,final,range,1,2,Q,2,1,1,3,accepted,3
+r04,final,unbounded,1,2,Q,2,1,1,3,accepted,3
+r04,final,augmented,1,2,Q,2,1,1,3,accepted,3
+r05,arrival,explicit,1,1,B,2,1,1,1,accepted,1
+r05,arrival,point,1,1,B,2,1,1,1,accepted,1
+r05,arrival,near,1,1,B,2,1,1,1,accepted,1
+r05,arrival,range,1,1,B,2,1,2,1,accepted,1
+r05,arrival,unbounded,1,1,B,2,1,2,1,accepted,1
+r05,arrival,augmented,1,1,B,2,1,2,1,accepted,1
+r05,final,explicit,1,1,B,2,1,1,1,accepted,1
+r05,final,point,1,1,B,2,1,1,1,accepted,1
+r05,final,near,1,1,B,2,1,1,1,accepted,1
+r05,final,range,1,1,B,2,1,2,1,accepted,1
+r05,final,unbounded,1,1,B,2,1,2,1,accepted,1
+r05,final,augmented,1,1,B,2,1,2,1,accepted,1
+r06,arrival,explicit,1,2,,0,0,1,,unknown,0
+r06,arrival,point,1,2,C,1,1,1,1 2 3,ambiguous,0
+r06,arrival,near,1,2,C,1,5,1,1 2 3,ambiguous,0
+r06,arrival,range,1,2,C,1,5,1,1 2 3,ambiguous,0
+r06,arrival,unbounded,1,2,C,1,9,1,1 2 3,ambiguous,0
+r06,arrival,augmented,1,2,C,1,5,1,1 2,ambiguous,0
+r06,final,explicit,1,2,,0,0,1,,unknown,0
+r06,final,point,1,2,C,1,1,1,1 2 3,ambiguous,0
+r06,final,near,1,2,C,1,5,1,1 2 3,ambiguous,0
+r06,final,range,1,2,C,1,5,1,1 2 3,ambiguous,0
+r06,final,unbounded,1,2,C,1,9,1,1 2 3,ambiguous,0
+r06,final,augmented,1,2,C,1,5,1,1 2,ambiguous,0
+r07,arrival,explicit,1,2,C,2,1,1,2,accepted,2
+r07,arrival,point,1,2,C,2,1,1,2,accepted,2
+r07,arrival,near,1,2,C,2,1,1,2,accepted,2
+r07,arrival,range,1,2,C,2,1,1,2,accepted,2
+r07,arrival,unbounded,1,2,C,2,1,1,2,accepted,2
+r07,arrival,augmented,1,2,C,2,1,1,2,accepted,2
+r07,final,explicit,1,2,C,2,1,1,2,accepted,2
+r07,final,point,1,2,C,2,1,1,2,accepted,2
+r07,final,near,1,2,C,2,1,1,2,accepted,2
+r07,final,range,1,2,C,2,1,1,2,accepted,2
+r07,final,unbounded,1,2,C,2,1,1,2,accepted,2
+r07,final,augmented,1,2,C,2,1,1,2,accepted,2
+r08,arrival,explicit,1,2,,0,0,1,,unknown,0
+r08,arrival,point,1,2,C,1,1,1,1 2 3,ambiguous,0
+r08,arrival,near,1,2,C,1,5,1,1 2 3,ambiguous,0
+r08,arrival,range,1,2,C,1,5,1,1 2 3,ambiguous,0
+r08,arrival,unbounded,1,2,C,1,9,1,1 2 3,ambiguous,0
+r08,arrival,augmented,1,2,C,1,5,1,1 2 3,ambiguous,0
+r08,final,explicit,1,2,,0,0,1,,unknown,0
+r08,final,point,1,2,C,1,1,1,1 2 3,ambiguous,0
+r08,final,near,1,2,C,1,5,1,1 2 3,ambiguous,0
+r08,final,range,1,2,C,1,5,1,1 2 3,ambiguous,0
+r08,final,unbounded,1,2,C,1,9,1,1 2 3,ambiguous,0
+r08,final,augmented,1,2,C,1,5,1,1 2 3,ambiguous,0
+r09,arrival,explicit,1,2,C,2,1,1,1 2 3,ambiguous,0
+r09,arrival,point,1,2,C,2,1,1,1 2 3,ambiguous,0
+r09,arrival,near,1,2,C,2,1,1,1 2 3,ambiguous,0
+r09,arrival,range,1,2,C,2,1,1,1 2 3,ambiguous,0
+r09,arrival,unbounded,1,2,C,2,1,1,1 2 3,ambiguous,0
+r09,arrival,augmented,1,2,C,2,1,1,3,accepted,3
+r09,final,explicit,1,2,C,2,1,1,1 2 3,ambiguous,0
+r09,final,point,1,2,C,2,1,1,1 2 3,ambiguous,0
+r09,final,near,1,2,C,2,1,1,1 2 3,ambiguous,0
+r09,final,range,1,2,C,2,1,1,1 2 3,ambiguous,0
+r09,final,unbounded,1,2,C,2,1,1,1 2 3,ambiguous,0
+r09,final,augmented,1,2,C,2,1,1,3,accepted,3
+r10,arrival,explicit,1,2,,0,0,1,,unknown,0
+r10,arrival,point,1,2,D,1,1,1,1 2 3,ambiguous,0
+r10,arrival,near,1,2,D,1,3,1,1 2 3,ambiguous,0
+r10,arrival,range,1,2,D,1,3,1,1 2 3,ambiguous,0
+r10,arrival,unbounded,1,2,D,1,9,1,1 2 3,ambiguous,0
+r10,arrival,augmented,1,2,D,1,3,1,1 2 3,ambiguous,0
+r10,final,explicit,1,2,,0,0,1,,unknown,0
+r10,final,point,1,2,D,1,1,1,1,accepted,1
+r10,final,near,1,2,D,1,3,1,1 2 3,ambiguous,0
+r10,final,range,1,2,D,1,3,1,1 2 3,ambiguous,0
+r10,final,unbounded,1,2,D,1,9,1,1 2 3,ambiguous,0
+r10,final,augmented,1,2,D,1,3,1,1 2 3,ambiguous,0
+r11,arrival,explicit,1,2,Q,2,1,1,1 2,ambiguous,0
+r11,arrival,point,1,2,Q,2,1,1,1 2,ambiguous,0
+r11,arrival,near,1,2,Q,2,1,1,1 2,ambiguous,0
+r11,arrival,range,1,2,Q,2,1,1,1 2,ambiguous,0
+r11,arrival,unbounded,1,2,Q,2,1,1,1 2,ambiguous,0
+r11,arrival,augmented,1,2,Q,2,1,1,1 2,ambiguous,0
+r11,final,explicit,1,2,Q,2,1,1,2,accepted,2
+r11,final,point,1,2,Q,2,1,1,2,accepted,2
+r11,final,near,1,2,Q,2,1,1,2,accepted,2
+r11,final,range,1,2,Q,2,1,1,2,accepted,2
+r11,final,unbounded,1,2,Q,2,1,1,2,accepted,2
+r11,final,augmented,1,2,Q,2,1,1,2,accepted,2
+r12,arrival,explicit,0,2,D,2,1,1,,unknown,0
+r12,arrival,point,0,2,D,2,1,1,,unknown,0
+r12,arrival,near,0,2,D,2,1,1,,unknown,0
+r12,arrival,range,0,2,D,2,1,1,,unknown,0
+r12,arrival,unbounded,0,2,D,2,1,1,,unknown,0
+r12,arrival,augmented,0,2,D,2,1,1,,unknown,0
+r12,final,explicit,0,2,D,2,1,1,,unknown,0
+r12,final,point,0,2,D,2,1,1,,unknown,0
+r12,final,near,0,2,D,2,1,1,,unknown,0
+r12,final,range,0,2,D,2,1,1,,unknown,0
+r12,final,unbounded,0,2,D,2,1,1,,unknown,0
+r12,final,augmented,0,2,D,2,1,1,,unknown,0
+r13,arrival,explicit,1,2,B,2,1,1,3,accepted,3
+r13,arrival,point,1,2,B,2,1,1,3,accepted,3
+r13,arrival,near,1,2,B,2,1,1,3,accepted,3
+r13,arrival,range,1,2,B,2,1,1,3,accepted,3
+r13,arrival,unbounded,1,2,B,2,1,1,3,accepted,3
+r13,arrival,augmented,1,2,B,2,1,1,3,accepted,3
+r13,final,explicit,1,2,B,2,1,1,3,accepted,3
+r13,final,point,1,2,B,2,1,1,3,accepted,3
+r13,final,near,1,2,B,2,1,1,3,accepted,3
+r13,final,range,1,2,B,2,1,1,3,accepted,3
+r13,final,unbounded,1,2,B,2,1,1,3,accepted,3
+r13,final,augmented,1,2,B,2,1,1,3,accepted,3
+r14,arrival,explicit,0,2,A,2,1,1,,unknown,0
+r14,arrival,point,0,2,A,2,1,1,,unknown,0
+r14,arrival,near,0,2,A,2,1,1,,unknown,0
+r14,arrival,range,0,2,A,2,1,1,,unknown,0
+r14,arrival,unbounded,0,2,A,2,1,1,,unknown,0
+r14,arrival,augmented,0,2,A,2,1,1,,unknown,0
+r14,final,explicit,0,2,A,2,1,1,,unknown,0
+r14,final,point,0,2,A,2,1,1,,unknown,0
+r14,final,near,0,2,A,2,1,1,,unknown,0
+r14,final,range,0,2,A,2,1,1,,unknown,0
+r14,final,unbounded,0,2,A,2,1,1,,unknown,0
+r14,final,augmented,0,2,A,2,1,1,,unknown,0
+r15,arrival,explicit,1,2,,0,0,1,,unknown,0
+r15,arrival,point,1,2,D,1,1,1,1 2 3,ambiguous,0
+r15,arrival,near,1,2,D,1,3,1,1 2 3,ambiguous,0
+r15,arrival,range,1,2,D,1,3,1,1 2 3,ambiguous,0
+r15,arrival,unbounded,1,2,D,1,9,1,1 2 3,ambiguous,0
+r15,arrival,augmented,1,2,D,1,3,1,1 2 3,ambiguous,0
+r15,final,explicit,1,2,,0,0,1,,unknown,0
+r15,final,point,1,2,D,1,1,1,1,accepted,1
+r15,final,near,1,2,D,1,3,1,1 3,ambiguous,0
+r15,final,range,1,2,D,1,3,1,1 3,ambiguous,0
+r15,final,unbounded,1,2,D,1,9,1,1 2 3,ambiguous,0
+r15,final,augmented,1,2,D,1,3,1,1 3,ambiguous,0
+r16,arrival,explicit,1,1,,0,0,1,,unknown,0
+r16,arrival,point,1,1,L,1,1,1,1 2 3,ambiguous,0
+r16,arrival,near,1,1,L,1,2,1,1 2 3,ambiguous,0
+r16,arrival,range,1,1,L,1,2,2,1 2 3,ambiguous,0
+r16,arrival,unbounded,1,1,L,1,9,2,1 2 3,ambiguous,0
+r16,arrival,augmented,1,1,L,1,2,2,1 2 3,ambiguous,0
+r16,final,explicit,1,1,,0,0,1,,unknown,0
+r16,final,point,1,1,L,1,1,1,2,accepted,2
+r16,final,near,1,1,L,1,2,1,2,accepted,2
+r16,final,range,1,1,L,1,2,2,2,accepted,2
+r16,final,unbounded,1,1,L,1,9,2,1 2 3,ambiguous,0
+r16,final,augmented,1,1,L,1,2,2,2,accepted,2
+r17,arrival,explicit,1,2,E,2,1,1,1 2 3,ambiguous,0
+r17,arrival,point,1,2,E,2,1,1,1 2 3,ambiguous,0
+r17,arrival,near,1,2,E,2,1,1,1 2 3,ambiguous,0
+r17,arrival,range,1,2,E,2,1,1,1 2 3,ambiguous,0
+r17,arrival,unbounded,1,2,E,2,1,1,1 2 3,ambiguous,0
+r17,arrival,augmented,1,2,E,2,1,1,1 2 3,ambiguous,0
+r17,final,explicit,1,2,E,2,1,1,1,accepted,1
+r17,final,point,1,2,E,2,1,1,1,accepted,1
+r17,final,near,1,2,E,2,1,1,1,accepted,1
+r17,final,range,1,2,E,2,1,1,1,accepted,1
+r17,final,unbounded,1,2,E,2,1,1,1,accepted,1
+r17,final,augmented,1,2,E,2,1,1,1,accepted,1
+r18,arrival,explicit,1,2,A,2,1,1,1 2 3,ambiguous,0
+r18,arrival,point,1,2,A,2,1,1,1 2 3,ambiguous,0
+r18,arrival,near,1,2,A,2,1,1,1 2 3,ambiguous,0
+r18,arrival,range,1,2,A,2,1,1,1 2 3,ambiguous,0
+r18,arrival,unbounded,1,2,A,2,1,1,1 2 3,ambiguous,0
+r18,arrival,augmented,1,2,A,2,1,1,1 2 3,ambiguous,0
+r18,final,explicit,1,2,A,2,1,1,3,accepted,3
+r18,final,point,1,2,A,2,1,1,3,accepted,3
+r18,final,near,1,2,A,2,1,1,3,accepted,3
+r18,final,range,1,2,A,2,1,1,3,accepted,3
+r18,final,unbounded,1,2,A,2,1,1,3,accepted,3
+r18,final,augmented,1,2,A,2,1,1,3,accepted,3
+r19,arrival,explicit,1,2,C,2,1,1,1 2 3,ambiguous,0
+r19,arrival,point,1,2,C,2,1,1,1 2 3,ambiguous,0
+r19,arrival,near,1,2,C,2,1,1,1 2 3,ambiguous,0
+r19,arrival,range,1,2,C,2,1,1,1 2 3,ambiguous,0
+r19,arrival,unbounded,1,2,C,2,1,1,1 2 3,ambiguous,0
+r19,arrival,augmented,1,2,C,2,1,1,1 2,ambiguous,0
+r19,final,explicit,1,2,C,2,1,1,1 2 3,ambiguous,0
+r19,final,point,1,2,C,2,1,1,1 2 3,ambiguous,0
+r19,final,near,1,2,C,2,1,1,1 2 3,ambiguous,0
+r19,final,range,1,2,C,2,1,1,1 2 3,ambiguous,0
+r19,final,unbounded,1,2,C,2,1,1,1 2 3,ambiguous,0
+r19,final,augmented,1,2,C,2,1,1,1 2,ambiguous,0
+r20,arrival,explicit,1,0,,0,0,1,,unknown,0
+r20,arrival,point,1,0,C,1,1,1,,unknown,0
+r20,arrival,near,1,0,C,1,5,1,,unknown,0
+r20,arrival,range,1,0,C,1,5,1,,unknown,0
+r20,arrival,unbounded,1,0,C,1,9,1,,unknown,0
+r20,arrival,augmented,1,0,C,1,5,1,,unknown,0
+r20,final,explicit,1,0,,0,0,1,,unknown,0
+r20,final,point,1,0,C,1,1,1,,unknown,0
+r20,final,near,1,0,C,1,5,1,,unknown,0
+r20,final,range,1,0,C,1,5,1,,unknown,0
+r20,final,unbounded,1,0,C,1,9,1,,unknown,0
+r20,final,augmented,1,0,C,1,5,1,,unknown,0

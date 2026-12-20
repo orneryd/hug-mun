@@ -1,0 +1,10 @@
+'EventPrecision.coordinates' does not depend on any axioms
+'EventPrecision.dateIgnoresPlace' does not depend on any axioms
+'EventPrecision.placeIgnoresTime' does not depend on any axioms
+'EventPrecision.dateRequiresEvidence' depends on axioms: [propext]
+'EventPrecision.incompleteDate' depends on axioms: [propext]
+'EventPrecision.proximity' depends on axioms: [propext]
+'EventPrecision.noEvent' depends on axioms: [propext]
+'EventPrecision.commonWitness' depends on axioms: [propext, Quot.sound]
+'EventPrecision.widening' depends on axioms: [propext]
+'EventPrecision.additionalAnchor' depends on axioms: [propext, Quot.sound]
