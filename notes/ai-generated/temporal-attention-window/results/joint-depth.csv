@@ -1,0 +1,5 @@
+before,after,delta,n,wins,losses,low_pp,high_pp
+base,chars,1,195,1,0,0.0,1.55
+base,both,0,195,2,2,-2.05,2.05
+base,deep32,2,195,5,3,-1.55,4.06
+deep16,deep32,1,195,3,2,-1.55,2.6

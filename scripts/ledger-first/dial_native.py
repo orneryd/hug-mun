@@ -16,7 +16,7 @@ from question_audit import proposals
 from reader import digest, load
 
 
-def compare(proc, text, q, docs, p):
+def compare(proc, text, q, docs, p, *, turn_vectors=None):
     if not text.strip() or not q.any() or not docs:
         return {
             "candidates": 0,
@@ -31,7 +31,11 @@ def compare(proc, text, q, docs, p):
             {
                 "ID": str(uid),
                 "Text": words,
-                "Vector": unit(x.sum(axis=0)).tolist(),
+                "Vector": (
+                    turn_vectors[uid]
+                    if turn_vectors is not None and uid in turn_vectors
+                    else unit(x.sum(axis=0))
+                ).tolist(),
                 "Features": [*(q * x).sum(axis=1).tolist(), role, int(old)],
             }
         )
@@ -43,7 +47,7 @@ def compare(proc, text, q, docs, p):
     }
     on = evaluate(proc, args)
     off = evaluate(proc, args | {"Weights": [*p[:-1], 0.0]})
-    assert (on["Native"], on["Fusion"]) == (off["Native"], off["Fusion"])
+    assert (on["Native"], on["Fusion"]) == (off["Native"], off["Fusion"]), (on, off)
     ids = on["Native"] or []
     return {
         "candidates": len(ids),
