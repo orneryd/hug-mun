@@ -8,7 +8,7 @@ import numpy as np
 
 from clauses import csv_rows
 from identity_slots_dates import verify
-from inventory_more import MORE
+from inventory_more import MORE, NEW
 from joint_assignment_citations import measure
 from layout_reader import SEED, SPLITS
 from measure import save
@@ -48,7 +48,7 @@ def loss(bank, options, groups, ref):
 
 
 def locations(s, notes, base, packets, out):
-    for f in ("seal.csv", "more-lock.csv"):
+    for f in ("seal.csv", "more-lock.csv", "peak-lock.csv"):
         verify(notes, out, f, STUDY)
     rows = []
     missing = {
@@ -66,13 +66,14 @@ def locations(s, notes, base, packets, out):
             prior = scope
             packets_a = load(out / "pack" / (scope + ".json"))
             packets_b = load(out / "more" / (scope + ".json"))
+            peak = load(out / "peak" / (scope + ".json"))
         pools = {"graph": bank}
-        for m, options in (packets_a[name] | packets_b[name]).items():
+        for m, options in (packets_a[name] | packets_b[name] | peak[name]).items():
             _, pools[m] = render(bank, options, set())
         labels = {k: locate(v, groups, ref) for k, v in pools.items()}
         stages = {}
         for j in range(len(ref)):
-            support = {k: labels[k][j] for k in ("graph", *ARMS, *MORE)}
+            support = {k: labels[k][j] for k in ("graph", *ARMS, *MORE, *NEW)}
             assert all(v <= support["graph"] for v in support.values())
             rows.append({"name": name, "item": j + 1, **support})
             if (

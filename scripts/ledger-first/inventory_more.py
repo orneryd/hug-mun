@@ -17,11 +17,24 @@ from repeated_pack import assemble, offers
 from selective_open import STUDY as PACKETS
 from selective_open import render
 from selective_open_graph import unpack_packet
-from source_inventory import STUDY, arrangement, check, ranks, vocab
+from source_inventory import (
+    STUDY,
+    adjacent,
+    arrangement,
+    check,
+    fuse,
+    order,
+    overlap,
+    ranks,
+    split_terms,
+    strongest,
+    vocab,
+)
 from span_read import LIMIT, get_graph, inputs
 from timeline_axes import STUDY as AXES
 from window_pack import matrix
 
+NEW = ("expanded", "peak")
 MORE = ("combined", "draft_multi", "chain_multi")
 
 
@@ -99,12 +112,16 @@ def build(s, notes, base, packets, axes, out):
         r["scope"]: r["sha"]
         for r in csv_rows(notes / "temporal-event-spans/graphs.csv")
     }
+    (out / "peak").mkdir()
+    extra_files = []
     folder = out / "more"
     folder.mkdir(exist_ok=True)
     files = []
     for scope, docs, blind, sims in inputs(s, notes):
         bank = get_graph(base, scope, docs, hashes[scope])
         terms, idf = vocab(bank)
+        sentences = split_terms(bank)
+        extra = {}
         with np.load(matrix(s, scope)) as data:
             v = data["a"][:-20]
             edge = np.einsum("ij,ij->i", v[:-1], v[1:])
@@ -138,11 +155,34 @@ def build(s, notes, base, packets, axes, out):
                 )
                 check(bank, rows)
             result[name] = plans
+            extra[name] = {}
+            want = b[2]
+            for mode, scores in zip(
+                NEW,
+                (overlap(want, terms.values(), idf), strongest(want, sentences, idf)),
+                strict=True,
+            ):
+                keys = order(
+                    list(bank),
+                    item["ranks"],
+                    adjacent(fuse(np.round(sim, 6), scores), edge),
+                )
+                rows = prior(offers(bank, keys, [q, *draft]))
+                assert {r[0] for r in rows} == set(keys)
+                check(bank, rows)
+                extra[name][mode] = rows
+        f = out / "peak" / (scope + ".json")
+        f.write_text(json.dumps(extra, separators=(",", ":")))
+        extra_files.append(f)
         path = folder / (scope + ".json")
         path.write_text(json.dumps(result, separators=(",", ":")))
         files.append(path)
         print(scope, flush=True)
     assert len(files) == 100
+    save(
+        out / "peak-lock.csv",
+        [{"file": str(p.relative_to(out)), "sha256": sha(p)} for p in extra_files],
+    )
     fiction(notes, base, out)
     save(
         out / "more-lock.csv",

@@ -13,8 +13,9 @@ from layout_reports import graph
 from measure import save, sha
 from reader import load
 from role_match_score import report_scores
-from source_inventory import STUDY, adjacent, lexical, vocab
+from source_inventory import STUDY, adjacent, lexical, split_terms, strongest, vocab
 from span_read import get_graph
+from timeline_axes import keywords
 
 RULES = ("words", "neighbor", "filtered")
 
@@ -31,7 +32,7 @@ def choose(scores, keys, values, filter_first=False):
     return max(options, key=ranking.get)
 
 
-def build(notes, base, windows, out):
+def build(notes, base, windows, out, peak=False):
     graph(notes, base, windows, out)
     observations = csv_rows(notes / "temporal-agreement/reports.csv")
     docs = {
@@ -65,6 +66,8 @@ def build(notes, base, windows, out):
         bank = {k: original[positions[k]] for k in keys}
         terms, idf = vocab(bank)
         base_scores = lexical(data["target"], terms.values(), idf)
+        if peak:
+            base_scores = strongest(keywords(data["target"]), split_terms(bank), idf)
         edges = [
             len(a & b) / math.sqrt(max(1, len(a) * len(b)))
             for a, b in pairwise(terms.values())
@@ -107,10 +110,23 @@ def build(notes, base, windows, out):
     )
 
 
+def build_peak(notes, base, windows, out):
+    folder = out / "assertions"
+    folder.mkdir()
+    build(notes, base, windows, folder, True)
+
+
 def score(notes, out):
-    verify(notes, out, "report-lock.csv", STUDY)
+    verify(
+        notes,
+        out,
+        "report-lock.csv",
+        STUDY + ("/assertions" if out.name == "assertions" else ""),
+    )
     report_scores(notes, out, "report-links.csv", RULES)
 
 
 if __name__ == "__main__":
-    {"build": build, "score": score}[sys.argv[1]](*map(Path, sys.argv[2:]))
+    {"build": build, "peak": build_peak, "score": score}[sys.argv[1]](
+        *map(Path, sys.argv[2:])
+    )

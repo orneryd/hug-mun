@@ -92,4 +92,24 @@ theorem noAlternative {xs : List (Nat × Bool)} (h : pick xs = none) :
     · simp [ih h]
     · simp [pick] at h
 
+-- Natural ranks stand for a fixed ordering of the statement scores.
+def peak : List Nat → Nat
+  | [] => 0
+  | x :: xs => max x (peak xs)
+
+theorem witnessed {xs : List Nat} {t : Nat} (ht : 0 < t) :
+    t ≤ peak xs ↔ ∃ x ∈ xs, t ≤ x := by
+  induction xs with
+  | nil => simp [peak, Nat.not_le.mpr ht]
+  | cons x xs ih =>
+    have step : t ≤ max x (peak xs) ↔ t ≤ x ∨ t ≤ peak xs := by omega
+    simp only [peak, step, ih, List.mem_cons]
+    constructor
+    · rintro (h | ⟨y,hy,h⟩)
+      · exact ⟨x, Or.inl rfl, h⟩
+      · exact ⟨y, Or.inr hy, h⟩
+    · rintro ⟨y,rfl | hy,h⟩
+      · exact Or.inl h
+      · exact Or.inr ⟨y,hy,h⟩
+
 end SourceInventory

@@ -39,10 +39,21 @@ def adjacent(scores, edge):
 
 
 def lexical(q, terms, idf):
-    want = keywords(q)
+    return overlap(keywords(q), terms, idf)
+
+
+def overlap(want, terms, idf):
     return [
         sum(idf[w] for w in sorted(want & ws)) / math.sqrt(8 + len(ws)) for ws in terms
     ]
+
+
+def strongest(want, statements, idf):
+    return [max(overlap(want, rows, idf), default=0.0) for rows in statements]
+
+
+def split_terms(bank):
+    return [[keywords(row[2]) for row in rows] for rows in bank.values()]
 
 
 def fuse(dense, lex):

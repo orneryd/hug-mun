@@ -6,3 +6,4 @@ import SourceInventory
 #print axioms SourceInventory.bound
 #print axioms SourceInventory.verified
 #print axioms SourceInventory.noAlternative
+#print axioms SourceInventory.witnessed

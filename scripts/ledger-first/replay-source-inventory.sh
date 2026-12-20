@@ -28,6 +28,11 @@ python3 "$d/inventory_more.py" "$s" "$notes" "$base" "$packets" "$repeat/axes" "
 python3 "$d/inventory_score.py" "$s" "$notes" "$base" "$packets" "$out"
 python3 "$d/inventory_reports.py" build "$notes" "$base" "$repeat/windows" "$out"
 python3 "$d/inventory_reports.py" score "$notes" "$out"
+python3 "$d/inventory_reports.py" peak "$notes" "$base" "$repeat/windows" "$out"
+python3 "$d/inventory_reports.py" score "$notes" "$out/assertions"
+for file in "$study"/assertions/*.csv; do
+    cmp "$file" "$out/assertions/${file##*/}"
+done
 python3 "$d/inventory_audit.py" prepare "$s" "$notes" "$out"
 python3 "$d/inventory_audit.py" replay "$s" "$notes" "$out"
 python3 "$d/inventory_gap.py" locations "$s" "$notes" "$base" "$packets" "$out"
@@ -37,8 +42,9 @@ python3 "$d/inventory_reader.py" replay-grades "$s" "$base" "$notes" "$out"
 cd "$root/evidence/identity"
 lean -DwarningAsError=true -o "$LEAN_PATH/SourceInventory.olean" SourceInventory.lean
 lean -DwarningAsError=true CheckSourceInventory.lean > "$LEAN_PATH/source.txt"
-python3 check_proofs.py "$LEAN_PATH/source.txt" SourceInventory SourceInventory 7
+python3 check_proofs.py "$LEAN_PATH/source.txt" SourceInventory SourceInventory 8
 lean --run SourceInventoryMain.lean links < "$out/links.jsonl"
+lean --run SourceInventoryMain.lean links < "$out/assertions/links.jsonl"
 lean --run SourceInventoryMain.lean < "$out/pages.jsonl"
 for file in "$study"/*.csv; do
     case "${file##*/}" in review.csv) continue ;; esac

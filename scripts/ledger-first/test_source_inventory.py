@@ -4,7 +4,17 @@ from inventory_gap import locate, loss
 from inventory_more import compete
 from inventory_reports import choose
 from repeated_pack import offers
-from source_inventory import adjacent, arrangement, check, fuse, lexical, order, vocab
+from source_inventory import (
+    adjacent,
+    arrangement,
+    check,
+    fuse,
+    lexical,
+    order,
+    split_terms,
+    strongest,
+    vocab,
+)
 
 
 class InventoryTests(unittest.TestCase):
@@ -14,6 +24,12 @@ class InventoryTests(unittest.TestCase):
             "u10": [[0, 5, "other"]],
             "u2": [[0, 4, "bike"]],
         }
+
+    def test_strongest(self):
+        rows = split_terms(self.bank)
+        scores = strongest(rows[0][0], rows + [[]], {"red": 1, "bike": 2})
+        self.assertEqual(scores, [3 / 10**0.5, 0, 2 / 3, 0])
+        self.assertEqual(strongest(set(), rows, {}), [0, 0, 0])
 
     def test_loss(self):
         rows = [("u1", 0, 0, 3)]

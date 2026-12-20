@@ -8,7 +8,7 @@ from statistics import mean
 
 from clauses import csv_rows
 from identity_slots_dates import verify
-from inventory_more import MORE
+from inventory_more import MORE, NEW
 from joint_assignment_citations import measure
 from layout_audit import compare
 from measure import save
@@ -24,7 +24,8 @@ from timeline_axes import keywords
 def evaluate(s, notes, base, packets, out):
     verify(notes, out, "seal.csv", STUDY)
     verify(notes, out, "more-lock.csv", STUDY)
-    methods = ARMS + MORE
+    verify(notes, out, "peak-lock.csv", STUDY)
+    methods = ARMS + MORE + NEW
     content = Content(s, base, packets)
     rotated = rotated_references(s)
     expected = {
@@ -53,8 +54,9 @@ def evaluate(s, notes, base, packets, out):
                     assert not pages
                 pages = load(out / "pack" / (scope + ".json"))
                 extra = load(out / "more" / (scope + ".json"))
+                peak = load(out / "peak" / (scope + ".json"))
                 last = scope
-            variants = pages.pop(name) | extra.pop(name)
+            variants = pages.pop(name) | extra.pop(name) | peak.pop(name)
             for m in methods:
                 rows = variants[m]
                 cost, addresses = check(bank, rows)
@@ -88,7 +90,7 @@ def evaluate(s, notes, base, packets, out):
                 lookup = {
                     k: [keywords(x[2]) for x in view[k]] for k in cited & view.keys()
                 }
-                if m in ("draft", "hybrid", "chain"):
+                if m in ("draft", "hybrid", "chain", *NEW):
                     unlimited = {
                         k: [keywords(x[2]) for x in bank[k]]
                         for k in cited & view.keys()
@@ -123,8 +125,8 @@ def evaluate(s, notes, base, packets, out):
         not pages
         and not expected
         and not old_content
-        and len(content.rows) == 16000
-        and len(ordering) == 1600
+        and len(content.rows) == 20000
+        and len(ordering) == 2000
     )
     save(out / "ceilings.csv", ceilings)
     save(out / "ordering.csv", ordering)
@@ -165,6 +167,8 @@ def evaluate(s, notes, base, packets, out):
         ("hybrid", "chain"),
         ("chain", "combined"),
         ("combined", "chain_multi"),
+        ("combined", "expanded"),
+        ("expanded", "peak"),
     ):
         before = {
             r["name"]: r["strict"] / r["targets"] for r in ordering if r["method"] == b
