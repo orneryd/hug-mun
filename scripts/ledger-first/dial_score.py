@@ -67,7 +67,16 @@ def score(s, notes, base, lab):
         (r["name"], r["side"], r["arm"]): r for r in csv_rows(out / "speaker.csv")
     }
     assert speakers.keys() == gates.keys()
+    assert sha(out / "ablation-seal.csv") == sha(study / "ablation-seal.csv")
+    assert sha(out / "ablation.csv") == csv_rows(out / "ablation-seal.csv")[0]["sha256"]
+    off = {(r["name"], r["side"]): r["ungated"] for r in csv_rows(out / "ablation.csv")}
+    assert len(off) == 440
     reports(notes, out)
+    motion = csv_rows(out / "native-motion.csv")
+    assert len(motion) == 40 and all(
+        off[r["report"], r["cut"]] == r["stage2"] for r in motion
+    )
+    contrasts = []
     refs = {
         n: (g, reference(q)) for n, q, _, g in labels(s / "beam-full-2026-12-17") if g
     }
@@ -96,6 +105,7 @@ def score(s, notes, base, lab):
             assert row["prior"] == prior[n, k]["selected"]
             assert native[n, k]["context"] == ctx
             row.update(native[n, k])
+            row["ungated"] = off[n, k]
             hits = {}
             row["pooled"] = pooled[n, k]["pooled"]
             for a in ("prior", "pooled", *ARMS[1:]):
@@ -114,6 +124,7 @@ def score(s, notes, base, lab):
                 "gate_stage2",
                 "speaker_pooled",
                 "speaker_stage2",
+                "ungated",
             ):
                 uid = int(row[a])
                 assert not uid or uid in bank
@@ -137,7 +148,31 @@ def score(s, notes, base, lab):
                 )
                 if i == 1:
                     c["pairs"] += values[a][n + "a"] * int(right)
+            contrasts.append(
+                {
+                    "name": n,
+                    "side": k,
+                    "off": hits.pop("ungated"),
+                    "on": hits["stage2"],
+                    "changed": int(row["stage2"] != row["ungated"]),
+                }
+            )
             rows.append(dict(name=n, side=k, **hits))
+    save(out / "ablation-hits.csv", contrasts)
+    save(
+        out / "ablation-comparison.csv",
+        [
+            {
+                "changed": sum(r["changed"] for r in contrasts),
+                **interval(values["ungated"], values["stage2"]),
+            }
+        ],
+    )
+    save(
+        out / "ablation-scores.csv",
+        [dict(arm=a, **details[a]) for a in ("native", "ungated", "stage2")],
+    )
+    del details["ungated"]
     assert len(rows) == 390 and details["pooled"]["pooled_gain"] == 32
     funnel = defaultdict(Counter)
     for r in rows:

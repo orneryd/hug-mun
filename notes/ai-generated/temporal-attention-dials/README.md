@@ -2,7 +2,9 @@
 
 Codex · 19 December 2026 · Exposed development data · Independent review pending
 
-**The embedded AttentionIndex learned from database writes. Its advantage over native search remains uncertain.** It found the annotated source and a compatible day 103 times, compared with 98 for native search. It also lost 19 correct choices. The existing event selector still led with 121.
+**The Heimdall plugin learned from database writes. Turning off its attention term improved retrieval.** On identical native search lists, the ranker found the annotated source and a compatible day 118 times without attention and 103 times with attention. Native search alone found 98. The existing event selector still led with 121.
+
+**Recommendation** · Keep the selector. The simpler ranker is worth testing as a second opinion. Keep attention experimental. The [component test](ablation.md) was added after the initial comparison.
 
 These are retrieval checks on 200 BEAM temporal questions. Each question needs two events. Five questions lack a mapped pair, leaving 390 scorable endpoints. This study carries forward the same windows of up to 24 turns and 16,000 characters. It provides no new official BEAM score.
 
@@ -26,9 +28,10 @@ The host registered the subsystem and supplied one scoped storage engine. Traini
 | Same list, synthetic attention | 355 | 106 | 23 |
 | Same list, source-adapted attention | 351 | 111 | 25 |
 | Native BM25 and vector RRF | 352 | 98 | 21 |
+| Same native list, attention term disabled | 352 | 118 | 29 |
 | Same native list, adapted ranker | 352 | 103 | 21 |
 
-[Selections and counts](results/scores.csv) · [Paired comparisons](results/paired.csv) · [Methods and sources](methods.md)
+[Selections and counts](results/scores.csv) · [Attention on and off](results/ablation-scores.csv) · [Paired comparisons](results/paired.csv) · [Methods and sources](methods.md)
 
 On native lists, the adapted ranker gained 24 and lost 19. The 95% interval for the difference spans −1.81 to +4.38 percentage points. Its extra features include the earlier choice and temporal role, so this comparison cannot isolate the attention term. On four-channel lists, adapting the synthetic model gained 11 and lost six, with an interval of −0.52 to +3.30 points. The four-channel shortlist differs from native search.
 
