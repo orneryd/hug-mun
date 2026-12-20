@@ -3,12 +3,45 @@
 import unittest
 from itertools import product
 
+from line_evidence import render
 from pair_alignment import Trace, request, run
+from pair_alignment_placebo import swap
 from pair_alignment_reports import conclusions
-from pair_alignment_score import controls, decode, replay
+from pair_alignment_score import controls, decode, fate, replay
 
 
 class PairTest(unittest.TestCase):
+    def test_swap(self):
+        views = {
+            f"case-{i}-5": {
+                "draft": ["thing", "plain"],
+                "context": [*render(["thing"], hint), "plain"],
+            }
+            for i, hint in enumerate(["cat", "dog", "basket", "kitten"])
+        }
+        result, stats = swap(views)
+        self.assertEqual(len(stats), 4)
+        self.assertTrue(
+            all(
+                x["length"] == x["replacement"] and x["name"] != x["donor"]
+                for x in stats
+            )
+        )
+        self.assertEqual(result["case-0-5"]["placebo"], views["case-1-5"]["context"])
+        with self.assertRaises(ValueError):
+            swap({"A-1": views["case-0-5"], "A-2": views["case-1-5"]})
+        with self.assertRaises(ValueError):
+            swap({"A-1": views["case-0-5"], "B-1": views["case-0-5"]})
+
+    def test_competition(self):
+        self.assertEqual(fate([2, 1], 1, 2, "YES"), "both")
+        self.assertEqual(fate([1, 2], 1, 1, "YES"), "event")
+        self.assertEqual(fate([2, 1], 1, 3, "YES"), "line")
+        self.assertEqual(fate([2, 1], 1, 1, "YES"), "kept")
+        self.assertEqual(fate([2, 3], 1, 1, "NO"), "no")
+        with self.assertRaises(AssertionError):
+            fate([2, 3], 1, 1, "YES")
+
     def test_order(self):
         self.assertEqual(decode(3, 4, "b01101"), [2, 1, 0, 3])
         self.assertEqual(decode(2, 4, "b11"), [1, 2, 0, 0])

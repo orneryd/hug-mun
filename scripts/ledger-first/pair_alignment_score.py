@@ -18,7 +18,7 @@ from measure import save
 from pair_alignment import HERE, Trace, data, examples, run
 from reader import load
 
-MODES = ("raw", *ARMS)
+MODES = ("raw", *ARMS, "placebo")
 LIMITS = (1, 2, 4, 8, 0)
 
 
@@ -98,6 +98,8 @@ def deltas(rows):
         ("split", "both"),
         ("raw", "context"),
         ("raw", "both"),
+        ("draft", "placebo"),
+        ("placebo", "context"),
     ):
         for metric in ("recall", "precision", "tau"):
             x, y = (
@@ -197,12 +199,28 @@ def capacity(lab, rows, checks):
         yield {"mode": mode, **counts}
 
 
+def fate(picks, slot, target, code):
+    occupied = target in picks[:slot]
+    first = 0 < picks[slot] < target
+    if occupied and first:
+        return "both"
+    if occupied:
+        return "event"
+    if first:
+        return "line"
+    assert (picks[slot] == target) == (code == "YES")
+    return "kept" if code == "YES" else "no"
+
+
 def score(s, notes, lab, out):
     verify(notes, lab, "seal.csv", STUDY)
     env, groups = data(s)
     historical = dict(historic(s, env, {name: q for name, q, _ in groups}))
     assert len(historical) == 200 and sum(map(bool, historical.values())) == 119
     views = load(lab / "views.json")
+    verify(notes, out, "hint-seal.csv", HERE)
+    for name, entry in load(out / "placebo.json").items():
+        views[name].update(entry)
     seen = {}
     checks = []
     rows = []
@@ -226,6 +244,10 @@ def score(s, notes, lab, out):
                     metrics(name, mode, lines, q, r, result, historical[name], checks)
                 )
     counts = Counter()
+    raw = {
+        r["name"]: x[2] for r, x in zip(rows, checks, strict=True) if r["mode"] == "raw"
+    }
+    audit = []
     for p, r, previous in zip(
         requests(s, lab),
         csv_rows(out / "probes.csv"),
@@ -235,6 +257,13 @@ def score(s, notes, lab, out):
         key = p["hash"]
         bit = {"YES": "1", "NO": "0"}[r["code"]]
         assert key == r["hash"] == previous["hash"] and seen.setdefault(key, bit) == bit
+        if p["mode"] == "positive":
+            name, slot = p["name"], int(p["slot"])
+            target = historical[name][slot] + 1
+            state = fate(raw[name], slot, target, r["code"])
+            audit.append(
+                {"name": name, "slot": slot, "decision": r["code"], "fate": state}
+            )
         counts[p["mode"], r["code"]] += 1
         counts[p["mode"], "agree"] += int(r["code"] == previous["code"])
     save(
@@ -249,7 +278,9 @@ def score(s, notes, lab, out):
             for k in ("positive", "negative", "other")
         ],
     )
-    assert len(rows) == 1000 and len(negatives) == 200
+    assert len(audit) == sum(map(len, historical.values())) == 224
+    save(out / "competition.csv", audit)
+    assert len(rows) == 1200 and len(negatives) == 200
     save(out / "capacity.csv", list(capacity(lab, rows, checks)))
     save(out / "scores.csv", rows)
     save(out / "summary.csv", list(summarize(rows)))
