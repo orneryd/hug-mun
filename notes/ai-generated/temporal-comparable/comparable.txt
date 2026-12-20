@@ -1,0 +1,8 @@
+'ComparableIdentity.unknown' depends on axioms: [propext]
+'ComparableIdentity.soft' depends on axioms: [propext, Quot.sound]
+'ComparableIdentity.positive' depends on axioms: [propext, Quot.sound]
+'ComparableIdentity.explicitConflict' depends on axioms: [propext, Quot.sound]
+'ComparableIdentity.change' depends on axioms: [propext]
+'ComparableIdentity.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComparableIdentity.collision' depends on axioms: [propext]
+'ComparableIdentity.checked' depends on axioms: [propext]
