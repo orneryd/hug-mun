@@ -1,0 +1,37 @@
+stage,report,possible,contributors,main,main_plain,flat,focus,focus_plain,reserved,reserved_plain,early,early_plain,rrf,rrf_plain,solver
+arrival,r01,v1,,,,r01,,,,,,,,,
+arrival,r02,v2,,,r02 r01,r02 r01,,r02 r01,,r02 r01,,r02 r01,,r02 r01,
+arrival,r04,v3,,,r04 r01,r04 r01,,r04 r01,,r04 r01,,r04 r01,,r04 r01,
+arrival,r05,v1,,r05 r01,r05 r01,r05 r01,r05 r01,r05 r01,r05 r01,r05 r01,r05 r01,r05 r01,r05 r01,r05 r01,
+arrival,r06,v1 v2,,r06 r02,r06 r01,r06 r01,r06 r02,r06 r01,r06 r02,r06 r01,r06 r02,r06 r01,r06 r02,r06 r01,
+arrival,r07,v2,,r07 r01,r07 r01,r07 r01,r07 r01,r07 r01,r07 r01,r07 r01,r07 r01,r07 r01,r07 r01,r07 r01,
+arrival,r08,v1,,r08 r02,r08 r01,r08 r01,r08 r02,r08 r01,r08 r02,r04 r01,r08 r02,r08 r01,r08 r02,r08 r01,
+arrival,r09,v3,,r09 r04,r09 r04,r09 r04,r09 r04,r09 r04,r09 r08,r09 r04,r09 r04,r09 r04,r09 r04,r09 r04,
+arrival,r10,v1 v2,,r10 r08,r10 r05,r10 r08,r10 r08,r10 r05,r10 r02,r10 r02,r10 r08,r10 r08,r10 r08,r10 r08,
+arrival,r11,v1 v2,,r11 r02,r11 r02,r11 r02,r11 r02,r11 r02,r11 r02,r11 r02,r11 r02,r11 r02,r11 r02,r11 r02,
+arrival,r13,v3,,r13 r09,r13 r09,r13 r09,r13 r09,r13 r09,r13 r09,r13 r09,r13 r09,r13 r09,r13 r09,r13 r09,
+arrival,r14,v1,,r14 r01,r14 r01,r14 r01,r14 r01,r14 r01,r14 r11,r14 r01,r14 r01,r14 r01,r14 r01,r14 r01,
+arrival,r15,v1 v2,,r15 r10,r15 r10,r15 r10,r15 r10,r15 r10,r15 r10,r15 r10,r15 r10,r15 r10,r15 r10,r15 r10,
+arrival,r16,v1 v2,,r16 r01,r16 r01,r16 r01,r16 r05,r16 r05,r16 r02,r16 r05,r16 r05,r16 r05,r16 r01,r16 r01,
+arrival,r17,v1,,r09 r08,r17 r09,r17 r09,r09 r05,r17 r09,r17 r09,r17 r09,r17 r09,r17 r09,r17 r09,r17 r09,r17 r11
+arrival,r18,v3,,r18 r13,r18 r13,r18 r13,r18 r13,r18 r13,r18 r13,r18 r13,r18 r13,r18 r13,r18 r13,r18 r13,r17 r10
+arrival,r19,v1 v2,,r19 r06,r19 r08,r19 r08,r19 r06,r19 r08,r19 r06,r19 r10,r19 r06,r19 r08,r19 r08,r19 r08,r17 r10
+arrival,r20,v1 v2 v3,,r20 r10,r15 r10,r20 r10,r20 r10,r06 r01,r20 r10,r20 r10,r20 r10,r20 r10,r20 r10,r20 r10,
+final,r01,v1,,r05 r01,r05 r01,r01 r05,r05 r01,r05 r01,r05 r01,r05 r01,r05 r01,r05 r01,r05 r01,r05 r01,r17 r16
+final,r02,v2,,r11 r02,r11 r02,r02 r11,r11 r02,r11 r02,r11 r02,r11 r02,r11 r02,r11 r02,r11 r02,r11 r02,r17 r11
+final,r04,v3,,r13 r04,r13 r04,r04 r05,r13 r04,r13 r04,r18 r04,r18 r04,r13 r04,r05 r04,r13 r04,r05 r04,r17 r11
+final,r05,v1,,r05 r01,r05 r01,r05 r01,r05 r01,r05 r01,r05 r01,r05 r01,r05 r01,r05 r01,r05 r01,r05 r01,r17 r11
+final,r06,v1 v2,,r20 r06,r06 r01,r06 r08,r20 r06,r06 r01,r20 r06,r20 r06,r20 r06,r20 r06,r20 r06,r08 r06,r17 r16
+final,r07,v2,,r11 r07,r11 r07,r07 r11,r11 r07,r11 r07,r16 r07,r11 r07,r11 r07,r11 r07,r11 r07,r11 r07,r17 r11
+final,r08,v1,,r16 r01,r16 r08,r08 r16,r08 r02,r19 r08,r17 r01,r14 r01,r19 r08,r19 r08,r19 r08,r16 r08,r17 r16
+final,r09,v3,,r13 r09,r17 r09,r09 r17,r13 r09,r17 r09,r17 r09,r17 r09,r17 r09,r17 r09,r17 r09,r17 r09,r17 r15
+final,r10,v1,r17,r15 r10,r15 r10,r10 r15,r15 r10,r15 r10,r15 r10,r15 r10,r15 r10,r15 r10,r15 r10,r15 r10,r17 r10
+final,r11,v2,r17,r11 r02,r11 r02,r11 r02,r11 r02,r11 r02,r11 r02,r11 r02,r11 r02,r11 r02,r11 r02,r11 r02,r17 r11
+final,r13,v3,,r18 r13,r18 r13,r13 r18,r18 r13,r18 r13,r18 r13,r18 r13,r18 r13,r18 r13,r18 r13,r18 r13,r17 r16
+final,r14,v1,,r14 r11,r14 r01,r14 r01,r14 r11,r14 r01,r14 r11,r14 r01,r14 r01,r14 r01,r14 r01,r14 r01,r17 r11
+final,r15,v1,r17,r15 r10,r15 r10,r15 r10,r15 r10,r15 r10,r15 r10,r15 r10,r15 r10,r15 r10,r15 r10,r15 r10,r17 r15
+final,r16,v2,r17,r16 r01,r16 r01,r16 r01,r16 r05,r16 r05,r16 r02,r16 r05,r16 r05,r16 r05,r16 r01,r16 r01,r17 r16
+final,r17,v1,,r09 r08,r17 r09,r17 r09,r09 r05,r17 r09,r17 r09,r17 r09,r17 r09,r17 r09,r17 r09,r17 r09,r17 r11
+final,r18,v3,,r18 r13,r18 r13,r18 r13,r18 r13,r18 r13,r18 r13,r18 r13,r18 r13,r18 r13,r18 r13,r18 r13,r17 r10
+final,r19,v1 v2,,r19 r06,r19 r08,r19 r08,r19 r06,r19 r08,r19 r06,r19 r10,r19 r06,r19 r08,r19 r08,r19 r08,r17 r10
+final,r20,v1 v2 v3,,r20 r10,r15 r10,r20 r10,r20 r10,r06 r01,r20 r10,r20 r10,r20 r10,r20 r10,r20 r10,r20 r10,

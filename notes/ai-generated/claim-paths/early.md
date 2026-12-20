@@ -1,0 +1,5 @@
+# AI-generated follow-up · Rank pairs before trimming candidates
+
+Codex · 20 December 2026 · Exploratory after the availability audit · Review pending
+
+In the primary graph, 42 of 53 previously missing pairs passed the structured checks but lost at the edge limit. Test prioritizing question relevance across all eligible pooled pairs before trimming to four. Compare to choosing four after trimming, and to the same early procedure with only the raw shared-term requirement. Score both ends by the sum of reciprocal ranks (offset 5) in frozen seed and ordinary RRF retrieval, then reward query terms represented across both ends. Use the same guided procedure, budget and test populations as before. Predict higher pair coverage than the late four-link variant. In the fictional reports use only ordinary ranks because there is no separate seed list. Stop after one pass. This follow-up changes both selection order and ranking. Keep a second ordering-only comparison with the previous scoring formula.

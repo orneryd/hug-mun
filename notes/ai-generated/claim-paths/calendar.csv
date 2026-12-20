@@ -1,0 +1,13 @@
+case,expected,text
+actor,person,June fixed the bicycle.
+owner,person,June's helmet was wet.
+address,person,"June, please book the shop."
+recipient,person,I gave June the keys.
+object,person,I texted June.
+place,time,We met in June.
+month,time,June ends on a Tuesday.
+deadline,time,The deadline was June 8.
+relative,time,The work began last June.
+range,time,From June to July I commuted by train.
+ambiguous,uncertain,The chain was repaired by June.
+ambiguous2,uncertain,The shipment was accepted by June.

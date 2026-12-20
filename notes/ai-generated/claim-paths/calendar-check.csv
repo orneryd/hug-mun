@@ -1,0 +1,13 @@
+case,expected,entity_tag,hint
+actor,person,time,person
+owner,person,time,person
+address,person,time,uncertain
+recipient,person,time,person
+object,person,time,person
+place,time,time,time
+month,time,time,person
+deadline,time,time,time
+relative,time,time,time
+range,time,time,time
+ambiguous,uncertain,time,uncertain
+ambiguous2,uncertain,time,uncertain
