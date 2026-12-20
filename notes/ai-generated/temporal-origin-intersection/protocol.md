@@ -1,0 +1,11 @@
+# AI-generated protocol · When do two observations resolve an identity?
+
+Codex · 19 December 2026 · Exposed development panel · Independent review pending
+
+Start at 6b822e8. Replay the [precision study](../temporal-precision/methods.md) and its archived Luna outputs. No new retrieval, inference, model judging or edits to the source data. Hypothesis: intersecting candidate sets from distinct, active observations with evidence linking them to the same event can resolve at least one additional correct fictional identity without adding a wrong assignment. Expect few attributable BEAM pairs. Measure wrong assignments, exclusions, conflicts, lost assignments and withheld results. A common candidate alone is insufficient evidence for linking observations.
+
+Use the 20 fictional reports with their prior range, clock, plate and three-vehicle limits. At each target receipt and at final availability, recompute peer candidates using only anchors and reports already received. Compare prior, same landmark and overlapping time alone, independent origins plus compatible identifying detail, and the same with explicit color conflicts as a veto. Require a shared plate fragment of at least two aligned symbols or matching observed behavior for the latter two. Never propagate conclusions back as evidence. Separately test sensitivity on the existing offset cases. Score 18 distinct origins.
+
+On BEAM keep 200 ordered contexts up to 24 turns and 16,000 characters each. Retain the chosen mentions. For ambiguous identities test a common date among mentions supporting the question, with permissive different-turn, distinct wording and independently attributed evidence policies. Only consider a unique supported day for the requested role. Preserve identity, exact-date, safety, role and revision requirements. Report whether any verified date or answer changes. Compare 390 mapped endpoints with paired conversation intervals and both local duration grammars on original and corrected-v1.
+
+Exercise repetition, quotations, wrong associations, withdrawal, correction, retained support and time cutoffs on separate constructed histories. Check the intersection and provenance rules in Lean. Freeze predictions before reference scoring, repeat offline, then stop. Report any subsequent analysis separately.
