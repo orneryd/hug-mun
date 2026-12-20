@@ -17,8 +17,8 @@ from reader import digest, load
 from source_inventory import STUDY
 
 
-def answer(notes, out, replay):
-    verify(notes, out, "seal.csv", STUDY)
+def answer(notes, out, replay, study=STUDY, count=12):
+    verify(notes, out, "seal.csv", study)
     folder = out / "answers"
     folder.mkdir(exist_ok=True)
     rows = []
@@ -41,12 +41,12 @@ def answer(notes, out, replay):
                 }
             )
             print(row["name"], row["arm"], a["finish"], flush=True)
-    assert len(rows) == 12
+    assert len(rows) == count
     save(out / "answers.csv", rows)
 
 
-def grade(s, base, notes, out, replay):
-    assert sha(notes / STUDY / "answers.csv") == sha(out / "answers.csv")
+def grade(s, base, notes, out, replay, study=STUDY):
+    assert sha(notes / study / "answers.csv") == sha(out / "answers.csv")
     env = judge.load(s / "beam-full-2026-12-17/upstream")
     folder = out / "judgments"
     folder.mkdir(exist_ok=True)
