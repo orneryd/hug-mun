@@ -1,0 +1,9 @@
+cut,arm,n,split,correct,wrong,ambiguous,conflict,unknown,withheld
+arrival,distinct,18,0,5,0,11,0,2,13
+final,distinct,18,0,10,0,6,0,2,8
+arrival,unsplit,18,5,5,0,11,0,2,13
+arrival,ignore,18,5,3,0,13,0,2,15
+arrival,clarify,18,5,3,0,13,0,2,15
+final,unsplit,18,5,9,0,7,0,2,9
+final,ignore,18,5,8,0,8,0,2,10
+final,clarify,18,5,9,0,7,0,2,9

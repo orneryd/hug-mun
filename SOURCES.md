@@ -203,3 +203,5 @@ The [original BibTeX](archive/nornicdb/docs/research/papers/persistence-semantic
 [Event certainty and precision of time and location](notes/ai-generated/temporal-precision/README.md) · [Methods and sources](notes/ai-generated/temporal-precision/methods.md) · 19 December 2026.
 
 [Independent observations and candidate intersections](notes/ai-generated/temporal-origin-intersection/README.md) · [Methods and sources](notes/ai-generated/temporal-origin-intersection/methods.md) · 19 December 2026.
+
+[Same-speaker clarification and delayed details](notes/ai-generated/temporal-clarification/README.md) · [Methods and sources](notes/ai-generated/temporal-clarification/methods.md) · 19 December 2026.
