@@ -1,0 +1,49 @@
+import unittest
+
+from bridge_diagnostic import flags, positions
+from single_event import children, menus, pick
+
+
+class SelectionTests(unittest.TestCase):
+    def test_literal(self):
+        raw = "I paid and she left before the store closed"
+        parts = list(children((7, 7 + len(raw), raw)))
+        self.assertEqual(
+            [x[2] for x in parts], ["I paid", "and she left", "before the store closed"]
+        )
+        for a, b, s in parts:
+            self.assertEqual(raw[a - 7 : b - 7], s)
+        self.assertEqual(
+            list(children((0, 12, "red and blue"))), [[0, 12, "red and blue"]]
+        )
+
+    def test_closed(self):
+        items = [[5, 1, 2, "z"], [1, 4, 5, "w"]]
+        self.assertEqual(pick(items, "A", "stop"), items[1])
+        self.assertEqual(pick(items, "B", "stop"), items[0])
+        for c in ("", " ", "C", "X", "AB", "A\n", "a"):
+            self.assertIsNone(pick(items, c, "stop"))
+        self.assertIsNone(pick(items, "B", "length"))
+        self.assertIsNone(pick([], "A", "stop"))
+
+    def test_unbatched(self):
+        bank = {1: [(0, 8, "red bike"), (9, 19, "bike wheel")], 2: [(0, 8, "red bike")]}
+        rows = list(menus(bank, ["red bike", "bike wheel", "no match"]))
+        self.assertEqual([len(x[0]) for x in rows], [2, 1, 0])
+        self.assertNotIn("wheel", str(rows[0][1]))
+        self.assertEqual(rows[2], ([], None, 0))
+        rows = list(menus(bank, ["red bike"] * 160))
+        self.assertLessEqual(sum(x[2] for x in rows), 16000)
+        self.assertTrue(any(not x[0] for x in rows))
+
+    def test_trace(self):
+        self.assertEqual(positions(["a", "b", "c"], ["b", "a"]), [2, 1, 0])
+        bank = {"u1": [(0, 8, "red bike")], "u2": [(0, 8, "red bike")]}
+        self.assertEqual(
+            list(flags([("u1", 0, 0, 3)], bank, [[["u1"]]], ["red bike"])),
+            [(1, 1, 0, 0)],
+        )
+        self.assertEqual(
+            list(flags([("u2", 0, 0, 8)], bank, [[["u1"]]], ["red bike"])),
+            [(1, 0, 0, 1)],
+        )
