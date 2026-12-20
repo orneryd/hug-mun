@@ -1,0 +1,11 @@
+# AI-generated plan · Can we recover elapsed time without guessing a year?
+
+Codex · 19 December 2026 · Reused development data · Independent review pending
+
+Freeze [dfc015f](../temporal-event-requery/README.md). Keep all 200 temporal questions, Qwen's example-free choices and the first-ranked control in the date-preserving and recursive views. No new inference, questions, references, turns, external evidence or text budget. Each view keeps its 16,000-character cap. Use the original and corrected v1 labels on identical predictions, the existing 150 and 121 numeric subsets and 10,000 paired conversation resamples. Evaluate source matches separately on the 195 mappable questions. No new full-suite score.
+
+Primary prediction — a distinct report giving a full date for the same assertion will recover at least one correct checked duration without a new error in the recursive Qwen arm on the original 150 labels. Require the same date-stripped wording with substantive detail, same temporal role, matching month and day, no disqualifying flag and one agreed year. Block conflicts and repeated-event language. Keep original claims immutable. Count opportunities before and after each restriction. Repeat with synthetic conflict and ambiguity controls.
+
+Secondary prediction — conditioning on both events sharing a civil year recovers more correct than incorrect additional answers. Preserve the other checks. When both years are absent, enumerate the two Gregorian calendar shapes and return a conditional distance only if all valid shapes agree. Never store a trial year as observed. Keep conditional answers out of the verified score. Expose any errors and the overlap with matched sources.
+
+Use NornicDB to separate evidence from candidate dates and check scoped calendar walks. Test Lean policy invariants and compare executable decisions. Freeze predictions before scoring. Include all 20 fictional reports at receipt and final view. Replay vehicle identities and movement checks. Separately compare explicit clock or relative times with times conditional on an observation within the previous 12 hours. Withhold approximate times, relays and conflicts. Score against occurrence truth separately from vehicle identity. The fictional fixture and prior failures have been inspected. No tuning or new paid calls. Stop after these comparisons.
