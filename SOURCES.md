@@ -191,3 +191,5 @@ The [original BibTeX](archive/nornicdb/docs/research/papers/persistence-semantic
 [Event identity and second retrieval](notes/ai-generated/temporal-requery/README.md) · [Methods and sources](notes/ai-generated/temporal-requery/methods.md) · 19 December 2026.
 
 [Reopening provisional event choices](notes/ai-generated/temporal-reconsider/README.md) · [Methods and sources](notes/ai-generated/temporal-reconsider/methods.md) · 19 December 2026.
+
+[Contradictions and event identity](notes/ai-generated/temporal-contradiction/README.md) · [Methods and sources](notes/ai-generated/temporal-contradiction/methods.md) · 19 December 2026.
