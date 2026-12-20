@@ -289,3 +289,5 @@ The [original BibTeX](archive/nornicdb/docs/research/papers/persistence-semantic
 [Which clock should the answer use?](notes/ai-generated/which-clock/README.md) · [Methods and sources](notes/ai-generated/which-clock/methods.md) · 20 December 2026.
 
 [Can a consistent timeline still be wrong?](notes/ai-generated/topic-history/README.md) · [Methods and sources](notes/ai-generated/topic-history/methods.md) · 20 December 2026.
+
+[Where did BEAM lose credit?](notes/ai-generated/document-evidence/README.md) · [Methods and sources](notes/ai-generated/document-evidence/methods.md) · 20 December 2026.

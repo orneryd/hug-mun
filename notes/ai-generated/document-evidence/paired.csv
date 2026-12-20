@@ -1,0 +1,16 @@
+corpus,control,trial,clusters,wins,losses,pp,low,high
+beam,plainFlat,plainJoint,100,25,72,-3.255,-4.609,-1.926
+beam,plainFlat,contextFlat,100,0,1,-0.069,-0.212,0.0
+beam,plainJoint,contextJoint,100,0,1,-0.069,-0.212,0.0
+beam,contextFlat,contextJoint,100,25,72,-3.255,-4.609,-1.926
+beam,plainFlat,contextJoint,100,25,73,-3.324,-4.672,-2.003
+contract,plainFlat,plainJoint,61,17,14,0.489,-1.122,2.189
+contract,plainFlat,contextFlat,61,11,6,0.814,-0.336,2.121
+contract,plainJoint,contextJoint,61,28,13,2.443,0.328,4.833
+contract,contextFlat,contextJoint,61,32,19,2.117,-0.312,4.433
+contract,plainFlat,contextJoint,61,38,20,2.932,0.488,5.499
+finance,plainFlat,plainJoint,224,11,19,-0.906,-2.372,0.548
+finance,plainFlat,contextFlat,224,112,31,9.173,6.393,12.076
+finance,plainJoint,contextJoint,224,98,35,7.135,4.42,9.945
+finance,contextFlat,contextJoint,224,3,29,-2.945,-4.29,-1.684
+finance,plainFlat,contextJoint,224,102,47,6.229,3.023,9.545
