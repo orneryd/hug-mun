@@ -1,0 +1,8 @@
+'StageOwner.evidenceLocal' depends on axioms: [Quot.sound]
+'StageOwner.requestedOnce' depends on axioms: [propext, Quot.sound]
+'StageOwner.ownerBound' depends on axioms: [propext, Quot.sound]
+'StageOwner.otherStage' depends on axioms: [propext, Quot.sound]
+'StageOwner.unknownBlocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StageOwner.alternatives' depends on axioms: [propext]
+'StageOwner.empty' depends on axioms: [propext]
+'StageOwner.indistinguishable' does not depend on any axioms
