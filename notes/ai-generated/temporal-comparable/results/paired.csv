@@ -1,0 +1,13 @@
+from,to,outcome,n,wins,losses,low_pp,high_pp
+guard,replace,day,390,0,0,0.0,0.0
+guard,replace,source,390,0,0,0.0,0.0
+guard,replace,day_pair,195,0,0,0.0,0.0
+guard,replace,source_pair,195,0,0,0.0,0.0
+guard,fill,day,390,4,0,0.25,2.06
+guard,fill,source,390,4,0,0.25,2.06
+guard,fill,day_pair,195,3,0,0.0,3.57
+guard,fill,source_pair,195,3,0,0.0,3.57
+guard,both,day,390,4,0,0.25,2.06
+guard,both,source,390,4,0,0.25,2.06
+guard,both,day_pair,195,3,0,0.0,3.57
+guard,both,source_pair,195,3,0,0.0,3.57

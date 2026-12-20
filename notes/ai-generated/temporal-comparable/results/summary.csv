@@ -1,0 +1,13 @@
+arm,split,n,selected,sources,days,source_pairs,day_pairs,verified,lost,withdrawn,repair,unmatched_replacement,matched_fill,unmatched_fill
+guard,all,390,262,131,117,36,33,9,0,0,0,0,0,0
+guard,remaining,352,224,93,79,17,14,9,0,0,0,0,0,0
+replace,all,390,262,131,117,36,33,9,0,0,0,0,0,0
+replace,remaining,352,224,93,79,17,14,9,0,0,0,0,0,0
+fill,all,390,270,135,121,39,36,9,0,0,0,0,4,4
+fill,remaining,352,232,97,83,20,17,9,0,0,0,0,4,4
+both,all,390,270,135,121,39,36,9,0,0,0,0,4,4
+both,remaining,352,232,97,83,20,17,9,0,0,0,0,4,4
+guard,partial,38,38,38,38,19,19,0,0,0,0,0,0,0
+replace,partial,38,38,38,38,19,19,0,0,0,0,0,0,0
+fill,partial,38,38,38,38,19,19,0,0,0,0,0,0,0
+both,partial,38,38,38,38,19,19,0,0,0,0,0,0,0

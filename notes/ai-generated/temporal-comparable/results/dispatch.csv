@@ -1,0 +1,7 @@
+arm,cut,n,correct,wrong,ambiguous,conflict,unknown,withheld
+checked,arrival,18,8,0,9,0,1,10
+luna,arrival,18,4,0,9,0,5,14
+agree,arrival,18,4,0,9,0,5,14
+checked,final,18,14,0,3,0,1,4
+luna,final,18,9,0,4,0,5,9
+agree,final,18,9,0,4,0,5,9
