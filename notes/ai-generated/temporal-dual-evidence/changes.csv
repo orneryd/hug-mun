@@ -1,0 +1,13 @@
+metric,arm,before,after,n,wins,losses,low_pp,high_pp
+source,union,108,142,195,34,0,12.04,23.44
+source,date12,108,113,195,5,0,0.52,5.1
+source,all12,108,145,195,38,1,13.27,25.13
+calendar,union,100,100,195,0,0,0.0,0.0
+calendar,date12,100,105,195,5,0,0.52,5.1
+calendar,all12,100,92,195,1,9,-7.25,-1.03
+selected,first,55,56,195,1,0,0.0,1.56
+selected,qwen,41,41,195,0,0,0.0,0.0
+original,right,5,5,150,0,0,0.0,0.0
+original,wrong,1,1,150,0,0,0.0,0.0
+corrected-v1,right,6,6,150,0,0,0.0,0.0
+corrected-v1,wrong,0,0,150,0,0,0.0,0.0

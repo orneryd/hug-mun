@@ -151,8 +151,8 @@ def retrieval(s, notes, lab, decisions):
     return {r["name"]: r for r in rows}
 
 
-def score(s, notes, lab, overlay):
-    seal = notes / "temporal-assertion-choice/seal.csv"
+def score(s, notes, lab, overlay, study="temporal-assertion-choice"):
+    seal = notes / study / "seal.csv"
     for r in csv_rows(seal):
         assert sha(lab / r["file"]) == r["sha256"]
     parity(lab)

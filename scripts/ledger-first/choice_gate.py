@@ -53,7 +53,7 @@ def code(text):
     return next((i for i, pat in enumerate(PATTERNS, 1) if re.fullmatch(pat, value)), 0)
 
 
-def freeze(s, notes, lab):
+def freeze(s, notes, lab, inputs_for=prepare, extra=()):
     assert digest(load(lab / "ledger.json")) == csv_rows(lab / "graph.csv")[0]["ledger"]
     choices = {(r["name"], int(r["side"])): r for r in csv_rows(lab / "choices.csv")}
     assert len(choices) == 420
@@ -77,7 +77,7 @@ def freeze(s, notes, lab):
     controls = []
     decisions = []
     batch = {"pairs": [], "reports": []}
-    for n, q, targets, bank, lists in prepare(s, notes, lab):
+    for n, q, targets, bank, lists in inputs_for(s, notes, lab):
         selected = []
         total = 0
         for i, (target, ids) in enumerate(zip(targets, lists, strict=True)):
@@ -162,6 +162,7 @@ def freeze(s, notes, lab):
                 "choices.csv",
                 "decisions.csv",
                 "reports.csv",
+                *extra,
             )
         ],
     )

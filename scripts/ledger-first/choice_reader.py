@@ -19,7 +19,7 @@ POLICE = """Select the single assertion directly witnessing a vehicle drifting, 
 LETTERS = "ABCDEF"
 
 
-def shortlist(bank, targets):
+def shortlist(bank, targets, limit=6):
     stems = [set(terms(x["text"])) for x in bank]
     freq = Counter(w for bag in stems for w in bag)
     weights = {w: log((len(bank) + 1) / (n + 0.5)) for w, n in freq.items()}
@@ -34,7 +34,7 @@ def shortlist(bank, targets):
             i
             for i in sorted(range(len(bank)), key=lambda i: -values[i])
             if values[i] > 0
-        ][:6]
+        ][:limit]
 
 
 def payload(q, target, options, fiction):
@@ -99,14 +99,14 @@ def call(client, p):
     }
 
 
-def run(s, notes, lab):
+def run(s, notes, lab, inputs_for=prepare):
     cache = lab / "answers"
     cache.mkdir(exist_ok=True)
     predictions = []
     with httpx.Client(
         base_url="http://127.0.0.1:19236", timeout=90, trust_env=False
     ) as client:
-        for n, q, targets, bank, lists in prepare(s, notes, lab):
+        for n, q, targets, bank, lists in inputs_for(s, notes, lab):
             inputs = [
                 payload(q, t, [bank[i] for i in ids], not q)
                 for t, ids in zip(targets, lists, strict=True)

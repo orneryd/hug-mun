@@ -10,7 +10,7 @@ from measure import save
 from reader import digest, load
 
 
-def project(lab):
+def project(lab, hook=None):
     original = load(lab / "ledger.json")
     turns = []
     records = []
@@ -98,6 +98,8 @@ def project(lab):
           RETURN a.uid,c.y,c.m,c.d,c.lo,c.hi"""):
             found[i]["dates"].append([y, m, d, lo, hi])
         chain(db, lab, original)
+        if hook is not None:
+            hook(db, original)
     for group in groups.values():
         for items in group.values():
             items.sort(key=lambda a: a["start"])
