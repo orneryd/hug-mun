@@ -233,3 +233,5 @@ The [original BibTeX](archive/nornicdb/docs/research/papers/persistence-semantic
 [Source-linked statements in report order](notes/ai-generated/temporal-event-spans/README.md) · [Methods, proof bounds and inputs](notes/ai-generated/temporal-event-spans/methods.md) · 19 December 2026.
 
 [Searching again from report evidence](notes/ai-generated/temporal-event-requery/README.md) · [Methods, proof limits and inputs](notes/ai-generated/temporal-event-requery/methods.md) · 19 December 2026.
+
+[Missing years and conditional clocks](notes/ai-generated/temporal-event-year/README.md) · [Methods, proofs and sources](notes/ai-generated/temporal-event-year/methods.md) · 19 December 2026.
