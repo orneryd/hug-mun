@@ -1,0 +1,17 @@
+arm,method,n,valid,any,all
+reserve,clips,2000,1444,1400,1101
+reserve,short24,2000,1444,1354,1050
+reserve,full24,2000,1444,1354,1050
+reserve,ranked,2000,1444,1400,1099
+reserve,spread,2000,1444,1400,1101
+reserve,equal,2000,1444,1400,1101
+reserve,weighted,2000,1444,1400,1101
+reserve,neighbors,2000,1444,1400,1101
+recursive,clips,2000,1444,1394,1140
+recursive,short24,2000,1444,1341,1084
+recursive,full24,2000,1444,1341,1084
+recursive,ranked,2000,1444,1394,1135
+recursive,spread,2000,1444,1394,1140
+recursive,equal,2000,1444,1394,1140
+recursive,weighted,2000,1444,1394,1140
+recursive,neighbors,2000,1444,1394,1140

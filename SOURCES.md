@@ -247,3 +247,5 @@ The [original BibTeX](archive/nornicdb/docs/research/papers/persistence-semantic
 [Activity instances and competing dates](notes/ai-generated/temporal-activity-instance/README.md) · [Methods, proofs and sources](notes/ai-generated/temporal-activity-instance/methods.md) · 20 December 2026.
 
 [Operation routing and interval order](notes/ai-generated/temporal-operation-router/README.md) · [Methods, proofs and sources](notes/ai-generated/temporal-operation-router/methods.md) · 20 December 2026.
+
+[Reopening source assertions for timeline questions](notes/ai-generated/temporal-reopen-source/README.md) · [Reader, sources and proof limits](notes/ai-generated/temporal-reopen-source/methods.md) · 20 December 2026.
