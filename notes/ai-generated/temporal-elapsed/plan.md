@@ -1,0 +1,11 @@
+# AI-generated plan · Elapsed time without a known year
+
+Codex · 19 December 2026 · Reused development data · Independent review pending
+
+Freeze [c28c3bf](../temporal-date-links/README.md), including the first and Qwen disjoint date links. Do not change either reader or the source text. Keep both 16,000-character views. No new inference, judge or paid calls. Rebuild all 2,000 windows per view. Score the same predictions on both rubric versions for 200 temporal questions, including the 150 and 121 numeric subsets. Count abstentions as misses. Use the 195 source-mapped cases only for post-seal diagnostics. Do not condition prediction on the 42 missing-year matches.
+
+Primary hypothesis — at least one more correct checked numeric answer on original BEAM for the recursive first reader, with no new error, when explicit text binds both endpoints to one year or gives their separation. Require role and caution eligibility. Keep the existing checked answer whenever present. Test unambiguous same-year and same-month wording, relative offsets between dated actions and conflicts. No report date substitution. Require every admissible calendar to agree. Test a second rule requiring the two readers to pick the same handles.
+
+Separately measure assumptions of a shared year and maximum distances of 7, 31, 90, 180 and 365 days, without assuming chronological order. These extra bounds cannot verify a fact. Compare candidate-level arithmetic, checked eligibility and exact numeric results. Record cases where a leap day, year rollover, missing evidence or disagreement changes the answer. Use isolated NornicDB day chains and Lean decision checks. Report paired 95% intervals over 10,000 conversation resamples. Stop after scoring and diagnosing these rules.
+
+For all 20 fictional reports, test elapsed observation-to-receipt time under the existing explicit interpretation, a receipt bound of less than 12 hours, 24 hours and a short 10-minute limit. Preserve later and receipt vehicle decisions, movements, corrections, relays and qualified times. Count ambiguous, conflicting and withheld cases. Use independent controls for midnight, reporting delays and missing meridiem. Report every comparison separately.
