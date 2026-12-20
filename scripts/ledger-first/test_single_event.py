@@ -47,3 +47,29 @@ class SelectionTests(unittest.TestCase):
             list(flags([("u2", 0, 0, 8)], bank, [[["u1"]]], ["red bike"])),
             [(1, 0, 0, 1)],
         )
+
+
+class EvidenceTests(unittest.TestCase):
+    def test_no_borrowing_between_lines(self):
+        from single_audit import audit
+
+        red = [1, 0, 8, "red bike"]
+        blue = [2, 0, 9, "blue coat"]
+        bank = {"u1": [red[1:]], "u2": [blue[1:]]}
+        menu = [([red], [red], [], [red]), ([blue], [blue], [blue], [blue])]
+        groups = [[["u1"]], [["u2"]]]
+        refs = ["red bike", "blue coat"]
+        a, b = audit("case", bank, groups, refs, refs, menu)
+        self.assertEqual((a["menu"], a["single"], a["picked"]), (1, 0, 0))
+        self.assertEqual((b["menu"], b["single"], b["picked"]), (1, 1, 1))
+        a, b = audit("case", bank, groups, refs, refs[::-1], menu)
+        self.assertEqual((a["graph"], a["menu"], b["menu"]), (1, 0, 0))
+        a, b = audit("case", bank, groups, refs, refs[:1] * 2, menu)
+        self.assertEqual((a["duplicate"], a["menu"], b["matched"]), (1, "", 0))
+
+    def test_different_turns_required(self):
+        from single_audit import evidence
+
+        menu = [[1, 0, 8, "red bike"], [2, 0, 8, "red bike"]]
+        self.assertEqual(evidence(menu, [[["u1", "u2"]]], "red bike"), 1)
+        self.assertEqual(evidence(menu[:1], [[["u1", "u2"]]], "red bike"), 0)

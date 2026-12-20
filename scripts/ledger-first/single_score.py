@@ -13,6 +13,7 @@ from layout_audit import compare
 from measure import save
 from reader import load
 from role_match_score import records, report_scores
+from single_audit import audit, reachable
 from single_event import OLD, STUDY
 from single_graph import MODES
 from timeline_axes import clean, keywords
@@ -71,6 +72,8 @@ def score(s, notes, base, packets, axes, out):
         assert len(selected) == int(bool(addr))
         items[name].append((parent[:1], opts[:1], selected, opts))
     rows = []
+    details = []
+    reachable(out, items)
     totals = defaultdict(lambda: [0, 0, 0, 0])
     for name, cat, width, _, _, bank, _, groups, targets in records(s, base, packets):
         if width != 192:
@@ -112,9 +115,11 @@ def score(s, notes, base, packets, axes, out):
             row[mode + "_links"] = assigned
             row[mode + "_matched"] = paired
             row[mode + "_support"] = measure(groups, targets, seen, True)[1]
+        details.extend(audit(name, bank, groups, targets, canon, items[name]))
         rows.append(row)
     assert not past and len(rows) == 200 and sum(t[0] for t in totals.values()) == 2000
     save(out / "scores.csv", rows)
+    save(out / "audit.csv", details)
     save(
         out / "route.csv",
         [
