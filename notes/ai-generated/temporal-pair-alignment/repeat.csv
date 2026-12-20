@@ -1,0 +1,4 @@
+mode,yes,no,repeat
+positive,220,4,223
+negative,26,198,224
+other,4,220,224

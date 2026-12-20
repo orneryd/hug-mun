@@ -286,7 +286,9 @@ def score(s, notes, lab, out):
     save(out / "summary.csv", list(summarize(rows)))
     save(out / "paired.csv", list(deltas(rows)))
     save(out / "controls.csv", list(controls(negatives)))
-    (out / "greedy.jsonl").write_text("".join(json.dumps(x) + "\n" for x in checks))
+    (out / "greedy.jsonl").write_text(
+        "".join(json.dumps([n, [bits, ids]]) + "\n" for n, bits, ids in checks)
+    )
     print(len(seen), "distinct prompts")
 
 

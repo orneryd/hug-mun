@@ -49,3 +49,7 @@ python3 scripts/ledger-first/pair_alignment.py "$SCRATCH_ROOT" "$PWD/notes/ai-ge
 python3 scripts/ledger-first/pair_alignment_placebo.py build "$PWD/notes/ai-generated" "$LINES" "$LIVE"
 python3 scripts/ledger-first/pair_alignment_placebo.py live "$SCRATCH_ROOT" "$PWD/notes/ai-generated" "$LIVE"
 ```
+
+## Verification notes
+
+There were 30,992 distinct local requests and no truncated decisions. A preliminary interval check requested unfinished arms and failed on empty input. It was rerun on completed comparisons. The first Lean trace export used flat triples, and changing their in-memory representation also broke the indexing used by the audit. Keeping the triples internally and nesting the pair only at JSON export fixed both. The final offline replay passed 31 tests and reproduced all 21 CSVs, including the 672 repeat decisions and all six ordering conditions. The preceding graph and line replay passed 139 tests at its final stage. No model was rerun to change a decision.
