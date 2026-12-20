@@ -1,0 +1,121 @@
+report,cut,label,broad,exact
+r01,arrival,drift,1,1
+r01,arrival,weave,1,0
+r01,arrival,cross the line,1,0
+r01,final,drift,1,1
+r01,final,weave,1,0
+r01,final,cross the line,1,0
+r02,arrival,drift,0,0
+r02,arrival,weave,0,0
+r02,arrival,cross the line,0,0
+r02,final,drift,0,0
+r02,final,weave,0,0
+r02,final,cross the line,0,0
+r03,arrival,drift,0,0
+r03,arrival,weave,0,0
+r03,arrival,cross the line,0,0
+r03,final,drift,0,0
+r03,final,weave,0,0
+r03,final,cross the line,0,0
+r04,arrival,drift,0,0
+r04,arrival,weave,0,0
+r04,arrival,cross the line,0,0
+r04,final,drift,0,0
+r04,final,weave,0,0
+r04,final,cross the line,0,0
+r05,arrival,drift,1,0
+r05,arrival,weave,1,1
+r05,arrival,cross the line,1,0
+r05,final,drift,1,0
+r05,final,weave,1,1
+r05,final,cross the line,1,0
+r06,arrival,drift,0,0
+r06,arrival,weave,0,0
+r06,arrival,cross the line,0,0
+r06,final,drift,0,0
+r06,final,weave,0,0
+r06,final,cross the line,0,0
+r07,arrival,drift,0,0
+r07,arrival,weave,0,0
+r07,arrival,cross the line,0,0
+r07,final,drift,0,0
+r07,final,weave,0,0
+r07,final,cross the line,0,0
+r08,arrival,drift,1,0
+r08,arrival,weave,1,0
+r08,arrival,cross the line,1,1
+r08,final,drift,1,0
+r08,final,weave,1,0
+r08,final,cross the line,1,1
+r09,arrival,drift,0,0
+r09,arrival,weave,0,0
+r09,arrival,cross the line,0,0
+r09,final,drift,0,0
+r09,final,weave,0,0
+r09,final,cross the line,0,0
+r10,arrival,drift,1,0
+r10,arrival,weave,1,0
+r10,arrival,cross the line,1,1
+r10,final,drift,1,0
+r10,final,weave,1,0
+r10,final,cross the line,1,1
+r11,arrival,drift,0,0
+r11,arrival,weave,0,0
+r11,arrival,cross the line,0,0
+r11,final,drift,0,0
+r11,final,weave,0,0
+r11,final,cross the line,0,0
+r12,arrival,drift,0,0
+r12,arrival,weave,0,0
+r12,arrival,cross the line,0,0
+r12,final,drift,0,0
+r12,final,weave,0,0
+r12,final,cross the line,0,0
+r13,arrival,drift,0,0
+r13,arrival,weave,0,0
+r13,arrival,cross the line,0,0
+r13,final,drift,0,0
+r13,final,weave,0,0
+r13,final,cross the line,0,0
+r14,arrival,drift,0,0
+r14,arrival,weave,0,0
+r14,arrival,cross the line,0,0
+r14,final,drift,0,0
+r14,final,weave,0,0
+r14,final,cross the line,0,0
+r15,arrival,drift,0,0
+r15,arrival,weave,0,0
+r15,arrival,cross the line,0,0
+r15,final,drift,0,0
+r15,final,weave,0,0
+r15,final,cross the line,0,0
+r16,arrival,drift,0,0
+r16,arrival,weave,0,0
+r16,arrival,cross the line,0,0
+r16,final,drift,0,0
+r16,final,weave,0,0
+r16,final,cross the line,0,0
+r17,arrival,drift,0,0
+r17,arrival,weave,0,0
+r17,arrival,cross the line,0,0
+r17,final,drift,0,0
+r17,final,weave,0,0
+r17,final,cross the line,0,0
+r18,arrival,drift,0,0
+r18,arrival,weave,0,0
+r18,arrival,cross the line,0,0
+r18,final,drift,0,0
+r18,final,weave,0,0
+r18,final,cross the line,0,0
+r19,arrival,drift,0,0
+r19,arrival,weave,0,0
+r19,arrival,cross the line,0,0
+r19,final,drift,0,0
+r19,final,weave,0,0
+r19,final,cross the line,0,0
+r20,arrival,drift,0,0
+r20,arrival,weave,0,0
+r20,arrival,cross the line,0,0
+r20,final,drift,0,0
+r20,final,weave,0,0
+r20,final,cross the line,0,0

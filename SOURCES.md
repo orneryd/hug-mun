@@ -211,3 +211,5 @@ The [original BibTeX](archive/nornicdb/docs/research/papers/persistence-semantic
 [Speaker identity, corrections and replay](notes/ai-generated/arxiv-20261219/README.md) · [Six arXiv versions](notes/ai-generated/arxiv-20261219/catalog.csv) · 19 December 2026.
 
 [Speaker-relative ownership and event stage](notes/ai-generated/temporal-stage-owner/README.md) · [Methods and sources](notes/ai-generated/temporal-stage-owner/methods.md) · 19 December 2026.
+
+[Activities, actions and source field attention](notes/ai-generated/temporal-activity-action/README.md) · [Methods and sources](notes/ai-generated/temporal-activity-action/methods.md) · 19 December 2026.

@@ -1,0 +1,11 @@
+cut,arm,n,correct,false,miss,absent
+arrival,broad,60,4,8,0,48
+arrival,exact,60,4,0,0,56
+arrival,pooled,60,4,0,0,56
+arrival,fields,60,4,0,0,56
+arrival,attention,60,4,0,0,56
+final,broad,60,4,8,0,48
+final,exact,60,4,0,0,56
+final,pooled,60,4,0,0,56
+final,fields,60,4,0,0,56
+final,attention,60,4,0,0,56

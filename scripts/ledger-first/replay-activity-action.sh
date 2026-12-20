@@ -28,6 +28,7 @@ export LEAN_PATH="$lab/build:$base/build"
 python3 "$d/activity_vectors.py" "$s" "$notes" "$lab/output" "$base" "$cache"
 python3 "$d/activity_trial.py" "$s" "$notes" "$lab" "$base"
 python3 "$d/activity_score.py" "$s" "$notes" "$lab" "$base" "$cache"
+python3 "$d/activity_overlap.py" "$s" "$notes" "$lab" "$base"
 for f in "$n/results/"*.csv; do
     cmp "$f" "$lab/output/${f##*/}"
 done
