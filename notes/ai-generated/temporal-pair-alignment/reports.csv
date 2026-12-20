@@ -1,0 +1,9 @@
+stage,method,relation,right,wrong,open,conflict,same_right,same_wrong,same_open,same_conflict
+arrival,independent,same,83,0,70,0,19,0,30,0
+arrival,independent,order,144,0,9,0,46,0,3,0
+arrival,joint,same,89,0,64,0,21,0,28,0
+arrival,joint,order,144,0,9,0,46,0,3,0
+final,independent,same,113,0,40,0,33,0,16,0
+final,independent,order,144,0,9,0,46,0,3,0
+final,joint,same,113,0,40,0,33,0,16,0
+final,joint,order,144,0,9,0,46,0,3,0

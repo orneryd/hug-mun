@@ -31,6 +31,7 @@ for f in "$notes/temporal-line-evidence"/*.csv;do
 done
 python3 "$d/pair_alignment_reports.py" predict "$notes" "$base" "$windows" "$lines" "$out"
 python3 "$d/pair_alignment_reports.py" score "$notes" "$out"
+python3 "$d/pair_alignment_graph.py" "$notes" "$base" "$windows" "$out"
 python3 "$d/pair_alignment_score.py" "$s" "$notes" "$lines" "$out"
 cat "$out/consensus.jsonl" "$out/greedy.jsonl" | lean --run "$root/evidence/identity/PairAlignmentMain.lean"
 for f in "$study"/*.csv;do
