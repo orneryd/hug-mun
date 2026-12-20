@@ -1,0 +1,21 @@
+id,channel,scope,previous,current,expected
+1,source,same,I visited the shop.,Collected the bicycle.,@speaker
+2,source,same,Mara visited the shop.,Collected the bicycle.,mara
+3,source,same,Mara visited the shop. June waited outside.,Collected the bicycle.,
+4,source,other,I visited the shop.,Collected the bicycle.,
+5,source,same,Mara visited the shop.,She collected the bicycle.,
+6,source,same,Mara visited the shop.,I collected the bicycle.,
+7,source,same,I visited the shop.,The bicycle was collected.,
+8,source,same,I visited the shop.,Never collected the bicycle.,
+9,source,same,I might visit the shop.,Collected the bicycle.,
+10,source,same,I visited the shop.,“Collected the bicycle.”,
+11,question,same,When did I leave the shop?,Collected the bicycle.,@speaker
+12,question,same,When did Mara leave the shop?,Collected the bicycle.,mara
+13,question,same,When did my mother leave the shop?,I collected the bicycle.,
+14,question,same,When did I visit June and when did June leave?,Collected the bicycle.,
+15,source,same,Mara visited the shop.,Planning to collect the bicycle.,
+16,source,same,I visited the shop.,Collected the bicycle tomorrow.,
+17,source,same,June and Mara visited the shop.,Collected the bicycle.,
+18,source,same,I visited the shop.,Mara collected the bicycle.,
+19,source,same,She visited the shop.,Collected the bicycle.,
+20,source,same,I visited the shop.,Collected the bicycle? ,
