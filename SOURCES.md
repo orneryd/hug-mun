@@ -265,3 +265,5 @@ The [original BibTeX](archive/nornicdb/docs/research/papers/persistence-semantic
 [Source inventories and whole-answer audit](notes/ai-generated/temporal-source-inventory/README.md) · [Methods, inputs and verification](notes/ai-generated/temporal-source-inventory/methods.md) · 20 December 2026.
 
 [Separate action searches and evidence allocation](notes/ai-generated/temporal-action-dials/README.md) · [Methods, sources and proof limits](notes/ai-generated/temporal-action-dials/methods.md) · 20 December 2026.
+
+[Search from original assertions](notes/ai-generated/temporal-source-bridges/README.md) · [Methods and sources](notes/ai-generated/temporal-source-bridges/methods.md) · 20 December 2026.
