@@ -41,7 +41,7 @@ def route(rank, opens):
     return list(dict.fromkeys(heads + rank))[:192]
 
 
-def fill(bank, first, rank, want, idf):
+def fill(bank, first, rank, want, idf, *, priority=None, budget=16000):
     """Visit one whole span per report per round. Completion pays only new text."""
     if len(rank) > 192 or len(rank) != len(set(rank)):
         raise ValueError("invalid report list")
@@ -50,18 +50,24 @@ def fill(bank, first, rank, want, idf):
     queues = []
     for k in rank:
         candidates = []
+        weights = priority(bank[k], want, idf) if priority else None
         for j, (_, _, raw, *_) in enumerate(bank[k]):
             n = len(raw)
             a, b = cuts.get((k, j), (0, 0))
             if b - a == n:
                 continue
-            words = keywords(raw)
-            score = sum(idf[w] for w in sorted(words & want)) / math.sqrt(
-                8 + len(words)
-            )
+            if weights is None:
+                words = keywords(raw)
+                score = sum(idf[w] for w in sorted(words & want)) / math.sqrt(
+                    8 + len(words)
+                )
+            else:
+                score = weights[j]
             candidates.append((-score, j, n))
         queues.append([(k, j, n) for _, j, n in sorted(candidates)])
-    left = 16000
+    if not 0 <= budget <= 16000:
+        raise ValueError("invalid second page budget")
+    left = budget
     for group in zip_longest(*queues):
         for x in group:
             if x is None:
@@ -77,7 +83,7 @@ def fill(bank, first, rank, want, idf):
                 left -= price
         if not left:
             break
-    return arrangement([[k, j, a, b] for (k, j), (a, b) in cuts.items()]), 16000 - left
+    return arrangement([[k, j, a, b] for (k, j), (a, b) in cuts.items()]), budget - left
 
 
 def encode(bank, rows):
