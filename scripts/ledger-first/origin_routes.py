@@ -52,7 +52,7 @@ def linked(a, b, arm):
     return len(symbols) >= 2 or (a["moving"] and b["moving"])
 
 
-def routes(s, notes, out, tests):
+def routes(s, notes, out, tests, *, extra=None):
     reports, spec = fictional(notes / "temporal-agreement")
     roads = spec["minimum_minutes_undirected"]
     dist = shortest(roads)
@@ -136,13 +136,16 @@ def routes(s, notes, out, tests):
                 ref = variant or sites[rid, label]
                 assert (a["ids"] or []) == list(map(int, ref["options"].split()))
                 base = report(a["origin"], a["ids"] or [], direct=a["ids"] is not None)
-                for arm in POLICIES:
+                for arm in POLICIES if extra is None else ("distinct",):
+                    registry = {v: tag for v, tag, _, _, at in anchors if at <= cut}
                     obs = [
                         report(
                             b["origin"],
                             b["ids"] or [],
                             direct=b["ids"] is not None,
-                            linked=linked(a, b, arm),
+                            linked=linked(a, b, arm)
+                            if extra is None
+                            else extra(a, b, registry),
                             different=a["text"] != b["text"],
                         )
                         for _, b in peers
@@ -175,7 +178,7 @@ def routes(s, notes, out, tests):
                         }
                     )
     verify(checks)
-    assert len(results) == 312 and proof("ReportChoice", decisions) == [
-        r["answer"] for r in results
-    ]
-    save(out / "intersections.csv", results)
+    assert len(results) == (312 if extra is None else 78) and proof(
+        "ReportChoice", decisions
+    ) == [r["answer"] for r in results]
+    save(out / ("intersections.csv" if extra is None else "distinct.csv"), results)
