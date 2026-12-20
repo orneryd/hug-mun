@@ -33,10 +33,30 @@ def locate(bank, groups, ref):
     ]
 
 
+def loss(bank, options, groups, ref):
+    """First expansion that restores strict support. Only score unseen items."""
+    full = defaultdict(list)
+    for k, j, _, _ in options:
+        full[k].append(bank[k][j])
+    turns = {k: bank[k] for k in full}
+    return [
+        "clip" if a else "statement" if b else "message"
+        for a, b in zip(
+            locate(full, groups, ref), locate(turns, groups, ref), strict=True
+        )
+    ]
+
+
 def locations(s, notes, base, packets, out):
     for f in ("seal.csv", "more-lock.csv"):
         verify(notes, out, f, STUDY)
     rows = []
+    missing = {
+        (r["name"], int(r["item"]))
+        for r in csv_rows(out / "audit.csv")
+        if r["prior"] == "unpaired" and r["decision"] == "X"
+    }
+    losses = []
     prior = None
     for name, cat, n, _, _, bank, _, groups, ref in records(s, base, packets):
         if cat != "event_ordering" or n != 192:
@@ -50,10 +70,31 @@ def locations(s, notes, base, packets, out):
         for m, options in (packets_a[name] | packets_b[name]).items():
             _, pools[m] = render(bank, options, set())
         labels = {k: locate(v, groups, ref) for k, v in pools.items()}
+        stages = {}
         for j in range(len(ref)):
             support = {k: labels[k][j] for k in ("graph", *ARMS, *MORE)}
             assert all(v <= support["graph"] for v in support.values())
             rows.append({"name": name, "item": j + 1, **support})
+            if (
+                (name, j + 1) in missing
+                and support["graph"] == 1
+                and not support["draft"]
+                and not support["chain"]
+            ):
+                if not stages:
+                    stages = {
+                        m: loss(bank, packets_a[name][m], groups, ref)
+                        for m in ("draft", "chain")
+                    }
+                losses.append(
+                    {
+                        "name": name,
+                        "item": j + 1,
+                        **{m: v[j] for m, v in stages.items()},
+                    }
+                )
+    assert len(losses) == 175
+    save(out / "loss.csv", losses)
     assert len(rows) == 1536 and sum(r["graph"] != "" for r in rows) == 783
     save(out / "locations.csv", rows)
 

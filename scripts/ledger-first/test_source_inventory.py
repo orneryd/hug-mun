@@ -1,6 +1,6 @@
 import unittest
 
-from inventory_gap import locate
+from inventory_gap import locate, loss
 from inventory_more import compete
 from inventory_reports import choose
 from repeated_pack import offers
@@ -14,6 +14,19 @@ class InventoryTests(unittest.TestCase):
             "u10": [[0, 5, "other"]],
             "u2": [[0, 4, "bike"]],
         }
+
+    def test_loss(self):
+        rows = [("u1", 0, 0, 3)]
+        for target, expected in [("u1", "clip"), ("u2", "message")]:
+            self.assertEqual(
+                loss(self.bank, rows, [[[target]]], ["red bike"]), [expected]
+            )
+        self.assertEqual(
+            loss(self.bank, [("u1", 1, 0, 5)], [[["u1"]]], ["red bike"]), ["statement"]
+        )
+        self.assertEqual(
+            loss(self.bank, rows, [[["u1", "u2"]]], ["red bike"]), ["message"]
+        )
 
     def test_adjacency(self):
         self.assertEqual(adjacent([], []), [])
