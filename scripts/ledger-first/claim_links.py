@@ -136,42 +136,8 @@ def link(words, c, action):
     verb = words[c["action"] - 1].casefold()
     pred = words[c["predicate"] - 1].casefold()
     result["aligned"] = bool(action and canon(verb) == action)
-    start = max([0] + [i for i, t in enumerate(words[: target - 1], 1) if t in ".!?;"])
-    end = next((j for j in range(target, len(words)) if words[j] in ".!?;"), len(words))
-    clause = " ".join(words[start:end]).casefold()
-    if not (
-        start < c["lo"]
-        and c["hi"] <= end + 1
-        and c["action"] < target
-        and c["predicate"] < target
-    ):
-        return result
-    if (
-        "other" in clause.split()
-        or re.search(BLOCK, clause)
-        or re.search(
-            r"\b(?:unless|pending|whether|subject to|hypothetically|reportedly)\b|n['’]t\b",
-            clause,
-        )
-    ):
-        return result
-    if (
-        end < len(words)
-        and words[end] == "?"
-        and not re.search(
-            r", (?:so |and )?(?:what|how|can|do|should|is|was)\b",
-            " ".join(words[target:end]).casefold(),
-        )
-    ):
-        return result
-    left = " ".join(words[start : target - 1]).casefold()
-    if re.search(r"^(?:did|can|will|could|was|when|how|what|should|is|has)\b", left):
-        return result
-    # A later coordinated activity can own the date.
-    if any(
-        t.casefold() in {"and", "but", "then", ";"}
-        for t in words[c["action"] : target - 1]
-    ):
+    issue, left = clause_check(words, c, target)
+    if issue:
         return result
     result["anchored"] = True
     result["cue"] = bool(
@@ -182,3 +148,42 @@ def link(words, c, action):
         and cue_ok(role, verb, pred, left)
     )
     return result
+
+
+def clause_check(words, c, target):
+    start = max([0] + [i for i, t in enumerate(words[: target - 1], 1) if t in ".!?;"])
+    end = next((j for j in range(target, len(words)) if words[j] in ".!?;"), len(words))
+    clause = " ".join(words[start:end]).casefold()
+    if not (
+        start < c["lo"]
+        and c["hi"] <= end + 1
+        and c["action"] < target
+        and c["predicate"] < target
+    ):
+        return "crosses_boundary", ""
+    if "other" in clause.split():
+        return "other_date_or_word", ""
+    if re.search(BLOCK, clause) or re.search(
+        r"\b(?:unless|pending|whether|subject to|hypothetically|reportedly)\b|n['’]t\b",
+        clause,
+    ):
+        return "blocked", ""
+    if (
+        end < len(words)
+        and words[end] == "?"
+        and not re.search(
+            r", (?:so |and )?(?:what|how|can|do|should|is|was)\b",
+            " ".join(words[target:end]).casefold(),
+        )
+    ):
+        return "trailing_question", ""
+    left = " ".join(words[start : target - 1]).casefold()
+    if re.search(r"^(?:did|can|will|could|was|when|how|what|should|is|has)\b", left):
+        return "leading_question", ""
+    # A later coordinated activity can own the date.
+    if any(
+        t.casefold() in {"and", "but", "then", ";"}
+        for t in words[c["action"] : target - 1]
+    ):
+        return "coordination", ""
+    return "", left

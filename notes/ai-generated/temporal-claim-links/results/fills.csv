@@ -1,0 +1,9 @@
+name,side,match,roles,states,wanted,full,first_source_check
+100K-07-1,b,1,due,uncertain,unknown,1,not_asserted
+100K-12-1,a,1,,,decided,0,absent
+100K-18-2,a,0,occurred,stated,unknown,0,cue_not_confirmed
+500K-26-1,b,0,scheduled,stated,occurred,1,clause_guard
+1M-12-1,b,1,due,question,due,0,not_asserted
+1M-23-2,a,0,scheduled,stated,occurred,0,clause_guard
+1M-31-2,a,1,unknown,stated,unknown,0,unsupported_role
+10M-05-1,b,0,intended,stated,occurred,1,unsupported_role
