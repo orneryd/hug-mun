@@ -28,6 +28,7 @@ python3 -m unittest test_activity_instance test_elapsed test_date_links test_ide
 )
 python3 "$d/activity_instance_trial.py" "$s" "$notes" "$prior" "$links" "$worlds" "$lab"
 lean --run "$root/evidence/identity/ActivityInstanceMain.lean" <"$lab/checks.json"
+python3 "$d/activity_instance_alternatives.py" "$s" "$notes" "$prior" "$links" "$lab"
 python3 "$d/activity_instance_score.py" "$s" "$notes" "$prior" "$worlds" "$lab"
 for f in "$study"/*.csv; do
     cmp "$f" "$lab/${f##*/}"

@@ -9,6 +9,7 @@ from activity_instance_trial import ID
 from attach_score import compatible, reference
 from clauses import csv_rows
 from competing_audit import interval
+from elapsed_cross import handles
 from elapsed_score import reports
 from hint_duration import days
 from identity_slots_dates import verify
@@ -28,9 +29,11 @@ def assess_reports(notes, lab, worlds):
     for f in ("clocks.csv", "motion.csv"):
         assert sha(lab / f) == sha(worlds / f)
     key = {r["id"]: r for r in csv_rows(notes / "temporal-agreement/routes-key.csv")}
-    records = csv_rows(lab / "pairs.csv")
+    records = csv_rows(lab / "alternatives.csv")
     rows = []
-    for cut, policy in product(("arrival", "final"), ("words", "vehicle")):
+    for cut, policy in product(
+        ("arrival", "final"), ("words", "vehicle", "overlap", "both")
+    ):
         count = Counter()
         for r in records:
             if r["cut"] != cut:
@@ -198,10 +201,117 @@ def numeric(s, prior, lab, hits):
     save(lab / "changes.csv", changes)
 
 
+def audit(s, prior, notes, lab, hits):
+    refs = {n: (g, reference(q)) for n, q, _, g in labels(s / "beam-full-2026-12-17")}
+    proposed = defaultdict(dict)
+    for row in csv_rows(lab / "late.csv"):
+        proposed[row["name"], row["arm"], row["mode"]][int(row["rank"])] = handles(row)
+    baseline = {
+        (r["name"], r["arm"]): r["checked"]
+        for r in csv_rows(lab / "answers.csv")
+        if r["method"] == "prior"
+    }
+    rows = []
+    for name, arm, bank, _, lists, _ in prepare(s, notes, prior, STUDY, READERS):
+        groups, points = refs[name]
+        if not groups:
+            continue
+        matches = [
+            {
+                (a, i)
+                for a, x in enumerate(bank, 1)
+                if x["turn"] in group
+                for i, d in enumerate(x["dates"], 1)
+                if compatible(d, point)
+            }
+            for group, point in zip(groups, points, strict=True)
+        ]
+        short = [
+            {p for p in side if p[0] - 1 in ids}
+            for side, ids in zip(matches, lists, strict=True)
+        ]
+        record = {
+            "name": name,
+            "arm": arm,
+            "visible": int(any(a != b for a, b in product(*matches))),
+            "listed": int(any(a != b for a, b in product(*short))),
+            "resolved": hits[name, arm]["available"],
+        }
+        for policy in ("wide", "late", "combined"):
+            ranks = proposed[name, arm, policy]
+            found = [
+                pos
+                for pos, (a, b) in ranks.items()
+                if a in short[0] and b in short[1] and a != b
+            ]
+            record[policy] = int(bool(found))
+            record[policy + "_first"] = int(1 in found)
+        assert (
+            record["wide"] == hits[name, arm]["wide"]
+            and record["wide_first"] == record["combined_first"]
+        )
+        assert (
+            record["visible"]
+            >= record["listed"]
+            >= record["resolved"]
+            >= record["wide"]
+        )
+        rows.append(record)
+    save(lab / "funnel.csv", rows)
+    summary = []
+    numeric_rows = []
+    for arm in READERS:
+        subset = [r for r in rows if r["arm"] == arm]
+
+        def values(field, subset=subset):
+            return {r["name"]: r[field] for r in subset}
+
+        for col in list(rows[0])[2:]:
+            comp = interval(
+                values("wide_first" if col.endswith("_first") else "wide"), values(col)
+            )
+            summary.append(
+                dict(arm=arm, stage=col, matched=sum(values(col).values()), **comp)
+            )
+        for view, path in (
+            ("original", s / "beam-full-2026-12-17/data"),
+            ("corrected-v1", prior / "corrected"),
+        ):
+            for field in ("wide_first", "late_first"):
+                counts = Counter()
+                for name, hit in values(field).items():
+                    if not hit:
+                        continue
+                    scope, num = name.rsplit("-", 1)
+                    expected = expanded(
+                        load(path / scope / "rubrics.json")["temporal_reasoning"][
+                            int(num) - 1
+                        ]["rubric"][0]
+                    )
+                    if expected is not None:
+                        counts[outcome(baseline[name, arm], expected)] += 1
+                numeric_rows.append(
+                    {
+                        "arm": arm,
+                        "view": view,
+                        "field": field,
+                        "n": sum(counts.values()),
+                        "right": counts["right"],
+                        "wrong": counts["wrong"],
+                        "withheld": counts["withheld"],
+                    }
+                )
+    save(lab / "stages.csv", summary)
+    save(lab / "delivered.csv", numeric_rows)
+
+
 def score(s, notes, prior, worlds, lab):
+    verify(notes, lab, "late-seal.csv", ID)
     verify(notes, lab, "seal.csv", ID)
     assess_reports(notes, lab, worlds)
-    numeric(s, prior, lab, coverage(s, notes, prior, worlds, lab))
+    hits = coverage(s, notes, prior, worlds, lab)
+    numeric(s, prior, lab, hits)
+    audit(s, prior, notes, lab, hits)
 
 
 if __name__ == "__main__":
