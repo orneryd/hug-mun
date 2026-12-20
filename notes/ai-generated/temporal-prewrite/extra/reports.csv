@@ -1,0 +1,9 @@
+stage,method,possible,right,wrong,ambiguous,none,conflict
+arrival,vehicle,18,11,0,7,0,0
+arrival,history,15,10,0,0,8,0
+arrival,reserved,15,7,8,0,3,0
+arrival,reserved_safe,15,10,0,0,8,0
+final,vehicle,18,15,0,3,0,0
+final,history,18,15,0,0,3,0
+final,reserved,18,9,9,0,0,0
+final,reserved_safe,18,15,0,0,3,0

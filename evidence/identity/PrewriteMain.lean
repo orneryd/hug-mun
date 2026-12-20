@@ -70,6 +70,6 @@ def main (args : List String) : IO Unit := do
         unless !spans.isEmpty && row.1 ≤ 32000 && SourceInventory.valid ⟨0,0,0⟩ spans.toList do
           throw (IO.userError "invalid spans")
     count := count + 1
-  let expected := if args == ["windows"] then 100 else if args == ["pages"] then 2000 else 6000
+  let expected := if args == ["windows"] then 100 else if args == ["pages"] then 2000 else if args == ["extra"] then 8000 else 6000
   unless count == expected do throw (IO.userError "incomplete checks")
   IO.println s!"{count} {args} checked"

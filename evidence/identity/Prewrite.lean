@@ -33,4 +33,13 @@ theorem capacity (xs ys : List Nat) : (admit xs ys).length ≤ 3 := by
   simp [admit]
   omega
 
+/-- Indistinguishable inputs cannot force two different identities. -/
+theorem ambiguity {History Input Identity : Type} (observe : History → Input)
+    (identity : History → Identity) {a b : History}
+    (same : observe a = observe b) (different : identity a ≠ identity b)
+    (predict : Input → Identity) :
+    ¬(predict (observe a) = identity a ∧ predict (observe b) = identity b) := by
+  intro both
+  exact different (both.1.symm.trans ((congrArg predict same).trans both.2))
+
 end Prewrite

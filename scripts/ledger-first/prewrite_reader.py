@@ -18,7 +18,7 @@ from prewrite import STUDY
 
 
 def read(notes, out, live):
-    for case in ("police","context"):
+    for case in ("police", "context"):
         n = len(csv_rows(out / case / "reader.csv"))
         answer(notes, out / case, not live, STUDY + "/" + case, n)
     answer(notes, out, not live, STUDY, 24)

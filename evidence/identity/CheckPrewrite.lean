@@ -6,3 +6,4 @@ import Prewrite
 #print axioms Prewrite.bounded
 #print axioms Prewrite.offer
 #print axioms Prewrite.capacity
+#print axioms Prewrite.ambiguity

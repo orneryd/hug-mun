@@ -34,13 +34,29 @@ def stage(row):
 
 
 def run(s, notes, base, packets, out):
-    verify(notes, out, "seal.csv", STUDY)
+    from prewrite_extra import METHODS
+
+    extra = out.name == "extra"
+    arms = ("opening", *METHODS) if extra else ARMS
+    control = "opening" if extra else "chain"
+    prior = STUDY if extra else INVENTORY
+    pairs = (
+        tuple((control, m) for m in METHODS)
+        if extra
+        else (
+            ("prior", "chain"),
+            ("chain", "rank"),
+            ("rank", "opening"),
+            ("prior", "opening"),
+        )
+    )
+    verify(notes, out, "seal.csv", STUDY + ("/extra" if extra else ""))
 
     def controls(file):
         return {
             r["name"]: r
-            for r in csv_rows(notes / INVENTORY / file)
-            if r["method"] == "chain"
+            for r in csv_rows(notes / prior / file)
+            if r["method"] == control
         }
 
     rows = {
@@ -69,29 +85,24 @@ def run(s, notes, base, packets, out):
         out,
         Content(s, base, packets),
         rotated_references(s),
-        ARMS,
+        arms,
         controls("ordering.csv"),
         controls("evidence.csv"),
-        "chain",
-        ARMS,
-        (("rank", "opening"),),
+        control,
+        arms,
+        () if extra else (("rank", "opening"),),
         inspect=inspect,
         unpack_page=unpack,
     )
     bins = defaultdict(list)
     for r in rows.values():
-        assert set(ARMS) <= r.keys()
+        assert set(arms) <= r.keys()
         for g in (r["stage"], r["name"].split("-")[0], "all"):
             bins[g].append(r)
     assert len(bins["unmatched_outside"]) == 838
     totals = []
     for group, items in sorted(bins.items()):
-        for a, b in (
-            ("prior", "chain"),
-            ("chain", "rank"),
-            ("rank", "opening"),
-            ("prior", "opening"),
-        ):
+        for a, b in pairs:
             totals.append(
                 {
                     "group": group,
