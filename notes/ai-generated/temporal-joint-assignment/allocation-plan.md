@@ -1,0 +1,7 @@
+# AI-generated extension · Which assertion deserves more space?
+
+Codex · 20 December 2026 · After seeing 1,633 joint and 1,632 first-unused assignments on 234 routed questions, before scoring new evidence
+
+A joint assignment only filled one extra position across this entire population. The choice might matter more if it directs a second retrieval pass. Keep the existing expanded report sets at widths 192 and 384. Within 16,000 characters including source addresses, reserve up to 160 characters per chosen turn to show the actual candidate assertion. Free space by shortening other excerpts. Retain at least one alphanumeric source excerpt per previously represented turn. Compare the frozen expansion packet with attention to the independent, first unused and jointly assigned turns. Use the first proposal in case of a collision. If a candidate cannot fit, keep the original packet for that question and record it. No new answers, no changes to ordering within the source.
+
+Predict that joint allocation beats the frozen packet on two-word source support and ordered supported pairs among the same 108 count-aligned questions, without losing any of the 200-question source group hits. Report both widths and paired intervals. Selection is based on earlier questions and drafts, never the ordered key. This tests excerpt allocation, not truth. Keep the fictional source test unchanged. The full set of fictional reports already fits the text budget.
