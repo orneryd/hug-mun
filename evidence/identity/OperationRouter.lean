@@ -38,4 +38,30 @@ theorem reverseOrder (x y : Int) : ordered x y = -ordered y x := by
   unfold ordered
   (repeat' split) <;> omega
 
+def bounds (a b c d : Int) : Int :=
+  if b < c then -1 else if d < a then 1 else if a = b ∧ c = d ∧ a = c then 0 else 2
+
+theorem definiteEarlier (a b c d x y : Int)
+    (hx : a ≤ x ∧ x ≤ b) (hy : c ≤ y ∧ y ≤ d)
+    (h : bounds a b c d = -1) : x < y := by
+  unfold bounds at h
+  (repeat' split at h) <;> omega
+
+theorem definiteLater (a b c d x y : Int)
+    (hx : a ≤ x ∧ x ≤ b) (hy : c ≤ y ∧ y ≤ d)
+    (h : bounds a b c d = 1) : x > y := by
+  unfold bounds at h
+  (repeat' split at h) <;> omega
+
+theorem definiteTie (a b c d x y : Int)
+    (hx : a ≤ x ∧ x ≤ b) (hy : c ≤ y ∧ y ≤ d)
+    (h : bounds a b c d = 0) : x = y := by
+  unfold bounds at h
+  (repeat' split at h) <;> omega
+
+theorem abstainOverlap (a b c d : Int) (h : b ≥ c ∧ d ≥ a)
+    (vary : a < b ∨ c < d) : bounds a b c d = 2 := by
+  unfold bounds
+  (repeat' split) <;> omega
+
 end OperationRouter

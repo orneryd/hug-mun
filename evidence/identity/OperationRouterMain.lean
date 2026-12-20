@@ -16,5 +16,14 @@ def check (json : Json) : Except String String := do
   return s!"{xs.size} quantities and {ys.size} report decisions checked"
 
 def main : IO Unit := do
-  let input ← (← IO.getStdin).readToEnd
+  let stream ← IO.getStdin
+  let input ← stream.getLine
   IO.println (← IO.ofExcept (Json.parse input >>= check))
+  let clocks ← stream.getLine
+  let rows : Array (List Int) ← IO.ofExcept (Json.parse clocks >>= fromJson?)
+  unless rows.size > 0 do throw (IO.userError "missing interval decisions")
+  for row in rows do
+    let [a,b,c,d,k] := row | throw (IO.userError "bad interval")
+    unless a ≤ b ∧ c ≤ d ∧ bounds a b c d = k do throw (IO.userError "interval mismatch")
+  unless (← stream.getLine).isEmpty do throw (IO.userError "extra input")
+  IO.println s!"{rows.size} intervals checked"

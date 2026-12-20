@@ -64,3 +64,29 @@ class RouterTests(unittest.TestCase):
         self.assertEqual(len(selected), 192)
         self.assertLessEqual(size, 16000)
         self.assertEqual(fragment("abc", 2, set()), (0, 0))
+
+    def test_requested_units(self):
+        from operation_router_more import typed
+
+        self.assertEqual(
+            typed("How many more bikes? 3 bikes versus 6 bikes."), (3, "bike")
+        )
+        self.assertEqual(
+            typed("I worked 3 hours and then 7 hours. How much longer?"), (4, "hour")
+        )
+        self.assertIsNone(typed("How many more bikes? 30% to 50%"))
+        self.assertIsNone(typed("How many more bikes? 3 cars and 6 cars"))
+        self.assertIsNone(
+            typed("How many more bikes? 3 bikes per day versus 4 bikes per day")
+        )
+        self.assertIsNone(typed("How many more bikes? 3 bikes and 6 cars"))
+        self.assertIsNone(typed("How many more bikes? 3 bikes or 6 bikes?"))
+
+    def test_intervals(self):
+        from operation_router_more import order
+
+        self.assertEqual(order((1, 3), (4, 6)), -1)
+        self.assertEqual(order((1, 3), (3, 6)), "U")
+        self.assertEqual(order((4, 4), (4, 4)), 0)
+        self.assertEqual(order(None, (4, 4)), "U")
+        self.assertEqual(order((8, 9), (4, 6)), 1)
