@@ -22,6 +22,32 @@ def merge(ranked, options):
     return list(dict.fromkeys(ranked[:24] + new + ranked[24:]))
 
 
+def vocabulary(bank):
+    words = {k: {w for x in xs for w in bag(x[2])} for k, xs in bank.items()}
+    freq = Counter(w for ws in words.values() for w in ws)
+    idf = {w: math.log((len(bank) + 1) / (n + 0.5)) for w, n in freq.items()}
+    return words, idf
+
+
+def ranked_inputs(bank, group, x, words, idf):
+    question = x["q"]
+    query = bag(question)
+    scores = {k: sum(idf[w] for w in sorted(query & ws)) for k, ws in words.items()}
+    ranked = list(
+        dict.fromkeys(
+            group["reserve"]
+            + group["recursive"]
+            + sorted(bank, key=lambda k: -scores[k])
+        )
+    )
+    text = " ".join([question] + x["lines"])
+    extra = bag(text)
+    weights = {
+        w: 1 + min(5, int(idf[w])) + 6 * int(w in extra) for w in idf if len(w) > 2
+    }
+    return ranked, text, weights
+
+
 def run(prior, lab):
     cases = load(lab / "cases.json")
     totals = []
@@ -33,34 +59,14 @@ def run(prior, lab):
         assert sha(prior / "pool" / file) == r["pool"]
         pools = load(prior / "pool" / file)
         bank = {"u" + k: v for k, v in load(prior / "graph" / file)[1].items()}
-        words = {k: {w for x in xs for w in bag(x[2])} for k, xs in bank.items()}
-        freq = Counter(w for ws in words.values() for w in ws)
-        idf = {w: math.log((len(bank) + 1) / (n + 0.5)) for w, n in freq.items()}
+        words, idf = vocabulary(bank)
         selected = {}
         for i, group in enumerate(pools, 1):
             name = f"{scope}-{i}"
             if name not in cases:
                 continue
             x = cases[name]
-            question = x["q"]
-            query = bag(question)
-            scores = {
-                k: sum(idf[w] for w in sorted(query & ws)) for k, ws in words.items()
-            }
-            ranked = list(
-                dict.fromkeys(
-                    group["reserve"]
-                    + group["recursive"]
-                    + sorted(bank, key=lambda k: -scores[k])
-                )
-            )
-            text = " ".join([question] + x["lines"])
-            extra = bag(text)
-            weights = {
-                w: 1 + min(5, int(idf[w])) + 6 * int(w in extra)
-                for w in freq
-                if len(w) > 2
-            }
+            ranked, text, weights = ranked_inputs(bank, group, x, words, idf)
             for method, order in zip(
                 METHODS[1:], (ranked, merge(ranked, x["options"])), strict=True
             ):
