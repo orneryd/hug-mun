@@ -1,0 +1,5 @@
+name,category,version,used,chars,displaced,targets,before,after
+100K-12-10,instruction_following,original,3,31336,0,3,3,3
+100K-12-10,instruction_following,corrected,3,31336,0,3,3,3
+100K-16-9,instruction_following,original,1,30715,0,0,0,0
+100K-16-9,instruction_following,corrected,1,30715,0,0,0,0

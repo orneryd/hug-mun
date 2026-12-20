@@ -47,7 +47,38 @@ func annotations(text string, items []measure) props {
 	return props{"proposedMeasurements": string(raw)}
 }
 
+// An action is a cue to read a passage. It never changes trusted state.
+type action struct {
+	Start, End           int
+	Raw, Predicate, Kind string
+	Context              []string
+	Qualified            bool
+}
+
+func claimProps(text string, items []measure, actions []action) props {
+	p := annotations(text, items)
+	if len(actions) == 0 {
+		return p
+	}
+	chars := []rune(text)
+	end := 0
+	for _, a := range actions {
+		require(a.Start >= end && a.Start < a.End && a.End <= len(chars))
+		require(string(chars[a.Start:a.End]) == a.Raw && a.Predicate != "" && (a.Kind == "verb" || a.Kind == "noun" || a.Kind == "suffix"))
+		end = a.End
+	}
+	if p == nil {
+		p = props{}
+	}
+	data, err := json.Marshal(actions)
+	must(err)
+	p["proposedActions"] = string(data)
+	return p
+}
+
 type request struct {
+	Actions         map[string][]action
+	Inspect         bool
 	ExpandFirst     bool
 	LinksOnly       bool
 	Evidence        map[string][]measure
@@ -135,20 +166,26 @@ func run(r request) response {
 		turns[row.ID] = row.Turn
 		a, b := storage.NodeID(row.ID), storage.NodeID("body-"+row.ID)
 		nodes = append(nodes, &storage.Node{ID: a, Labels: []string{"Report"}, Properties: props{"title": row.ID, "content": row.Text}, ChunkEmbeddings: [][]float32{row.Vector}}, &storage.Node{ID: b, Labels: []string{"Source"}})
-		edges = append(edges, &storage.Edge{ID: storage.EdgeID("claim-" + row.ID), StartNode: a, EndNode: b, Type: "ASSERTS", Properties: annotations(row.Text, r.Evidence[row.ID])})
+		edges = append(edges, &storage.Edge{ID: storage.EdgeID("claim-" + row.ID), StartNode: a, EndNode: b, Type: "ASSERTS", Properties: claimProps(row.Text, r.Evidence[row.ID], r.Actions[row.ID])})
 	}
 	err := g.BulkCreateNodes(ctx, nodes)
 	must(err)
 	must(g.BulkCreateEdges(ctx, edges))
-	if len(r.Evidence) > 0 {
-		for id, items := range r.Evidence {
-			require(turns[id] > 0 && len(items) > 0)
-			stored, e := g.GetEdge(ctx, storage.EdgeID("claim-"+id))
-			must(e)
-			want, e := json.Marshal(items)
-			must(e)
-			require(stored.Properties["proposedMeasurements"] == string(want))
-		}
+	confirm := func(id, field string, items any) {
+		require(turns[id] > 0)
+		stored, e := g.GetEdge(ctx, storage.EdgeID("claim-"+id))
+		must(e)
+		want, e := json.Marshal(items)
+		must(e)
+		require(stored.Properties[field] == string(want))
+	}
+	for id, items := range r.Evidence {
+		require(len(items) > 0)
+		confirm(id, "proposedMeasurements", items)
+	}
+	for id, items := range r.Actions {
+		require(len(items) > 0)
+		confirm(id, "proposedActions", items)
 	}
 	for _, kind := range []string{"CANDIDATE", "ADJACENT"} {
 		links := r.Links
@@ -220,6 +257,29 @@ func run(r request) response {
 		res.Expanded = firstPair(ctx, g, res.Flat, at)
 	}
 	res.Joint = get("CANDIDATE", true)
+	// Inspect distinct paths without treating a shared starting point as
+	// a unique identity. Every link must match by both claim IDs and asOf.
+	if r.Inspect {
+		at, err := time.Parse(time.RFC3339, instant(r.Cut))
+		must(err)
+		for _, pair := range r.Links {
+			from, to := storage.EdgeID("claim-"+pair[0]), storage.EdgeID("claim-"+pair[1])
+			paths, e := edgelink.Read(ctx, g, from, "CANDIDATE", false)
+			must(e)
+			for _, p := range paths {
+				if p.Source.ID != from || p.Target.ID != to {
+					continue
+				}
+				attrs := p.Relation.Properties
+				lo, hi, closed, ok := storage.ReadTemporalBounds(attrs["validFrom"], attrs["validTo"])
+				if ok && !lo.IsZero() && closed && !at.Before(lo) && at.Before(hi) {
+					res.Live = append(res.Live, pair)
+					break
+				}
+			}
+		}
+		return res
+	}
 	res.Destination = get("CANDIDATE", false)
 	res.Recent = get("ADJACENT", true)
 	return res

@@ -113,3 +113,30 @@ func TestReadProjectedShortlist(t *testing.T) {
 		t.Fatalf("disjoint links: %+v", got)
 	}
 }
+
+func TestActionFanout(t *testing.T) {
+	t.Setenv("NORNICDB_EXPERIMENTAL_GUIDED_TRAVERSAL_ENABLED", "true")
+	v := []float32{1, 0}
+	a := action{Start: 2, End: 8, Raw: "booked", Predicate: "book", Kind: "verb", Qualified: true}
+	r := request{Vector: v, Query: "bike", Inspect: true, Cut: 3, Reports: []report{
+		{"a", "bike", 1, v}, {"b", "🚲 booked", 2, v}, {"c", "bike repair", 3, v}},
+		Links: [][2]string{{"b", "a"}, {"c", "a"}}, Actions: map[string][]action{"b": {a}}}
+	got := run(r)
+	if len(got.Live) != 2 || got.Live[0] != r.Links[0] || got.Live[1] != r.Links[1] || got.Checked != 1 || len(got.Joint) != 3 {
+		t.Fatalf("%+v", got)
+	}
+	both := claimProps("🚲 booked €25", []measure{{Start: 9, End: 12, Raw: "€25", Unit: "EUR", Value: "25"}}, []action{a})
+	if both["proposedActions"] == nil || both["proposedMeasurements"] == nil {
+		t.Fatal("lost field")
+	}
+	for _, bad := range [][]action{{a, a}, {{Start: 0, End: 1, Raw: "x", Kind: "verb", Predicate: "test"}}, {{Start: 0, End: 1, Raw: "🚲", Kind: "fact", Predicate: "test"}}} {
+		func() {
+			defer func() {
+				if recover() != "invalid graph or result" {
+					t.Fatal("accepted invalid action")
+				}
+			}()
+			claimProps("🚲 booked", nil, bad)
+		}()
+	}
+}

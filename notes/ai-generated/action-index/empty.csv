@@ -1,0 +1,5 @@
+stage,case,pairs,ranked_nodes,one_end,both,within_width
+arrival,r14,11,4,5,0,0
+final,r14,14,4,5,0,0
+BEAM,100K-12-10,12,3,3,0,0
+BEAM,100K-16-9,1,1,1,0,0

@@ -1,0 +1,11 @@
+stage,method,searches,guided,hidden,found,first_match,extra_spans,no_target_with_extra,max_chars
+arrival,one,18,17,13,11,11,3,2,1189
+arrival,plain,18,17,13,13,12,7,2,1254
+arrival,explicit,18,17,13,12,12,2,1,1224
+arrival,append,18,17,13,12,11,6,2,1254
+arrival,Pair,18,17,13,12,11,6,2,1254
+final,one,18,17,13,11,11,3,2,1222
+final,plain,18,17,13,13,12,7,2,1275
+final,explicit,18,17,13,12,12,2,1,1224
+final,append,18,17,13,12,11,6,2,1275
+final,Pair,18,17,13,12,11,6,2,1275

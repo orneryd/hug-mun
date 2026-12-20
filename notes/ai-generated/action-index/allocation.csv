@@ -1,0 +1,6 @@
+method,offered,used,displaced,freed,further,suffix,related,max_chars,changed_questions,more_ordered_items,fewer_ordered_items,lost_item_support,additional_whole
+one,34975,12264,3755,236537,0,5435,6790,32000,1458,6,5,5,0
+plain,42921,14504,4955,323228,3177,6550,7443,32000,1486,6,5,6,0
+explicit,23205,10681,2826,173496,1436,0,5898,32000,1450,2,3,4,0
+append,42908,10133,0,0,2031,4631,4952,32000,1309,4,0,0,0
+Pair,42908,14503,4968,323309,3185,6550,7438,32000,1484,6,5,6,0

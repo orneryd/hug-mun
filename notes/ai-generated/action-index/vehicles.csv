@@ -1,0 +1,181 @@
+stage,report,method,chars,offered,guided,used,destinations
+arrival,r01,one,142,2,1,1,1
+arrival,r01,plain,164,2,1,2,1 2
+arrival,r01,explicit,164,2,1,2,1 2
+arrival,r01,append,164,2,1,2,1 2
+arrival,r01,Pair,164,2,1,2,1 2
+arrival,r02,one,203,3,1,2,1
+arrival,r02,plain,224,3,1,3,1 2
+arrival,r02,explicit,203,3,1,2,1
+arrival,r02,append,224,3,1,3,1 2
+arrival,r02,Pair,224,3,1,3,1 2
+arrival,r04,one,283,4,1,3,1
+arrival,r04,plain,308,4,1,4,1
+arrival,r04,explicit,308,4,1,4,1
+arrival,r04,append,308,4,1,4,1
+arrival,r04,Pair,308,4,1,4,1
+arrival,r05,one,362,5,1,4,1
+arrival,r05,plain,387,5,1,5,1
+arrival,r05,explicit,387,5,1,5,1
+arrival,r05,append,387,5,1,5,1
+arrival,r05,Pair,387,5,1,5,1
+arrival,r06,one,417,6,1,5,3
+arrival,r06,plain,448,6,1,6,3 1
+arrival,r06,explicit,418,6,1,5,1
+arrival,r06,append,448,6,1,6,3 1
+arrival,r06,Pair,448,6,1,6,3 1
+arrival,r07,one,455,8,1,6,2
+arrival,r07,plain,499,8,1,8,2 3
+arrival,r07,explicit,455,8,1,6,2
+arrival,r07,append,499,8,1,8,2 3
+arrival,r07,Pair,499,8,1,8,2 3
+arrival,r08,one,548,9,1,7,1
+arrival,r08,plain,582,9,1,9,1
+arrival,r08,explicit,559,9,1,8,1
+arrival,r08,append,582,9,1,9,1
+arrival,r08,Pair,582,9,1,9,1
+arrival,r09,one,619,9,1,8,1
+arrival,r09,plain,642,9,1,9,1
+arrival,r09,explicit,598,9,1,7,
+arrival,r09,append,642,9,1,9,1
+arrival,r09,Pair,642,9,1,9,1
+arrival,r10,one,650,9,1,8,1
+arrival,r10,plain,672,9,1,9,1
+arrival,r10,explicit,672,9,1,9,1
+arrival,r10,append,672,9,1,9,1
+arrival,r10,Pair,672,9,1,9,1
+arrival,r11,one,747,12,1,9,1
+arrival,r11,plain,802,12,1,12,1
+arrival,r11,explicit,758,12,1,10,1
+arrival,r11,append,802,12,1,12,1
+arrival,r11,Pair,802,12,1,12,1
+arrival,r13,one,772,11,1,10,1
+arrival,r13,plain,794,11,1,11,1
+arrival,r13,explicit,773,11,1,10,1
+arrival,r13,append,794,11,1,11,1
+arrival,r13,Pair,794,11,1,11,1
+arrival,r14,one,515,11,0,0,
+arrival,r14,plain,837,11,0,11,2 1
+arrival,r14,explicit,515,11,0,0,
+arrival,r14,append,515,11,0,0,
+arrival,r14,Pair,515,11,0,0,
+arrival,r15,one,897,14,1,12,1
+arrival,r15,plain,931,14,1,14,1
+arrival,r15,explicit,931,14,1,14,1
+arrival,r15,append,931,14,1,14,1
+arrival,r15,Pair,931,14,1,14,1
+arrival,r16,one,968,15,1,13,1
+arrival,r16,plain,1002,15,1,15,1
+arrival,r16,explicit,1002,15,1,15,1
+arrival,r16,append,1002,15,1,15,1
+arrival,r16,Pair,1002,15,1,15,1
+arrival,r17,one,1009,15,1,13,1
+arrival,r17,plain,1043,15,1,15,1
+arrival,r17,explicit,1043,15,1,15,1
+arrival,r17,append,1043,15,1,15,1
+arrival,r17,Pair,1043,15,1,15,1
+arrival,r18,one,1067,15,1,14,
+arrival,r18,plain,1079,15,1,15,
+arrival,r18,explicit,1058,15,1,14,
+arrival,r18,append,1079,15,1,15,
+arrival,r18,Pair,1079,15,1,15,
+arrival,r19,one,1147,18,1,15,
+arrival,r19,plain,1204,18,1,18,
+arrival,r19,explicit,1160,18,1,16,
+arrival,r19,append,1204,18,1,18,
+arrival,r19,Pair,1204,18,1,18,
+arrival,r20,one,1189,17,1,14,
+arrival,r20,plain,1254,17,1,17,
+arrival,r20,explicit,1224,17,1,16,
+arrival,r20,append,1254,17,1,17,
+arrival,r20,Pair,1254,17,1,17,
+final,r01,one,1222,18,1,15,1
+final,r01,plain,1268,18,1,18,1 2
+final,r01,explicit,1224,18,1,16,1 2
+final,r01,append,1268,18,1,18,1 2
+final,r01,Pair,1268,18,1,18,1 2
+final,r02,one,1158,16,1,13,1
+final,r02,plain,1214,16,1,16,1 2
+final,r02,explicit,1170,16,1,14,1
+final,r02,append,1214,16,1,16,1 2
+final,r02,Pair,1214,16,1,16,1 2
+final,r04,one,1176,16,1,14,1
+final,r04,plain,1213,16,1,16,1
+final,r04,explicit,1192,16,1,15,1
+final,r04,append,1213,16,1,16,1
+final,r04,Pair,1213,16,1,16,1
+final,r05,one,1207,18,1,15,1
+final,r05,plain,1275,18,1,18,1
+final,r05,explicit,1224,18,1,16,1
+final,r05,append,1275,18,1,18,1
+final,r05,Pair,1275,18,1,18,1
+final,r06,one,1157,15,1,13,3
+final,r06,plain,1200,15,1,15,3 1
+final,r06,explicit,1170,15,1,14,1
+final,r06,append,1200,15,1,15,3 1
+final,r06,Pair,1200,15,1,15,3 1
+final,r07,one,1179,17,1,14,2
+final,r07,plain,1235,17,1,17,2 3
+final,r07,explicit,1170,17,1,14,2
+final,r07,append,1235,17,1,17,2 3
+final,r07,Pair,1235,17,1,17,2 3
+final,r08,one,1222,18,1,15,1
+final,r08,plain,1268,18,1,18,1
+final,r08,explicit,1224,18,1,16,1
+final,r08,append,1268,18,1,18,1
+final,r08,Pair,1268,18,1,18,1
+final,r09,one,1179,16,1,14,1
+final,r09,plain,1214,16,1,16,1
+final,r09,explicit,1170,16,1,14,
+final,r09,append,1214,16,1,16,1
+final,r09,Pair,1214,16,1,16,1
+final,r10,one,1190,16,1,14,1
+final,r10,plain,1224,16,1,16,1
+final,r10,explicit,1224,16,1,16,1
+final,r10,append,1224,16,1,16,1
+final,r10,Pair,1224,16,1,16,1
+final,r11,one,1201,18,1,14,1
+final,r11,plain,1268,18,1,18,1
+final,r11,explicit,1224,18,1,16,1
+final,r11,append,1268,18,1,18,1
+final,r11,Pair,1268,18,1,18,1
+final,r13,one,1179,16,1,14,1
+final,r13,plain,1213,16,1,16,1
+final,r13,explicit,1192,16,1,15,1
+final,r13,append,1213,16,1,16,1
+final,r13,Pair,1213,16,1,16,1
+final,r14,one,769,14,0,0,
+final,r14,plain,1170,14,0,14,2 1
+final,r14,explicit,769,14,0,0,
+final,r14,append,769,14,0,0,
+final,r14,Pair,769,14,0,0,
+final,r15,one,1190,16,1,14,1
+final,r15,plain,1224,16,1,16,1
+final,r15,explicit,1224,16,1,16,1
+final,r15,append,1224,16,1,16,1
+final,r15,Pair,1224,16,1,16,1
+final,r16,one,1190,16,1,14,1
+final,r16,plain,1224,16,1,16,1
+final,r16,explicit,1224,16,1,16,1
+final,r16,append,1224,16,1,16,1
+final,r16,Pair,1224,16,1,16,1
+final,r17,one,1158,15,1,13,1
+final,r17,plain,1192,15,1,15,1
+final,r17,explicit,1192,15,1,15,1
+final,r17,append,1192,15,1,15,1
+final,r17,Pair,1192,15,1,15,1
+final,r18,one,1179,15,1,14,
+final,r18,plain,1191,15,1,15,
+final,r18,explicit,1170,15,1,14,
+final,r18,append,1191,15,1,15,
+final,r18,Pair,1191,15,1,15,
+final,r19,one,1211,18,1,15,
+final,r19,plain,1268,18,1,18,
+final,r19,explicit,1224,18,1,16,
+final,r19,append,1268,18,1,18,
+final,r19,Pair,1268,18,1,18,
+final,r20,one,1189,17,1,14,
+final,r20,plain,1254,17,1,17,
+final,r20,explicit,1224,17,1,16,
+final,r20,append,1254,17,1,17,
+final,r20,Pair,1254,17,1,17,

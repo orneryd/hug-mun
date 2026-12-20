@@ -23,7 +23,7 @@ def before(m):
     return "Flat" if m.endswith("First") else "source"
 
 
-def compare(out, aligned, methods):
+def compare(out, aligned, methods, fields):
     changes = []
     summary = []
     for version in ("original", "corrected"):
@@ -87,10 +87,7 @@ def compare(out, aligned, methods):
         assert len(a) == len(b) == 2000 and all(
             a[k][0] == b[k][0] and a[k][1] <= b[k][1] for k in a
         )
-        sums = {
-            key: sum(int(r[m + "_" + key]) for r in costs)
-            for key in ("offered", "used", "saved", "trimmed", "label_saving")
-        }
+        sums = {key: sum(int(r[m + "_" + key]) for r in costs) for key in fields}
         metrics.append(
             {
                 "method": m,
@@ -108,15 +105,7 @@ def compare(out, aligned, methods):
     save(out / "allocation.csv", metrics)
 
 
-def run(s, notes, previous, out):
-    extra = out.name == "extra"
-    study = "source-space/extra" if extra else "source-space"
-    controls = (
-        {"linked": "linked", "source": "both"}
-        if extra
-        else {"linked": "linked", "source": "Pair", "Flat": "Flat"}
-    )
-    arms = ("linked", "source", "reverse", "shortest", "Pair") if extra else ARMS
+def grade(s, notes, previous, out, study, arms, controls, reference, fields):
     verify(notes, out, "seal.csv", study)
     verify(notes, out, "inventory.csv", "measure-paths")
     base = s / "event-spans-v1"
@@ -160,12 +149,34 @@ def run(s, notes, previous, out):
     summarize(out, content.details, seq, arms)
     totals(out, content, arms)
     for file in ("numeric.csv", "bound.csv", "ordering-summary.csv", "suite.csv"):
-        prior = csv_rows(notes / ("source-space" if extra else "measure-paths") / file)
+        prior = csv_rows(notes / reference / file)
         for row in csv_rows(out / file):
             if row["method"] in controls:
                 row["method"] = controls[row["method"]]
                 assert row in prior
-    compare(out, aligned, arms[len(controls) :])
+    compare(out, aligned, arms[len(controls) :], fields)
+
+
+def run(s, notes, previous, out):
+    extra = out.name == "extra"
+    study = "source-space/extra" if extra else "source-space"
+    controls = (
+        {"linked": "linked", "source": "both"}
+        if extra
+        else {"linked": "linked", "source": "Pair", "Flat": "Flat"}
+    )
+    arms = ("linked", "source", "reverse", "shortest", "Pair") if extra else ARMS
+    grade(
+        s,
+        notes,
+        previous,
+        out,
+        study,
+        arms,
+        controls,
+        "source-space" if extra else "measure-paths",
+        ("offered", "used", "saved", "trimmed", "label_saving"),
+    )
     if extra:
         key = {
             r["id"]: int(r["index"])
