@@ -1,0 +1,21 @@
+case,query,first,second,scope
+active,Mara fixed the bike.,Mara fixed the van.,Mara repaired the bicycle.,same
+reverse,Mara visited June.,June visited Mara.,Mara visited June.,same
+passive,June repaired the chain.,The chain was repaired by June.,June replaced the chain.,same
+color,Mara fixed the green bike.,Mara fixed the blue bike.,Mara repaired the green bicycle.,same
+weekday,Mara fixed the bike on Tuesday.,Mara repaired the bicycle on Tuesday.,Mara fixed the bike on Wednesday.,same
+actor,Mara bought a helmet.,June bought a helmet.,Mara purchased a helmet.,same
+negation,Mara fixed the bike.,Mara did not fix the bike.,Mara repaired the bicycle.,same
+schedule,Mara fixed the bike.,Mara will fix the bike.,Mara repaired the bike.,same
+swap,June visited Omar.,Omar visited June.,June saw Omar.,same
+skipped,Mara repaired the bicycle.,Mara might repair the bicycle.,Mara did not repair the bicycle.,same
+unknown,Mara fixed the bike.,She fixed the bike.,Someone fixed the bike.,same
+twins,Mara repaired the bike.,Mara repaired a green bike.,Mara repaired a blue bike.,same
+scope,I fixed my bike.,I fixed my bike.,I repaired my bicycle.,second
+parents,My mom bought a helmet.,My mom purchased a helmet.,My mom bought a helmet.,first
+outsider,My mom bought a helmet.,My mom bought a helmet.,My mom purchased a helmet.,neither
+condition,June bought the car.,June would buy the car.,June plans to buy the car.,same
+pronoun,She fixed the bike.,June fixed the bike.,Mara fixed the bike.,same
+action,Mara bought a house.,Mara sold a house.,Mara purchased a house.,same
+object,June fixed the garage door.,June repaired the garage door.,June fixed the bedroom door.,same
+duplicate,June visited Lee.,June visited Lee.,June visited Lee.,same
