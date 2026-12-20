@@ -18,9 +18,9 @@ from repeated_content import reference
 from span_read import bag
 
 
-def score(s, notes, base, lab):
+def score(s, notes, base, lab, *, arms=ARMS, study=STUDY, observe=None):
     out = lab / "replies"
-    verify(notes, out, "seal.csv", STUDY + "/replies")
+    verify(notes, out, "seal.csv", study + "/replies")
     assert sha(lab / "switch.csv") == sha(notes / STUDY / "switch.csv")
     timeline = {r["name"] for r in csv_rows(lab / "switch.csv") if int(r["timeline"])}
     corrected = lru_cache(1)(load)
@@ -47,12 +47,14 @@ def score(s, notes, base, lab):
         }
         for key, rubric in (("original", q["rubric"]), ("corrected", alt)):
             target = reference(rubric) & possible
+            if observe is not None:
+                observe(name, method, key, question, target, replies, extra)
             row[key + "_available"] = len(target)
             row[key] = len(target & seen)
         details.append(row)
 
-    roles = coverage(s, out, audit=add, methods=ARMS)
-    assert len(details) == 289 * len(ARMS)
+    roles = coverage(s, out, audit=add, methods=arms)
+    assert len(details) == 289 * len(arms)
     prev = {
         r["name"]: r
         for r in csv_rows(notes / OLD / "replies/role-cases.csv")
@@ -64,9 +66,9 @@ def score(s, notes, base, lab):
         elif r["source"] == "valid":
             assert r["complete"] == int(prev[r["name"]]["complete"])
     save(out / "terms.csv", details)
-    rows = {m: {r["name"]: r for r in details if r["method"] == m} for m in ARMS}
+    rows = {m: {r["name"]: r for r in details if r["method"] == m} for m in arms}
     results = []
-    for m in ARMS:
+    for m in arms:
         for metric in ("complete", "original", "corrected"):
             pairs = {}
             for name, baseline in rows["paired"].items():
@@ -85,7 +87,7 @@ def score(s, notes, base, lab):
             )
     save(out / "comparison.csv", results)
     summary = []
-    for m in ARMS:
+    for m in arms:
         mix = rows[m]
         assert all(
             v["complete"] >= rows["paired"][name]["complete"] for name, v in mix.items()

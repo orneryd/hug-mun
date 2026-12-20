@@ -1,0 +1,11 @@
+# AI-generated protocol · What fills the missing part of a question?
+
+Codex · 20 December 2026 · Reused development set · Independent review pending
+
+Keep the [existing two-speaker selections](../temporal-intact/README.md) fixed, including every user excerpt, every assistant identity and the same total text charge per question. Recheck direct reply links in isolated NornicDB graphs. Keep the earlier 24,000 user and 8,000 reply character caps including attribution. Do not use AttentionIndex, title/body attention, inference, labels, case metadata or paid calls. A question can indicate the type of answer even when it does not contain the answer itself.
+
+Compare the original query-matching sentence against the opening text of equal width, an equal-width window on a sentence with the requested type, and an equal-width window on a candidate supported by the preceding sentence or the linked request. Finally allow redistributing the same text budget among those same replies by query support, retaining at least 25 and at most 420 characters in each. For this last comparison also run the original focus under identical widths. Treat clipped windows as excerpts. No added sources. Stop after these six choices.
+
+Predict the second search with context at fixed width improves mean non-question rubric word coverage inside cited replies over the existing selector. Check whether it recovers words under a different vocabulary by counting recovered terms when the selected excerpt has no query keyword. Track gains and losses, control for length and retain a comparison with equal-cost openings. Use both rubric versions and all 2,000 questions. Separate the 289 with mixed sources, including those without measurable terms. Resample conversations within length, seed 20261220, 10,000 paired replicates. These metrics are evidence diagnostics. No reader or official score.
+
+In the fictional graph, hold the original registry and initial observations fixed. At each receipt and at the final cutoff test every subset of late registry updates. Does any single update recover all additional uniquely established vehicle identities? Count which decisions need which sightings, preserve ambiguity and compare predictions with truth after saving candidate sets. Report mistakes, conflicts and withheld cases. Keep relays separate.

@@ -1,0 +1,17 @@
+stage,updates,right,wrong,ambiguous,withheld,conflicts,excluded
+arrival,none,11,0,7,7,0,0
+arrival,29,11,0,7,7,0,0
+arrival,30,11,0,7,7,0,0
+arrival,31,11,0,7,7,0,0
+arrival,29+30,11,0,7,7,0,0
+arrival,29+31,11,0,7,7,0,0
+arrival,30+31,11,0,7,7,0,0
+arrival,29+30+31,11,0,7,7,0,0
+final,none,15,0,3,3,0,0
+final,29,15,0,3,3,0,0
+final,30,15,0,3,3,0,0
+final,31,15,0,3,3,0,0
+final,29+30,15,0,3,3,0,0
+final,29+31,15,0,3,3,0,0
+final,30+31,15,0,3,3,0,0
+final,29+30+31,15,0,3,3,0,0

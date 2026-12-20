@@ -71,7 +71,7 @@ def expand(docs, links, rows, extra, want):
     return result
 
 
-def run(s, notes, old, lab):
+def run(s, notes, old, lab, *, selector=None):
     verify(notes, old, "seal.csv", PRIOR + "/replies")
     out = lab / "replies"
     folder = out / "pack"
@@ -91,9 +91,13 @@ def run(s, notes, old, lab):
             )
             assert base <= 24000
             packets[name] = {}
-            for method, answers in expand(
-                docs, links, rows, extra, keywords(item["question"])
-            ).items():
+            question = item["question"]
+            variants = (
+                expand(docs, links, rows, extra, keywords(question))
+                if selector is None
+                else selector(docs, links, rows, extra, question)
+            )
+            for method, answers in variants.items():
                 cost = sum(map(price, answers))
                 assert cost <= 8000
                 bills.append(
@@ -114,7 +118,7 @@ def run(s, notes, old, lab):
         files.append(path)
         print(scope, flush=True)
         sentences.cache_clear()
-    assert len(bills) == 6000
+    assert len(bills) == 2000 * len(variants)
     save(out / "routing.csv", bills)
     files.append(out / "routing.csv")
     save(
