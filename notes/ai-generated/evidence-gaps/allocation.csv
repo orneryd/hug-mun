@@ -1,0 +1,9 @@
+scope,method,n,max_chars,added,removed
+all,independent,2000,32000,3689,5728
+all,proposal,2000,32000,3689,7714
+all,flat,2000,32000,3689,7825
+all,Pair,2000,32000,3689,7812
+ordering,independent,200,32000,521,929
+ordering,proposal,200,32000,521,1151
+ordering,flat,200,32000,521,1196
+ordering,Pair,200,32000,521,1194

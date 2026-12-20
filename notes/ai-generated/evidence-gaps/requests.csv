@@ -1,0 +1,11 @@
+kind,fields,histories,patterns,answers,min_unknown,max_unknown
+none,,180,120,1,12,12
+vehicle,r06.vehicle r19.vehicle r20.vehicle,180,120,12,5,8
+minute,r05.minute r16.minute r20.minute,180,120,30,2,3
+single,r05.minute,180,120,2,9,9
+single,r06.vehicle,180,120,2,11,11
+single,r16.minute,180,120,3,11,11
+single,r19.vehicle,180,120,2,11,11
+single,r20.vehicle,180,120,3,7,10
+single,r20.minute,180,120,5,6,7
+minimum,r05.minute r06.vehicle r16.minute r19.vehicle r20.vehicle r20.minute,180,120,180,0,0

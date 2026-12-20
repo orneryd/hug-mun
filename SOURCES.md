@@ -291,3 +291,5 @@ The [original BibTeX](archive/nornicdb/docs/research/papers/persistence-semantic
 [Can a consistent timeline still be wrong?](notes/ai-generated/topic-history/README.md) · [Methods and sources](notes/ai-generated/topic-history/methods.md) · 20 December 2026.
 
 [Where did BEAM lose credit?](notes/ai-generated/document-evidence/README.md) · [Methods and sources](notes/ai-generated/document-evidence/methods.md) · 20 December 2026.
+
+[Where does the second search lose evidence?](notes/ai-generated/evidence-gaps/README.md) · [Methods and sources](notes/ai-generated/evidence-gaps/methods.md) · 20 December 2026.

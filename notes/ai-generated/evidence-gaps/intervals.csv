@@ -1,0 +1,17 @@
+method,metric,clusters,low_pp,high_pp
+adjacent,references,75,-0.607,4.052
+adjacent,sets,75,-4.472,2.752
+blend,references,75,3.871,8.556
+blend,sets,75,2.521,11.832
+dense,references,75,-3.142,0.374
+dense,sets,75,-4.803,1.639
+hybrid,references,75,0.0,0.0
+hybrid,sets,75,0.0,0.0
+local,references,75,-0.438,6.213
+local,sets,75,2.608,15.14
+random,references,75,-7.89,-3.213
+random,sets,75,-12.097,-2.941
+spread,references,75,-1.392,1.085
+spread,sets,75,-2.101,4.0
+window,references,75,0.178,2.899
+window,sets,75,0.0,0.0
