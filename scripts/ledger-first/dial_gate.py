@@ -1,19 +1,21 @@
 """Check only the incumbent and one alternative. No rubric input."""
 
+import re
 import sys
 from pathlib import Path
 
 from activity_action import actor, related
 from binding_rules import action
-from claim_links import valid, link
+from claim_links import link, valid
 from claim_links_luna import read
 from clauses import csv_rows
 from comparable import archive, literal, signature
 from contradiction_trial import records
 from measure import save, sha
 from neighbor_trial import proof
+from parallel_search import passage
 from question_audit import proposals
-from reader import digest
+from reader import digest, load
 from whole_question import PRONOUNS
 
 FAMILIES = {
@@ -31,9 +33,32 @@ FAMILIES = {
     }.items()
     for w in words.split()
 }
-UNBOUND = PRONOUNS | set(
-    "i me my mine we our us you your yours myself ourselves".split()
-)
+UNBOUND = PRONOUNS | {
+    "i",
+    "me",
+    "my",
+    "mine",
+    "we",
+    "our",
+    "us",
+    "you",
+    "your",
+    "yours",
+    "myself",
+    "ourselves",
+}
+
+
+def speaker(actor_text, text, identity):
+    if actor_text not in {"i", "me", "my", "mine", "myself"} or not identity:
+        return None
+    if re.search(
+        r"""["“”«»‘]|(?<!\w)'|'(?!\w)|\b(?:said|says|told|asked|wrote|reported|quoted|according to|repeating|relaying|heard)\b""",
+        text,
+        re.IGNORECASE,
+    ):
+        return None
+    return identity
 
 
 def verb(words, code):
@@ -44,15 +69,15 @@ def verb(words, code):
 
 
 def gate(old, j, same, who, compatible, direct, year):
-    row = dict(
-        old=old,
-        candidate=j,
-        sameAction=same,
-        participant=who,
-        compatible=compatible,
-        direct=direct,
-        fullDate=year,
-    )
+    row = {
+        "old": old,
+        "candidate": j,
+        "sameAction": same,
+        "participant": who,
+        "compatible": compatible,
+        "direct": direct,
+        "fullDate": year,
+    }
     eligible = bool(j and same and who and compatible)
     return row, [
         old or (j if eligible else 0),
@@ -69,8 +94,8 @@ def run(s, notes, base, lab):
     codes = archive(s, notes, notes / "temporal-comparable/proposals.csv")
     raw = read(s, notes)
     qs = {
-        n: words
-        for n, _, words, _ in proposals(
+        n: (text, words)
+        for n, text, words, _ in proposals(
             s / "temporal-independent-v1/split/packets.json",
             notes / "temporal-actions/literal.csv",
         )
@@ -87,11 +112,19 @@ def run(s, notes, base, lab):
     pooled = table(base / "output/rank.csv")
     native = table(out / "native.csv")
     tests = []
+    diagnostics = []
     rows = []
-    for n, _, ctx, _, bank in records(
+    scoped = []
+    last = None
+    for n, scope, ctx, turns, bank in records(
         s, notes, base.joinpath("base", *(["prior"] * 6))
     ):
-        words = qs[n]
+        if scope != last:
+            rawturns = dict(
+                load(s / "ledger-first-2026-12-17/inputs" / (scope + ".json"))
+            )
+            last = scope
+        text, words = qs[n]
         for k in "ab":
             assert ctx == pooled[n, k]["context"] == native[n, k]["context"]
             old = int(prior[n, k]["uid"]) // 2
@@ -105,12 +138,43 @@ def run(s, notes, base, lab):
                 ("stage2", int(native[n, k]["stage2"])),
             ):
                 flags = [False] * 5
+                same_user = False
                 if j:
                     w = bank[j]
                     key = "source", digest(w.words)
                     c = codes[key].get("a", {})
                     src = signature(w.words, c)
+                    assert w.turn in turns
+                    user = (scope, "user")
+                    asked = speaker(a, text, user)
+                    same_user = bool(
+                        asked
+                        and asked
+                        == speaker(actor(w.words, c), passage(rawturns[w.turn]), user)
+                    )
                     same = bool(v and v == verb(w.words, c))
+                    if not old and same:
+                        other = actor(w.words, c)
+
+                        def kind(x):
+                            return (
+                                "absent"
+                                if not x
+                                else "pronoun"
+                                if UNBOUND.intersection(x.split())
+                                else "other"
+                            )
+
+                        diagnostics.append(
+                            {
+                                "name": n,
+                                "side": k,
+                                "arm": name,
+                                "query": kind(a),
+                                "source": kind(other),
+                                "equal": int(bool(a and a == other)),
+                            }
+                        )
                     participant = bool(
                         a
                         and not UNBOUND.intersection(a.split())
@@ -147,7 +211,28 @@ def run(s, notes, base, lab):
                         review=int(decision[1]),
                     )
                 )
-    assert len(rows) == 800
+                flags[1] = flags[1] or same_user
+                item, result = gate(old, j, *flags)
+                tests.append((item, result))
+                scoped.append(
+                    {
+                        "name": n,
+                        "side": k,
+                        "arm": name,
+                        "linked": int(same_user),
+                        "picked": result[0],
+                        "review": int(result[1]),
+                    }
+                )
+    assert len(rows) == len(scoped) == 800
+    save(out / "speaker.csv", scoped)
+    save(
+        out / "speaker-seal.csv",
+        [{"file": "speaker.csv", "sha256": sha(out / "speaker.csv")}],
+    )
+    for r in csv_rows(notes / "temporal-agreement/reports.csv"):
+        for cut in ("arrival", "final"):
+            assert speaker("i", r["text"], None) is None
     # These reports have no named human participant or dated personal action.
     for r in csv_rows(out / "native-motion.csv"):
         for arm in ("native", "stage2"):
@@ -155,8 +240,9 @@ def run(s, notes, base, lab):
             assert decision == [0, False]
             tests.append((item, decision))
     assert proof("DialGate", [t for t, _ in tests]) == [x for _, x in tests]
+    save(out / "participants.csv", diagnostics)
     save(out / "gate.csv", rows)
-    save(out / "gate-seal.csv", [dict(file="gate.csv", sha256=sha(out / "gate.csv"))])
+    save(out / "gate-seal.csv", [{"file": "gate.csv", "sha256": sha(out / "gate.csv")}])
     print(len(tests), "gate decisions matched Lean")
 
 
