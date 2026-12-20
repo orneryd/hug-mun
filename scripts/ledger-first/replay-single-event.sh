@@ -37,6 +37,7 @@ done
 lean --run SingleEventMain.lean < "$out/decisions.jsonl"
 lean --run SingleEventMain.lean order < "$out/permutations.jsonl"
 python3 "$d/single_score.py" "$s" "$notes" "$base" "$packets" "$repeat/axes" "$out"
+python3 "$d/single_first.py" "$s" "$base" "$packets" "$out"
 for file in "$study"/*.csv; do
     cmp "$file" "$out/${file#"$study/"}"
 done

@@ -73,3 +73,34 @@ class EvidenceTests(unittest.TestCase):
         menu = [[1, 0, 8, "red bike"], [2, 0, 8, "red bike"]]
         self.assertEqual(evidence(menu, [[["u1", "u2"]]], "red bike"), 1)
         self.assertEqual(evidence(menu[:1], [[["u1", "u2"]]], "red bike"), 0)
+
+
+class UserVisibilityTests(unittest.TestCase):
+    def test_prefixes_and_replies(self):
+        from arms import pack_events, segment
+
+        from single_first import visible
+
+        txt = "red bicycle " + "z" * 810 + " blue boots"
+        docs = {"u1": (1, "", txt, "green helmet")}
+        evidence = pack_events({"u1": segment(docs["u1"])}, ["u1"])
+        bank = {"u1": [(0, len(txt), txt)]}
+        full, shown = visible({"ranks": ["u1"], "evidence": evidence}, docs, bank)
+        self.assertIn("green helmet", evidence)
+        self.assertIn("blue", full["u1"][0])
+        self.assertIn("red", shown["u1"][0])
+        self.assertTrue({"green", "blue", "report"}.isdisjoint(shown["u1"][0]))
+
+    def test_no_reply_or_later_turn(self):
+        from arms import pack_events, segment
+
+        from single_first import visible
+
+        docs = {f"u{i}": (i, "", "bike " + ("z" * 785), "r" * 270) for i in range(30)}
+        ranks = list(docs)
+        evidence = pack_events({k: segment(d) for k, d in docs.items()}, ranks)
+        bank = {k: [(0, 4, "bike")] for k in docs}
+        full, shown = visible({"ranks": ranks, "evidence": evidence}, docs, bank)
+        self.assertNotIn("u29", full)
+        self.assertNotIn("u29", shown)
+        self.assertEqual(len(full), evidence.count("] User:"))
