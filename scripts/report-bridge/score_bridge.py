@@ -15,7 +15,7 @@ from deliver import ARMS
 from dispatch import score
 
 
-def compare(out, aligned, methods, fields):
+def packet_metrics(out, aligned, methods, fields):
     rows = csv_rows(out / "ordering.csv")
     costs = csv_rows(out / "paths.csv")
     evidence = csv_rows(out / "evidence.csv")
@@ -90,6 +90,11 @@ def compare(out, aligned, methods, fields):
     save(out / "allocation.csv", totals)
     save(out / "by-length.csv", bylen)
     save(out / "paired-order.csv", intervals)
+    return after
+
+
+def compare(out, aligned, methods, fields):
+    after = packet_metrics(out, aligned, methods, fields)
     found = csv_rows(out / "runs.csv")
     counts = []
     for name in ("single", "multi"):

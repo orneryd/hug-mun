@@ -1,0 +1,11 @@
+version,before,cases,wins,ties,losses,delta,low,high
+original,linked,379,41,338,0,0.10817941952506596,0.0759485386705547,0.14248704663212436
+original,source,379,0,379,0,0.0,0.0,0.0
+original,outside,379,0,379,0,0.0,0.0,0.0
+original,open,379,0,379,0,0.0,0.0,0.0
+original,flat,379,0,379,0,0.0,0.0,0.0
+corrected,linked,379,41,338,0,0.10817941952506596,0.0759485386705547,0.14248704663212436
+corrected,source,379,0,379,0,0.0,0.0,0.0
+corrected,outside,379,0,379,0,0.0,0.0,0.0
+corrected,open,379,0,379,0,0.0,0.0,0.0
+corrected,flat,379,0,379,0,0.0,0.0,0.0

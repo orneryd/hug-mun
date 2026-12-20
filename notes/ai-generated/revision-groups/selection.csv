@@ -1,0 +1,109 @@
+stage,method,subject,tick,raw,group,names
+arrival,single,r01,6,,,v1
+arrival,Pair,r01,6,,,v1
+arrival,flat,r01,6,,,v1
+arrival,single,r02,7,,,v2
+arrival,Pair,r02,7,,,v2
+arrival,flat,r02,7,r01,,v2
+arrival,single,r04,8,r01 r02,,v3
+arrival,Pair,r04,8,r01 r02,,v3
+arrival,flat,r04,8,r01 r02,,v3
+arrival,single,r05,9,r04 r01 r02,r01,v1
+arrival,Pair,r05,9,r04 r01 r02,r01,v1
+arrival,flat,r05,9,r04 r01 r02,r01,v1
+arrival,single,r06,11,r01 r02 r04 r05,,v1 v2
+arrival,Pair,r06,11,r01 r02 r04 r05,,v1 v2
+arrival,flat,r06,11,r01 r02 r04 r05,,v1 v2
+arrival,single,r07,12,r02 r06 r01 r05 r04,r02,v2
+arrival,Pair,r07,12,r02 r06 r01 r05 r04,r02,v2
+arrival,flat,r07,12,r02 r01 r05 r06 r04,r02,v2
+arrival,single,r08,13,r04 r01 r07 r06 r05 r02,r01 r05,v1
+arrival,Pair,r08,13,r04 r01 r07 r06 r05 r02,r01 r05,v1
+arrival,flat,r08,13,r04 r01 r07 r06 r05 r02,r01 r05,v1
+arrival,single,r09,14,r04 r08 r05 r07 r01 r02 r06,r04,v3
+arrival,Pair,r09,14,r04 r08 r05 r07 r01 r02 r06,r04,v3
+arrival,flat,r09,14,r04 r08 r05 r01 r07 r02 r06,r04,v3
+arrival,single,r10,16,r08 r04 r05 r07 r01 r02 r09 r06,,v1 v2
+arrival,Pair,r10,16,r08 r04 r05 r07 r01 r02 r09 r06,,v1 v2
+arrival,flat,r10,16,r08 r04 r05 r01 r02 r07 r09 r06,,v1 v2
+arrival,single,r11,17,r02 r05 r04 r07 r08 r01 r06 r10 r09,,v1 v2
+arrival,Pair,r11,17,r02 r05 r04 r07 r08 r01 r06 r10 r09,,v1 v2
+arrival,flat,r11,17,r02 r05 r04 r07 r01 r08 r10 r06 r09,,v1 v2
+arrival,single,r13,19,r04 r05 r09 r08 r10 r01 r11 r06 r02 r07,r04 r09,v3
+arrival,Pair,r13,19,r04 r05 r09 r08 r10 r01 r11 r06 r02 r07,r04 r09,v3
+arrival,flat,r13,19,r04 r05 r09 r08 r01 r10 r11 r06 r02 r07,r04 r09,v3
+arrival,single,r14,20,r01 r08 r04 r13 r05 r10 r11 r06 r07 r09 r02,r01 r08 r05,v1
+arrival,Pair,r14,20,r01 r08 r04 r13 r05 r10 r11 r06 r07 r09 r02,r01 r08 r05,v1
+arrival,flat,r14,20,r01 r08 r04 r13 r05 r11 r10 r06 r07 r09 r02,r01 r08 r05,v1
+arrival,single,r15,21,r10 r14 r06 r01 r08 r04 r11 r13 r05 r09 r02 r07,r10,v1 v2
+arrival,Pair,r15,21,r10 r14 r06 r01 r08 r04 r11 r13 r05 r09 r02 r07,r10,v1 v2
+arrival,flat,r15,21,r10 r14 r06 r01 r08 r04 r11 r13 r05 r09 r02 r07,r10,v1 v2
+arrival,single,r16,22,r11 r05 r08 r07 r10 r01 r14 r15 r04 r02 r13 r06 r09,r11,v1 v2
+arrival,Pair,r16,22,r08 r01 r06 r05 r11 r07 r10 r02 r15 r13 r14 r04 r09,r11,v1 v2
+arrival,flat,r16,22,r08 r01 r05 r06 r11 r07 r10 r15 r14 r02 r13 r04 r09,r11,v1 v2
+arrival,single,r17,23,r14 r08 r09 r01 r15 r11 r05 r16 r04 r07 r10 r06 r13 r02,r14 r08 r01 r15 r05 r10,v1
+arrival,Pair,r17,23,r14 r08 r09 r01 r15 r11 r05 r16 r04 r07 r10 r06 r13 r02,r14 r08 r01 r15 r05 r10,v1
+arrival,flat,r17,23,r09 r14 r08 r01 r15 r11 r05 r04 r16 r07 r10 r06 r13 r02,r14 r08 r01 r15 r05 r10,v1
+arrival,single,r18,24,r13 r04 r09 r14 r01 r05 r08 r10 r11 r15 r17 r02 r06 r16 r07,r13 r04 r09,v3
+arrival,Pair,r18,24,r13 r04 r09 r14 r01 r05 r08 r10 r11 r15 r17 r02 r06 r16 r07,r13 r04 r09,v3
+arrival,flat,r18,24,r13 r04 r09 r14 r01 r05 r08 r10 r11 r15 r17 r02 r06 r16 r07,r13 r04 r09,v3
+arrival,single,r19,25,r08 r06 r15 r10 r01 r02 r05 r14 r13 r04 r17 r18 r09 r11 r07 r16,,v1 v2
+arrival,Pair,r19,25,r08 r15 r10 r06 r13 r04 r17 r02 r09 r18 r14 r16 r07 r11 r05 r01,,v1 v2
+arrival,flat,r19,25,r08 r15 r10 r06 r13 r17 r02 r04 r09 r18 r16 r14 r07 r11 r05 r01,,v1 v2
+arrival,single,r20,26,r06 r01 r10 r15 r02 r11 r16 r09 r13 r18 r19 r04 r05 r08 r07 r17 r14,,v1 v2 v3
+arrival,Pair,r20,26,r06 r01 r10 r15 r02 r11 r16 r09 r13 r18 r19 r04 r05 r08 r07 r17 r14,,v1 v2 v3
+arrival,flat,r20,26,r06 r10 r01 r02 r11 r15 r16 r09 r13 r18 r19 r04 r05 r08 r07 r17 r14,,v1 v2 v3
+final,single,r01,26,r05 r14 r04 r11 r06 r15 r17 r18 r10 r16 r07 r20 r09 r08 r13 r19 r02,r05 r14 r15 r17 r10 r08,v1
+final,Pair,r01,26,r05 r04 r17 r06 r15 r18 r10 r16 r07 r20 r09 r08 r13 r14 r02 r19 r11,r05 r17 r15 r10 r08 r14,v1
+final,flat,r01,26,r05 r04 r17 r06 r15 r18 r10 r16 r07 r20 r09 r08 r13 r14 r02 r19 r11,r05 r17 r15 r10 r08 r14,v1
+final,single,r02,26,r11 r07 r16 r08 r14 r10 r19 r20 r06 r04 r05 r13 r15 r17 r18 r09 r01,r11 r07 r16,v2
+final,Pair,r02,26,r11 r07 r16 r08 r14 r10 r19 r20 r06 r04 r05 r13 r15 r17 r18 r09 r01,r11 r07 r16,v2
+final,flat,r02,26,r11 r07 r16 r14 r08 r10 r19 r20 r06 r05 r04 r13 r15 r17 r18 r09 r01,r11 r07 r16,v2
+final,single,r04,26,r05 r13 r01 r11 r18 r08 r09 r19 r10 r15 r17 r02 r06 r20 r16 r07 r14,r13 r18 r09,v3
+final,Pair,r04,26,r13 r05 r01 r18 r08 r09 r19 r10 r15 r17 r20 r06 r16 r11 r14 r02 r07,r13 r18 r09,v3
+final,flat,r04,26,r13 r05 r01 r18 r08 r09 r19 r10 r15 r17 r20 r06 r16 r11 r14 r02 r07,r13 r18 r09,v3
+final,single,r05,26,r04 r01 r11 r13 r16 r17 r08 r18 r07 r10 r15 r06 r09 r19 r02 r20 r14,r01 r17 r08 r10 r15 r14,v1
+final,Pair,r05,26,r04 r01 r11 r13 r16 r17 r08 r18 r07 r10 r15 r06 r09 r19 r02 r20 r14,r01 r17 r08 r10 r15 r14,v1
+final,flat,r05,26,r04 r01 r11 r13 r16 r17 r08 r18 r07 r10 r15 r06 r09 r02 r19 r20 r14,r01 r17 r08 r10 r15 r14,v1
+final,single,r06,26,r01 r16 r15 r20 r19 r17 r07 r02 r09 r08 r14 r05 r04 r11 r10 r13 r18,,v1 v2
+final,Pair,r06,26,r01 r16 r15 r20 r19 r17 r07 r02 r09 r08 r14 r05 r04 r11 r10 r13 r18,,v1 v2
+final,flat,r06,26,r01 r20 r16 r19 r15 r07 r17 r02 r09 r05 r08 r04 r14 r11 r10 r13 r18,,v1 v2
+final,single,r07,26,r11 r02 r10 r16 r01 r08 r05 r06 r19 r14 r09 r17 r04 r15 r20 r13 r18,r11 r02 r16,v2
+final,Pair,r07,26,r11 r02 r10 r16 r01 r08 r05 r06 r19 r14 r09 r17 r04 r15 r20 r13 r18,r11 r02 r16,v2
+final,flat,r07,26,r11 r02 r10 r16 r01 r08 r05 r06 r19 r14 r09 r17 r04 r15 r20 r13 r18,r11 r02 r16,v2
+final,single,r08,26,r14 r16 r10 r19 r11 r04 r07 r09 r15 r17 r06 r13 r18 r05 r02 r01 r20,r14 r10 r15 r17 r05 r01,v1
+final,Pair,r08,26,r14 r16 r19 r10 r11 r04 r09 r17 r15 r07 r06 r13 r18 r05 r02 r01 r20,r14 r10 r17 r15 r05 r01,v1
+final,flat,r08,26,r16 r14 r19 r10 r11 r04 r09 r17 r15 r07 r06 r13 r18 r05 r02 r01 r20,r14 r10 r17 r15 r05 r01,v1
+final,single,r09,26,r17 r13 r18 r04 r19 r08 r05 r01 r07 r10 r15 r02 r06 r16 r11 r14 r20,r13 r18 r04,v3
+final,Pair,r09,26,r17 r13 r18 r04 r19 r08 r05 r01 r07 r10 r15 r02 r06 r16 r11 r14 r20,r13 r18 r04,v3
+final,flat,r09,26,r17 r13 r18 r04 r19 r08 r05 r01 r07 r10 r15 r02 r06 r16 r11 r14 r20,r13 r18 r04,v3
+final,single,r10,26,r08 r04 r15 r20 r19 r16 r05 r01 r13 r02 r18 r07 r17 r09 r11 r06 r14,r08 r15 r05 r01 r17 r14,v1
+final,Pair,r10,26,r08 r04 r15 r20 r19 r16 r05 r01 r13 r02 r18 r07 r17 r09 r11 r06 r14,r08 r15 r05 r01 r17 r14,v1
+final,flat,r10,26,r08 r15 r20 r04 r16 r19 r05 r01 r02 r13 r18 r07 r17 r11 r09 r06 r14,r08 r15 r05 r01 r17 r14,v1
+final,single,r11,26,r02 r05 r14 r04 r07 r01 r08 r16 r17 r13 r18 r10 r19 r20 r06 r15 r09,r02 r07 r16,v2
+final,Pair,r11,26,r02 r05 r14 r04 r07 r01 r08 r16 r17 r13 r18 r10 r19 r20 r06 r15 r09,r02 r07 r16,v2
+final,flat,r11,26,r02 r05 r14 r04 r07 r01 r08 r16 r17 r13 r10 r18 r20 r19 r06 r15 r09,r02 r07 r16,v2
+final,single,r13,26,r18 r04 r05 r09 r01 r19 r08 r10 r15 r17 r11 r02 r06 r20 r16 r07 r14,r18 r04 r09,v3
+final,Pair,r13,26,r18 r04 r05 r09 r01 r19 r08 r10 r15 r17 r11 r02 r06 r20 r16 r07 r14,r18 r04 r09,v3
+final,flat,r13,26,r18 r04 r05 r09 r01 r19 r08 r10 r15 r17 r11 r02 r06 r20 r16 r07 r14,r18 r04 r09,v3
+final,single,r14,26,r01 r08 r17 r04 r18 r13 r15 r10 r05 r06 r11 r16 r07 r09 r19 r20 r02,r01 r08 r17 r15 r10 r05,v1
+final,Pair,r14,26,r01 r08 r17 r04 r18 r13 r15 r10 r05 r06 r11 r16 r07 r09 r19 r20 r02,r01 r08 r17 r15 r10 r05,v1
+final,flat,r14,26,r01 r08 r17 r18 r04 r13 r15 r05 r11 r10 r06 r16 r07 r09 r02 r19 r20,r01 r08 r17 r15 r05 r10,v1
+final,single,r15,26,r10 r14 r08 r06 r01 r20 r04 r17 r19 r16 r11 r13 r18 r05 r09 r02 r07,r10 r14 r08 r01 r17 r05,v1
+final,Pair,r15,26,r10 r14 r08 r06 r01 r20 r04 r17 r19 r16 r11 r13 r18 r05 r09 r02 r07,r10 r14 r08 r01 r17 r05,v1
+final,flat,r15,26,r10 r14 r08 r06 r01 r20 r04 r17 r19 r16 r11 r13 r18 r05 r09 r02 r07,r10 r14 r08 r01 r17 r05,v1
+final,single,r16,26,r11 r05 r08 r07 r10 r01 r14 r15 r17 r02 r04 r19 r06 r20 r13 r18 r09,r11 r07 r02,v2
+final,Pair,r16,26,r08 r01 r06 r11 r05 r07 r10 r14 r02 r15 r13 r17 r04 r19 r20 r18 r09,r11 r07 r02,v2
+final,flat,r16,26,r08 r01 r11 r06 r05 r07 r10 r14 r15 r17 r02 r13 r04 r19 r20 r18 r09,r11 r07 r02,v2
+final,single,r17,26,r14 r08 r09 r01 r11 r15 r05 r16 r04 r07 r10 r19 r13 r06 r18 r02 r20,r14 r08 r01 r15 r05 r10,v1
+final,Pair,r17,26,r14 r08 r09 r01 r11 r15 r05 r16 r04 r07 r10 r19 r13 r06 r18 r02 r20,r14 r08 r01 r15 r05 r10,v1
+final,flat,r17,26,r09 r14 r08 r01 r11 r15 r05 r04 r16 r07 r10 r13 r19 r18 r06 r02 r20,r14 r08 r01 r15 r05 r10,v1
+final,single,r18,26,r13 r04 r09 r19 r14 r01 r05 r08 r10 r15 r17 r11 r02 r06 r20 r16 r07,r13 r04 r09,v3
+final,Pair,r18,26,r13 r04 r09 r19 r14 r01 r05 r08 r10 r15 r17 r11 r02 r06 r20 r16 r07,r13 r04 r09,v3
+final,flat,r18,26,r13 r04 r09 r19 r14 r01 r05 r08 r10 r15 r17 r11 r02 r06 r20 r16 r07,r13 r04 r09,v3
+final,single,r19,26,r08 r06 r15 r10 r02 r01 r14 r04 r05 r17 r13 r18 r09 r11 r07 r20 r16,,v1 v2
+final,Pair,r19,26,r08 r15 r06 r10 r13 r04 r17 r02 r09 r18 r14 r16 r07 r11 r05 r20 r01,,v1 v2
+final,flat,r19,26,r08 r15 r06 r10 r13 r17 r02 r04 r09 r18 r16 r14 r07 r11 r05 r20 r01,,v1 v2
+final,single,r20,26,r06 r01 r10 r15 r02 r11 r16 r09 r13 r18 r19 r04 r05 r08 r07 r17 r14,,v1 v2 v3
+final,Pair,r20,26,r06 r01 r10 r15 r02 r11 r16 r09 r13 r18 r19 r04 r05 r08 r07 r17 r14,,v1 v2 v3
+final,flat,r20,26,r06 r10 r01 r02 r11 r15 r16 r09 r13 r18 r19 r04 r05 r08 r07 r17 r14,,v1 v2 v3

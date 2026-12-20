@@ -1,0 +1,13 @@
+stage,method,order,first,wrong_first,no_lead,hits_three,links,wrong_links,identified,wrong_id,ambiguous,conflicts
+arrival,single,raw,11,5,2,13,152,103,11,0,7,0
+arrival,single,group,10,0,8,10,21,0,11,0,7,0
+arrival,Pair,raw,10,6,2,12,152,103,11,0,7,0
+arrival,Pair,group,10,0,8,10,21,0,11,0,7,0
+arrival,flat,raw,9,8,1,12,153,104,11,0,7,0
+arrival,flat,group,10,0,8,10,21,0,11,0,7,0
+final,single,raw,13,5,0,16,306,208,15,0,3,0
+final,single,group,15,0,3,15,66,0,15,0,3,0
+final,Pair,raw,13,5,0,15,306,208,15,0,3,0
+final,Pair,group,15,0,3,15,66,0,15,0,3,0
+final,flat,raw,11,7,0,16,306,208,15,0,3,0
+final,flat,group,15,0,3,15,66,0,15,0,3,0

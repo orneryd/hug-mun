@@ -1,0 +1,17 @@
+length,method,n,hits,targets
+100K,open,40,153,213
+500K,open,70,269,503
+1M,open,70,284,598
+10M,open,20,95,222
+100K,flat,40,153,213
+500K,flat,70,269,503
+1M,flat,70,284,598
+10M,flat,20,95,222
+100K,Pair,40,153,213
+500K,Pair,70,269,503
+1M,Pair,70,284,598
+10M,Pair,20,95,222
+100K,source,40,151,213
+500K,source,70,264,503
+1M,source,70,283,598
+10M,source,20,94,222

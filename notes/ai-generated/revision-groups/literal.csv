@@ -1,0 +1,5 @@
+method,decoded,literal,lost,improved,regressed
+outside,797,795,2,5,2
+open,801,798,3,8,2
+flat,801,798,3,8,2
+Pair,801,798,3,8,2

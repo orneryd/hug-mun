@@ -15,8 +15,8 @@ from timeline_axes import keywords
 from repeat import MODES, encode
 
 
-def run(s, notes, out):
-    verify(notes, out, "seal.csv", "report-bridge/repeat")
+def run(s, notes, out, *, study="report-bridge/repeat", methods=MODES):
+    verify(notes, out, "seal.csv", study)
     original = {
         (r["name"], r["method"]): int(r["strict"])
         for r in csv_rows(out / "ordering.csv")
@@ -32,7 +32,7 @@ def run(s, notes, out):
         if scope != last:
             last = scope
             pages = load(out / "pack" / (scope + ".json"))
-        for m in MODES:
+        for m in methods:
             page = pages[name][m]
             rows = page["rows"]
             skip = (
@@ -58,7 +58,7 @@ def run(s, notes, out):
                     "literal": count,
                 }
             )
-    assert len(results) == 600
+    assert len(results) == 200 * len(methods)
     save(
         out / "literal.csv",
         [
@@ -76,7 +76,7 @@ def run(s, notes, out):
                     x["literal"] < x["before"] for x in results if x["method"] == m
                 ),
             }
-            for m in MODES
+            for m in methods
         ],
     )
     save(
