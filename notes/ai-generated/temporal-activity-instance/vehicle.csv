@@ -1,0 +1,9 @@
+cut,policy,n,positive,correct,false_link,miss,unlinked,opposing_ids,relay
+arrival,words,153,49,35,26,14,92,2,37
+arrival,vehicle,153,49,4,0,45,149,0,37
+arrival,overlap,153,49,37,63,12,53,0,37
+arrival,both,153,49,29,20,20,104,0,37
+final,words,153,49,35,26,14,92,10,37
+final,vehicle,153,49,15,0,34,138,0,37
+final,overlap,153,49,37,35,12,81,0,37
+final,both,153,49,29,12,20,112,0,37

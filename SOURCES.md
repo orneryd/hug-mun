@@ -243,3 +243,5 @@ The [original BibTeX](archive/nornicdb/docs/research/papers/persistence-semantic
 [One date link per action](notes/ai-generated/temporal-date-links/README.md) · [Methods, proofs and sources](notes/ai-generated/temporal-date-links/methods.md) · 19 December 2026.
 
 [Elapsed time with missing years](notes/ai-generated/temporal-elapsed/README.md) · [Methods, sources and proof limits](notes/ai-generated/temporal-elapsed/methods.md) · 20 December 2026.
+
+[Activity instances and competing dates](notes/ai-generated/temporal-activity-instance/README.md) · [Methods, proofs and sources](notes/ai-generated/temporal-activity-instance/methods.md) · 20 December 2026.

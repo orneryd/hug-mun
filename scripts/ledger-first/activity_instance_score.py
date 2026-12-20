@@ -204,7 +204,7 @@ def numeric(s, prior, lab, hits):
 def audit(s, prior, notes, lab, hits):
     refs = {n: (g, reference(q)) for n, q, _, g in labels(s / "beam-full-2026-12-17")}
     proposed = defaultdict(dict)
-    for row in csv_rows(lab / "late.csv"):
+    for row in csv_rows(lab / "late.csv") + csv_rows(lab / "restricted.csv"):
         proposed[row["name"], row["arm"], row["mode"]][int(row["rank"])] = handles(row)
     baseline = {
         (r["name"], r["arm"]): r["checked"]
@@ -237,7 +237,7 @@ def audit(s, prior, notes, lab, hits):
             "listed": int(any(a != b for a, b in product(*short))),
             "resolved": hits[name, arm]["available"],
         }
-        for policy in ("wide", "late", "combined"):
+        for policy in ("wide", "late", "combined", "restricted"):
             ranks = proposed[name, arm, policy]
             found = [
                 pos
@@ -260,12 +260,33 @@ def audit(s, prior, notes, lab, hits):
     save(lab / "funnel.csv", rows)
     summary = []
     numeric_rows = []
+    controls = []
     for arm in READERS:
         subset = [r for r in rows if r["arm"] == arm]
 
         def values(field, subset=subset):
             return {r["name"]: r[field] for r in subset}
 
+        for suffix in ("", "_first"):
+            for key in ("restricted", "prior"):
+                initial = (
+                    values("restricted" + suffix)
+                    if key == "restricted"
+                    else {
+                        r["name"]: hits[r["name"], arm]["prior" + suffix]
+                        for r in subset
+                    }
+                )
+                new = values("late" + suffix)
+                controls.append(
+                    dict(
+                        arm=arm,
+                        baseline=key + suffix,
+                        matched_before=sum(initial.values()),
+                        matched_after=sum(new.values()),
+                        **interval(initial, new),
+                    )
+                )
         for col in list(rows[0])[2:]:
             comp = interval(
                 values("wide_first" if col.endswith("_first") else "wide"), values(col)
@@ -277,7 +298,7 @@ def audit(s, prior, notes, lab, hits):
             ("original", s / "beam-full-2026-12-17/data"),
             ("corrected-v1", prior / "corrected"),
         ):
-            for field in ("wide_first", "late_first"):
+            for field in ("wide_first", "late_first", "restricted_first"):
                 counts = Counter()
                 for name, hit in values(field).items():
                     if not hit:
@@ -301,11 +322,13 @@ def audit(s, prior, notes, lab, hits):
                         "withheld": counts["withheld"],
                     }
                 )
+    save(lab / "control.csv", controls)
     save(lab / "stages.csv", summary)
     save(lab / "delivered.csv", numeric_rows)
 
 
 def score(s, notes, prior, worlds, lab):
+    verify(notes, lab, "control-seal.csv", ID)
     verify(notes, lab, "late-seal.csv", ID)
     verify(notes, lab, "seal.csv", ID)
     assess_reports(notes, lab, worlds)
