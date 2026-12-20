@@ -1,0 +1,13 @@
+id,name,j,stratum,lexical,semantic,first,wider,wider_first,occurrence
+1,100K-10-5,1,discussion_order,missing,forward,forward,forward,forward,unknown
+2,1M-17-6,3,missing_words,missing,both,reverse,both,reverse,unknown
+3,100K-11-5,3,discussion_order,reverse,reverse,reverse,reverse,reverse,unknown
+4,100K-14-6,2,missing_words,missing,forward,forward,forward,forward,unknown
+5,500K-25-5,0,discussion_order,missing,forward,forward,forward,forward,unknown
+6,500K-23-6,2,complete,forward,forward,forward,forward,forward,unknown
+7,100K-10-6,3,split_text,missing,both,forward,both,forward,unknown
+8,500K-21-6,3,split_text,missing,forward,forward,forward,forward,unknown
+9,100K-15-6,0,complete,both,forward,forward,forward,forward,unknown
+10,500K-14-5,4,missing_words,missing,missing,missing,both,reverse,unknown
+11,500K-15-6,2,complete,both,both,reverse,both,reverse,unknown
+12,100K-07-5,3,split_text,missing,forward,forward,forward,forward,unknown

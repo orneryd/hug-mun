@@ -1,0 +1,9 @@
+method,window,forward,reverse,both,shared,missing
+prior,one,303,40,135,15,843
+prior,pooled,342,43,149,17,785
+Pair,one,297,36,140,14,849
+Pair,pooled,336,39,151,14,796
+flat,one,297,36,140,14,849
+flat,pooled,336,39,151,14,796
+allCited,one,551,40,349,9,387
+allCited,pooled,580,40,460,6,250
