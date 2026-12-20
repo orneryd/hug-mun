@@ -32,7 +32,7 @@ def choose(scores, keys, values, filter_first=False):
     return max(options, key=ranking.get)
 
 
-def build(notes, base, windows, out, peak=False):
+def build(notes, base, windows, out, peak=False, rank=None):
     graph(notes, base, windows, out)
     observations = csv_rows(notes / "temporal-agreement/reports.csv")
     docs = {
@@ -73,6 +73,8 @@ def build(notes, base, windows, out, peak=False):
             for a, b in pairwise(terms.values())
         ]
         boosted = adjacent(base_scores, edges)
+        if rank is not None:
+            base_scores, boosted = rank(original[positions[i]], terms, idf, edges)
         agreed = sorted(k for k in keys if values[k] == "1")
         row = {
             "stage": stage,

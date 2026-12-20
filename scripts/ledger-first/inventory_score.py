@@ -38,6 +38,47 @@ def evaluate(s, notes, base, packets, out):
         for r in csv_rows(notes / PRIOR / "details.csv")
         if r["width"] == "192" and r["method"] == "value"
     }
+
+    measure_packets(
+        s,
+        base,
+        packets,
+        out,
+        content,
+        rotated,
+        methods,
+        expected,
+        old_content,
+        "draft",
+        ("draft", "hybrid", "chain", *NEW),
+        (
+            ("question", "hybrid"),
+            ("hybrid", "chain"),
+            ("chain", "combined"),
+            ("combined", "chain_multi"),
+            ("combined", "expanded"),
+            ("expanded", "peak"),
+        ),
+        ("more", "peak"),
+    )
+
+
+def measure_packets(
+    s,
+    base,
+    packets,
+    out,
+    content,
+    rotated,
+    methods,
+    expected,
+    old_content,
+    control_method,
+    caps,
+    comparisons,
+    extras=(),
+    inspect=None,
+):
     last = None
     pages = {}
     ordering = []
@@ -53,10 +94,12 @@ def evaluate(s, notes, base, packets, out):
                 if last is not None:
                     assert not pages
                 pages = load(out / "pack" / (scope + ".json"))
-                extra = load(out / "more" / (scope + ".json"))
-                peak = load(out / "peak" / (scope + ".json"))
+                extra = [load(out / folder / (scope + ".json")) for folder in extras]
                 last = scope
-            variants = pages.pop(name) | extra.pop(name) | peak.pop(name)
+            variants = pages.pop(name)
+            for arm in extra:
+                variants.update(arm.pop(name))
+            assert set(variants) == set(methods)
             for m in methods:
                 rows = variants[m]
                 cost, addresses = check(bank, rows)
@@ -77,7 +120,7 @@ def evaluate(s, notes, base, packets, out):
                     "full": len(complete),
                 }
                 content.observe(row, cat, status, refs, ref, bank, view)
-                if m == "draft":
+                if m == control_method:
                     old = old_content.pop(name)
                     assert all(
                         str(v) == old[k]
@@ -90,7 +133,9 @@ def evaluate(s, notes, base, packets, out):
                 lookup = {
                     k: [keywords(x[2]) for x in view[k]] for k in cited & view.keys()
                 }
-                if m in ("draft", "hybrid", "chain", *NEW):
+                if inspect is not None:
+                    inspect(name, m, view, groups, ref)
+                if m in caps:
                     unlimited = {
                         k: [keywords(x[2]) for x in bank[k]]
                         for k in cited & view.keys()
@@ -115,7 +160,7 @@ def evaluate(s, notes, base, packets, out):
                     "strict": strict,
                     "rotated": control,
                 }
-                if m == "draft":
+                if m == control_method:
                     prev = expected.pop(name)
                     assert all(
                         str(v) == prev[k] for k, v in result.items() if k != "method"
@@ -125,8 +170,8 @@ def evaluate(s, notes, base, packets, out):
         not pages
         and not expected
         and not old_content
-        and len(content.rows) == 20000
-        and len(ordering) == 2000
+        and len(content.rows) == 2000 * len(methods)
+        and len(ordering) == 200 * len(methods)
     )
     save(out / "ceilings.csv", ceilings)
     save(out / "ordering.csv", ordering)
@@ -139,7 +184,7 @@ def evaluate(s, notes, base, packets, out):
             before = {
                 r["name"]: r[k] / r["targets"]
                 for r in ordering
-                if r["method"] == "draft"
+                if r["method"] == control_method
             }
             changes.append(
                 {
@@ -162,14 +207,7 @@ def evaluate(s, notes, base, packets, out):
                 },
             }
         )
-    for b, m in (
-        ("question", "hybrid"),
-        ("hybrid", "chain"),
-        ("chain", "combined"),
-        ("combined", "chain_multi"),
-        ("combined", "expanded"),
-        ("expanded", "peak"),
-    ):
+    for b, m in comparisons:
         before = {
             r["name"]: r["strict"] / r["targets"] for r in ordering if r["method"] == b
         }
