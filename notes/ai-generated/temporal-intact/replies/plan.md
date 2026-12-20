@@ -1,0 +1,7 @@
+# AI-generated exploratory protocol · Can shorter replies preserve the evidence?
+
+Codex · 20 December 2026 · Development questions, prior diagnostic known · Independent review pending
+
+Of 289 mixed-source questions, the earlier two-speaker packets missed 73 despite showing all required user turns and all parents of cited replies. Test three fixed choices over all 2,000 packets. Keep the prior user excerpts unchanged. Use the prior assistant selections as control. Allow a shorter whole sentence from the same reply only if it preserves all question terms present in the old excerpt. In the conservative version require an existing question match and also preserve terms shared with the parent. Add new whole sentences from other directly linked replies to visible reports in descending query overlap, then ascending length and report sequence. Only add sentences with a question match. Never drop a prior reply ID. Keep the 8,000-character assistant cap including attribution within the 32,000-character total.
+
+Predict additional complete mixed-source sets. Reject as a general improvement if the fraction of available non-question rubric vocabulary visible from cited replies declines. Measure both versions, 10,000 paired resamples by conversation within split, and the previous question-only switch. No new reader, scoring calls or modifications to the previous policies. Reuse the simultaneous fictional replay with no assistant edges. Report the loss of supporting words even if more citations are found. This is exploratory, with no claim of semantic sufficiency.

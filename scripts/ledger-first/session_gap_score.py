@@ -9,7 +9,7 @@ from measure import save
 from session_gap import ARMS, STUDY
 
 
-def breakdown(out):
+def breakdown(out, methods=ARMS):
     rows = list(csv_rows(out / "ordering.csv"))
     routing = {r["name"]: r for r in csv_rows(out / "routing.csv")}
     ceiling = {
@@ -18,7 +18,7 @@ def breakdown(out):
     }
     results = []
     for length in ("100K", "500K", "1M", "10M"):
-        for method in ARMS:
+        for method in methods:
             part = [
                 r
                 for r in rows

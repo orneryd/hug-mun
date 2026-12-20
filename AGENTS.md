@@ -22,6 +22,8 @@ At the start of a research task and when a result challenges the working hypothe
 
 ## Run defensible experiments
 
+Keep AttentionIndex and the optional title/body attention vote off in new experiments. Enable either only in a separate comparison when earlier data motivates a specific use or adjustment. Record the hypothesis, unchanged control, retrieval budget and failure criterion. Preserve historical replay settings and identify any attention-enabled arms explicitly.
+
 Include the [fictional police reports](notes/ai-generated/temporal-agreement/routes-plan.md) in every subsequent Hug-Mun experiment. Keep them separate from BEAM. Report outcomes at receipt and after later evidence, including incorrect matches, ambiguous cases, conflicts and abstentions. Distinguish fresh inference from replay. Keep real records private.
 
 1. Before evaluation, record the question, falsifiable prediction, comparison, primary outcome, unit of analysis, split, exclusion rules, budgets and stopping criterion. Label later changes exploratory. Never tune on a held-out set and then report it as unseen.

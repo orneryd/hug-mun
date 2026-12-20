@@ -8,7 +8,6 @@ from itertools import zip_longest
 from pathlib import Path
 
 import numpy as np
-
 from bridge_reader import sample
 from clauses import csv_rows
 from layout_reader import SEED, SPLITS, body
@@ -41,7 +40,7 @@ def route(rank, opens):
     return list(dict.fromkeys(heads + rank))[:192]
 
 
-def fill(bank, first, rank, want, idf, *, priority=None, budget=16000):
+def fill(bank, first, rank, want, idf, *, priority=None, budget=16000, finish=()):
     """Visit one whole span per report per round. Completion pays only new text."""
     if len(rank) > 192 or len(rank) != len(set(rank)):
         raise ValueError("invalid report list")
@@ -63,8 +62,8 @@ def fill(bank, first, rank, want, idf, *, priority=None, budget=16000):
                 )
             else:
                 score = weights[j]
-            candidates.append((-score, j, n))
-        queues.append([(k, j, n) for _, j, n in sorted(candidates)])
+            candidates.append(((k, j) not in finish, -score, j, n))
+        queues.append([(k, j, n) for _, _, j, n in sorted(candidates)])
     if not 0 <= budget <= 16000:
         raise ValueError("invalid second page budget")
     left = budget

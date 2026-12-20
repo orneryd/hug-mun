@@ -6,7 +6,6 @@ from collections import defaultdict
 from pathlib import Path
 
 import pyarrow.parquet as pq
-
 from clauses import csv_rows
 from dual_pack import flatten, sources
 from guided_events import PRIOR, STUDY
@@ -24,7 +23,7 @@ def user_only(bank, selection):
     return decode(bank, selection[0])
 
 
-def coverage(s, out):
+def coverage(s, out, *, audit=None, methods=ARMS):
     src = s / "beam-full-2026-12-17/sources"
     costs = {(r["name"], r["method"]): r for r in csv_rows(out / "routing.csv")}
     rows = []
@@ -53,7 +52,9 @@ def coverage(s, out):
                 if status == "nonuser":
                     refs = {index[k][0] for k in flatten(data)}
                     assert any(k.startswith("a") for k in refs)
-                for method, (addresses, extra) in cases.pop(name).items():
+                selection = cases.pop(name)
+                assert set(selection) == set(methods)
+                for method, (addresses, extra) in selection.items():
                     visible = {r[0] for r in addresses}
                     assistant = set()
                     cost = 0
@@ -80,6 +81,10 @@ def coverage(s, out):
                     assert len(assistant) == int(bill["replies"])
                     if not refs:
                         continue
+                    if audit is not None and status == "nonuser":
+                        audit(
+                            name, cat, docs, refs, visible, assistant, method, q, extra
+                        )
                     combined = visible | assistant
                     rows.append(
                         {
@@ -93,11 +98,13 @@ def coverage(s, out):
                         }
                     )
             assert not cases
-    assert not costs and len(rows) == 1733 * len(ARMS)
+    assert not costs and len(rows) == 1733 * len(methods)
+    if audit is not None:
+        return rows
     save(out / "role-cases.csv", rows)
     summary = []
     for category in ["combined", *sorted({r["category"] for r in rows})]:
-        for method in ARMS:
+        for method in methods:
             for label in ("valid", "nonuser", "both"):
                 group = [
                     r

@@ -137,7 +137,7 @@ def missing(keys, first, heads, stamps, interval):
     return list(dict.fromkeys(candidates + route(first, heads) + keys))[:192]
 
 
-def build(s, notes, base, prior, out):
+def build(s, notes, base, prior, out, *, refine=None):
     verify(notes, prior, "seal.csv", PRIOR)
     folder = out / "pack"
     folder.mkdir()
@@ -218,6 +218,21 @@ def build(s, notes, base, prior, out):
                     if arm == "opening":
                         assert rows == old[name][arm]
                     options[arm] = rows
+                if refine is not None:
+                    # The last arm is the date-aware search on both pages.
+                    assert arm == "both_pages" and start is revised
+                    options = refine(
+                        name,
+                        bank,
+                        start,
+                        timed[:192],
+                        pool,
+                        words,
+                        heads,
+                        keywords(q),
+                        idf,
+                        options,
+                    )
                 cases[name] = options
                 logs.append(
                     {
