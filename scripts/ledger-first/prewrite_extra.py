@@ -35,13 +35,17 @@ def menus(rank, tail, opens):
     ]
 
 
-def build(s, notes, base, out):
+def build(s, notes, base, out, packing=False):
+    from prewrite_pack import dual, police
+
     verify(notes, out, "seal.csv", STUDY)
     hashes = {
         r["scope"]: r["sha"]
         for r in csv_rows(notes / "temporal-event-spans/graphs.csv")
     }
-    lab = out / "extra"
+    lab = out / ("packing" if packing else "extra")
+    if packing:
+        verify(notes, out / "extra", "seal.csv", STUDY + "/extra")
     folder = lab / "pack"
     folder.mkdir(parents=True)
     logs = []
@@ -59,6 +63,8 @@ def build(s, notes, base, out):
             terms, idf = vocab(bank)
             original = load(out / "pack" / (scope + ".json"))
             cases = {}
+            if packing:
+                other = load(out / "extra/pack" / (scope + ".json"))
             for i, (item, sim) in enumerate(zip(blind, sims, strict=True), 1):
                 name = f"{scope}-{i}"
                 q = item["question"]
@@ -77,14 +83,27 @@ def build(s, notes, base, out):
                 cost, _ = check(bank, first)
                 result = {"opening": original[name]["opening"]}
                 log = {"name": name}
-                for arm, pool in zip(METHODS, menus(rank, tail, opens), strict=True):
-                    rows, paid = fill(bank, first, pool, keywords(q), idf)
-                    assert retained(first, rows)
-                    text, view = encode(bank, rows)
-                    assert len(text) == cost + paid and set(view) <= known | set(pool)
-                    log[arm + "_extra"] = paid
-                    log[arm + "_new"] = len(set(view) - known)
-                    result[arm] = rows
+                if packing:
+                    result["continue"] = other[name]["continue"]
+                    candidates = rank + tail[:192]
+                    for key in ("contiguous", "alternating"):
+                        layout, x, y = dual(bank, candidates, q, key == "alternating")
+                        result[key] = layout
+                        log[key + "_first"] = x
+                        log[key + "_second"] = y
+                else:
+                    for arm, pool in zip(
+                        METHODS, menus(rank, tail, opens), strict=True
+                    ):
+                        rows, paid = fill(bank, first, pool, keywords(q), idf)
+                        assert retained(first, rows)
+                        text, view = encode(bank, rows)
+                        assert len(text) == cost + paid and set(view) <= known | set(
+                            pool
+                        )
+                        log[arm + "_extra"] = paid
+                        log[arm + "_new"] = len(set(view) - known)
+                        result[arm] = rows
                 logs.append(log)
                 cases[name] = result
             f = folder / (scope + ".json")
@@ -92,6 +111,8 @@ def build(s, notes, base, out):
             files.append(f)
             print(scope, flush=True)
         assert next(stream, None) is None and len(logs) == 2000
+    if packing:
+        police(notes, out)
     save(lab / "routing.csv", logs)
     files.append(lab / "routing.csv")
     save(
@@ -101,4 +122,5 @@ def build(s, notes, base, out):
 
 
 if __name__ == "__main__":
-    build(*map(Path, sys.argv[1:]))
+    assert len(sys.argv) == 5 or (len(sys.argv) == 6 and sys.argv[-1] == "packing")
+    build(*map(Path, sys.argv[1:5]), packing=len(sys.argv) == 6)

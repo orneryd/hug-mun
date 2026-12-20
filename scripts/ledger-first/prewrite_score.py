@@ -50,7 +50,20 @@ def run(s, notes, base, packets, out):
             ("prior", "opening"),
         )
     )
-    verify(notes, out, "seal.csv", STUDY + ("/extra" if extra else ""))
+    if out.name == "packing":
+        arms = ("opening", "continue", "contiguous", "alternating")
+        prior = STUDY
+        control = "opening"
+        pairs = tuple((control, m) for m in arms[1:]) + (
+            ("continue", "alternating"),
+            ("contiguous", "alternating"),
+        )
+    verify(
+        notes,
+        out,
+        "seal.csv",
+        STUDY + ("/" + out.name if out.name in ("extra", "packing") else ""),
+    )
 
     def controls(file):
         return {
@@ -90,7 +103,11 @@ def run(s, notes, base, packets, out):
         controls("evidence.csv"),
         control,
         arms,
-        () if extra else (("rank", "opening"),),
+        pairs[-2:]
+        if out.name == "packing"
+        else ()
+        if extra
+        else (("rank", "opening"),),
         inspect=inspect,
         unpack_page=unpack,
     )

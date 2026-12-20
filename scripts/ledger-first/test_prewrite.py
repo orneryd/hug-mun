@@ -59,3 +59,45 @@ class PrewriteTests(unittest.TestCase):
         self.assertEqual(admit(ordered, set(), bank), ordered)
         self.assertEqual(admit([], {4}, bank), [[4, 0, 3, "car"]])
         self.assertEqual(admit([], set(), {}), [])
+
+
+class AllocationTests(unittest.TestCase):
+    def test_reserved_witness(self):
+        from prewrite_worlds import reserve
+
+        flags = {"a": "0", "b": "0", "c": "U", "d": "1"}
+        self.assertEqual(reserve(["a", "b", "c"], flags), ["a", "b", "d"])
+        self.assertEqual(reserve(["d", "c"], flags), ["d", "c"])
+        self.assertEqual(reserve([], flags), ["d"])
+
+    def test_isolated_change(self):
+        from prewrite_worlds import alternatives
+
+        a = {1: ("car", 5, 0), 2: ("van", 10, 0)}
+        b = {1: ("van", 5, 0), 2: ("van", 10, 0)}
+        self.assertEqual(alternatives([a, b], 1)[1:], ("car", 5, "van", 5))
+        self.assertIsNone(alternatives([a, b], 2))
+        b[2] = ("van", 11, 0)
+        self.assertIsNone(alternatives([a, b], 1))
+
+    def test_pack(self):
+        from prewrite_pack import dual
+
+        bank = {f"u{i}": [(0, 120, "red bicycle " * 10)] for i in range(1, 385)}
+        for alt in (True, False):
+            table, x, y = dual(bank, list(bank), "red bicycle", alt)
+            self.assertLessEqual(x, 16000)
+            self.assertLessEqual(y, 16000)
+            self.assertEqual(len(table), 384)
+            self.assertEqual(x + y, len(encode(bank, table)[0]))
+            self.assertGreater(x + y, 31000)
+
+    def test_unseen(self):
+        from prewrite_extra import menus
+
+        a, b, c = menus([1, 3], [4, 2], {1: 1, 2: 1, 3: 3, 4: 3})
+        self.assertEqual(a, [4, 2, 1, 3])
+        self.assertEqual(b, [2, 4, 1, 3])
+        self.assertEqual(c, [1, 3, 2, 4])
+        with self.assertRaises(ValueError):
+            menus([1], [1], {1: 1})
