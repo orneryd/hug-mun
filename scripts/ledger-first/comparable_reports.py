@@ -40,7 +40,18 @@ def intersect(a, b, checks):
     return value
 
 
-def police(s, notes, readings, out):
+def comparison(words, data, places, previous, location, checks):
+    c = data.get("a", {})
+    fresh = tag(words, c)
+    site = places.get(" ".join(literal(words, c, "place")), "")
+    return [
+        ("checked", previous, location),
+        ("luna", fresh, site),
+        ("agree", intersect(previous, fresh, checks), site if site == location else ""),
+    ]
+
+
+def police(s, notes, readings, out, *, policy=comparison):
     reports, spec = fictional(notes / "temporal-agreement")
     anchors = spec["anchors"]
     dist = shortest(spec["minimum_minutes_undirected"])
@@ -68,24 +79,16 @@ def police(s, notes, readings, out):
         if key[0] != "fiction":
             continue
         rid = key[1]
-        c = readings["fiction", digest(words)].get("a", {})
-        fresh = tag(words, c)
-        site = places.get(" ".join(literal(words, c, "place")), "")
+        data = readings["fiction", digest(words)]
         r = raw[rid]
         assert int(r["received"]) == int(
             next(x["received"] for x in reports if x["id"] == rid)
         )
         for label, cut in [("arrival", int(r["received"])), ("final", last)]:
             previous = tags[rid, label]["checked"]
-            for arm, pattern, loc in [
-                ("checked", previous, r["place"]),
-                ("luna", fresh, site),
-                (
-                    "agree",
-                    intersect(previous, fresh, checks),
-                    site if site == r["place"] else "",
-                ),
-            ]:
+            for arm, pattern, loc in policy(
+                words, data, places, previous, r["place"], checks
+            ):
                 obs = {
                     "pattern": pattern,
                     "place": loc,

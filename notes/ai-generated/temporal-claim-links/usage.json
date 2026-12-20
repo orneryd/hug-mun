@@ -1,0 +1,12 @@
+{
+  "attempts": 2634,
+  "status": {
+    "ok": 2634
+  },
+  "models": [
+    "gpt-6-luna"
+  ],
+  "input": 2639089,
+  "output": 185698,
+  "estimated_usd": 0.422735125
+}
