@@ -1,0 +1,5 @@
+# AI-generated diagnostic · Where did a possible match disappear?
+
+Codex · 20 December 2026 · Exploratory, after predictions and during local grading · Independent review pending
+
+For all 1,536 reference items, compare the original and corrected ordering targets. Separate the original 224 aligned items from unmatched items with full, partial or zero whole-response credit. Strip grading boilerplate and count matches using two lexical thresholds. Require at least two content terms and at least half or three quarters of the target’s distinct terms in one unit. Report short items separately. Compare the user assertion index, original prompt, 192-report expanded view, saved answer lines and the two new transformations. Distinguish a hit in one draft line from one across the whole answer. Check whether several references compete for the same line by computing a maximum one-to-one matching. The judge and the term test can both be wrong. This is a post-score diagnosis with reference access. No retrieval or generated text may be changed. Reuse the fictional reassembly and numeric controls.
