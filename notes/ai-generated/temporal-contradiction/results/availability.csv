@@ -1,0 +1,9 @@
+group,first_condition,count
+guard,agreement,8
+guard,excluded_clause,9
+guard,no_comparable_value,4
+guard,no_explicit_question_field,235
+guard,no_unique_action_match,6
+lost_challenger,agreement,1
+lost_challenger,conflict,1
+lost_challenger,no_explicit_question_field,17

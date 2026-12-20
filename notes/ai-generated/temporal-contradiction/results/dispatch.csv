@@ -1,0 +1,9 @@
+cut,arm,reports,correct,wrong,withheld,ambiguous,conflict,unknown
+arrival,plate,18,5,0,13,13,0,0
+arrival,travel,18,5,0,13,12,0,1
+arrival,checked,18,8,0,10,9,0,1
+arrival,raw,18,10,1,7,6,0,1
+final,plate,18,5,0,13,13,0,0
+final,travel,18,12,0,6,5,0,1
+final,checked,18,14,0,4,3,0,1
+final,raw,18,14,0,4,2,1,1

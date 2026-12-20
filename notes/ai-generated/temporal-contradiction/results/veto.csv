@@ -1,0 +1,13 @@
+arm,outcome,changes,blocked,incumbent_conflicts
+guard,wrong_to_wrong,26,0,0
+identity,wrong_to_wrong,26,0,0
+role,wrong_to_wrong,26,1,3
+names,wrong_to_wrong,26,1,3
+guard,loss,19,0,0
+identity,loss,19,1,0
+role,loss,19,1,4
+names,loss,19,1,4
+guard,repair,5,0,0
+identity,repair,5,0,0
+role,repair,5,0,0
+names,repair,5,0,0

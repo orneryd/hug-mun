@@ -1,0 +1,13 @@
+arm,split,endpoints,selected,sources,days,source_pairs,day_pairs,verified,flagged,lost,removed_unmatched,withdrew,correct_replacement,unmatched_replacement
+guard,all,390,262,131,117,36,33,9,0,0,0,0,0,0
+guard,remaining,352,224,93,79,17,14,9,0,0,0,0,0,0
+identity,all,390,262,131,117,36,33,9,0,0,0,0,0,0
+identity,remaining,352,224,93,79,17,14,9,0,0,0,0,0,0
+role,all,390,245,121,108,30,27,9,18,9,8,17,0,0
+role,remaining,352,211,87,74,15,12,9,14,5,8,13,0,0
+names,all,390,245,121,108,30,27,9,18,9,8,17,0,0
+names,remaining,352,211,87,74,15,12,9,14,5,8,13,0,0
+guard,partial,38,38,38,38,19,19,0,0,0,0,0,0,0
+identity,partial,38,38,38,38,19,19,0,0,0,0,0,0,0
+role,partial,38,34,34,34,15,15,0,4,4,0,4,0,0
+names,partial,38,34,34,34,15,15,0,4,4,0,4,0,0

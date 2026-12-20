@@ -1,0 +1,17 @@
+arm,view,mode,panel,outside,labels,right,supported,wrong,withheld
+guard,original,strict,200,1,121,1,1,0,120
+guard,original,expanded,200,0,150,2,2,0,148
+guard,corrected-v1,strict,200,1,121,1,1,0,120
+guard,corrected-v1,expanded,200,0,150,2,2,0,148
+identity,original,strict,200,1,121,1,1,0,120
+identity,original,expanded,200,0,150,2,2,0,148
+identity,corrected-v1,strict,200,1,121,1,1,0,120
+identity,corrected-v1,expanded,200,0,150,2,2,0,148
+role,original,strict,200,1,121,1,1,0,120
+role,original,expanded,200,0,150,2,2,0,148
+role,corrected-v1,strict,200,1,121,1,1,0,120
+role,corrected-v1,expanded,200,0,150,2,2,0,148
+names,original,strict,200,1,121,1,1,0,120
+names,original,expanded,200,0,150,2,2,0,148
+names,corrected-v1,strict,200,1,121,1,1,0,120
+names,corrected-v1,expanded,200,0,150,2,2,0,148

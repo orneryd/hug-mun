@@ -1,0 +1,13 @@
+from,to,outcome,n,wins,losses,low_pp,high_pp
+guard,identity,day,390,0,0,0.0,0.0
+guard,identity,source,390,0,0,0.0,0.0
+guard,identity,day_pair,195,0,0,0.0,0.0
+guard,identity,source_pair,195,0,0,0.0,0.0
+guard,role,day,390,0,9,-3.83,-1.02
+guard,role,source,390,0,10,-4.34,-1.03
+guard,role,day_pair,195,0,6,-5.61,-1.02
+guard,role,source_pair,195,0,6,-5.61,-1.02
+guard,names,day,390,0,9,-3.83,-1.02
+guard,names,source,390,0,10,-4.34,-1.03
+guard,names,day_pair,195,0,6,-5.61,-1.02
+guard,names,source_pair,195,0,6,-5.61,-1.02

@@ -1,0 +1,4 @@
+'ReportChoice.unknown' depends on axioms: [propext]
+'ReportChoice.issued' depends on axioms: [propext]
+'ReportChoice.multiple' does not depend on any axioms
+'ReportChoice.incompatible' does not depend on any axioms

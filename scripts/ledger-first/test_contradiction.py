@@ -13,6 +13,7 @@ from contradiction import (
     joint,
     verify,
 )
+from contradiction_trial import STRICT
 from fact_times import OCCURRED, SCHEDULED
 from qualified_rules import parse
 from reconsider import describe
@@ -80,6 +81,33 @@ class TestContradiction(unittest.TestCase):
             self.assertEqual(s["serial"], value)
         self.assertEqual(compare("order", 1, 2, set()), -1)
         self.assertEqual(field(None, "B"), {"left": 0, "right": 1})
+
+    def test_repair_at_home(self):
+        q = "I repaired my bike at home"
+
+        def choice(uid, place, day):
+            signal, yes = self.read(
+                q, f"I repaired my bike at {place} on June {day}, 2024."
+            )
+            self.assertTrue(yes)
+            return candidate(uid, signal, yes, STRICT)
+
+        a = {
+            "old": choice(2, "the garage", 2),
+            "other": 0,
+            "locked": False,
+            "candidates": [choice(4, "home", 3), choice(6, "the office", 4)],
+        }
+        b = {
+            "old": candidate(0, {}, False, ()),
+            "other": 2,
+            "locked": False,
+            "candidates": [],
+        }
+        ambiguous = a | {"candidates": [*a["candidates"], choice(8, "home", 5)]}
+        self.assertEqual(joint(a, b), [4, 0])
+        self.assertEqual(joint(ambiguous, b), [0, 0])
+        verify([[a, b], [ambiguous, b]], [])
 
     def test_joint(self):
         def row(uid, s=-1, yes=True):
