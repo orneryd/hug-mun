@@ -1,0 +1,13 @@
+stage,method,possible,right,wrong,ambiguous,none,conflict
+arrival,vehicle,18,11,0,7,0,0
+arrival,history,15,10,0,0,8,0
+arrival,lex_model,15,6,4,0,8,0
+arrival,graph_model,15,5,4,0,9,0
+arrival,lex_model_safe,15,5,0,0,13,0
+arrival,graph_model_safe,15,4,0,0,14,0
+final,vehicle,18,15,0,3,0,0
+final,history,18,15,0,0,3,0
+final,lex_model,18,10,5,0,3,0
+final,graph_model,18,13,1,0,4,0
+final,lex_model_safe,18,7,0,0,11,0
+final,graph_model_safe,18,12,0,0,6,0
