@@ -1,0 +1,4 @@
+arm,panel,options,question_anchor,source_anchor,both_anchors,different_owner,pick,alternative,ambiguous,opened,other_pick,verified,matches,prior_verified,prior_matches
+stage,400,103,103,28,12,0,10,3,17,0,1,1,1,1,1
+owner,400,103,103,28,12,0,9,3,17,0,1,1,1,1,1
+both,400,103,103,28,12,0,6,0,17,0,0,1,1,1,1

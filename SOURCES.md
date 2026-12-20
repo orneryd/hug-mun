@@ -209,3 +209,5 @@ The [original BibTeX](archive/nornicdb/docs/research/papers/persistence-semantic
 [Event identity, temporal evidence and database precedents](notes/ai-generated/literature-20261219/README.md) · [Citation checks and search](notes/ai-generated/literature-20261219/library.md) · [Versioned PDF catalog](notes/ai-generated/literature-20261219/catalog.csv) · 19 December 2026.
 
 [Speaker identity, corrections and replay](notes/ai-generated/arxiv-20261219/README.md) · [Six arXiv versions](notes/ai-generated/arxiv-20261219/catalog.csv) · 19 December 2026.
+
+[Speaker-relative ownership and event stage](notes/ai-generated/temporal-stage-owner/README.md) · [Methods and sources](notes/ai-generated/temporal-stage-owner/methods.md) · 19 December 2026.

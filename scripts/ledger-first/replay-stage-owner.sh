@@ -24,7 +24,7 @@ sh "$w/evidence/identity/check-stage-owner.sh"
 cmp "$LEAN_PATH/stage-owner.txt" "$n/stage-owner.txt"
 export LEAN_PATH="$lab/build:$base/build"
 (cd "$lab"; python3 -m unittest -v test_stage_owner)
-for task in trial score; do
+for task in trial score audit; do
     python3 "$d/stage_owner_${task}.py" "$s" "$notes" "$lab" "$base"
 done
 for f in "$n/results/"*.csv; do

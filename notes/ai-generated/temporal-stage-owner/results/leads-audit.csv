@@ -1,0 +1,4 @@
+name,side,query_action,source_action,normalized,action,comparable,agree,veto,support,day_match
+500K-17-2,a,schedule,schedule,schedule,1,theme,theme,0,1,0
+1M-13-1,a,schedule,schedule,schedule,1,theme,theme,0,1,0
+1M-29-1,a,join,attend,attend,1,theme,theme,0,1,0

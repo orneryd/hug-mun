@@ -1,0 +1,5 @@
+cut,arm,n,peers,correct,wrong,ambiguous,conflict,unknown,withheld
+arrival,distinct,18,1,5,0,11,0,2,13
+final,distinct,18,2,10,0,6,0,2,8
+arrival,reporter,18,0,5,0,11,0,2,13
+final,reporter,18,0,9,0,7,0,2,9

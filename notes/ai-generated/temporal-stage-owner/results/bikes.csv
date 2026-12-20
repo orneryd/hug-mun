@@ -1,0 +1,81 @@
+case,form,arm,pairs,answer
+distinct,relative,prior,1-2 1-3 2-3,0
+distinct,relative,stage,1-2 1-3 2-3,0
+distinct,relative,owner,1-2,2
+distinct,relative,both,1-2,2
+distinct,explicit,prior,1-2 1-3 2-3,0
+distinct,explicit,stage,1-2 1-3 2-3,0
+distinct,explicit,owner,1-2,2
+distinct,explicit,both,1-2,2
+other-only,relative,prior,1-2,0
+other-only,relative,stage,1-2,2
+other-only,relative,owner,,0
+other-only,relative,both,,0
+other-only,explicit,prior,1-2,0
+other-only,explicit,stage,1-2,2
+other-only,explicit,owner,,0
+other-only,explicit,both,,0
+same,relative,prior,1-2,0
+same,relative,stage,1-2,2
+same,relative,owner,1-2,2
+same,relative,both,1-2,2
+same,explicit,prior,1-2,0
+same,explicit,stage,1-2,2
+same,explicit,owner,1-2,2
+same,explicit,both,1-2,2
+shared-known,relative,prior,1-2,0
+shared-known,relative,stage,1-2,2
+shared-known,relative,owner,1-2,2
+shared-known,relative,both,1-2,2
+shared-known,explicit,prior,1-2,0
+shared-known,explicit,stage,1-2,2
+shared-known,explicit,owner,1-2,2
+shared-known,explicit,both,1-2,2
+shared-hidden,relative,prior,1-2,0
+shared-hidden,relative,stage,1-2,2
+shared-hidden,relative,owner,,0
+shared-hidden,relative,both,,0
+shared-hidden,explicit,prior,1-2,0
+shared-hidden,explicit,stage,1-2,2
+shared-hidden,explicit,owner,,0
+shared-hidden,explicit,both,,0
+transfer,relative,prior,1-2,0
+transfer,relative,stage,1-2,2
+transfer,relative,owner,1-2,2
+transfer,relative,both,1-2,2
+transfer,explicit,prior,1-2,0
+transfer,explicit,stage,1-2,2
+transfer,explicit,owner,1-2,2
+transfer,explicit,both,1-2,2
+repeated,relative,prior,1-2 1-3 2-3,0
+repeated,relative,stage,1-2 1-3 2-3,0
+repeated,relative,owner,1-2 1-3 2-3,0
+repeated,relative,both,1-2 1-3 2-3,0
+repeated,explicit,prior,1-2 1-3 2-3,0
+repeated,explicit,stage,1-2 1-3 2-3,0
+repeated,explicit,owner,1-2 1-3 2-3,0
+repeated,explicit,both,1-2 1-3 2-3,0
+plan,relative,prior,,0
+plan,relative,stage,,0
+plan,relative,owner,,0
+plan,relative,both,,0
+plan,explicit,prior,,0
+plan,explicit,stage,,0
+plan,explicit,owner,,0
+plan,explicit,both,,0
+cancel,relative,prior,1-2,0
+cancel,relative,stage,1-2,0
+cancel,relative,owner,1-2,0
+cancel,relative,both,1-2,0
+cancel,explicit,prior,1-2,0
+cancel,explicit,stage,1-2,0
+cancel,explicit,owner,1-2,0
+cancel,explicit,both,1-2,0
+unclear,relative,prior,1-2 1-3 2-3,0
+unclear,relative,stage,1-2 1-3 2-3,2
+unclear,relative,owner,1-2 1-3 2-3,2
+unclear,relative,both,1-2 1-3 2-3,0
+unclear,explicit,prior,1-2 1-3 2-3,0
+unclear,explicit,stage,1-2 1-3 2-3,2
+unclear,explicit,owner,1-2 1-3 2-3,2
+unclear,explicit,both,1-2 1-3 2-3,0

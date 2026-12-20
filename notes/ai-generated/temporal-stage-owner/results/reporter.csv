@@ -1,0 +1,79 @@
+report,cut,view,site,minute,arm,peers,options,reason,answer
+r01,arrival,original,B,5,distinct,,1 2,ambiguous,0
+r01,arrival,site,A,5,distinct,,1,accepted,1
+r01,arrival,site,C,5,distinct,,1 2,ambiguous,0
+r01,arrival,site,J,5,distinct,,1 2,ambiguous,0
+r01,final,original,B,5,distinct,,1 2,ambiguous,0
+r01,final,site,A,5,distinct,,1,accepted,1
+r01,final,site,C,5,distinct,,1 2,ambiguous,0
+r01,final,site,J,5,distinct,,1 2,ambiguous,0
+r02,arrival,original,J,5,distinct,,2,accepted,2
+r02,final,original,J,5,distinct,,2,accepted,2
+r03,arrival,original,B,5,distinct,,,unknown,0
+r03,final,original,B,5,distinct,,,unknown,0
+r04,arrival,original,Q,6,distinct,,3,accepted,3
+r04,final,original,Q,6,distinct,,3,accepted,3
+r05,arrival,original,B,6,distinct,,1,accepted,1
+r05,arrival,clock,B,4,distinct,,1,accepted,1
+r05,arrival,clock,B,8,distinct,,1,accepted,1
+r05,final,original,B,6,distinct,,1,accepted,1
+r05,final,clock,B,4,distinct,,1,accepted,1
+r05,final,clock,B,8,distinct,,1,accepted,1
+r06,arrival,original,C,10,distinct,,1 2 3,ambiguous,0
+r06,arrival,site,B,10,distinct,,1 2 3,ambiguous,0
+r06,arrival,site,D,10,distinct,,1 2 3,ambiguous,0
+r06,arrival,site,J,10,distinct,,1 2 3,ambiguous,0
+r06,arrival,site,Q,10,distinct,,1 2 3,ambiguous,0
+r06,final,original,C,10,distinct,,1 2 3,ambiguous,0
+r06,final,site,B,10,distinct,,1 2 3,ambiguous,0
+r06,final,site,D,10,distinct,,1 2 3,ambiguous,0
+r06,final,site,J,10,distinct,,1 2 3,ambiguous,0
+r06,final,site,Q,10,distinct,,1 2 3,ambiguous,0
+r07,arrival,original,C,10,distinct,,2,accepted,2
+r07,final,original,C,10,distinct,,2,accepted,2
+r08,arrival,original,C,10,distinct,,1 2 3,ambiguous,0
+r08,arrival,site,B,10,distinct,,1 2 3,ambiguous,0
+r08,arrival,site,D,10,distinct,,1 2 3,ambiguous,0
+r08,arrival,site,J,10,distinct,,1 2 3,ambiguous,0
+r08,arrival,site,Q,10,distinct,,1 2 3,ambiguous,0
+r08,final,original,C,10,distinct,,1 2 3,ambiguous,0
+r08,final,site,B,10,distinct,,1 2 3,ambiguous,0
+r08,final,site,D,10,distinct,,1 2 3,ambiguous,0
+r08,final,site,J,10,distinct,,1 2 3,ambiguous,0
+r08,final,site,Q,10,distinct,,1 2 3,ambiguous,0
+r09,arrival,original,C,12,distinct,,1 2 3,ambiguous,0
+r09,final,original,C,12,distinct,,1 2 3,ambiguous,0
+r10,arrival,original,D,15,distinct,,1 2 3,ambiguous,0
+r10,arrival,site,C,15,distinct,,1 2 3,ambiguous,0
+r10,arrival,site,E,15,distinct,,1 2 3,ambiguous,0
+r10,final,original,D,15,distinct,,1 2 3,ambiguous,0
+r10,final,site,C,15,distinct,,1 2 3,ambiguous,0
+r10,final,site,E,15,distinct,,1,accepted,1
+r11,arrival,original,Q,15,distinct,,1 2,ambiguous,0
+r11,final,original,Q,15,distinct,,2,accepted,2
+r12,arrival,original,D,15,distinct,,,unknown,0
+r12,final,original,D,15,distinct,,,unknown,0
+r13,arrival,original,B,17,distinct,,3,accepted,3
+r13,final,original,B,17,distinct,,3,accepted,3
+r14,arrival,original,A,1,distinct,,,unknown,0
+r14,final,original,A,1,distinct,,,unknown,0
+r15,arrival,original,D,16,distinct,,1 2 3,ambiguous,0
+r15,arrival,site,C,16,distinct,,1 2 3,ambiguous,0
+r15,arrival,site,E,16,distinct,,1 2 3,ambiguous,0
+r15,final,original,D,16,distinct,,1 3,ambiguous,0
+r15,final,site,C,16,distinct,,1 2 3,ambiguous,0
+r15,final,site,E,16,distinct,,1,accepted,1
+r16,arrival,original,L,21,distinct,,1 2 3,ambiguous,0
+r16,arrival,site,Q,21,distinct,,1 2 3,ambiguous,0
+r16,arrival,clock,L,19,distinct,,1 2 3,ambiguous,0
+r16,final,original,L,21,distinct,,2,accepted,2
+r16,final,site,Q,21,distinct,,2,accepted,2
+r16,final,clock,L,19,distinct,,2,accepted,2
+r17,arrival,original,E,22,distinct,,1 2 3,ambiguous,0
+r17,final,original,E,22,distinct,,1,accepted,1
+r18,arrival,original,A,23,distinct,,1 2 3,ambiguous,0
+r18,final,original,A,23,distinct,,3,accepted,3
+r19,arrival,original,C,10,distinct,,1 2 3,ambiguous,0
+r19,final,original,C,10,distinct,,1 2 3,ambiguous,0
+r20,arrival,original,C,-1,distinct,,,unknown,0
+r20,final,original,C,-1,distinct,,,unknown,0
