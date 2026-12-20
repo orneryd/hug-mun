@@ -4,6 +4,7 @@ package main
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"io"
 	"os"
@@ -22,7 +23,33 @@ type report struct {
 	Turn     int
 	Vector   []float32
 }
+
+// A measure is an unverified annotation on an ASSERTS edge. Its positions
+// count Unicode code points in that assertion, not bytes in the report.
+type measure struct {
+	Start, End       int
+	Raw, Unit, Value string
+	Activity         []string
+	Qualified        bool
+}
+
+func annotations(text string, items []measure) props {
+	if len(items) == 0 {
+		return nil
+	}
+	chars := []rune(text)
+	for _, item := range items {
+		require(item.Start >= 0 && item.Start < item.End && item.End <= len(chars))
+		require(string(chars[item.Start:item.End]) == item.Raw && item.Unit != "" && item.Value != "")
+	}
+	raw, err := json.Marshal(items)
+	must(err)
+	return props{"proposedMeasurements": string(raw)}
+}
+
 type request struct {
+	ExpandFirst     bool
+	Evidence        map[string][]measure
 	Query           string
 	Vector          []float32
 	Reports         []report
@@ -30,6 +57,7 @@ type request struct {
 	Cut             int
 }
 type response struct {
+	Expanded                         []string `json:",omitempty"`
 	Flat, Joint, Destination, Recent []string
 	Checked                          int
 }
@@ -45,6 +73,47 @@ func require(ok bool) {
 	}
 }
 func instant(turn int) string { return time.Unix(1704067200+int64(turn), 0).UTC().Format(time.RFC3339) }
+
+// firstPair checks one-hop provenance from either end. Both assertions must
+// be readable in this fixture. Local ordinals are not event timestamps.
+func firstPair(ctx context.Context, g storage.Engine, ranked []string, at time.Time) []string {
+	for _, id := range ranked {
+		var candidate []string
+		for _, incoming := range []bool{false, true} {
+			paths, err := edgelink.Read(ctx, g, storage.EdgeID("claim-"+id), "CANDIDATE", incoming)
+			must(err)
+			for _, p := range paths {
+				props := p.Relation.Properties
+				lo, hi, hasEnd, ok := storage.ReadTemporalBounds(props["validFrom"], props["validTo"])
+				if !ok || lo.IsZero() || !hasEnd || at.Before(lo) || !at.Before(hi) {
+					continue
+				}
+				if candidate != nil {
+					return nil
+				}
+				endpoints := []*storage.Edge{p.Source, p.Target}
+				for _, edge := range endpoints {
+					if edge.Type != "ASSERTS" || edge.ID != storage.EdgeID("claim-"+string(edge.StartNode)) {
+						return nil
+					}
+					_, err := g.GetNode(ctx, edge.StartNode)
+					if err != nil {
+						if errors.Is(err, storage.ErrNotFound) {
+							return nil
+						}
+						must(err)
+					}
+					candidate = append(candidate, string(edge.StartNode))
+				}
+			}
+		}
+		if candidate != nil {
+			return candidate
+		}
+	}
+	return nil
+}
+
 func run(r request) response {
 	ctx := context.Background()
 	owner := storage.NewMemoryEngine()
@@ -64,11 +133,21 @@ func run(r request) response {
 		turns[row.ID] = row.Turn
 		a, b := storage.NodeID(row.ID), storage.NodeID("body-"+row.ID)
 		nodes = append(nodes, &storage.Node{ID: a, Labels: []string{"Report"}, Properties: props{"title": row.ID, "content": row.Text}, ChunkEmbeddings: [][]float32{row.Vector}}, &storage.Node{ID: b, Labels: []string{"Source"}})
-		edges = append(edges, &storage.Edge{ID: storage.EdgeID("claim-" + row.ID), StartNode: a, EndNode: b, Type: "ASSERTS"})
+		edges = append(edges, &storage.Edge{ID: storage.EdgeID("claim-" + row.ID), StartNode: a, EndNode: b, Type: "ASSERTS", Properties: annotations(row.Text, r.Evidence[row.ID])})
 	}
 	err := g.BulkCreateNodes(ctx, nodes)
 	must(err)
 	must(g.BulkCreateEdges(ctx, edges))
+	if len(r.Evidence) > 0 {
+		for id, items := range r.Evidence {
+			require(turns[id] > 0 && len(items) > 0)
+			stored, e := g.GetEdge(ctx, storage.EdgeID("claim-"+id))
+			must(e)
+			want, e := json.Marshal(items)
+			must(e)
+			require(stored.Properties["proposedMeasurements"] == string(want))
+		}
+	}
 	for _, kind := range []string{"CANDIDATE", "ADJACENT"} {
 		links := r.Links
 		if kind == "ADJACENT" {
@@ -119,6 +198,11 @@ func run(r request) response {
 		return keys
 	}
 	res.Flat = get("", false)
+	if r.ExpandFirst {
+		at, err := time.Parse(time.RFC3339, instant(r.Cut))
+		must(err)
+		res.Expanded = firstPair(ctx, g, res.Flat, at)
+	}
 	res.Joint = get("CANDIDATE", true)
 	res.Destination = get("CANDIDATE", false)
 	res.Recent = get("ADJACENT", true)

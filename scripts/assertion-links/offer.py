@@ -63,7 +63,7 @@ def offers(bank, links, rows, want, idf, priority):
     return {k: result[k] for k in sorted(selected, key=lambda k: int(k[1:]))}
 
 
-def select(execute, bank, choices, q, qvec, vector):
+def select(execute, bank, choices, q, qvec, vector, *, evidence=None):
     # A local position is a source ordinal, never a real event time.
     chosen = {k: [] for k in MODES}
     stats = Counter()
@@ -89,6 +89,12 @@ def select(execute, bank, choices, q, qvec, vector):
             return result
 
         common = {"Query": q, "Vector": qvec, "Reports": reports, "Cut": len(reports)}
+        if evidence is not None:
+            annotations = {
+                ids[k, j]: data for k, j in coords if (data := evidence(k, j))
+            }
+            common["Evidence"] = annotations
+            stats["annotations"] += sum(map(len, annotations.values()))
         result = execute({**common, "Links": edges(1), "Adjacent": edges(2)})
         other = execute({**common, "Links": edges(3), "Adjacent": []})
         assert result["Flat"] == other["Flat"]

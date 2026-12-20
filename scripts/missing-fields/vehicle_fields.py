@@ -5,6 +5,7 @@ from pathlib import Path
 
 from clauses import csv_rows
 from discover import graph, save
+from fields import expand, propose, request, select
 from identity_slots_dates import verify
 from offer import MODES, pack
 from packet import bank_for, checks
@@ -13,10 +14,8 @@ from reader import load
 from timeline_axes import keywords
 from witness import vector
 
-from fields import expand, propose, request, select
 
-
-def run(s, notes, prior, out):
+def run(s, notes, prior, out, *, matcher=None, session=graph):
     verify(notes, prior, "input-seal.csv", "assertion-links")
     graphs, _ = checks(notes)
     bank = bank_for(s / "event-spans-v1", "fiction", graphs["fiction"])
@@ -34,7 +33,7 @@ def run(s, notes, prior, out):
     )
     assert len(keys) == 18 and len(cases) == 36
     rows = []
-    with graph(out) as execute:
+    with session(out) as execute:
         for case in cases:
             k = lookup[case["subject_report"]]
             visible = [
@@ -49,15 +48,19 @@ def run(s, notes, prior, out):
             q = "Which plate characters were reported? " + bank[k][0][2]
             want = keywords(q)
             priority = {j: 0 for j in visible}
-            choices = propose(
-                bank,
-                expand(bank, links, first) if out.name == "source" else links,
-                first,
-                request("Which plate characters were reported?"),
-                want,
-                {},
-                priority,
-            )
+            evidence = None
+            if matcher is not None:
+                choices, evidence = matcher(bank, links, first, q, priority)
+            else:
+                choices = propose(
+                    bank,
+                    expand(bank, links, first) if out.name == "source" else links,
+                    first,
+                    request("Which plate characters were reported?"),
+                    want,
+                    {},
+                    priority,
+                )
             chosen, stats = select(
                 execute,
                 bank,
@@ -65,6 +68,7 @@ def run(s, notes, prior, out):
                 q,
                 vector(q),
                 lambda j: vector(sources[j]["text"]),
+                evidence=evidence,
             )
             complete = [
                 [j, i, 0, len(r[2])] for j in visible for i, r in enumerate(bank[j])

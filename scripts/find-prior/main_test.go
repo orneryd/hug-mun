@@ -1,6 +1,12 @@
 package main
 
-import "testing"
+import (
+	"context"
+	"github.com/orneryd/nornicdb/pkg/edgelink"
+	"github.com/orneryd/nornicdb/pkg/storage"
+	"testing"
+	"time"
+)
 
 func TestUnguidedHitCannotReplaceAValidatedLink(t *testing.T) {
 	t.Setenv("NORNICDB_EXPERIMENTAL_GUIDED_TRAVERSAL_ENABLED", "true")
@@ -16,5 +22,78 @@ func TestUnguidedHitCannotReplaceAValidatedLink(t *testing.T) {
 	r.Links = nil
 	if miss := run(r); miss.Checked != 0 || len(miss.Joint) != 0 || len(miss.Flat) != 3 {
 		t.Fatalf("%+v", miss)
+	}
+}
+
+func TestSourceBinding(t *testing.T) {
+	if annotations("no value", nil) != nil {
+		t.Fatal("unexpected annotation")
+	}
+	good := measure{Start: 2, End: 5, Raw: "€25", Unit: "EUR", Value: "25"}
+	if annotations("🚲 €25", []measure{good})["proposedMeasurements"] == nil {
+		t.Fatal("missing value")
+	}
+	for _, alter := range []func(*measure){
+		func(m *measure) { m.Start = -1 }, func(m *measure) { m.End = 2 }, func(m *measure) { m.End = 7 },
+		func(m *measure) { m.Raw = "€26" }, func(m *measure) { m.Unit = "" }, func(m *measure) { m.Value = "" },
+	} {
+		func() {
+			defer func() {
+				if recover() != "invalid graph or result" {
+					t.Fatal("expected rejected annotation")
+				}
+			}()
+			v := good
+			alter(&v)
+			annotations("🚲 €25", []measure{v})
+		}()
+	}
+}
+
+func TestFirstPair(t *testing.T) {
+	ctx := context.Background()
+	owner := storage.NewMemoryEngine()
+	defer owner.Close()
+	g := storage.NewNamespacedEngine(owner, "blind")
+	for _, id := range []string{"a", "b", "c", "body"} {
+		_, err := g.CreateNode(ctx, &storage.Node{ID: storage.NodeID(id), Labels: []string{"Report"}})
+		must(err)
+	}
+	for _, id := range []string{"a", "b", "c"} {
+		must(g.CreateEdge(ctx, &storage.Edge{ID: storage.EdgeID("claim-" + id), Type: "ASSERTS", StartNode: storage.NodeID(id), EndNode: "body"}))
+	}
+	add := func(from string) {
+		l := edgelink.Link{ID: storage.EdgeID("path-" + from), Type: "CANDIDATE", From: storage.EdgeID("claim-" + from), To: "claim-a", Properties: props{"validFrom": instant(2), "validTo": instant(4)}}
+		must(l.Create(ctx, g))
+	}
+	read := func(seed string, cut int) []string {
+		at, err := time.Parse(time.RFC3339, instant(cut))
+		must(err)
+		return firstPair(ctx, g, []string{seed}, at)
+	}
+	add("b")
+	for _, seed := range []string{"a", "b"} {
+		if got := read(seed, 2); len(got) != 2 || got[0] != "b" || got[1] != "a" {
+			t.Fatalf("seed %s returned %v", seed, got)
+		}
+	}
+	if read("c", 2) != nil || read("a", 1) != nil || read("b", 4) != nil {
+		t.Fatal("invalid path")
+	}
+	add("c")
+	if read("a", 3) != nil {
+		t.Fatal("competing paths")
+	}
+}
+
+func TestActivityEvidence(t *testing.T) {
+	t.Setenv("NORNICDB_EXPERIMENTAL_GUIDED_TRAVERSAL_ENABLED", "true")
+	r := request{Query: "bike repair", Vector: []float32{1, 0, 0}, Cut: 2, ExpandFirst: true, Reports: []report{
+		{"x", "bike repair", 1, []float32{1, 0, 0}},
+		{"y", "bike repair took 2 hours", 2, []float32{1, 0, 0}},
+	}, Links: [][2]string{{"y", "x"}}, Evidence: map[string][]measure{"y": {{Start: 17, End: 24, Raw: "2 hours", Unit: "s@3600", Value: "2", Activity: []string{"repair"}, Qualified: true}}}}
+	got := run(r)
+	if len(got.Expanded) != 2 || got.Expanded[0] != "y" || got.Expanded[1] != "x" {
+		t.Fatalf("%+v", got)
 	}
 }

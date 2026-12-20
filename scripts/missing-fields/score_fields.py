@@ -5,6 +5,7 @@ from pathlib import Path
 from statistics import mean
 
 from clauses import csv_rows
+from fields import ARMS, NUMBER, study
 from identity_slots_dates import verify
 from intact_score import paired
 from inventory_score import measure_packets
@@ -14,8 +15,6 @@ from reader import load
 from repeated_content import Content
 from role_match_score import rotated_references
 from sequence_score import chronology
-
-from fields import ARMS, NUMBER, study
 
 
 def digits(text):
@@ -70,12 +69,12 @@ class Numbers(Content):
                 )
 
 
-def summarize(out, details, seq):
+def summarize(out, details, seq, arms=ARMS):
     scores = {}
     summary = []
     comparisons = []
     for version in ("original", "corrected"):
-        for m in ARMS:
+        for m in arms:
             subset = [
                 r for r in details if r["method"] == m and r["version"] == version
             ]
@@ -94,7 +93,7 @@ def summarize(out, details, seq):
                     "other": sum(r["other"] for r in subset),
                 }
             )
-        for m in ARMS[:-1]:
+        for m in arms[:-1]:
             before, after = scores[version, m], scores[version, "Pair"]
             assert before.keys() == after.keys()
             comparisons.append(

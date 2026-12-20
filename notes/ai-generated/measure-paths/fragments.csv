@@ -1,0 +1,9 @@
+stage,method,groups,paths,hidden,eligible,found,wrong_span,max_chars
+arrival,Flat,24,24,13,13,13,0,1522
+arrival,Neighbor,24,20,13,13,10,1,1522
+arrival,Shuffle,24,22,13,13,8,4,1522
+arrival,Pair,24,20,13,13,11,0,1522
+final,Flat,36,34,13,13,13,0,1522
+final,Neighbor,36,27,13,13,10,1,1522
+final,Shuffle,36,31,13,13,8,4,1522
+final,Pair,36,27,13,13,11,0,1522
