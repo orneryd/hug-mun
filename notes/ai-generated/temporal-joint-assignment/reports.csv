@@ -1,0 +1,5 @@
+stage,method,right,wrong,ambiguous,conflict
+arrival,shared,11,0,7,0
+arrival,exclusive,5,0,1,12
+final,shared,15,0,3,0
+final,exclusive,0,0,0,18
