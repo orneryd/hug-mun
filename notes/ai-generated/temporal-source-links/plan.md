@@ -1,0 +1,10 @@
+# AI-generated plan · Should the answerer see the original passages?
+
+Codex · 19 December 2026 · Paired exploratory reader experiment · Independent review pending
+
+Prediction — giving a small local model the source behind each proposed event will increase exact day/week answers versus the same compact timeline alone. Measure errors and withheld answers independently. An answer gain accompanied by more errors does not establish safer answering.
+
+- Freeze the published [joint selector](../temporal-attention-window/README.md) at 16k / 24. Reuse its selected dates and passage pointers. Both arms get the question, the same proposed events, stored fields where available, a turn pointer and a candidate day difference only when both years are explicit. The second arm also gets the original selected user passages. Same 16,000-character input ceiling. Log actual sizes. Links alone are opaque to the reader. Added text and added length are confounded.
+- Run Qwen3.5 9B Q4_K_M locally with thinking off, temperature zero, seed 20261219, constrained output in elapsed days or unknown. Alternate arm order, no history shared in messages, no model judge. No new source selection or retries on wrong answers. Freeze outputs before scoring. Count truncation or invalid output separately. Stop after the two arms.
+- Run all 200 previously seen temporal questions with no answer labels. Primary outcome is the paired exact count on 150 expanded original day/week labels. Report the 121 strict subset and both corrected-v1 views separately. Exclude nonnumeric targets from duration scoring. Include abstentions as misses. Use the same 10,000 conversation resamples and seed as the [window comparison](../temporal-attention-window/methods.md). Report if numeric matches lack selection support. No production promotion.
+- Fictional controls separately ask for an explicitly observed maneuver per report, with or without its source. Use the same movement field and question at both cutoffs, replay identical inputs once. Retain the checked vehicle assignments and ambiguity counts. This tests a reader with the linked text, not the accuracy of the vehicle resolver.
