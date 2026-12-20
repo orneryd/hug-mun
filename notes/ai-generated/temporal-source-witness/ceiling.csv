@@ -1,0 +1,5 @@
+view,mode,n,dated,possible,right,wrong,withheld
+original,expanded,150,51,3,3,0,147
+original,strict,121,41,2,2,0,119
+corrected-v1,expanded,150,51,3,3,0,147
+corrected-v1,strict,121,41,2,2,0,119

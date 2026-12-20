@@ -1,0 +1,13 @@
+cut,arm,group,n,correct_positive,false_positive,miss,withheld
+arrival,pointer,all,20,3,0,1,17
+arrival,pointer,originals,18,3,0,1,15
+arrival,strict,all,20,3,0,1,17
+arrival,strict,originals,18,3,0,1,15
+arrival,pointer,relays,2,0,0,0,2
+arrival,strict,relays,2,0,0,0,2
+final,pointer,all,20,3,0,1,17
+final,pointer,originals,18,3,0,1,15
+final,strict,all,20,3,0,1,17
+final,strict,originals,18,3,0,1,15
+final,pointer,relays,2,0,0,0,2
+final,strict,relays,2,0,0,0,2

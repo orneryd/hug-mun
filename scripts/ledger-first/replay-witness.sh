@@ -26,3 +26,8 @@ python3 "$d/witness_score.py" "$s" "$notes" "$lab" "$lab/corrected" "$study/seal
 for f in answers reports outcomes scores paired controls sizes; do
   cmp "$lab/$f.csv" "$study/$f.csv"
 done
+python3 "$d/witness_diagnostic.py" "$s" "$notes" "$lab" "$study/examples.csv"
+python3 "$d/witness_diagnostic_score.py" "$study" "$lab"
+for f in examples copies bound ceiling; do
+  cmp "$lab/$f.csv" "$study/$f.csv"
+done
