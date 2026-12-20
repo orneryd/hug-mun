@@ -1,0 +1,17 @@
+# Can a linked assertion recover the missing part of an event?
+
+AI-generated protocol · Codex · 20 December 2026 · Reused development material · Independent review pending
+
+Predict that offering a missing assertion from the same report as an already retrieved assertion will raise mean strict BEAM wording coverage over the previous linked packet and over plain adjacency. Require no loss of complete cited-source sets to recommend adopting it. The secondary outcome is the length of the supported chronological sequence. Keep the [earlier ordering evaluator](../event-budget/methods.md), strict one-assertion threshold, both versions, unrelated control and questionnaire router. No combined text scores. Use 200 ordering questions, 1,536 items, all 2,000 questions for source and both rubric audits, 32,000 characters including handles. Use paired conversation resampling within length.
+
+Propose within-report links from the original spans without reading questions, source keys for scoring or expected answers. Keep explicit disagreements separate. A similar topic, time expression, pronoun or continuation can nominate context. None authorizes an assertion or moves attributes. On chronology queries consider one missing endpoint per source. Use up to 60 candidates in chronological groups of ten, guided retrieval and projected links. Admit the two endpoints together, paying for both. Compare ordinary ranking, immediate neighbors, deterministic shuffled alternatives within the same report, and keeping every source. Start from the frozen linked packet and include dated search as a second historical control. Record path and fallback counts. Leave both attention mechanisms off.
+
+Keep the separate fictional police control and rerun the proposal and pair selection on the original text available at receipt and final cutoff. All accessible whole reports must fit under 16,000 characters. Measure truncation, possible identities, incorrect matches, ambiguity, conflicts and abstention. No new model calls. Stop at one complete assessment and identify follow-ups separately.
+
+## Exploratory diagnosis after sealing
+
+Broad pair allocation removed 909 report appearances. Locate the limiting stage with scoring-only, unlimited comparisons. Starting at the linked control, first finish visible statements, then reopen directly linked statements, then follow all provisional links within the same report, then reopen the entire report. In a separate branch, add the statements in the chosen Pair packet to the original without charging for replacements. Keep these diagnostic counts separate from budgeted results. Check whether a transitive link actually offers enough additional coverage to warrant testing.
+
+## Exploratory depth comparison
+
+The original and Pair packets together covered 785 items without the space limit. All direct links reached 863. Retain the actual guided choices and try admitting up to 12, 24 or 60 pairs total instead of one per group. Fill remaining places with the other blind proposals in descending parent report cosine order, using source order to break ties. This tests expanding a guided result with unranked provisional links. The extra proposals do not receive their own guided vote. Compare with direct expansion under source conservation. Require the same 32,000 characters for every packet. Keep the police control frozen because all statements already fit. No additional tuning on these outcomes.
