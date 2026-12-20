@@ -1,0 +1,17 @@
+case,query,first,second,expected
+time,I collected my bike on Monday.,I collected my bike on Tuesday.,I collected my bike on Monday.,2
+place,Mara collected the bike at Birch.,Mara collected the bike at Cedar.,Mara collected the bike at Birch.,2
+object,Mara collected the green bicycle.,Mara collected the blue bicycle.,Mara collected the green bike.,2
+deadline,I collected the bike on Monday.,I must collect the bike by Monday.,I collected the bike on Monday.,2
+plan,I collected the bike on Monday.,I planned to collect the bike on Monday.,I collected the bike on Monday.,2
+denial,I collected the bike at Birch.,I never collected the bike at Birch.,I collected the bike at Birch.,2
+year,I collected the bike on 2025-02-01.,I collected the bike on 2024-02-01.,I collected the bike on 2025-02-01.,2
+unknown,I collected the bike on February 1.,I collected the bike on 2025-02-01.,I collected the bike on 2024-02-01.,0
+tie,I picked up the bike.,I picked up the bike at Birch.,I picked up the bike at Cedar.,0
+same,I returned the bike.,I returned the bike.,I returned the bike.,0
+wrong,Mara collected the bike on Monday.,Mara collected the bike on Tuesday.,Mara collected the bike on Wednesday.,0
+reversed,Mara returned the bicycle at Cedar.,Mara returned the bike at Cedar.,Mara returned the bike at Birch.,1
+agent,Mara returned the bike.,Mara returned the bike.,June returned the bike.,1
+two,I collected the bike on Friday.,I collected the bike on Tuesday and fixed it on Friday.,I collected the bike on Friday.,2
+future,I collected the bike.,I will collect the bike.,I may collect the bike.,0
+partial,I collected the bike on 2025-02-01.,I collected the bike on February 1.,I collected the bike on 2025-02-01.,2
