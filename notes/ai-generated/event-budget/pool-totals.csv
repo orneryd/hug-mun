@@ -1,0 +1,3 @@
+questions,group,omitted,restored,cited_omitted,cited_restored,lost,cited_lost,valid,prior_complete,after_complete,prior_strict,prior_ordered,after_strict,after_ordered,events,mean_chars
+221,routed,1032,1032,27,27,498,12,199,71,75,738,698,727,686,1516,31863.135746606335
+197,ordering,960,960,27,27,470,12,188,62,66,738,698,727,686,1516,31860.05076142132
