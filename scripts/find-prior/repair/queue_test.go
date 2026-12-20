@@ -54,8 +54,23 @@ func initialize(g storage.Engine) {
 
 func receive(g storage.Engine, a amendment, d int) {
 	assert(regexp.MustCompile("^[a-z]+$").MatchString(a.ID))
-	report(g, a, d)
+	atomicWrite(g, func(view storage.Engine) { report(view, a, d) })
 	v := current(g)
+	// A legal addition must never be attempted against an immutable published
+	// version. Only collisions and invalid periods go to the rejection path.
+	if !a.Pointer && a.Lo < a.Hi && len(contextRows(g, v, a)) == 0 {
+		atomicWrite(g, func(view storage.Engine) {
+			live := current(view)
+			slot := property(view, "slot")
+			if live != v || !a.Authorized || a.Subject != slot["subject"] || a.Facet != slot["facet"] || a.Value == "" || a.Old != "" || a.Explicit || a.Hi > d {
+				node(view, "hold-"+a.ID, "Hold", props{"reason": "unverified addition", "recorded": day(d)}, 0)
+				check(view.CreateEdge(ctx, edge("holds-"+a.ID, "hold-"+a.ID, a.ID, "HOLDS", props{})))
+				return
+			}
+			publish(view, live, a, nil, d)
+		})
+		return
+	}
 	attempt := edge("attempt-"+a.ID, v, a.ID, "STATE", props{"version": v, "lo": day(a.Lo), "hi": day(a.Hi), "value": a.Value})
 	want := storage.ConstraintTemporal
 	if a.Pointer {
@@ -69,9 +84,11 @@ func receive(g storage.Engine, a amendment, d int) {
 	}
 	_, err = g.GetEdge(ctx, attempt.ID)
 	assert(errors.Is(err, storage.ErrNotFound))
-	key := "failure-" + a.ID
-	node(g, key, "RejectedWrite", props{"reason": string(violation.Type), "detail": violation.Error(), "received": day(d), "version": v}, 0)
-	check(g.CreateEdge(ctx, edge("failed-"+a.ID, key, a.ID, "REJECTED", props{"validFrom": day(d), "validTo": day(31)})))
+	atomicWrite(g, func(g storage.Engine) {
+		key := "failure-" + a.ID
+		node(g, key, "RejectedWrite", props{"reason": string(violation.Type), "detail": violation.Error(), "received": day(d), "version": v}, 0)
+		check(g.CreateEdge(ctx, edge("failed-"+a.ID, key, a.ID, "REJECTED", props{"validFrom": day(d), "validTo": day(31)})))
+	})
 }
 
 func load(g storage.Engine, id string) amendment {
@@ -99,12 +116,20 @@ func connect(g storage.Engine, id, best, kind string, d int) {
 
 // Discover outstanding requests from the graph, even without the importer.
 func pending(g storage.Engine) []string {
-	failures, err := g.GetNodesByLabel(ctx, "RejectedWrite")
+	return outstanding(g, "RejectedWrite", "failure-", "review-")
+}
+
+func awaitingDecision(g storage.Engine) []string {
+	return outstanding(g, "Review", "review-", "decision-")
+}
+
+func outstanding(g storage.Engine, label, prefix, next string) []string {
+	records, err := g.GetNodesByLabel(ctx, label)
 	check(err)
 	ids := []string{}
-	for _, f := range failures {
-		id := strings.TrimPrefix(string(f.ID), "failure-")
-		_, err := g.GetNode(ctx, storage.NodeID("review-"+id))
+	for _, f := range records {
+		id := strings.TrimPrefix(string(f.ID), prefix)
+		_, err := g.GetNode(ctx, storage.NodeID(next+id))
 		if errors.Is(err, storage.ErrNotFound) {
 			ids = append(ids, id)
 		} else {
@@ -184,8 +209,10 @@ func review(g storage.Engine, id string, d int) {
 	var vote string
 	read(&vote)
 	assert(vote == "CORRECT" || vote == "HOLD" || vote == "DUPLICATE")
-	node(g, "review-"+id, "Review", props{"vote": vote, "evidence": prior, "policy": os.Getenv("REVIEW_POLICY"), "target": best, "recorded": day(d), "reviewer": os.Getenv("REVIEW_SOURCE")}, 0)
-	check(g.CreateEdge(ctx, edge("reviews-"+id, "review-"+id, f, "REVIEWS", props{})))
+	atomicWrite(g, func(g storage.Engine) {
+		node(g, "review-"+id, "Review", props{"vote": vote, "evidence": prior, "policy": os.Getenv("REVIEW_POLICY"), "target": best, "recorded": day(d), "reviewer": os.Getenv("REVIEW_SOURCE")}, 0)
+		check(g.CreateEdge(ctx, edge("reviews-"+id, "review-"+id, f, "REVIEWS", props{})))
+	})
 }
 
 func permit(g storage.Engine, v string, a amendment, best string, d int) *storage.Edge {
@@ -245,7 +272,7 @@ func publish(g storage.Engine, v string, a amendment, old *storage.Edge, d int) 
 	return next
 }
 
-func resolve(g storage.Engine, id string, d int) {
+func decide(g storage.Engine, id string, d int) {
 	if finished(g, id) {
 		return
 	}
@@ -271,8 +298,7 @@ func resolve(g storage.Engine, id string, d int) {
 	}
 }
 
-// A scheduled close is not a power failure. Test retry after a completed
-// decision separately from interruption during a publication.
+// A scheduled close is not a power failure. See atomic_test.go for rollback tests.
 func stage(path string, work func(storage.Engine)) {
 	db, g := open(path)
 	defer func() { check(db.Close()) }()
@@ -388,6 +414,7 @@ func TestReviewQueue(t *testing.T) {
 		}
 	}
 	stage(path, func(g storage.Engine) {
+		assert(len(awaitingDecision(g)) == 0)
 		original, last := spans(g, "base"), spans(g, current(g))
 		for i := 2; i < 31; i++ {
 			want := "testing"
@@ -426,8 +453,7 @@ func TestLateGap(t *testing.T) {
 	stage(path, initialize)
 	stage(path, func(g storage.Engine) {
 		a := amendment{ID: "late", Authorized: true, Subject: "Bike X", Facet: "status", Value: "new", Lo: 1, Hi: 2, Text: "Reported Jan 15. New from Jan 1 up to Jan 2."}
-		report(g, a, 15)
-		publish(g, current(g), a, nil, 15)
+		receive(g, a, 15)
 	})
 	stage(path, func(g storage.Engine) {
 		for _, r := range spans(g, knownAt(g, 14)) {
