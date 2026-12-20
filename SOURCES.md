@@ -249,3 +249,5 @@ The [original BibTeX](archive/nornicdb/docs/research/papers/persistence-semantic
 [Operation routing and interval order](notes/ai-generated/temporal-operation-router/README.md) · [Methods, proofs and sources](notes/ai-generated/temporal-operation-router/methods.md) · 20 December 2026.
 
 [Reopening source assertions for timeline questions](notes/ai-generated/temporal-reopen-source/README.md) · [Reader, sources and proof limits](notes/ai-generated/temporal-reopen-source/methods.md) · 20 December 2026.
+
+[Overlapping report windows and alternative trips](notes/ai-generated/temporal-action-windows/README.md) · [Methods, sources and proof limits](notes/ai-generated/temporal-action-windows/methods.md) · 20 December 2026.

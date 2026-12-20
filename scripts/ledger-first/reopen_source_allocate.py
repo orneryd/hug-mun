@@ -32,7 +32,7 @@ def waterfill(maxima, weights, budget):
     return {k: min(maxima[k], low * weights[k]) for k in maxima}
 
 
-def allocate(bank, keys, query, terms, scores, mode):
+def allocate(bank, keys, query, terms, scores, mode, *, priority=None):
     choices = {}
     represented = set(keys)
     for k in keys:
@@ -52,9 +52,8 @@ def allocate(bank, keys, query, terms, scores, mode):
             key=rank,
             reverse=True,
         )
-    mass = {
-        k: 1 + int(mode != "equal" and 4 * j < len(keys)) for j, k in enumerate(keys)
-    }
+    limit = (len(keys) + 3) // 4 if priority is None else priority
+    mass = {k: 1 + int(mode != "equal" and j < limit) for j, k in enumerate(keys)}
     out = {k: [] for k in keys}
     remaining = LIMIT
     for depth in range(max(map(len, choices.values()))):

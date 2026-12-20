@@ -1,0 +1,109 @@
+stage,mode,report,vehicles,pick,times,clock
+arrival,independent,r01,v1,v1,5,5
+arrival,independent,r02,v2,v2,5,5
+arrival,independent,r04,v3,v3,6,6
+arrival,independent,r05,v1,v1,4 5 6 7 8,U
+arrival,independent,r06,v1 v2,U,10,10
+arrival,independent,r07,v2,v2,10,10
+arrival,independent,r08,v1,v1,10,10
+arrival,independent,r09,v3,v3,12,12
+arrival,independent,r10,v1 v2 v3,U,15,15
+arrival,independent,r11,v1 v2,U,15,15
+arrival,independent,r13,v3,v3,17,17
+arrival,independent,r14,v1,v1,1,1
+arrival,independent,r15,v2,v2,16,16
+arrival,independent,r16,v1 v2,U,19 20 21 22,U
+arrival,independent,r17,v1,v1,22,22
+arrival,independent,r18,v1 v2 v3,U,23,23
+arrival,independent,r19,v1 v2,U,10,10
+arrival,independent,r20,v1 v2 v3,U,8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26,U
+arrival,joint,r01,v1,v1,5,5
+arrival,joint,r02,v2,v2,5,5
+arrival,joint,r04,v3,v3,6,6
+arrival,joint,r05,v1,v1,4 5 6 7 8,U
+arrival,joint,r06,v1 v2,U,10,10
+arrival,joint,r07,v2,v2,10,10
+arrival,joint,r08,v1,v1,10,10
+arrival,joint,r09,v3,v3,12,12
+arrival,joint,r10,v1 v2,U,15,15
+arrival,joint,r11,v1 v2,U,15,15
+arrival,joint,r13,v3,v3,17,17
+arrival,joint,r14,v1,v1,1,1
+arrival,joint,r15,v2,v2,16,16
+arrival,joint,r16,v1,v1,20 21 22,U
+arrival,joint,r17,v1 v2,U,22,22
+arrival,joint,r18,v3,v3,23,23
+arrival,joint,r19,v1 v2,U,10,10
+arrival,joint,r20,v1 v2 v3,U,9 10 11 12 13,U
+arrival,extra,r01,v1,v1,5,5
+arrival,extra,r02,v2,v2,5,5
+arrival,extra,r04,v3,v3,6,6
+arrival,extra,r05,v1,v1,4 5 6 7 8,U
+arrival,extra,r06,v1 v2,U,10,10
+arrival,extra,r07,v1 v2,U,10,10
+arrival,extra,r08,v1 v2,U,10,10
+arrival,extra,r09,v1 v2 v3,U,12,12
+arrival,extra,r10,v1 v2 v3,U,15,15
+arrival,extra,r11,v1 v2,U,15,15
+arrival,extra,r13,v3,v3,17,17
+arrival,extra,r14,v1,v1,1,1
+arrival,extra,r15,v1 v2,U,16,16
+arrival,extra,r16,v1 v2,U,20 21 22,U
+arrival,extra,r17,v1 v2,U,22,22
+arrival,extra,r18,v3,v3,23,23
+arrival,extra,r19,v1 v2,U,10,10
+arrival,extra,r20,v1 v2 v3,U,9 10 11 12 13,U
+final,independent,r01,v1,v1,5,5
+final,independent,r02,v2,v2,5,5
+final,independent,r04,v3,v3,6,6
+final,independent,r05,v1,v1,4 5 6 7 8,U
+final,independent,r06,v1 v2,U,10,10
+final,independent,r07,v2,v2,10,10
+final,independent,r08,v1,v1,10,10
+final,independent,r09,v3,v3,12,12
+final,independent,r10,v1,v1,15,15
+final,independent,r11,v2,v2,15,15
+final,independent,r13,v3,v3,17,17
+final,independent,r14,v1,v1,1,1
+final,independent,r15,,U,,U
+final,independent,r16,v2,v2,19 20 21 22,U
+final,independent,r17,v1,v1,22,22
+final,independent,r18,v3,v3,23,23
+final,independent,r19,v1 v2,U,10,10
+final,independent,r20,v1 v2 v3,U,8 9 10 11 12 13 14 15 16,U
+final,joint,r01,v1,v1,5,5
+final,joint,r02,v2,v2,5,5
+final,joint,r04,v3,v3,6,6
+final,joint,r05,v1,v1,5 6,U
+final,joint,r06,v1 v2,U,10,10
+final,joint,r07,v2,v2,10,10
+final,joint,r08,v1,v1,10,10
+final,joint,r09,v3,v3,12,12
+final,joint,r10,v1,v1,15,15
+final,joint,r11,v2,v2,15,15
+final,joint,r13,v3,v3,17,17
+final,joint,r14,v1,v1,1,1
+final,joint,r15,v1,v1,16,16
+final,joint,r16,v2,v2,20 21 22,U
+final,joint,r17,v1,v1,22,22
+final,joint,r18,v3,v3,23,23
+final,joint,r19,v1 v2,U,10,10
+final,joint,r20,v1 v2 v3,U,9 10 11 12 13,U
+final,extra,r01,v1,v1,5,5
+final,extra,r02,v2,v2,5,5
+final,extra,r04,v3,v3,6,6
+final,extra,r05,v1,v1,5 6 7,U
+final,extra,r06,v1 v2,U,10,10
+final,extra,r07,v1 v2,U,10,10
+final,extra,r08,v1 v2,U,10,10
+final,extra,r09,v3,v3,12,12
+final,extra,r10,v1,v1,15,15
+final,extra,r11,v2,v2,15,15
+final,extra,r13,v3,v3,17,17
+final,extra,r14,v1,v1,1,1
+final,extra,r15,v1,v1,16,16
+final,extra,r16,v2,v2,20 21 22,U
+final,extra,r17,v1,v1,22,22
+final,extra,r18,v3,v3,23,23
+final,extra,r19,v1 v2,U,10,10
+final,extra,r20,v1 v2 v3,U,9 10 11 12 13,U

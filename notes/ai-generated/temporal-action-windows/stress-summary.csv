@@ -1,0 +1,13 @@
+kind,policy,stage,decisions,right,wrong,open,conflict,target_right,target_wrong,target_open,target_conflict,different_wrong
+original,strict,arrival,18,10,2,6,0,0,0,0,0,0
+original,strict,final,18,15,0,3,0,0,0,0,0,0
+original,visibility,arrival,18,11,0,7,0,0,0,0,0,0
+original,visibility,final,18,15,0,3,0,0,0,0,0,0
+changed,strict,arrival,270,149,32,89,0,6,5,4,0,4
+changed,strict,final,270,223,2,45,0,11,2,2,0,2
+changed,visibility,arrival,270,160,4,106,0,5,4,6,0,4
+changed,visibility,final,270,223,2,45,0,11,2,2,0,2
+warned,strict,arrival,270,149,32,89,0,6,5,4,0,4
+warned,strict,final,270,223,2,45,0,11,2,2,0,2
+warned,visibility,arrival,270,161,0,109,0,6,0,9,0,0
+warned,visibility,final,270,223,0,47,0,11,0,4,0,0

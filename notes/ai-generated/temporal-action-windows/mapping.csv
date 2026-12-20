@@ -1,0 +1,11 @@
+category,valid,absent,empty,missing,ambiguous,nonuser,groups,mapped,complete
+abstention,0,200,0,0,0,0,0,0,0
+contradiction_resolution,196,0,1,0,3,0,0,0,0
+event_ordering,191,0,0,1,8,0,2745,2744,199
+information_extraction,139,0,0,0,6,55,0,0,0
+instruction_following,198,0,0,0,2,0,0,0,0
+knowledge_update,189,1,9,0,1,0,0,0,0
+multi_session_reasoning,124,0,0,0,7,69,0,0,0
+preference_following,195,0,2,0,3,0,0,0,0
+summarization,17,8,4,0,8,163,0,0,0
+temporal_reasoning,195,0,0,0,3,2,0,0,0
