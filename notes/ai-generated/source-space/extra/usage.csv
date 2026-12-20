@@ -1,0 +1,2 @@
+queries,offered,implicit_offers,offers,explicit,live,Pair_offered,Pair_used,Pair_chars,Pair_trimmed,Pair_saved,Pair_label_saving,reverse_offered,reverse_used,reverse_chars,reverse_trimmed,reverse_saved,reverse_label_saving,shortest_offered,shortest_used,shortest_chars,shortest_trimmed,shortest_saved,shortest_label_saving
+2000,1598,655,21023,1030,21023,17787,12959,32000,0,0,2034955,17787,12551,32000,0,0,2034955,17787,14026,32000,0,0,2034955

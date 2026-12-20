@@ -97,3 +97,19 @@ func TestActivityEvidence(t *testing.T) {
 		t.Fatalf("%+v", got)
 	}
 }
+
+func TestReadProjectedShortlist(t *testing.T) {
+	v := []float32{1}
+	r := request{Vector: v, Cut: 5, LinksOnly: true, Reports: []report{
+		{"a", "arrived", 1, v}, {"b", "left", 2, v}, {"c", "revised", 3, v}, {"d", "scheduled", 4, v}, {"e", "proposed", 5, v},
+	}, Links: [][2]string{{"b", "a"}, {"c", "a"}, {"e", "d"}}}
+	got := run(r)
+	if len(got.Live) != 1 || got.Live[0] != r.Links[2] || got.Checked != 0 || len(got.Flat)+len(got.Joint) != 0 {
+		t.Fatalf("read competing links or ran retrieval: %+v", got)
+	}
+	r.Links = r.Links[1:]
+	got = run(r)
+	if len(got.Live) != 2 || got.Live[0] != r.Links[0] || got.Live[1] != r.Links[1] {
+		t.Fatalf("disjoint links: %+v", got)
+	}
+}

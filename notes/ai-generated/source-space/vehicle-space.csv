@@ -1,0 +1,7 @@
+stage,format,unchanged,max_chars
+arrival,trim,18,1522
+arrival,fixed,18,1566
+arrival,lines,18,1478
+final,trim,18,1522
+final,fixed,18,1566
+final,lines,18,1478

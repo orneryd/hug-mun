@@ -143,7 +143,7 @@ def candidates(bank, links, observations, old, q, idf, priority, identifier=Fals
     }
 
 
-def run(s, notes, prior, last, out, *, session=graph):
+def run(s, notes, prior, last, out, *, session=graph, observe=None):
     verify(notes, out, "inventory.csv", "measure-paths")
     verify(notes, prior, "input-seal.csv", "assertion-links")
     verify(notes, last, "seal.csv", "missing-fields/source")
@@ -182,6 +182,8 @@ def run(s, notes, prior, last, out, *, session=graph):
                     lambda k, vec=vec, idx=idx: vec[idx[k]].tolist(),
                     evidence=lambda k, j, bank=bank, obs=obs: annotate(bank, obs, k, j),
                 )
+                if observe is not None:
+                    observe(name, chosen)
                 keep = protect(obs, old)
                 entry = {
                     "name": name,

@@ -1,0 +1,8 @@
+method,offered,used,saved,trimmed,label_saving,max_chars,changed_questions,more_ordered_items,fewer_ordered_items,lost_item_support,additional_whole
+trimFirst,1350,3,44,12,0,32000,3,0,0,0,0
+fixedFirst,1350,1271,0,0,559046,31998,868,0,0,0,0
+lineFirst,1350,1350,0,0,2029138,31732,876,0,0,0,0
+fixed,1345,1254,0,0,558973,32000,859,0,0,0,0
+lines,1345,1345,0,0,2028919,31789,870,0,0,0,0
+both,2012,2012,0,0,2028919,31981,1141,0,0,0,0
+Pair,1345,3,66,17,0,32000,3,0,0,0,0

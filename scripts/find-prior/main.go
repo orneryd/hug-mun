@@ -49,6 +49,7 @@ func annotations(text string, items []measure) props {
 
 type request struct {
 	ExpandFirst     bool
+	LinksOnly       bool
 	Evidence        map[string][]measure
 	Query           string
 	Vector          []float32
@@ -57,7 +58,8 @@ type request struct {
 	Cut             int
 }
 type response struct {
-	Expanded                         []string `json:",omitempty"`
+	Live                             [][2]string `json:",omitempty"`
+	Expanded                         []string    `json:",omitempty"`
 	Flat, Joint, Destination, Recent []string
 	Checked                          int
 }
@@ -119,9 +121,9 @@ func run(r request) response {
 	owner := storage.NewMemoryEngine()
 	defer func() { must(owner.Close()) }()
 	g := storage.NewNamespacedEngine(owner, "blind")
-	exec := cypher.NewStorageExecutor(g)
 	dims := len(r.Vector)
 	require(dims > 0 && len(r.Reports) <= 100 && len(r.Reports) > 0)
+	exec := cypher.NewStorageExecutor(g)
 	svc := search.NewService(g, dims, nil)
 	defer func() { must(svc.Close()) }()
 	exec.SetSearchService(svc)
@@ -158,6 +160,20 @@ func run(r request) response {
 			l := edgelink.Link{ID: storage.EdgeID(fmt.Sprint(kind, i)), Type: kind, From: storage.EdgeID("claim-" + p[0]), To: storage.EdgeID("claim-" + p[1]), Properties: props{"validFrom": instant(turns[p[0]]), "validTo": instant(r.Cut + 1)}}
 			must(l.Create(ctx, g))
 		}
+	}
+	// Rebuild the supplied shortlist and check reachability without reranking.
+	if r.LinksOnly {
+		at, err := time.Parse(time.RFC3339, instant(r.Cut))
+		must(err)
+		var result response
+		for _, p := range r.Links {
+			x := firstPair(ctx, g, []string{p[0]}, at)
+			y := firstPair(ctx, g, []string{p[1]}, at)
+			if slices.Equal(x, p[:]) && slices.Equal(y, p[:]) {
+				result.Live = append(result.Live, p)
+			}
+		}
+		return result
 	}
 	must(svc.BuildIndexes(ctx))
 	values := make([]any, dims)
