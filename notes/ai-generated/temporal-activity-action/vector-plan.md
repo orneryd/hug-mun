@@ -1,0 +1,9 @@
+# AI-generated addendum · Matrix mixing before questions
+
+Codex · 19 December 2026 · Exploratory extension before scoring · Independent review pending
+
+Keep the [main comparison](protocol.md) intact. Inspired by Vaswani et al., [Attention Is All You Need, v7, §3.2.1](https://arxiv.org/pdf/1706.03762v7#page=4), ask whether a fixed attention operation across fields at ingestion improves ranking. Predict more first-choice source and day matches than separate fields alone. It might instead blur actor and action.
+
+Use the same frozen Luna action, theme and actor spans and local BGE-M3 embeddings. Compare cosine of pooled fields, mean cosine of matching fields with missing matches worth zero, and that same score after source-only mixing. For each nonempty source field, take attention over other nonempty fields using normalized embeddings scaled to norm √d and scaled dot products divided by √d. Add the weighted sum to the original normalized vector and normalize again. Keep a lone field unchanged. No learning, question-conditioned ingestion, top-k tuning or new context. This adapts a calculation, without learned query, key and value projections.
+
+Rank all date windows in each frozen context. Withhold ties at the top or empty inputs. Measure first-choice source and day matches across 390 mapped endpoints and pairs across 195 questions. Use the same predictions for both views. Report coverage, disagreement, and paired conversation intervals. No alternative becomes a verified date or duration. For the fictional panel, rank the three maneuver labels on directly observed movement phrases with the vehicle description and reporter as other fields. Keep unknowns withheld. Record results at receipt and final availability. Freeze rankings before reading reference scores. Run once and repeat with cached vectors. Treat this as a separate retrieval diagnostic.
