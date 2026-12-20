@@ -1,0 +1,7 @@
+# AI-generated follow-up · Distribute searches over time and excerpts over messages
+
+Codex · 20 December 2026 · Exploratory on the same development questions · Independent review pending
+
+Of 165 missing items only 41 had a usable group inside the linked messages. Just four survived excerpt selection. The other 124 include 74 with a potential match somewhere in the search pool. Try two independent changes. First, divide the report chain into twelve equal-count bands, prioritizing the first result from each band before second results for the same action. Preserve the original order within each round. Keep the top 96 combined messages. Second, share the evidence allowance evenly across selected messages, redistributing unused space from short statements. Choose contiguous windows from the previous highest-ranked assertions. Preserve the 16,000-character cap including handles. Test each change separately and together.
+
+Predict a higher paired mean strict support per ordering question with both changes versus the linked method. Report the same scores on the two versions and all splits, the earlier 165 items, losses and controls. Keep reference keys out of search. Freeze once before scoring, no further reader calls. In fiction use the same distribution across the visible sequence of direct candidates, then constrain by historical agreement, retaining all eligible witnesses. Check that full source text remains available and include both cutoffs.
