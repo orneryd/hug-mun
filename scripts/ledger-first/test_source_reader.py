@@ -102,3 +102,13 @@ class SourceReader(unittest.TestCase):
             [report[1][k + "_right"] for k in ("matched", "unmatched", "unmapped")],
             [1, 1, 1],
         )
+
+    def test_distinct_source_terms(self):
+        from source_reader_filter import distinct
+
+        queries = [{"shop", "repair"}, {"shop", "pickup"}]
+        self.assertTrue(distinct(queries, [{"repair"}, {"pickup"}]))
+        self.assertFalse(distinct(queries, [{"shop"}, {"pickup"}]))
+        self.assertFalse(distinct(queries, [{"repair"}, {"repair", "pickup"}]))
+        self.assertFalse(distinct(queries, [{"pickup"}, {"repair"}]))
+        self.assertFalse(distinct(queries, [{"repair"}, set()]))

@@ -1,0 +1,9 @@
+view,mode,metric,n,low_pp,high_pp,gained,lost
+original,expanded,right,150,9.52,21.62,24,1
+original,expanded,wrong,150,8.61,23.84,28,4
+original,strict,right,121,9.76,24.14,21,1
+original,strict,wrong,121,9.4,26.02,24,3
+corrected-v1,expanded,right,150,9.52,21.62,24,1
+corrected-v1,expanded,wrong,150,8.61,23.84,28,4
+corrected-v1,strict,right,121,9.76,24.14,21,1
+corrected-v1,strict,wrong,121,9.4,26.02,24,3

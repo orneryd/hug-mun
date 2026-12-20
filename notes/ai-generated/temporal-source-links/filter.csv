@@ -1,0 +1,13 @@
+view,mode,policy,n,right,wrong,withheld,matched_right
+original,expanded,agree,150,26,18,106,22
+original,expanded,words,150,42,40,68,32
+original,expanded,words_calendar,150,19,14,117,16
+original,strict,agree,121,21,16,84,17
+original,strict,words,121,35,35,51,27
+original,strict,words_calendar,121,14,12,95,11
+corrected-v1,expanded,agree,150,27,17,106,23
+corrected-v1,expanded,words,150,43,39,68,33
+corrected-v1,expanded,words_calendar,150,20,13,117,17
+corrected-v1,strict,agree,121,22,15,84,18
+corrected-v1,strict,words,121,36,34,51,28
+corrected-v1,strict,words_calendar,121,15,11,95,12

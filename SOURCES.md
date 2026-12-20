@@ -221,3 +221,5 @@ The [original BibTeX](archive/nornicdb/docs/research/papers/persistence-semantic
 [AttentionIndex replication on the updated release branch](notes/ai-generated/temporal-attention-contrasts/replay.md) · 19 December 2026.
 
 [Context budgets and joint event selection](notes/ai-generated/temporal-attention-window/README.md) · [Methods and sources](notes/ai-generated/temporal-attention-window/methods.md) · 19 December 2026.
+
+[Timelines with linked source excerpts](notes/ai-generated/temporal-source-links/README.md) · [Methods and sources](notes/ai-generated/temporal-source-links/methods.md) · 19 December 2026.

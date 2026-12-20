@@ -1,0 +1,5 @@
+panel,arm,n,invalid,mean_chars,mean_tokens,max_chars,max_tokens
+temporal,timeline,200,0,852.3,230.7,990,268
+temporal,linked,200,0,1351.4,360.2,2896,751
+fiction,timeline,20,0,185.3,70.7,201,74
+fiction,linked,20,0,290.4,103.8,334,113

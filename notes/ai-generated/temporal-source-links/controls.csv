@@ -1,0 +1,13 @@
+cut,arm,group,n,correct_positive,false_positive,miss,withheld
+arrival,timeline,all,20,4,16,0,0
+arrival,timeline,originals,18,4,14,0,0
+arrival,linked,all,20,4,16,0,0
+arrival,linked,originals,18,4,14,0,0
+arrival,timeline,relays,2,0,2,0,0
+arrival,linked,relays,2,0,2,0,0
+final,timeline,all,20,4,16,0,0
+final,timeline,originals,18,4,14,0,0
+final,linked,all,20,4,16,0,0
+final,linked,originals,18,4,14,0,0
+final,timeline,relays,2,0,2,0,0
+final,linked,relays,2,0,2,0,0
