@@ -1,0 +1,2 @@
+'PlateWord.grounded' depends on axioms: [propext]
+'PlateWord.conflicting' depends on axioms: [propext]

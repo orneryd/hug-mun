@@ -3,7 +3,8 @@
 import unittest
 
 from claim_links import check, link, question, valid, verify
-from claim_links_reports import policy
+from claim_links_fragments import filter_pieces
+from claim_links_reports import plate, policy
 from contradiction import canon
 
 
@@ -99,6 +100,26 @@ class Claims(unittest.TestCase):
         self.assertEqual(check(cases[1])[:3], [1, False, True])
         self.assertEqual(check(cases[2])[:3], [4, True, True])
         verify(cases, [])
+
+    def test_plate_words(self):
+        words = ["At", "Blue", "Gate", "the", "plate", "ends", "in", "1"]
+        c = {
+            "lo": 2,
+            "hi": 3,
+            "toLo": 0,
+            "toHi": 0,
+            "first": {"token": 3, "start": 2, "clear": True},
+            "second": {"token": 8, "start": 5, "clear": True},
+            "relay": False,
+        }
+        tests = []
+        self.assertEqual(plate(words, c), "?????")
+        for token in ("Gate", "GATE", "with"):
+            words[2] = token
+            self.assertEqual(
+                plate(words, filter_pieces(words, c, "?????", tests)), "????1"
+            )
+        self.assertEqual(plate(words, filter_pieces(words, c, "????2", tests)), "?????")
 
     def test_sighting(self):
         ws = ["At", "North", "toward", "South", "I", "saw", "B9", "ending", "7"]
