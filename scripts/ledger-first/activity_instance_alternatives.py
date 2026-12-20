@@ -40,15 +40,17 @@ def readings(scope, bank, indices, target, vote, fields):
     return result
 
 
-def select(left, right, wide):
+def select(left, right, wide, resolved):
     def weight(pair):
         a, b = left[pair[0]], right[pair[1]]
         return a + b + min(a, b)
 
     pool = [(a, b) for a, b in product(left, right) if a != b]
-    late = sorted(pool, key=weight, reverse=True)[:2]
-    assert set(wide) <= set(pool)
-    return late, list(dict.fromkeys(wide[:1] + late))[:2]
+    ordered = sorted(pool, key=weight, reverse=True)
+    restricted = [p for p in ordered if p in resolved][:2]
+    late = ordered[:2]
+    assert set(wide) <= resolved <= set(pool)
+    return restricted, late, list(dict.fromkeys(wide[:1] + late))[:2]
 
 
 def predict(s, notes, prior, root, lab):
@@ -77,7 +79,9 @@ def predict(s, notes, prior, root, lab):
         if r["method"] == "qwen" and r["policy"] == "disjoint"
     }
     wide = defaultdict(dict)
+    resolved = defaultdict(set)
     for r in csv_rows(lab / "options.csv"):
+        resolved[r["name"], r["arm"]].add(handles(r))
         if int(r["wide"]):
             wide[r["name"], r["arm"]][int(r["wide"])] = handles(r)
     rows = []
@@ -87,8 +91,13 @@ def predict(s, notes, prior, root, lab):
             for indices, t, v in zip(lists, targets, votes.pop((n, arm)), strict=True)
         ]
         base = [p for _, p in sorted(wide[n, arm].items())]
-        late, combined = select(*sides, base)
-        for mode, selected in (("wide", base), ("late", late), ("combined", combined)):
+        restricted, late, combined = select(*sides, base, resolved[n, arm])
+        for mode, selected in (
+            ("wide", base),
+            ("late", late),
+            ("combined", combined),
+            ("restricted", restricted),
+        ):
             for pos in (0, 1):
                 (a, i), (b, j) = (
                     selected[pos] if pos < len(selected) else ((0, 0), (0, 0))
@@ -105,8 +114,13 @@ def predict(s, notes, prior, root, lab):
                         "j": j,
                     }
                 )
-    assert len(rows) == 2400 and not votes
-    save(lab / "late.csv", rows)
+    assert len(rows) == 3200 and not votes
+    save(lab / "restricted.csv", [r for r in rows if r["mode"] == "restricted"])
+    save(
+        lab / "control-seal.csv",
+        [{"file": "restricted.csv", "sha256": sha(lab / "restricted.csv")}],
+    )
+    save(lab / "late.csv", [r for r in rows if r["mode"] != "restricted"])
     save(
         lab / "late-seal.csv",
         [{"file": f, "sha256": sha(lab / f)} for f in ("late.csv", "alternatives.csv")],

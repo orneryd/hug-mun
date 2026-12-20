@@ -80,3 +80,13 @@ class InstanceTests(unittest.TestCase):
             evidence(("flight AB123", "flight AB124"), ("", "")), "conflict"
         )
         self.assertEqual(rank({}, [])["retain"], [])
+
+    def test_delayed(self):
+        from activity_instance_alternatives import select
+
+        x, y, z = (1, 1), (1, 2), (2, 1)
+        self.assertEqual(
+            select({x: 2}, {x: 3, y: 2, z: 1}, [(x, z)], {(x, z)}),
+            ([(x, z)], [(x, y), (x, z)], [(x, z), (x, y)]),
+        )
+        self.assertEqual(select({x: 2}, {x: 3}, [], set()), ([], [], []))
