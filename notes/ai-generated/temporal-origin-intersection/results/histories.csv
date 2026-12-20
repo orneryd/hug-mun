@@ -1,0 +1,20 @@
+case,cut,origins,remaining,answer
+history,1,0,1 2 3,0
+history,2,1,2 3,0
+history,3,2,2,2
+history,4,1,2 3,0
+history,5,2,2,2
+history,6,2,1,1
+history,7,1,1 3,0
+quotation,3,1,2 3,0
+summary,3,1,2 3,0
+copy,3,1,2 3,0
+same,3,1,2 3,0
+unknown,3,1,2 3,0
+unrelated,3,1,2 3,0
+wrong_author,3,1,2 3,0
+future,3,1,2 3,0
+contradiction,3,2,,0
+repetition,3,1,2 3,0
+expired,5,1,2 3,0
+surviving_support,5,2,2,2

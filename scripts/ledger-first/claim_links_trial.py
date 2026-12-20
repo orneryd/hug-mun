@@ -40,7 +40,7 @@ def query_roles(s, notes, prior, raw):
         yield n, q
 
 
-def run(s, notes, lab, prior, *, experiment=None):
+def run(s, notes, lab, prior, *, experiment=None, narrow=None):
     out = lab / "output"
     stage = prior / "prior/prior/prior/prior/prior/prior"
     dates = prior_verified(s, notes, stage, lab)
@@ -142,6 +142,10 @@ def run(s, notes, lab, prior, *, experiment=None):
                         or arm in ("both", "question"),
                         "links": links,
                     }
+                    if narrow is not None:
+                        g["unique"] = narrow(
+                            n, k, arm, uid, g, bank, options[k], desc, claims, keys
+                        )
                     tests.append(g)
                     wanted, add, accepted, _ = check(g)
                     if add:
