@@ -1,0 +1,37 @@
+stage,subject_report,possible,contributors,candidate,solver,report,stored,sentence
+arrival,r01,v1,,0,,,,
+arrival,r02,v2,,0,,,,
+arrival,r04,v3,,0,,,,
+arrival,r05,v1,,0,,r05 r01,r05 r01,r05 r01
+arrival,r06,v1 v2,,0,,r06 r02,r06 r02,r06 r05
+arrival,r07,v2,,0,,r07 r01,r07 r01,r07 r01
+arrival,r08,v1,,0,,r08 r02,r08 r07,r08 r02
+arrival,r09,v3,,0,,r09 r04,r09 r04,r09 r04
+arrival,r10,v1 v2,,0,,r10 r08,r10 r08,r10 r08
+arrival,r11,v1 v2,,0,,r11 r02,r11 r02,r11 r02
+arrival,r13,v3,,0,,r13 r09,r13 r04,r13 r09
+arrival,r14,v1,,0,,r14 r01,r14 r01,r14 r01
+arrival,r15,v1 v2,,0,,r15 r10,r15 r10,r15 r10
+arrival,r16,v1 v2,,0,,r16 r01,r16 r01,r16 r02
+arrival,r17,v1,,0,r17 r11,r17 r09,r17 r09,r17 r09
+arrival,r18,v3,,0,r17 r10,r18 r13,r18 r13,r18 r13
+arrival,r19,v1 v2,,0,r17 r10,r19 r08,r19 r08,r19 r08
+arrival,r20,v1 v2 v3,,0,,r20 r10,r20 r10,r20 r10
+final,r01,v1,,0,r17 r16,r05 r01,r14 r01,r05 r01
+final,r02,v2,,0,r17 r11,r11 r02,r11 r02,r11 r02
+final,r04,v3,,0,r17 r11,r13 r04,r13 r04,r13 r04
+final,r05,v1,,0,r17 r11,r05 r01,r05 r01,r05 r01
+final,r06,v1 v2,,0,r17 r16,r16 r06,r20 r06,r19 r06
+final,r07,v2,,0,r17 r11,r11 r07,r11 r07,r11 r07
+final,r08,v1,,0,r17 r16,r19 r08,r19 r08,r19 r08
+final,r09,v3,,0,r17 r15,r17 r09,r17 r09,r17 r09
+final,r10,v1,r17,0,r17 r10,r15 r10,r15 r10,r15 r10
+final,r11,v2,r17,0,r17 r11,r11 r02,r11 r02,r11 r02
+final,r13,v3,,0,r17 r16,r18 r13,r18 r13,r18 r13
+final,r14,v1,,0,r17 r11,r14 r01,r14 r01,r14 r01
+final,r15,v1,r17,0,r17 r15,r15 r10,r15 r10,r15 r10
+final,r16,v2,r17,0,r17 r16,r16 r01,r16 r01,r16 r02
+final,r17,v1,,0,r17 r11,r17 r09,r17 r09,r17 r09
+final,r18,v3,,0,r17 r10,r18 r13,r18 r13,r18 r13
+final,r19,v1 v2,,0,r17 r10,r19 r08,r19 r08,r19 r08
+final,r20,v1 v2 v3,,0,,r20 r10,r20 r10,r20 r10

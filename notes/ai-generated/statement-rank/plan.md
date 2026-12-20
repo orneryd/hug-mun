@@ -1,0 +1,9 @@
+# AI-generated protocol · What should the search engine read at each end of a link?
+
+Codex · 20 December 2026 · Reused development data · Independent review pending
+
+Keep all 2,000 questions, the four directed candidate links per question from claim-paths/rrf, original source handles and frozen report and query embeddings. Materialize one pair of endpoints per link in an isolated NornicDB. Run the same guided path query over each of three representations. Compare the whole report prefix to its stored supporting clause bounds, then to a query-selected pair of compatible clauses rendered with their containing sentences. Predict that the latter improves top-two coverage over the matched whole report arm. Keep the earlier guided rank, ordinary retrieval and unexpanded hybrid list as historical controls. AttentionIndex and field voting stay off. The units are user reports and the links are provisional.
+
+Primary endpoint is one source per side in the first two results on the previous 180 distinct-source knowledge updates. Measure recovered cases among 43 known selection misses and displacement of earlier successes among 63. Report absence and fallback. Evaluate both rubric views against the unchanged 32,000-character ceiling with the same packet policy. Measure the proxy quality of the selected excerpts separately. Use a conversation-stratified paired bootstrap of 10,000 samples, descriptive only. No labels during collection. No answers, model grading or held-out claims. Stop after a single pass per method.
+
+On all 18 fictional direct reports test each cutoff, same 16,000-character evidence ceiling, earlier candidate construction and no late registry. Compare the same three representations with the earlier solver explanation links. Record decision, incorrect, unresolved and conflicting counts separately. Add controlled cases for repeated assertions, disjoint supports and incomplete links. No trusted writes.
