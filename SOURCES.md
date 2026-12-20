@@ -263,3 +263,5 @@ The [original BibTeX](archive/nornicdb/docs/research/papers/persistence-semantic
 [Isolated event selection, answer layouts and fictional follow-ups](notes/ai-generated/temporal-layout-reader/README.md) · [Sources, methods and proof limits](notes/ai-generated/temporal-layout-reader/methods.md) · 20 December 2026.
 
 [Source inventories and whole-answer audit](notes/ai-generated/temporal-source-inventory/README.md) · [Methods, inputs and verification](notes/ai-generated/temporal-source-inventory/methods.md) · 20 December 2026.
+
+[Separate action searches and evidence allocation](notes/ai-generated/temporal-action-dials/README.md) · [Methods, sources and proof limits](notes/ai-generated/temporal-action-dials/methods.md) · 20 December 2026.
