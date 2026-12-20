@@ -1,0 +1,19 @@
+PASS overlap rejected by temporal constraint Constraint violation (TEMPORAL_NO_OVERLAP on LINKS_TO.[key lo hi]): TEMPORAL constraint violation: overlap with edge study:two for key=[two]
+PASS no principal rejected
+PASS no database access rejected
+PASS projected hybrid candidates exclude hidden page
+PASS text-only caller gets no vector votes
+PASS first hop in future
+PASS second hop in future and unrelated relation ignored
+PASS inclusive start, useful path above a hub
+PASS high-degree branch capped
+PASS exclusive end and same-key successor
+PASS independent route survives expiry
+PASS first hop expired despite valid second edge
+PASS node permission enforced on both hops
+PASS hidden start withheld
+PASS unreadable end cannot become open interval
+PASS relationship permissions at first hop
+PASS relationship permissions at second hop
+PASS invalid, partial or empty windows fail closed
+PASS last included nanosecond

@@ -1,0 +1,149 @@
+support count Counter({2: 270, 3: 84, 4: 37, 5: 8, 7: 1})
+all 400 {'required': 987, 'alternative': 242, 'wrongAccepted': 59, 'wasRight': 241, 'accepted': 167, 'two': 70, 'four': 101, 'fourAnswer': 101, 'wholeAnswer': 129, 'whole': 129}
+initially correct accepted pairs 129 {'required': 322, 'alternative': 59, 'wrongAccepted': 12, 'wasRight': 129, 'accepted': 129, 'two': 70, 'four': 101, 'fourAnswer': 101, 'wholeAnswer': 129, 'whole': 129}
+{
+  "neighbor_helped": {
+    "id": "5ac3a7f75542993915413890",
+    "sentences": [
+      [
+        5,
+        0
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        3,
+        1
+      ]
+    ],
+    "selected": [
+      "The Hearse",
+      "Joseph Cotten"
+    ],
+    "required": [
+      [
+        "Joseph Cotten",
+        1
+      ],
+      [
+        "Joseph Cotten",
+        2
+      ],
+      [
+        "The Hearse",
+        0
+      ]
+    ]
+  },
+  "wrong_pair": {
+    "id": "5a8a2d2155429930ff3c0cdc",
+    "sentences": [
+      [
+        2,
+        1
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        3,
+        1
+      ]
+    ],
+    "selected": [
+      "House of Many Ways",
+      "Castle in the Air (novel)"
+    ],
+    "required": [
+      [
+        "House of Many Ways",
+        0
+      ],
+      [
+        "Howl's Moving Castle",
+        0
+      ],
+      [
+        "Howl's Moving Castle",
+        2
+      ]
+    ]
+  },
+  "incomplete": {
+    "id": "5a8df72055429917b4a5bcf2",
+    "sentences": [
+      [
+        7,
+        4
+      ],
+      [
+        8,
+        0
+      ],
+      [
+        7,
+        3
+      ],
+      [
+        8,
+        1
+      ]
+    ],
+    "selected": [
+      "Riley Hawk",
+      "Skateboarder (magazine)"
+    ],
+    "required": [
+      [
+        "Riley Hawk",
+        3
+      ],
+      [
+        "Skateboarder (magazine)",
+        2
+      ]
+    ]
+  },
+  "complete": {
+    "id": "5abae14b5542996606241657",
+    "sentences": [
+      [
+        9,
+        2
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        9,
+        1
+      ],
+      [
+        2,
+        0
+      ]
+    ],
+    "selected": [
+      "2016 San Jose State Spartans football team",
+      "Mountain West Conference"
+    ],
+    "required": [
+      [
+        "2016 San Jose State Spartans football team",
+        2
+      ],
+      [
+        "Mountain West Conference",
+        1
+      ]
+    ]
+  }
+}

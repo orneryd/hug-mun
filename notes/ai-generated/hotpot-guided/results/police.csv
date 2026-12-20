@@ -1,0 +1,4 @@
+mode,arm,n,correct,wrong,ambiguous,conflict,unknown,lost
+graph,tag,18,7,1,10,0,0,1
+graph,arrival,18,10,1,6,0,1,1
+graph,final,18,14,0,2,1,1,1
