@@ -195,3 +195,5 @@ The [original BibTeX](archive/nornicdb/docs/research/papers/persistence-semantic
 [Contradictions and event identity](notes/ai-generated/temporal-contradiction/README.md) · [Methods and sources](notes/ai-generated/temporal-contradiction/methods.md) · 19 December 2026.
 
 [Comparable Luna identities for questions and assertions](notes/ai-generated/temporal-comparable/README.md) · [Methods and sources](notes/ai-generated/temporal-comparable/methods.md) · 19 December 2026.
+
+[Event claims and evidence spans](notes/ai-generated/temporal-claim-links/README.md) · [Methods and sources](notes/ai-generated/temporal-claim-links/methods.md) · 19 December 2026.
