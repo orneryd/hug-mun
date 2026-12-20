@@ -1,0 +1,13 @@
+# AI-generated protocol · Can the same speaker clarify an event?
+
+Codex · 19 December 2026 · Exposed development data · Independent review pending
+
+Start at 892a58d. Reuse [prior contexts, frozen Luna readings and checks](../temporal-origin-intersection/methods.md). Predict at least one additional verified, source-matching date with no extra misses if a later statement clarifies the same event. The rival explanation is that repeat mentions describe separate events or carry no new evidence.
+
+Keep all 200 BEAM temporal questions, original and corrected-v1, at most 24 turns and 16,000 characters each. Keep chosen date mentions fixed. Compare prior uniqueness with three alternatives for grouping the competing mentions behind one date. Require agreement on action, identifying detail and compatible calendar fields across turns. Then require the same known narrator. Finally require positive event linkage through a shared identifier, matching ordinal or explicit reference to the same event with one antecedent. Require support for the requested role and retain the existing safety and full-date checks. No borrowing a year for the answer. Separately measure enrichment opportunities, duplicates and incompatible claims among related mentions in the retrieved context, including those outside the question match. Inspect proposed links for distinct events before looking at scores.
+
+Primary outcome is the change in verified source and date matches across 390 mapped endpoints, with misses and paired conversation intervals. Report the previous 17 ambiguous endpoints separately, verified pairs, both local duration grammars, errors and withheld answers. Synthetic tests cover later details, ambiguous pronouns, repeated events, conflicting updates, explicit correction and stale revisions. Check typed rules in Lean. Count a clarification as zero new witnesses.
+
+Replay all 20 fictional reports and the [selective comparison](../temporal-origin-intersection/early-plan.md) at receipt and final availability. Score 18 origins. Each reporter appears once. Separately simulate a delayed detail by withholding the last visible plate character from each eligible report, then compare ignoring it with accepting a targeted same-author clarification at final availability under the prior range policy. Preserve clock, place, vehicle, total character and anchor limits. Predict recovery to the unsplit policy. Report correct, wrong, ambiguous, conflicting, unknown and withheld separately.
+
+Freeze decisions before reference scoring. No paid inference, new retrieval or tuning. Repeat offline and stop. Mark any follow-up exploratory.
