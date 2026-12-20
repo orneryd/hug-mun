@@ -253,3 +253,5 @@ The [original BibTeX](archive/nornicdb/docs/research/papers/persistence-semantic
 [Overlapping report windows and alternative trips](notes/ai-generated/temporal-action-windows/README.md) · [Methods, sources and proof limits](notes/ai-generated/temporal-action-windows/methods.md) · 20 December 2026.
 
 [Conversation order, individual assertions and fictional follow-ups](notes/ai-generated/temporal-timeline-axes/README.md) · [Methods, evaluator and proof limits](notes/ai-generated/temporal-timeline-axes/methods.md) · 20 December 2026.
+
+[Self-contained event lines and linked witness reports](notes/ai-generated/temporal-line-evidence/README.md) · [Protocol, methods and verification](notes/ai-generated/temporal-line-evidence/methods.md) · 20 December 2026.

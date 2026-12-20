@@ -1,0 +1,9 @@
+policy,stage,right,wrong,ambiguous,conflict,unknown,correct_order,wrong_order,open
+fragment,arrival,8,0,9,0,1,132,0,21
+fragment,final,13,0,4,0,1,132,0,21
+linked,arrival,11,0,7,0,0,144,0,9
+linked,final,15,0,3,0,0,144,0,9
+retain,arrival,8,0,10,0,0,144,0,9
+retain,final,13,0,5,0,0,144,0,9
+precise,arrival,11,0,6,0,1,132,0,21
+precise,final,15,0,2,0,1,132,0,21

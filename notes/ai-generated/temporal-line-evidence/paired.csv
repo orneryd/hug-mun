@@ -1,0 +1,16 @@
+mode,baseline,field,delta_pp,n,wins,losses,low_pp,high_pp
+context,draft,recall,0.1459,200,15,13,-0.99,1.28
+context,draft,precision,0.1459,200,15,13,-0.99,1.28
+context,draft,tau,-0.3769,200,22,32,-1.02,0.29
+split,draft,recall,0.0337,200,19,15,-1.62,1.67
+split,draft,precision,-4.5214,200,17,79,-6.44,-2.77
+split,draft,tau,-1.4422,200,37,61,-2.98,0.14
+both,draft,recall,0.1692,200,24,22,-1.52,1.84
+both,draft,precision,-4.4333,200,22,83,-6.45,-2.47
+both,draft,tau,-1.6252,200,47,73,-3.11,-0.16
+other,draft,recall,-18.1639,200,19,108,-22.05,-14.36
+other,draft,precision,-15.2297,200,53,127,-19.59,-10.97
+other,draft,tau,-6.6678,200,67,131,-9.18,-4.2
+subject,split,recall,0.0,200,0,0,0.0,0.0
+subject,split,precision,0.0,200,0,0,0.0,0.0
+subject,split,tau,-0.069,200,0,2,-0.18,0.0

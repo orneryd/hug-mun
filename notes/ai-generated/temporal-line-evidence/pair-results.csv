@@ -1,0 +1,4 @@
+mode,low_yes_pct,high_yes_pct,cases,questions,unique,yes,no,invalid
+positive,96.93,100.0,224,119,224,221,3,0
+negative,7.73,15.79,224,119,224,26,198,0
+other,0.42,3.64,224,119,224,4,220,0
