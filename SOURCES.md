@@ -267,3 +267,5 @@ The [original BibTeX](archive/nornicdb/docs/research/papers/persistence-semantic
 [Separate action searches and evidence allocation](notes/ai-generated/temporal-action-dials/README.md) · [Methods, sources and proof limits](notes/ai-generated/temporal-action-dials/methods.md) · 20 December 2026.
 
 [Search from original assertions](notes/ai-generated/temporal-source-bridges/README.md) · [Methods and sources](notes/ai-generated/temporal-source-bridges/methods.md) · 20 December 2026.
+
+[One assertion per proposed event](notes/ai-generated/temporal-single-event/README.md) · [Methods and sources](notes/ai-generated/temporal-single-event/methods.md) · 20 December 2026.
