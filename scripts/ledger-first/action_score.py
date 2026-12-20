@@ -14,11 +14,13 @@ from repeated_content import Content
 from role_match_score import report_scores, rotated_references
 
 
-def report_ranks(target, terms, idf, edges):
+def report_ranks(target, terms, idf, edges, transform=None):
     parts = actions("", [x[2] for x in target])
     arrays = search(parts, terms, idf, edges)
 
     def ranks(queues):
+        if transform:
+            queues = transform(queues, terms)
         keys = list(dict.fromkeys(rotate(queues)))
         points = {k: len(keys) - i for i, k in enumerate(keys)}
         return [points.get(k, 0) for k in terms]
@@ -30,16 +32,32 @@ def fiction(notes, base, windows, out):
     build(notes, base, windows, out, rank=report_ranks)
 
 
-def evaluate(s, notes, base, packets, out):
-    verify(notes, out, "seal.csv", STUDY)
-    verify(notes, out, "report-lock.csv", STUDY)
+def evaluate(s, notes, base, packets, out, bands=False):
+    if bands:
+        from action_reach import graph_first
+        from action_spread import METHODS as methods
+
+        out = out / "bands"
+        study = STUDY + "/bands"
+        baseline = STUDY
+        control = "linked"
+        comparisons = (("spread", "both"), ("even", "both"))
+        graph_first(notes, out, study)
+    else:
+        methods = METHODS
+        study = STUDY
+        baseline = PRIOR
+        control = "expanded"
+        comparisons = (("parallel", "linked"), ("linked", "reserve"))
+    verify(notes, out, "seal.csv", study)
+    verify(notes, out, "report-lock.csv", study)
     report_scores(notes, out, "report-links.csv", RULES)
 
     def controls(file):
         return {
             r["name"]: r
-            for r in csv_rows(notes / PRIOR / file)
-            if r["method"] == "expanded"
+            for r in csv_rows(notes / baseline / file)
+            if r["method"] == control
         }
 
     excluded = {
@@ -67,17 +85,28 @@ def evaluate(s, notes, base, packets, out):
         out,
         Content(s, base, packets),
         rotated_references(s),
-        METHODS,
+        methods,
         controls("ordering.csv"),
         controls("evidence.csv"),
-        "expanded",
-        METHODS,
-        (("parallel", "linked"), ("linked", "reserve")),
+        control,
+        methods,
+        comparisons,
         inspect=inspect,
     )
-    assert all(r["expanded"] == 0 and set(METHODS) <= r.keys() for r in rows.values())
+    if bands:
+        old = {
+            (r["name"], r["item"]): int(r["linked"])
+            for r in csv_rows(notes / STUDY / "misses.csv")
+        }
+        assert old == {key: r["linked"] for key, r in rows.items()}
+    else:
+        assert all(r["expanded"] == 0 for r in rows.values())
+    assert all(set(methods) <= r.keys() for r in rows.values())
     save(out / "misses.csv", list(rows.values()))
 
 
 if __name__ == "__main__":
-    {"build": fiction, "score": evaluate}[sys.argv[1]](*map(Path, sys.argv[2:]))
+    if sys.argv[1] == "bands":
+        evaluate(*map(Path, sys.argv[2:]), bands=True)
+    else:
+        {"build": fiction, "score": evaluate}[sys.argv[1]](*map(Path, sys.argv[2:]))

@@ -19,8 +19,8 @@ def union_rank(eligible, ranked):
     return list(dict.fromkeys([k for k in ranked if k in eligible] + list(eligible)))
 
 
-def graph_first(notes, out):
-    verify(notes, out, "report-lock.csv", STUDY)
+def graph_first(notes, out, study=STUDY):
+    verify(notes, out, "report-lock.csv", study)
     rows = csv_rows(out / "report-links.csv")
     views = load(out / "relations.json")
     times = {
