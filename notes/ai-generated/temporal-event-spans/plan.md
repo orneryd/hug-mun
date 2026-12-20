@@ -1,0 +1,11 @@
+# AI-generated plan · Retrieve source-linked assertions in report order
+
+Codex · 19 December 2026 · Exploratory reuse, independent review pending
+
+Freeze [8a5cecc](../temporal-dual-evidence/README.md). Ingest all 100 conversations before reading questions, keeping source offsets and report order separate from dates inside an assertion. Store and traverse report links and assertions in an isolated NornicDB per conversation. No use of labels, question types, reference IDs or rubric text for retrieval. Use frozen hybrid ranks and exact similarity to existing BGE-M3 vectors, no new embedding or paid model requests.
+
+Compare original hybrid excerpts, compact assertions from the same top 24 turns, and compact assertions from the protected hybrid 24 extended to 192 with dense hits. Cap all at 16,000 characters including pointers. The third arm deliberately relaxes the turn cap. Also test the wider pool with a 24-turn cap and a whole-user-passage control under the same character limit. Select by query word overlap within turns. Give distinct turns one opportunity before adding further evidence. Render in report order. Freeze selections before scoring.
+
+Primary prediction — the uncapped-turn assertion reader improves complete strict cited-group coverage over hybrid on all 200 event ordering questions. A cited user turn must supply a complete assertion. Count a group if one alternative source is present, requiring all occurrences of an ambiguous ID. Missing groups fail. Compare mean coverage, ordered pairs of cited groups with distinct positions, and loss of useful content via lexical overlap with aligned rubric elements when available. Ordering of reports does not prove event order. Score source availability across all 2,000 and temporal endpoint dates on both rubric views, keeping the same inputs. Compare with the prior full-source audit. Bootstrap 10,000 paired conversation resamples. Report unchanged inputs once.
+
+Include all 20 fictional reports at arrival and final cutoffs. Compare maneuver evidence, source retention and vehicle assignments, with ambiguity, conflicts and relays separate. Check provenance and ordering rules in Lean. Stop after these arms, recording deviations. No answer quality or full-suite score claim from retrieval alone.
