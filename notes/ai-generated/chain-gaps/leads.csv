@@ -1,0 +1,271 @@
+stage,subject,method,test,one,stable,mixed,evidence
+arrival,r01,Pair,masked,,,0,
+arrival,r01,flat,masked,,,0,
+arrival,r01,single,masked,,,0,
+arrival,r02,Pair,masked,,,0,
+arrival,r02,flat,masked,,,0,
+arrival,r02,single,masked,,,0,
+arrival,r04,Pair,masked,,,0,
+arrival,r04,flat,masked,,,0,
+arrival,r04,single,masked,,,0,
+arrival,r05,Pair,masked,v2,,0,r02
+arrival,r05,flat,masked,v2,,0,r02
+arrival,r05,single,masked,v2,,0,r02
+arrival,r06,Pair,ambiguous,v1,,0,r01
+arrival,r06,flat,ambiguous,v1,,0,r01
+arrival,r06,single,ambiguous,v1,,0,r01
+arrival,r07,Pair,masked,,,1,r02 r05
+arrival,r07,flat,masked,,,1,r02 r05
+arrival,r07,single,masked,,,1,r02 r05
+arrival,r08,Pair,masked,v1,,0,r01
+arrival,r08,flat,masked,v1,,0,r01
+arrival,r08,single,masked,v1,,0,r01
+arrival,r09,Pair,masked,v3,,0,r04
+arrival,r09,flat,masked,v3,,0,r04
+arrival,r09,single,masked,v3,,0,r04
+arrival,r10,Pair,ambiguous,,,1,r05 r07 r02
+arrival,r10,flat,ambiguous,,,1,r05 r02 r07
+arrival,r10,single,ambiguous,,,1,r05 r07 r02
+arrival,r11,Pair,ambiguous,,,1,r02 r05 r07
+arrival,r11,flat,ambiguous,,,1,r02 r05 r07
+arrival,r11,single,ambiguous,,,1,r02 r05 r07
+arrival,r13,Pair,masked,v3,v3,0,r04 r09
+arrival,r13,flat,masked,v3,v3,0,r04 r09
+arrival,r13,single,masked,v3,v3,0,r04 r09
+arrival,r14,Pair,masked,v1,v1,0,r01 r08
+arrival,r14,flat,masked,v1,v1,0,r01 r08
+arrival,r14,single,masked,v1,v1,0,r01 r08
+arrival,r15,Pair,ambiguous,v1,v1,0,r14 r01 r08
+arrival,r15,flat,ambiguous,v1,v1,0,r14 r01 r08
+arrival,r15,single,ambiguous,v1,v1,0,r14 r01 r08
+arrival,r16,Pair,ambiguous,,,1,r05 r07 r02
+arrival,r16,flat,ambiguous,,,1,r05 r07 r02
+arrival,r16,single,ambiguous,,,1,r05 r07 r02
+arrival,r17,Pair,masked,v1,v1,0,r14 r08 r01 r15
+arrival,r17,flat,masked,v1,v1,0,r14 r08 r01 r15
+arrival,r17,single,masked,v1,v1,0,r14 r08 r01 r15
+arrival,r18,Pair,masked,v3,v3,0,r13 r04 r09
+arrival,r18,flat,masked,v3,v3,0,r13 r04 r09
+arrival,r18,single,masked,v3,v3,0,r13 r04 r09
+arrival,r19,Pair,ambiguous,,,0,
+arrival,r19,flat,ambiguous,,,0,
+arrival,r19,single,ambiguous,,,0,
+arrival,r20,Pair,ambiguous,,,0,
+arrival,r20,flat,ambiguous,,,0,
+arrival,r20,single,ambiguous,,,0,
+final,r01,Pair,masked,v1,v1,0,r17 r15 r08 r14
+final,r01,flat,masked,v1,v1,0,r17 r15 r08 r14
+final,r01,single,masked,v1,v1,0,r14 r15 r17 r08
+final,r02,Pair,masked,,,1,r11 r07 r16 r10 r05
+final,r02,flat,masked,,,1,r11 r07 r16 r10 r05
+final,r02,single,masked,,,1,r11 r07 r16 r10 r05
+final,r04,Pair,masked,v3,v3,0,r13 r18 r09
+final,r04,flat,masked,v3,v3,0,r13 r18 r09
+final,r04,single,masked,v3,v3,0,r13 r18 r09
+final,r05,Pair,masked,,,1,r11 r16 r07 r10 r02
+final,r05,flat,masked,,,1,r11 r16 r07 r10 r02
+final,r05,single,masked,,,1,r11 r16 r07 r10 r02
+final,r06,Pair,ambiguous,v1,v1,0,r01 r15 r17 r08 r14
+final,r06,flat,ambiguous,v1,v1,0,r01 r15 r17 r08 r14
+final,r06,single,ambiguous,v1,v1,0,r01 r15 r17 r08 r14
+final,r07,Pair,masked,,,1,r11 r02 r10 r16 r05
+final,r07,flat,masked,,,1,r11 r02 r10 r16 r05
+final,r07,single,masked,,,1,r11 r02 r10 r16 r05
+final,r08,Pair,masked,v1,v1,0,r14 r17 r15 r01
+final,r08,flat,masked,v1,v1,0,r14 r17 r15 r01
+final,r08,single,masked,v1,v1,0,r14 r15 r17 r01
+final,r09,Pair,masked,v3,v3,0,r13 r18 r04
+final,r09,flat,masked,v3,v3,0,r13 r18 r04
+final,r09,single,masked,v3,v3,0,r13 r18 r04
+final,r10,Pair,masked,,,1,r16 r05 r02 r07 r11
+final,r10,flat,masked,,,1,r16 r05 r02 r07 r11
+final,r10,single,masked,,,1,r16 r05 r02 r07 r11
+final,r11,Pair,masked,,,1,r02 r05 r07 r16 r10
+final,r11,flat,masked,,,1,r02 r05 r07 r16 r10
+final,r11,single,masked,,,1,r02 r05 r07 r16 r10
+final,r13,Pair,masked,v3,v3,0,r18 r04 r09
+final,r13,flat,masked,v3,v3,0,r18 r04 r09
+final,r13,single,masked,v3,v3,0,r18 r04 r09
+final,r14,Pair,masked,v1,v1,0,r01 r08 r17 r15
+final,r14,flat,masked,v1,v1,0,r01 r08 r17 r15
+final,r14,single,masked,v1,v1,0,r01 r08 r17 r15
+final,r15,Pair,masked,v1,v1,0,r14 r08 r01 r17
+final,r15,flat,masked,v1,v1,0,r14 r08 r01 r17
+final,r15,single,masked,v1,v1,0,r14 r08 r01 r17
+final,r16,Pair,masked,,,1,r11 r05 r07 r10 r02
+final,r16,flat,masked,,,1,r11 r05 r07 r10 r02
+final,r16,single,masked,,,1,r11 r05 r07 r10 r02
+final,r17,Pair,masked,v1,v1,0,r14 r08 r01 r15
+final,r17,flat,masked,v1,v1,0,r14 r08 r01 r15
+final,r17,single,masked,v1,v1,0,r14 r08 r01 r15
+final,r18,Pair,masked,v3,v3,0,r13 r04 r09
+final,r18,flat,masked,v3,v3,0,r13 r04 r09
+final,r18,single,masked,v3,v3,0,r13 r04 r09
+final,r19,Pair,ambiguous,,,0,
+final,r19,flat,ambiguous,,,0,
+final,r19,single,ambiguous,,,0,
+final,r20,Pair,ambiguous,,,0,
+final,r20,flat,ambiguous,,,0,
+final,r20,single,ambiguous,,,0,
+later29,r01,Pair,masked,v1,v1,0,r17 r15 r08 r14
+later29,r01,flat,masked,v1,v1,0,r17 r15 r08 r14
+later29,r01,single,masked,v1,v1,0,r14 r15 r17 r08
+later29,r02,Pair,masked,,,1,r11 r07 r16 r10 r05
+later29,r02,flat,masked,,,1,r11 r07 r16 r10 r05
+later29,r02,single,masked,,,1,r11 r07 r16 r10 r05
+later29,r04,Pair,masked,v3,v3,0,r13 r18 r09
+later29,r04,flat,masked,v3,v3,0,r13 r18 r09
+later29,r04,single,masked,v3,v3,0,r13 r18 r09
+later29,r05,Pair,masked,,,1,r11 r16 r07 r10 r02
+later29,r05,flat,masked,,,1,r11 r16 r07 r10 r02
+later29,r05,single,masked,,,1,r11 r16 r07 r10 r02
+later29,r06,Pair,ambiguous,v1,v1,0,r01 r15 r17 r08 r14
+later29,r06,flat,ambiguous,v1,v1,0,r01 r15 r17 r08 r14
+later29,r06,single,ambiguous,v1,v1,0,r01 r15 r17 r08 r14
+later29,r07,Pair,masked,,,1,r11 r02 r10 r16 r05
+later29,r07,flat,masked,,,1,r11 r02 r10 r16 r05
+later29,r07,single,masked,,,1,r11 r02 r10 r16 r05
+later29,r08,Pair,masked,v1,v1,0,r14 r17 r15 r01
+later29,r08,flat,masked,v1,v1,0,r14 r17 r15 r01
+later29,r08,single,masked,v1,v1,0,r14 r15 r17 r01
+later29,r09,Pair,masked,v3,v3,0,r13 r18 r04
+later29,r09,flat,masked,v3,v3,0,r13 r18 r04
+later29,r09,single,masked,v3,v3,0,r13 r18 r04
+later29,r10,Pair,masked,,,1,r16 r05 r02 r07 r11
+later29,r10,flat,masked,,,1,r16 r05 r02 r07 r11
+later29,r10,single,masked,,,1,r16 r05 r02 r07 r11
+later29,r11,Pair,masked,,,1,r02 r05 r07 r16 r10
+later29,r11,flat,masked,,,1,r02 r05 r07 r16 r10
+later29,r11,single,masked,,,1,r02 r05 r07 r16 r10
+later29,r13,Pair,masked,v3,v3,0,r18 r04 r09
+later29,r13,flat,masked,v3,v3,0,r18 r04 r09
+later29,r13,single,masked,v3,v3,0,r18 r04 r09
+later29,r14,Pair,masked,v1,v1,0,r01 r08 r17 r15
+later29,r14,flat,masked,v1,v1,0,r01 r08 r17 r15
+later29,r14,single,masked,v1,v1,0,r01 r08 r17 r15
+later29,r15,Pair,masked,v1,v1,0,r14 r08 r01 r17
+later29,r15,flat,masked,v1,v1,0,r14 r08 r01 r17
+later29,r15,single,masked,v1,v1,0,r14 r08 r01 r17
+later29,r16,Pair,masked,,,1,r11 r05 r07 r10 r02
+later29,r16,flat,masked,,,1,r11 r05 r07 r10 r02
+later29,r16,single,masked,,,1,r11 r05 r07 r10 r02
+later29,r17,Pair,masked,v1,v1,0,r14 r08 r01 r15
+later29,r17,flat,masked,v1,v1,0,r14 r08 r01 r15
+later29,r17,single,masked,v1,v1,0,r14 r08 r01 r15
+later29,r18,Pair,masked,v3,v3,0,r13 r04 r09
+later29,r18,flat,masked,v3,v3,0,r13 r04 r09
+later29,r18,single,masked,v3,v3,0,r13 r04 r09
+later29,r19,Pair,ambiguous,,,0,
+later29,r19,flat,ambiguous,,,0,
+later29,r19,single,ambiguous,,,0,
+later29,r20,Pair,ambiguous,,,0,
+later29,r20,flat,ambiguous,,,0,
+later29,r20,single,ambiguous,,,0,
+later30,r01,Pair,masked,v1,v1,0,r17 r15 r08 r14
+later30,r01,flat,masked,v1,v1,0,r17 r15 r08 r14
+later30,r01,single,masked,v1,v1,0,r14 r15 r17 r08
+later30,r02,Pair,masked,,,1,r11 r07 r16 r10 r05
+later30,r02,flat,masked,,,1,r11 r07 r16 r10 r05
+later30,r02,single,masked,,,1,r11 r07 r16 r10 r05
+later30,r04,Pair,masked,v3,v3,0,r13 r18 r09
+later30,r04,flat,masked,v3,v3,0,r13 r18 r09
+later30,r04,single,masked,v3,v3,0,r13 r18 r09
+later30,r05,Pair,masked,,,1,r11 r16 r07 r10 r02
+later30,r05,flat,masked,,,1,r11 r16 r07 r10 r02
+later30,r05,single,masked,,,1,r11 r16 r07 r10 r02
+later30,r06,Pair,ambiguous,v1,v1,0,r01 r15 r17 r08 r14
+later30,r06,flat,ambiguous,v1,v1,0,r01 r15 r17 r08 r14
+later30,r06,single,ambiguous,v1,v1,0,r01 r15 r17 r08 r14
+later30,r07,Pair,masked,,,1,r11 r02 r10 r16 r05
+later30,r07,flat,masked,,,1,r11 r02 r10 r16 r05
+later30,r07,single,masked,,,1,r11 r02 r10 r16 r05
+later30,r08,Pair,masked,v1,v1,0,r14 r17 r15 r01
+later30,r08,flat,masked,v1,v1,0,r14 r17 r15 r01
+later30,r08,single,masked,v1,v1,0,r14 r15 r17 r01
+later30,r09,Pair,masked,v3,v3,0,r13 r18 r04
+later30,r09,flat,masked,v3,v3,0,r13 r18 r04
+later30,r09,single,masked,v3,v3,0,r13 r18 r04
+later30,r10,Pair,masked,,,1,r16 r05 r02 r07 r11
+later30,r10,flat,masked,,,1,r16 r05 r02 r07 r11
+later30,r10,single,masked,,,1,r16 r05 r02 r07 r11
+later30,r11,Pair,masked,,,1,r02 r05 r07 r16 r10
+later30,r11,flat,masked,,,1,r02 r05 r07 r16 r10
+later30,r11,single,masked,,,1,r02 r05 r07 r16 r10
+later30,r13,Pair,masked,v3,v3,0,r18 r04 r09
+later30,r13,flat,masked,v3,v3,0,r18 r04 r09
+later30,r13,single,masked,v3,v3,0,r18 r04 r09
+later30,r14,Pair,masked,v1,v1,0,r01 r08 r17 r15
+later30,r14,flat,masked,v1,v1,0,r01 r08 r17 r15
+later30,r14,single,masked,v1,v1,0,r01 r08 r17 r15
+later30,r15,Pair,masked,v1,v1,0,r14 r08 r01 r17
+later30,r15,flat,masked,v1,v1,0,r14 r08 r01 r17
+later30,r15,single,masked,v1,v1,0,r14 r08 r01 r17
+later30,r16,Pair,masked,,,1,r11 r05 r07 r10 r02
+later30,r16,flat,masked,,,1,r11 r05 r07 r10 r02
+later30,r16,single,masked,,,1,r11 r05 r07 r10 r02
+later30,r17,Pair,masked,v1,v1,0,r14 r08 r01 r15
+later30,r17,flat,masked,v1,v1,0,r14 r08 r01 r15
+later30,r17,single,masked,v1,v1,0,r14 r08 r01 r15
+later30,r18,Pair,masked,v3,v3,0,r13 r04 r09
+later30,r18,flat,masked,v3,v3,0,r13 r04 r09
+later30,r18,single,masked,v3,v3,0,r13 r04 r09
+later30,r19,Pair,ambiguous,,,0,
+later30,r19,flat,ambiguous,,,0,
+later30,r19,single,ambiguous,,,0,
+later30,r20,Pair,ambiguous,,,0,
+later30,r20,flat,ambiguous,,,0,
+later30,r20,single,ambiguous,,,0,
+later31,r01,Pair,masked,v1,v1,0,r17 r15 r08 r14
+later31,r01,flat,masked,v1,v1,0,r17 r15 r08 r14
+later31,r01,single,masked,v1,v1,0,r14 r15 r17 r08
+later31,r02,Pair,masked,,,1,r11 r07 r16 r10 r05
+later31,r02,flat,masked,,,1,r11 r07 r16 r10 r05
+later31,r02,single,masked,,,1,r11 r07 r16 r10 r05
+later31,r04,Pair,masked,v3,v3,0,r13 r18 r09
+later31,r04,flat,masked,v3,v3,0,r13 r18 r09
+later31,r04,single,masked,v3,v3,0,r13 r18 r09
+later31,r05,Pair,masked,,,1,r11 r16 r07 r10 r02
+later31,r05,flat,masked,,,1,r11 r16 r07 r10 r02
+later31,r05,single,masked,,,1,r11 r16 r07 r10 r02
+later31,r06,Pair,ambiguous,v1,v1,0,r01 r15 r17 r08 r14
+later31,r06,flat,ambiguous,v1,v1,0,r01 r15 r17 r08 r14
+later31,r06,single,ambiguous,v1,v1,0,r01 r15 r17 r08 r14
+later31,r07,Pair,masked,,,1,r11 r02 r10 r16 r05
+later31,r07,flat,masked,,,1,r11 r02 r10 r16 r05
+later31,r07,single,masked,,,1,r11 r02 r10 r16 r05
+later31,r08,Pair,masked,v1,v1,0,r14 r17 r15 r01
+later31,r08,flat,masked,v1,v1,0,r14 r17 r15 r01
+later31,r08,single,masked,v1,v1,0,r14 r15 r17 r01
+later31,r09,Pair,masked,v3,v3,0,r13 r18 r04
+later31,r09,flat,masked,v3,v3,0,r13 r18 r04
+later31,r09,single,masked,v3,v3,0,r13 r18 r04
+later31,r10,Pair,masked,,,1,r16 r05 r02 r07 r11
+later31,r10,flat,masked,,,1,r16 r05 r02 r07 r11
+later31,r10,single,masked,,,1,r16 r05 r02 r07 r11
+later31,r11,Pair,masked,,,1,r02 r05 r07 r16 r10
+later31,r11,flat,masked,,,1,r02 r05 r07 r16 r10
+later31,r11,single,masked,,,1,r02 r05 r07 r16 r10
+later31,r13,Pair,masked,v3,v3,0,r18 r04 r09
+later31,r13,flat,masked,v3,v3,0,r18 r04 r09
+later31,r13,single,masked,v3,v3,0,r18 r04 r09
+later31,r14,Pair,masked,v1,v1,0,r01 r08 r17 r15
+later31,r14,flat,masked,v1,v1,0,r01 r08 r17 r15
+later31,r14,single,masked,v1,v1,0,r01 r08 r17 r15
+later31,r15,Pair,masked,v1,v1,0,r14 r08 r01 r17
+later31,r15,flat,masked,v1,v1,0,r14 r08 r01 r17
+later31,r15,single,masked,v1,v1,0,r14 r08 r01 r17
+later31,r16,Pair,masked,,,1,r11 r05 r07 r10 r02
+later31,r16,flat,masked,,,1,r11 r05 r07 r10 r02
+later31,r16,single,masked,,,1,r11 r05 r07 r10 r02
+later31,r17,Pair,masked,v1,v1,0,r14 r08 r01 r15
+later31,r17,flat,masked,v1,v1,0,r14 r08 r01 r15
+later31,r17,single,masked,v1,v1,0,r14 r08 r01 r15
+later31,r18,Pair,masked,v3,v3,0,r13 r04 r09
+later31,r18,flat,masked,v3,v3,0,r13 r04 r09
+later31,r18,single,masked,v3,v3,0,r13 r04 r09
+later31,r19,Pair,ambiguous,,,0,
+later31,r19,flat,ambiguous,,,0,
+later31,r19,single,ambiguous,,,0,
+later31,r20,Pair,ambiguous,,,0,
+later31,r20,flat,ambiguous,,,0,
+later31,r20,single,ambiguous,,,0,

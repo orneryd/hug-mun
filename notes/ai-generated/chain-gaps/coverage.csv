@@ -1,0 +1,13 @@
+version,method,all,valid,complete,whole
+original,source,2000,1444,1206,1158
+original,prior,2000,1444,1206,1158
+original,direct,2000,1444,1119,1119
+original,flatDirect,2000,1444,1118,1118
+original,flat,2000,1444,1186,1186
+original,Pair,2000,1444,1186,1186
+corrected,source,2000,1444,1206,1158
+corrected,prior,2000,1444,1206,1158
+corrected,direct,2000,1444,1119,1119
+corrected,flatDirect,2000,1444,1118,1118
+corrected,flat,2000,1444,1186,1186
+corrected,Pair,2000,1444,1186,1186

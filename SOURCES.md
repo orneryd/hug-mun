@@ -277,3 +277,5 @@ The [original BibTeX](archive/nornicdb/docs/research/papers/persistence-semantic
 [Which evidence would distinguish the remaining histories?](notes/ai-generated/clarify/README.md) · [Methods, sources and proof limits](notes/ai-generated/clarify/methods.md) · 20 December 2026.
 
 [Which missing observation should we ask for?](notes/ai-generated/next-question/README.md) · [Methods and sources](notes/ai-generated/next-question/methods.md) · 20 December 2026.
+
+[Can neighboring turns fill in missing events?](notes/ai-generated/chain-gaps/README.md) · [Methods, sources and calibration](notes/ai-generated/chain-gaps/methods.md) · 20 December 2026.
