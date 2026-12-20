@@ -229,3 +229,5 @@ The [original BibTeX](archive/nornicdb/docs/research/papers/persistence-semantic
 [One assertion per event](notes/ai-generated/temporal-assertion-choice/README.md) · [Methods and sources](notes/ai-generated/temporal-assertion-choice/methods.md) · 19 December 2026.
 
 [Separate identity and date retrieval](notes/ai-generated/temporal-dual-evidence/README.md) · [Methods and sources](notes/ai-generated/temporal-dual-evidence/methods.md) · 19 December 2026.
+
+[Source-linked statements in report order](notes/ai-generated/temporal-event-spans/README.md) · [Methods, proof bounds and inputs](notes/ai-generated/temporal-event-spans/methods.md) · 19 December 2026.
