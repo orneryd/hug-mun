@@ -1,6 +1,5 @@
 """Replay the release search service on the frozen per-question candidate windows."""
 
-import itertools
 import json
 import subprocess
 import sys
@@ -76,8 +75,11 @@ def evaluate(proc, args):
     _, score, _ = logits(x, np.array(p))
     assert np.allclose(score, result["Logits"], rtol=0, atol=1e-9)
     assert sorted(ids) == sorted(result["Adapted"]) and len(set(ids)) == len(ids)
-    order = [ids.index(i) for i in result["Adapted"]]
-    assert all(score[j] <= score[i] + 1e-9 for i, j in itertools.pairwise(order))
+    # NornicDB rerankScoresFlat retains the fused order below this spread.
+    scores = dict(zip(ids, result["Logits"], strict=True))
+    flat = max(scores.values()) - min(scores.values()) < 0.05
+    expected = ids if flat else sorted(ids, key=scores.get, reverse=True)
+    assert result["Adapted"] == expected
     return result
 
 
@@ -91,6 +93,33 @@ def run(s, notes, cache, base, lab, exe):
     assert csv_rows(out / "events.csv")[0]["matching_weights"] == "19"
     p = load(lab / "plugin-weights.json")
     assert p == load(out / "adapted.json")["weights"]
+    rows, motion = replay(s, notes, cache, base, lab, exe, p)
+    stripped = []
+    for r in [*rows, *motion]:
+        stripped.append(
+            {
+                "name": r.get("name", r.get("report")),
+                "side": r.get("side", r.get("cut")),
+                "ungated": r.pop("ungated", 0),
+            }
+        )
+    save(out / "ablation.csv", stripped)
+    save(
+        out / "ablation-seal.csv",
+        [{"file": "ablation.csv", "sha256": sha(out / "ablation.csv")}],
+    )
+    save(out / "native.csv", rows)
+    save(out / "native-motion.csv", motion)
+    save(
+        out / "native-seal.csv",
+        [
+            {"file": f, "sha256": sha(out / f)}
+            for f in ("events.csv", "native.csv", "native-motion.csv")
+        ],
+    )
+
+
+def replay(s, notes, cache, base, lab, exe, p):
     sources, queries = frames(s, notes, cache)
     text = fields(s, notes)
     keys = {
@@ -151,29 +180,7 @@ def run(s, notes, cache, base, lab, exe):
         proc.stdin.close()
         assert proc.wait() == 0
     assert len(rows) == 400 and len(motion) == 40
-    stripped = []
-    for r in [*rows, *motion]:
-        stripped.append(
-            {
-                "name": r.get("name", r.get("report")),
-                "side": r.get("side", r.get("cut")),
-                "ungated": r.pop("ungated", 0),
-            }
-        )
-    save(out / "ablation.csv", stripped)
-    save(
-        out / "ablation-seal.csv",
-        [{"file": "ablation.csv", "sha256": sha(out / "ablation.csv")}],
-    )
-    save(out / "native.csv", rows)
-    save(out / "native-motion.csv", motion)
-    save(
-        out / "native-seal.csv",
-        [
-            {"file": f, "sha256": sha(out / f)}
-            for f in ("events.csv", "native.csv", "native-motion.csv")
-        ],
-    )
+    return rows, motion
 
 
 if __name__ == "__main__":
