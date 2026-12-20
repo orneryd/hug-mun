@@ -32,22 +32,22 @@ if [[ "$phase" == build || "$phase" == all ]]; then
     echo "Prewrite graph replay passed"
 fi
 if [[ "$phase" == build ]]; then exit 0; fi
-if [[ "$phase" == extend || "$phase" == all ]]; then
-    python3 prewrite_extra.py "$s" "$notes" "$base" "$out"
-    python3 prewrite_worlds.py "$notes" "$base" "$repeat/windows" "$out"
-    python3 prewrite_score.py "$s" "$notes" "$base" "$packets" "$out/extra"
-    python3 prewrite_extra.py "$s" "$notes" "$base" "$out" packing
-    python3 prewrite_score.py "$s" "$notes" "$base" "$packets" "$out/packing"
-fi
-if [[ "$phase" == extend ]]; then exit 0; fi
 for dir in answers police/answers context/answers judgments; do
     test -d "$cache/$dir"
     if [[ ! -e "$out/$dir" ]]; then ln -s "$cache/$dir" "$out/$dir"; fi
 done
 python3 prewrite_reader.py read offline "$notes" "$out"
-python3 prewrite_reader.py grade offline "$s" "$notes" "$base" "$out"
 python3 prewrite_reports.py score "$notes" "$out/police"
 python3 prewrite_reports.py score "$notes" "$out/context"
+if [[ "$phase" == extend || "$phase" == all ]]; then
+    python3 prewrite_extra.py "$s" "$notes" "$base" "$out"
+    python3 prewrite_score.py "$s" "$notes" "$base" "$packets" "$out/extra"
+    python3 prewrite_extra.py "$s" "$notes" "$base" "$out" packing
+    python3 prewrite_score.py "$s" "$notes" "$base" "$packets" "$out/packing"
+fi
+if [[ "$phase" == extend ]]; then exit 0; fi
+python3 prewrite_reader.py grade offline "$s" "$notes" "$base" "$out"
+python3 prewrite_worlds.py "$notes" "$base" "$repeat/windows" "$out"
 python3 prewrite_score.py "$s" "$notes" "$base" "$packets" "$out"
 python3 prewrite_alignment.py "$s" "$notes" "$out"
 cd "$root/evidence/identity"
