@@ -261,3 +261,5 @@ The [original BibTeX](archive/nornicdb/docs/research/papers/persistence-semantic
 [Repeated event study bibliography and software versions](notes/ai-generated/temporal-repeated-events/methods.md) · 20 December 2026.
 
 [Isolated event selection, answer layouts and fictional follow-ups](notes/ai-generated/temporal-layout-reader/README.md) · [Sources, methods and proof limits](notes/ai-generated/temporal-layout-reader/methods.md) · 20 December 2026.
+
+[Source inventories and whole-answer audit](notes/ai-generated/temporal-source-inventory/README.md) · [Methods, inputs and verification](notes/ai-generated/temporal-source-inventory/methods.md) · 20 December 2026.

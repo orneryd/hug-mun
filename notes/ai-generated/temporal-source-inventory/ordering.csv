@@ -7,6 +7,8 @@ name,method,targets,best,strict,rotated
 100K-01-5,combined,3,1,1,0
 100K-01-5,draft_multi,3,1,1,0
 100K-01-5,chain_multi,3,1,1,0
+100K-01-5,expanded,3,1,1,0
+100K-01-5,peak,3,1,1,0
 100K-01-6,draft,5,4,4,1
 100K-01-6,question,5,2,2,1
 100K-01-6,hybrid,5,2,2,1
@@ -15,6 +17,8 @@ name,method,targets,best,strict,rotated
 100K-01-6,combined,5,4,4,1
 100K-01-6,draft_multi,5,4,4,1
 100K-01-6,chain_multi,5,4,4,1
+100K-01-6,expanded,5,4,4,1
+100K-01-6,peak,5,4,4,1
 100K-02-5,draft,5,2,2,0
 100K-02-5,question,5,2,2,0
 100K-02-5,hybrid,5,2,2,0
@@ -23,6 +27,8 @@ name,method,targets,best,strict,rotated
 100K-02-5,combined,5,2,2,0
 100K-02-5,draft_multi,5,2,2,0
 100K-02-5,chain_multi,5,2,2,0
+100K-02-5,expanded,5,2,2,0
+100K-02-5,peak,5,2,2,0
 100K-02-6,draft,5,2,2,0
 100K-02-6,question,5,2,2,1
 100K-02-6,hybrid,5,2,2,1
@@ -31,6 +37,8 @@ name,method,targets,best,strict,rotated
 100K-02-6,combined,5,2,2,0
 100K-02-6,draft_multi,5,2,2,0
 100K-02-6,chain_multi,5,2,2,0
+100K-02-6,expanded,5,2,2,0
+100K-02-6,peak,5,2,2,0
 100K-03-5,draft,3,3,2,0
 100K-03-5,question,3,3,2,0
 100K-03-5,hybrid,3,3,2,0
@@ -39,6 +47,8 @@ name,method,targets,best,strict,rotated
 100K-03-5,combined,3,3,2,0
 100K-03-5,draft_multi,3,2,2,0
 100K-03-5,chain_multi,3,2,2,0
+100K-03-5,expanded,3,3,2,0
+100K-03-5,peak,3,3,2,0
 100K-03-6,draft,5,3,3,0
 100K-03-6,question,5,0,0,0
 100K-03-6,hybrid,5,0,0,0
@@ -47,6 +57,8 @@ name,method,targets,best,strict,rotated
 100K-03-6,combined,5,3,3,0
 100K-03-6,draft_multi,5,4,3,0
 100K-03-6,chain_multi,5,4,3,0
+100K-03-6,expanded,5,3,3,0
+100K-03-6,peak,5,3,3,0
 100K-04-5,draft,9,7,6,0
 100K-04-5,question,9,6,5,0
 100K-04-5,hybrid,9,6,5,0
@@ -55,6 +67,8 @@ name,method,targets,best,strict,rotated
 100K-04-5,combined,9,7,6,0
 100K-04-5,draft_multi,9,6,6,1
 100K-04-5,chain_multi,9,6,6,1
+100K-04-5,expanded,9,7,6,0
+100K-04-5,peak,9,7,6,0
 100K-04-6,draft,9,7,7,0
 100K-04-6,question,9,7,6,0
 100K-04-6,hybrid,9,7,6,0
@@ -63,6 +77,8 @@ name,method,targets,best,strict,rotated
 100K-04-6,combined,9,7,7,0
 100K-04-6,draft_multi,9,7,7,0
 100K-04-6,chain_multi,9,7,7,0
+100K-04-6,expanded,9,7,7,0
+100K-04-6,peak,9,7,7,0
 100K-05-5,draft,6,5,5,0
 100K-05-5,question,6,6,6,0
 100K-05-5,hybrid,6,6,6,0
@@ -71,6 +87,8 @@ name,method,targets,best,strict,rotated
 100K-05-5,combined,6,5,5,0
 100K-05-5,draft_multi,6,6,6,0
 100K-05-5,chain_multi,6,6,6,0
+100K-05-5,expanded,6,5,5,0
+100K-05-5,peak,6,5,5,0
 100K-05-6,draft,5,2,2,0
 100K-05-6,question,5,2,2,0
 100K-05-6,hybrid,5,2,2,0
@@ -79,6 +97,8 @@ name,method,targets,best,strict,rotated
 100K-05-6,combined,5,2,2,0
 100K-05-6,draft_multi,5,2,2,0
 100K-05-6,chain_multi,5,2,2,0
+100K-05-6,expanded,5,2,2,0
+100K-05-6,peak,5,2,2,0
 100K-06-5,draft,6,4,3,0
 100K-06-5,question,6,2,1,0
 100K-06-5,hybrid,6,2,1,0
@@ -87,6 +107,8 @@ name,method,targets,best,strict,rotated
 100K-06-5,combined,6,4,3,0
 100K-06-5,draft_multi,6,4,3,0
 100K-06-5,chain_multi,6,4,3,0
+100K-06-5,expanded,6,4,3,0
+100K-06-5,peak,6,4,3,0
 100K-06-6,draft,5,2,2,0
 100K-06-6,question,5,2,2,0
 100K-06-6,hybrid,5,2,2,0
@@ -95,6 +117,8 @@ name,method,targets,best,strict,rotated
 100K-06-6,combined,5,2,2,0
 100K-06-6,draft_multi,5,2,2,0
 100K-06-6,chain_multi,5,2,2,0
+100K-06-6,expanded,5,2,2,0
+100K-06-6,peak,5,2,2,0
 100K-07-5,draft,5,3,3,0
 100K-07-5,question,5,4,4,0
 100K-07-5,hybrid,5,4,4,0
@@ -103,6 +127,8 @@ name,method,targets,best,strict,rotated
 100K-07-5,combined,5,3,3,0
 100K-07-5,draft_multi,5,3,3,0
 100K-07-5,chain_multi,5,3,3,0
+100K-07-5,expanded,5,3,3,0
+100K-07-5,peak,5,3,3,0
 100K-07-6,draft,5,2,2,0
 100K-07-6,question,5,2,2,0
 100K-07-6,hybrid,5,2,2,0
@@ -111,6 +137,8 @@ name,method,targets,best,strict,rotated
 100K-07-6,combined,5,2,2,0
 100K-07-6,draft_multi,5,0,0,0
 100K-07-6,chain_multi,5,0,0,0
+100K-07-6,expanded,5,2,2,0
+100K-07-6,peak,5,2,2,0
 100K-08-5,draft,5,1,1,0
 100K-08-5,question,5,1,1,0
 100K-08-5,hybrid,5,1,1,0
@@ -119,6 +147,8 @@ name,method,targets,best,strict,rotated
 100K-08-5,combined,5,1,1,0
 100K-08-5,draft_multi,5,1,1,0
 100K-08-5,chain_multi,5,1,1,0
+100K-08-5,expanded,5,1,1,0
+100K-08-5,peak,5,1,1,0
 100K-08-6,draft,5,4,4,0
 100K-08-6,question,5,4,4,0
 100K-08-6,hybrid,5,4,4,0
@@ -127,6 +157,8 @@ name,method,targets,best,strict,rotated
 100K-08-6,combined,5,4,4,0
 100K-08-6,draft_multi,5,3,3,0
 100K-08-6,chain_multi,5,3,3,0
+100K-08-6,expanded,5,4,4,0
+100K-08-6,peak,5,4,4,0
 100K-09-5,draft,5,4,3,0
 100K-09-5,question,5,3,3,0
 100K-09-5,hybrid,5,4,3,0
@@ -135,6 +167,8 @@ name,method,targets,best,strict,rotated
 100K-09-5,combined,5,4,3,0
 100K-09-5,draft_multi,5,2,1,0
 100K-09-5,chain_multi,5,2,1,0
+100K-09-5,expanded,5,4,3,0
+100K-09-5,peak,5,4,3,0
 100K-09-6,draft,5,5,5,0
 100K-09-6,question,5,5,5,0
 100K-09-6,hybrid,5,5,5,0
@@ -143,6 +177,8 @@ name,method,targets,best,strict,rotated
 100K-09-6,combined,5,5,5,0
 100K-09-6,draft_multi,5,5,5,0
 100K-09-6,chain_multi,5,5,5,0
+100K-09-6,expanded,5,5,5,0
+100K-09-6,peak,5,5,5,0
 100K-10-5,draft,5,3,3,0
 100K-10-5,question,5,2,2,0
 100K-10-5,hybrid,5,1,1,0
@@ -151,6 +187,8 @@ name,method,targets,best,strict,rotated
 100K-10-5,combined,5,3,3,0
 100K-10-5,draft_multi,5,3,3,0
 100K-10-5,chain_multi,5,3,3,0
+100K-10-5,expanded,5,3,3,0
+100K-10-5,peak,5,3,3,0
 100K-10-6,draft,5,1,1,0
 100K-10-6,question,5,2,2,0
 100K-10-6,hybrid,5,2,2,0
@@ -159,6 +197,8 @@ name,method,targets,best,strict,rotated
 100K-10-6,combined,5,1,1,0
 100K-10-6,draft_multi,5,3,3,0
 100K-10-6,chain_multi,5,3,3,0
+100K-10-6,expanded,5,1,1,0
+100K-10-6,peak,5,1,1,0
 100K-11-5,draft,6,2,2,0
 100K-11-5,question,6,0,0,0
 100K-11-5,hybrid,6,0,0,0
@@ -167,6 +207,8 @@ name,method,targets,best,strict,rotated
 100K-11-5,combined,6,2,2,0
 100K-11-5,draft_multi,6,2,2,0
 100K-11-5,chain_multi,6,2,2,0
+100K-11-5,expanded,6,2,2,0
+100K-11-5,peak,6,2,2,0
 100K-11-6,draft,5,3,3,0
 100K-11-6,question,5,3,3,0
 100K-11-6,hybrid,5,3,3,0
@@ -175,6 +217,8 @@ name,method,targets,best,strict,rotated
 100K-11-6,combined,5,3,3,0
 100K-11-6,draft_multi,5,3,3,0
 100K-11-6,chain_multi,5,3,3,0
+100K-11-6,expanded,5,3,3,0
+100K-11-6,peak,5,3,3,0
 100K-12-5,draft,7,5,4,0
 100K-12-5,question,7,4,2,0
 100K-12-5,hybrid,7,4,2,0
@@ -183,6 +227,8 @@ name,method,targets,best,strict,rotated
 100K-12-5,combined,7,5,4,0
 100K-12-5,draft_multi,7,3,2,0
 100K-12-5,chain_multi,7,3,2,0
+100K-12-5,expanded,7,5,4,0
+100K-12-5,peak,7,5,4,0
 100K-12-6,draft,6,2,2,0
 100K-12-6,question,6,2,2,0
 100K-12-6,hybrid,6,2,2,0
@@ -191,6 +237,8 @@ name,method,targets,best,strict,rotated
 100K-12-6,combined,6,2,2,0
 100K-12-6,draft_multi,6,2,2,0
 100K-12-6,chain_multi,6,2,2,0
+100K-12-6,expanded,6,2,2,0
+100K-12-6,peak,6,2,2,0
 100K-13-5,draft,5,5,4,0
 100K-13-5,question,5,5,4,0
 100K-13-5,hybrid,5,5,4,0
@@ -199,6 +247,8 @@ name,method,targets,best,strict,rotated
 100K-13-5,combined,5,5,4,0
 100K-13-5,draft_multi,5,5,4,0
 100K-13-5,chain_multi,5,5,4,0
+100K-13-5,expanded,5,5,4,0
+100K-13-5,peak,5,5,4,0
 100K-13-6,draft,6,3,3,0
 100K-13-6,question,6,4,4,0
 100K-13-6,hybrid,6,4,4,0
@@ -207,6 +257,8 @@ name,method,targets,best,strict,rotated
 100K-13-6,combined,6,3,3,0
 100K-13-6,draft_multi,6,5,5,0
 100K-13-6,chain_multi,6,5,5,0
+100K-13-6,expanded,6,3,3,0
+100K-13-6,peak,6,3,3,0
 100K-14-5,draft,5,3,3,0
 100K-14-5,question,5,2,2,0
 100K-14-5,hybrid,5,2,2,0
@@ -215,6 +267,8 @@ name,method,targets,best,strict,rotated
 100K-14-5,combined,5,3,3,0
 100K-14-5,draft_multi,5,3,3,0
 100K-14-5,chain_multi,5,3,3,0
+100K-14-5,expanded,5,3,3,0
+100K-14-5,peak,5,3,3,0
 100K-14-6,draft,6,4,4,0
 100K-14-6,question,6,3,3,0
 100K-14-6,hybrid,6,3,3,0
@@ -223,6 +277,8 @@ name,method,targets,best,strict,rotated
 100K-14-6,combined,6,4,4,0
 100K-14-6,draft_multi,6,4,4,0
 100K-14-6,chain_multi,6,4,4,0
+100K-14-6,expanded,6,4,4,0
+100K-14-6,peak,6,4,4,0
 100K-15-5,draft,4,2,2,0
 100K-15-5,question,4,1,1,0
 100K-15-5,hybrid,4,2,2,0
@@ -231,6 +287,8 @@ name,method,targets,best,strict,rotated
 100K-15-5,combined,4,2,2,0
 100K-15-5,draft_multi,4,2,2,0
 100K-15-5,chain_multi,4,2,2,0
+100K-15-5,expanded,4,2,2,0
+100K-15-5,peak,4,2,2,0
 100K-15-6,draft,5,4,4,0
 100K-15-6,question,5,4,2,0
 100K-15-6,hybrid,5,4,2,0
@@ -239,6 +297,8 @@ name,method,targets,best,strict,rotated
 100K-15-6,combined,5,4,4,0
 100K-15-6,draft_multi,5,4,4,0
 100K-15-6,chain_multi,5,4,4,0
+100K-15-6,expanded,5,4,4,0
+100K-15-6,peak,5,4,4,0
 100K-16-5,draft,4,3,3,0
 100K-16-5,question,4,4,4,0
 100K-16-5,hybrid,4,3,3,0
@@ -247,6 +307,8 @@ name,method,targets,best,strict,rotated
 100K-16-5,combined,4,3,3,0
 100K-16-5,draft_multi,4,2,2,0
 100K-16-5,chain_multi,4,2,2,0
+100K-16-5,expanded,4,3,3,0
+100K-16-5,peak,4,3,3,0
 100K-16-6,draft,4,2,2,0
 100K-16-6,question,4,3,3,0
 100K-16-6,hybrid,4,3,3,0
@@ -255,6 +317,8 @@ name,method,targets,best,strict,rotated
 100K-16-6,combined,4,2,2,0
 100K-16-6,draft_multi,4,4,4,0
 100K-16-6,chain_multi,4,4,4,0
+100K-16-6,expanded,4,2,2,0
+100K-16-6,peak,4,2,2,0
 100K-17-5,draft,5,3,3,0
 100K-17-5,question,5,3,3,0
 100K-17-5,hybrid,5,3,3,0
@@ -263,6 +327,8 @@ name,method,targets,best,strict,rotated
 100K-17-5,combined,5,3,3,0
 100K-17-5,draft_multi,5,4,4,0
 100K-17-5,chain_multi,5,4,4,0
+100K-17-5,expanded,5,3,3,0
+100K-17-5,peak,5,3,3,0
 100K-17-6,draft,6,5,5,1
 100K-17-6,question,6,5,5,1
 100K-17-6,hybrid,6,5,5,1
@@ -271,6 +337,8 @@ name,method,targets,best,strict,rotated
 100K-17-6,combined,6,5,5,1
 100K-17-6,draft_multi,6,5,5,1
 100K-17-6,chain_multi,6,5,5,1
+100K-17-6,expanded,6,5,5,1
+100K-17-6,peak,6,5,5,1
 100K-18-5,draft,6,4,4,0
 100K-18-5,question,6,3,3,0
 100K-18-5,hybrid,6,3,3,0
@@ -279,6 +347,8 @@ name,method,targets,best,strict,rotated
 100K-18-5,combined,6,4,4,0
 100K-18-5,draft_multi,6,4,4,0
 100K-18-5,chain_multi,6,4,4,0
+100K-18-5,expanded,6,4,4,0
+100K-18-5,peak,6,4,4,0
 100K-18-6,draft,4,3,2,0
 100K-18-6,question,4,4,3,0
 100K-18-6,hybrid,4,4,3,0
@@ -287,6 +357,8 @@ name,method,targets,best,strict,rotated
 100K-18-6,combined,4,3,2,0
 100K-18-6,draft_multi,4,1,1,0
 100K-18-6,chain_multi,4,1,1,0
+100K-18-6,expanded,4,3,2,0
+100K-18-6,peak,4,3,2,0
 100K-19-5,draft,5,1,1,0
 100K-19-5,question,5,1,1,0
 100K-19-5,hybrid,5,1,1,0
@@ -295,6 +367,8 @@ name,method,targets,best,strict,rotated
 100K-19-5,combined,5,1,1,0
 100K-19-5,draft_multi,5,3,3,0
 100K-19-5,chain_multi,5,3,3,0
+100K-19-5,expanded,5,1,1,0
+100K-19-5,peak,5,1,1,0
 100K-19-6,draft,7,4,4,0
 100K-19-6,question,7,3,3,0
 100K-19-6,hybrid,7,3,3,0
@@ -303,6 +377,8 @@ name,method,targets,best,strict,rotated
 100K-19-6,combined,7,4,4,0
 100K-19-6,draft_multi,7,5,5,0
 100K-19-6,chain_multi,7,5,5,0
+100K-19-6,expanded,7,4,4,0
+100K-19-6,peak,7,4,4,0
 100K-20-5,draft,6,5,5,0
 100K-20-5,question,6,3,3,0
 100K-20-5,hybrid,6,3,3,0
@@ -311,6 +387,8 @@ name,method,targets,best,strict,rotated
 100K-20-5,combined,6,5,5,0
 100K-20-5,draft_multi,6,4,4,0
 100K-20-5,chain_multi,6,4,4,0
+100K-20-5,expanded,6,5,5,0
+100K-20-5,peak,6,5,5,0
 100K-20-6,draft,5,3,3,0
 100K-20-6,question,5,4,4,0
 100K-20-6,hybrid,5,4,4,0
@@ -319,6 +397,8 @@ name,method,targets,best,strict,rotated
 100K-20-6,combined,5,3,3,0
 100K-20-6,draft_multi,5,3,3,0
 100K-20-6,chain_multi,5,3,3,0
+100K-20-6,expanded,5,3,3,0
+100K-20-6,peak,5,3,3,0
 500K-01-5,draft,7,4,3,0
 500K-01-5,question,7,1,1,0
 500K-01-5,hybrid,7,1,1,0
@@ -327,6 +407,8 @@ name,method,targets,best,strict,rotated
 500K-01-5,combined,7,4,3,0
 500K-01-5,draft_multi,7,5,4,0
 500K-01-5,chain_multi,7,5,4,0
+500K-01-5,expanded,7,4,3,0
+500K-01-5,peak,7,4,3,0
 500K-01-6,draft,9,3,3,0
 500K-01-6,question,9,3,3,0
 500K-01-6,hybrid,9,2,2,0
@@ -335,6 +417,8 @@ name,method,targets,best,strict,rotated
 500K-01-6,combined,9,4,4,0
 500K-01-6,draft_multi,9,4,3,0
 500K-01-6,chain_multi,9,4,4,0
+500K-01-6,expanded,9,4,4,0
+500K-01-6,peak,9,3,3,0
 500K-02-5,draft,10,6,5,0
 500K-02-5,question,10,4,4,0
 500K-02-5,hybrid,10,4,4,0
@@ -343,6 +427,8 @@ name,method,targets,best,strict,rotated
 500K-02-5,combined,10,6,6,0
 500K-02-5,draft_multi,10,5,5,0
 500K-02-5,chain_multi,10,5,5,0
+500K-02-5,expanded,10,8,7,0
+500K-02-5,peak,10,8,7,0
 500K-02-6,draft,5,4,3,0
 500K-02-6,question,5,4,3,0
 500K-02-6,hybrid,5,4,3,0
@@ -351,6 +437,8 @@ name,method,targets,best,strict,rotated
 500K-02-6,combined,5,4,3,0
 500K-02-6,draft_multi,5,4,4,0
 500K-02-6,chain_multi,5,4,3,0
+500K-02-6,expanded,5,4,3,0
+500K-02-6,peak,5,4,3,0
 500K-03-5,draft,12,3,0,2
 500K-03-5,question,12,1,0,1
 500K-03-5,hybrid,12,2,0,1
@@ -359,6 +447,8 @@ name,method,targets,best,strict,rotated
 500K-03-5,combined,12,3,0,2
 500K-03-5,draft_multi,12,1,0,1
 500K-03-5,chain_multi,12,1,0,1
+500K-03-5,expanded,12,3,0,2
+500K-03-5,peak,12,3,0,2
 500K-03-6,draft,10,4,1,0
 500K-03-6,question,10,3,1,0
 500K-03-6,hybrid,10,3,2,1
@@ -367,6 +457,8 @@ name,method,targets,best,strict,rotated
 500K-03-6,combined,10,5,2,1
 500K-03-6,draft_multi,10,4,1,0
 500K-03-6,chain_multi,10,4,1,0
+500K-03-6,expanded,10,5,2,1
+500K-03-6,peak,10,5,2,1
 500K-04-5,draft,8,5,5,0
 500K-04-5,question,8,5,4,0
 500K-04-5,hybrid,8,5,4,0
@@ -375,6 +467,8 @@ name,method,targets,best,strict,rotated
 500K-04-5,combined,8,5,5,0
 500K-04-5,draft_multi,8,5,4,0
 500K-04-5,chain_multi,8,6,5,0
+500K-04-5,expanded,8,5,5,0
+500K-04-5,peak,8,5,5,0
 500K-04-6,draft,8,4,3,2
 500K-04-6,question,8,4,4,1
 500K-04-6,hybrid,8,4,4,1
@@ -383,6 +477,8 @@ name,method,targets,best,strict,rotated
 500K-04-6,combined,8,4,3,2
 500K-04-6,draft_multi,8,3,3,1
 500K-04-6,chain_multi,8,3,3,1
+500K-04-6,expanded,8,3,3,1
+500K-04-6,peak,8,3,3,1
 500K-05-5,draft,10,3,2,0
 500K-05-5,question,10,3,3,0
 500K-05-5,hybrid,10,2,2,0
@@ -391,6 +487,8 @@ name,method,targets,best,strict,rotated
 500K-05-5,combined,10,2,2,0
 500K-05-5,draft_multi,10,1,1,0
 500K-05-5,chain_multi,10,0,0,0
+500K-05-5,expanded,10,5,4,0
+500K-05-5,peak,10,4,3,0
 500K-05-6,draft,5,2,1,0
 500K-05-6,question,5,2,1,0
 500K-05-6,hybrid,5,2,1,0
@@ -399,6 +497,8 @@ name,method,targets,best,strict,rotated
 500K-05-6,combined,5,3,2,0
 500K-05-6,draft_multi,5,2,1,0
 500K-05-6,chain_multi,5,3,2,0
+500K-05-6,expanded,5,3,2,0
+500K-05-6,peak,5,3,2,0
 500K-06-5,draft,6,1,1,0
 500K-06-5,question,6,1,1,0
 500K-06-5,hybrid,6,0,0,0
@@ -407,6 +507,8 @@ name,method,targets,best,strict,rotated
 500K-06-5,combined,6,0,0,0
 500K-06-5,draft_multi,6,1,1,0
 500K-06-5,chain_multi,6,0,0,0
+500K-06-5,expanded,6,3,3,0
+500K-06-5,peak,6,2,2,0
 500K-06-6,draft,5,3,2,0
 500K-06-6,question,5,3,2,0
 500K-06-6,hybrid,5,2,2,0
@@ -415,6 +517,8 @@ name,method,targets,best,strict,rotated
 500K-06-6,combined,5,3,2,0
 500K-06-6,draft_multi,5,3,2,0
 500K-06-6,chain_multi,5,3,2,0
+500K-06-6,expanded,5,4,3,0
+500K-06-6,peak,5,3,3,0
 500K-07-5,draft,7,3,1,1
 500K-07-5,question,7,3,0,1
 500K-07-5,hybrid,7,2,0,1
@@ -423,6 +527,8 @@ name,method,targets,best,strict,rotated
 500K-07-5,combined,7,3,1,1
 500K-07-5,draft_multi,7,3,1,1
 500K-07-5,chain_multi,7,4,1,1
+500K-07-5,expanded,7,3,1,1
+500K-07-5,peak,7,4,1,1
 500K-07-6,draft,10,1,0,0
 500K-07-6,question,10,2,0,0
 500K-07-6,hybrid,10,1,0,0
@@ -431,6 +537,8 @@ name,method,targets,best,strict,rotated
 500K-07-6,combined,10,1,0,0
 500K-07-6,draft_multi,10,0,0,0
 500K-07-6,chain_multi,10,1,0,0
+500K-07-6,expanded,10,0,0,0
+500K-07-6,peak,10,0,0,0
 500K-08-5,draft,7,0,0,0
 500K-08-5,question,7,1,1,1
 500K-08-5,hybrid,7,0,0,0
@@ -439,6 +547,8 @@ name,method,targets,best,strict,rotated
 500K-08-5,combined,7,0,0,0
 500K-08-5,draft_multi,7,0,0,0
 500K-08-5,chain_multi,7,0,0,0
+500K-08-5,expanded,7,0,0,0
+500K-08-5,peak,7,0,0,0
 500K-08-6,draft,5,0,0,0
 500K-08-6,question,5,1,1,0
 500K-08-6,hybrid,5,0,0,0
@@ -447,6 +557,8 @@ name,method,targets,best,strict,rotated
 500K-08-6,combined,5,0,0,0
 500K-08-6,draft_multi,5,0,0,0
 500K-08-6,chain_multi,5,0,0,0
+500K-08-6,expanded,5,0,0,0
+500K-08-6,peak,5,0,0,0
 500K-09-5,draft,8,4,2,0
 500K-09-5,question,8,5,4,2
 500K-09-5,hybrid,8,4,3,1
@@ -455,6 +567,8 @@ name,method,targets,best,strict,rotated
 500K-09-5,combined,8,4,2,0
 500K-09-5,draft_multi,8,4,2,1
 500K-09-5,chain_multi,8,4,2,1
+500K-09-5,expanded,8,3,3,1
+500K-09-5,peak,8,4,3,1
 500K-09-6,draft,5,1,1,0
 500K-09-6,question,5,1,0,0
 500K-09-6,hybrid,5,2,1,0
@@ -463,6 +577,8 @@ name,method,targets,best,strict,rotated
 500K-09-6,combined,5,2,2,0
 500K-09-6,draft_multi,5,0,0,0
 500K-09-6,chain_multi,5,1,0,0
+500K-09-6,expanded,5,2,0,0
+500K-09-6,peak,5,2,0,0
 500K-10-5,draft,8,1,1,0
 500K-10-5,question,8,1,1,0
 500K-10-5,hybrid,8,1,1,0
@@ -471,6 +587,8 @@ name,method,targets,best,strict,rotated
 500K-10-5,combined,8,0,0,0
 500K-10-5,draft_multi,8,1,1,0
 500K-10-5,chain_multi,8,0,0,0
+500K-10-5,expanded,8,3,2,0
+500K-10-5,peak,8,4,3,0
 500K-10-6,draft,5,1,1,0
 500K-10-6,question,5,0,0,0
 500K-10-6,hybrid,5,0,0,0
@@ -479,6 +597,8 @@ name,method,targets,best,strict,rotated
 500K-10-6,combined,5,0,0,0
 500K-10-6,draft_multi,5,1,1,0
 500K-10-6,chain_multi,5,0,0,0
+500K-10-6,expanded,5,1,1,0
+500K-10-6,peak,5,1,1,0
 500K-11-5,draft,5,2,2,0
 500K-11-5,question,5,2,2,0
 500K-11-5,hybrid,5,3,3,0
@@ -487,6 +607,8 @@ name,method,targets,best,strict,rotated
 500K-11-5,combined,5,1,1,0
 500K-11-5,draft_multi,5,2,2,0
 500K-11-5,chain_multi,5,2,2,0
+500K-11-5,expanded,5,3,3,0
+500K-11-5,peak,5,3,3,0
 500K-11-6,draft,10,5,5,1
 500K-11-6,question,10,7,6,1
 500K-11-6,hybrid,10,6,6,1
@@ -495,6 +617,8 @@ name,method,targets,best,strict,rotated
 500K-11-6,combined,10,4,4,1
 500K-11-6,draft_multi,10,4,4,1
 500K-11-6,chain_multi,10,4,4,1
+500K-11-6,expanded,10,3,3,1
+500K-11-6,peak,10,3,3,1
 500K-12-5,draft,5,3,1,0
 500K-12-5,question,5,2,0,0
 500K-12-5,hybrid,5,1,0,0
@@ -503,6 +627,8 @@ name,method,targets,best,strict,rotated
 500K-12-5,combined,5,2,1,0
 500K-12-5,draft_multi,5,2,1,0
 500K-12-5,chain_multi,5,2,1,0
+500K-12-5,expanded,5,2,1,0
+500K-12-5,peak,5,2,1,0
 500K-12-6,draft,12,6,5,2
 500K-12-6,question,12,7,6,2
 500K-12-6,hybrid,12,7,6,2
@@ -511,6 +637,8 @@ name,method,targets,best,strict,rotated
 500K-12-6,combined,12,5,4,2
 500K-12-6,draft_multi,12,5,4,1
 500K-12-6,chain_multi,12,5,4,2
+500K-12-6,expanded,12,5,4,2
+500K-12-6,peak,12,5,4,2
 500K-13-5,draft,5,1,1,0
 500K-13-5,question,5,1,1,0
 500K-13-5,hybrid,5,1,1,0
@@ -519,6 +647,8 @@ name,method,targets,best,strict,rotated
 500K-13-5,combined,5,1,1,0
 500K-13-5,draft_multi,5,1,1,0
 500K-13-5,chain_multi,5,1,1,0
+500K-13-5,expanded,5,1,1,0
+500K-13-5,peak,5,1,1,0
 500K-13-6,draft,9,6,6,0
 500K-13-6,question,9,3,3,0
 500K-13-6,hybrid,9,3,3,0
@@ -527,6 +657,8 @@ name,method,targets,best,strict,rotated
 500K-13-6,combined,9,7,7,0
 500K-13-6,draft_multi,9,6,6,0
 500K-13-6,chain_multi,9,7,7,0
+500K-13-6,expanded,9,7,7,0
+500K-13-6,peak,9,7,7,0
 500K-14-5,draft,10,4,4,1
 500K-14-5,question,10,4,4,1
 500K-14-5,hybrid,10,5,5,1
@@ -535,6 +667,8 @@ name,method,targets,best,strict,rotated
 500K-14-5,combined,10,4,4,1
 500K-14-5,draft_multi,10,4,4,1
 500K-14-5,chain_multi,10,4,4,1
+500K-14-5,expanded,10,5,5,1
+500K-14-5,peak,10,4,4,1
 500K-14-6,draft,8,0,0,0
 500K-14-6,question,8,0,0,0
 500K-14-6,hybrid,8,6,5,0
@@ -543,6 +677,8 @@ name,method,targets,best,strict,rotated
 500K-14-6,combined,8,5,4,0
 500K-14-6,draft_multi,8,0,0,0
 500K-14-6,chain_multi,8,4,4,0
+500K-14-6,expanded,8,1,1,0
+500K-14-6,peak,8,1,1,0
 500K-15-5,draft,9,7,7,0
 500K-15-5,question,9,6,5,1
 500K-15-5,hybrid,9,8,7,0
@@ -551,6 +687,8 @@ name,method,targets,best,strict,rotated
 500K-15-5,combined,9,7,6,0
 500K-15-5,draft_multi,9,7,7,0
 500K-15-5,chain_multi,9,7,6,0
+500K-15-5,expanded,9,7,7,0
+500K-15-5,peak,9,8,7,0
 500K-15-6,draft,4,1,0,0
 500K-15-6,question,4,1,0,0
 500K-15-6,hybrid,4,1,0,0
@@ -559,6 +697,8 @@ name,method,targets,best,strict,rotated
 500K-15-6,combined,4,2,2,1
 500K-15-6,draft_multi,4,1,0,0
 500K-15-6,chain_multi,4,2,2,1
+500K-15-6,expanded,4,2,2,1
+500K-15-6,peak,4,2,2,1
 500K-16-5,draft,10,7,4,0
 500K-16-5,question,10,6,4,0
 500K-16-5,hybrid,10,4,2,0
@@ -567,6 +707,8 @@ name,method,targets,best,strict,rotated
 500K-16-5,combined,10,4,2,0
 500K-16-5,draft_multi,10,5,3,0
 500K-16-5,chain_multi,10,4,2,0
+500K-16-5,expanded,10,4,3,0
+500K-16-5,peak,10,5,4,0
 500K-16-6,draft,5,4,4,0
 500K-16-6,question,5,2,2,0
 500K-16-6,hybrid,5,2,2,0
@@ -575,6 +717,8 @@ name,method,targets,best,strict,rotated
 500K-16-6,combined,5,4,4,0
 500K-16-6,draft_multi,5,4,4,0
 500K-16-6,chain_multi,5,4,4,0
+500K-16-6,expanded,5,4,4,0
+500K-16-6,peak,5,4,4,0
 500K-17-5,draft,5,4,4,0
 500K-17-5,question,5,2,2,0
 500K-17-5,hybrid,5,3,2,0
@@ -583,6 +727,8 @@ name,method,targets,best,strict,rotated
 500K-17-5,combined,5,2,2,0
 500K-17-5,draft_multi,5,4,4,0
 500K-17-5,chain_multi,5,3,3,0
+500K-17-5,expanded,5,5,4,1
+500K-17-5,peak,5,5,4,1
 500K-17-6,draft,11,6,6,0
 500K-17-6,question,11,6,6,0
 500K-17-6,hybrid,11,5,5,1
@@ -591,6 +737,8 @@ name,method,targets,best,strict,rotated
 500K-17-6,combined,11,5,5,0
 500K-17-6,draft_multi,11,6,6,0
 500K-17-6,chain_multi,11,4,4,0
+500K-17-6,expanded,11,5,5,0
+500K-17-6,peak,11,5,5,0
 500K-18-5,draft,8,7,6,0
 500K-18-5,question,8,5,5,0
 500K-18-5,hybrid,8,5,5,0
@@ -599,6 +747,8 @@ name,method,targets,best,strict,rotated
 500K-18-5,combined,8,7,6,0
 500K-18-5,draft_multi,8,7,6,0
 500K-18-5,chain_multi,8,7,6,0
+500K-18-5,expanded,8,7,6,0
+500K-18-5,peak,8,7,6,0
 500K-18-6,draft,5,2,1,0
 500K-18-6,question,5,1,1,0
 500K-18-6,hybrid,5,0,0,0
@@ -607,6 +757,8 @@ name,method,targets,best,strict,rotated
 500K-18-6,combined,5,2,1,0
 500K-18-6,draft_multi,5,2,1,0
 500K-18-6,chain_multi,5,2,1,0
+500K-18-6,expanded,5,2,1,0
+500K-18-6,peak,5,2,1,0
 500K-19-5,draft,5,2,1,1
 500K-19-5,question,5,4,3,2
 500K-19-5,hybrid,5,4,3,2
@@ -615,6 +767,8 @@ name,method,targets,best,strict,rotated
 500K-19-5,combined,5,3,2,1
 500K-19-5,draft_multi,5,3,3,2
 500K-19-5,chain_multi,5,2,2,2
+500K-19-5,expanded,5,3,2,1
+500K-19-5,peak,5,3,2,1
 500K-19-6,draft,6,3,3,0
 500K-19-6,question,6,3,3,0
 500K-19-6,hybrid,6,2,2,1
@@ -623,6 +777,8 @@ name,method,targets,best,strict,rotated
 500K-19-6,combined,6,3,3,0
 500K-19-6,draft_multi,6,3,2,0
 500K-19-6,chain_multi,6,3,3,0
+500K-19-6,expanded,6,3,2,0
+500K-19-6,peak,6,2,1,0
 500K-20-5,draft,8,5,5,0
 500K-20-5,question,8,5,5,0
 500K-20-5,hybrid,8,3,3,0
@@ -631,6 +787,8 @@ name,method,targets,best,strict,rotated
 500K-20-5,combined,8,5,5,0
 500K-20-5,draft_multi,8,4,4,0
 500K-20-5,chain_multi,8,4,4,0
+500K-20-5,expanded,8,4,4,0
+500K-20-5,peak,8,4,4,0
 500K-20-6,draft,5,1,1,0
 500K-20-6,question,5,2,2,0
 500K-20-6,hybrid,5,3,2,0
@@ -639,6 +797,8 @@ name,method,targets,best,strict,rotated
 500K-20-6,combined,5,1,1,0
 500K-20-6,draft_multi,5,1,1,0
 500K-20-6,chain_multi,5,1,1,0
+500K-20-6,expanded,5,1,1,0
+500K-20-6,peak,5,1,1,0
 500K-21-5,draft,10,2,2,0
 500K-21-5,question,10,1,0,1
 500K-21-5,hybrid,10,0,0,0
@@ -647,6 +807,8 @@ name,method,targets,best,strict,rotated
 500K-21-5,combined,10,4,4,0
 500K-21-5,draft_multi,10,2,2,0
 500K-21-5,chain_multi,10,4,4,0
+500K-21-5,expanded,10,5,5,1
+500K-21-5,peak,10,5,5,1
 500K-21-6,draft,5,2,2,0
 500K-21-6,question,5,2,2,0
 500K-21-6,hybrid,5,2,2,0
@@ -655,6 +817,8 @@ name,method,targets,best,strict,rotated
 500K-21-6,combined,5,2,2,0
 500K-21-6,draft_multi,5,5,4,0
 500K-21-6,chain_multi,5,5,4,0
+500K-21-6,expanded,5,2,2,0
+500K-21-6,peak,5,2,2,0
 500K-22-5,draft,9,5,3,0
 500K-22-5,question,9,3,3,0
 500K-22-5,hybrid,9,2,2,0
@@ -663,6 +827,8 @@ name,method,targets,best,strict,rotated
 500K-22-5,combined,9,2,2,0
 500K-22-5,draft_multi,9,3,2,0
 500K-22-5,chain_multi,9,3,3,0
+500K-22-5,expanded,9,3,2,0
+500K-22-5,peak,9,2,1,0
 500K-22-6,draft,5,3,1,0
 500K-22-6,question,5,2,1,0
 500K-22-6,hybrid,5,3,1,1
@@ -671,6 +837,8 @@ name,method,targets,best,strict,rotated
 500K-22-6,combined,5,2,1,0
 500K-22-6,draft_multi,5,3,1,0
 500K-22-6,chain_multi,5,2,1,0
+500K-22-6,expanded,5,2,1,0
+500K-22-6,peak,5,2,1,0
 500K-23-5,draft,11,5,5,0
 500K-23-5,question,11,6,6,0
 500K-23-5,hybrid,11,6,6,0
@@ -679,6 +847,8 @@ name,method,targets,best,strict,rotated
 500K-23-5,combined,11,5,5,0
 500K-23-5,draft_multi,11,7,7,0
 500K-23-5,chain_multi,11,6,6,0
+500K-23-5,expanded,11,5,5,0
+500K-23-5,peak,11,5,5,0
 500K-23-6,draft,5,1,1,0
 500K-23-6,question,5,1,1,1
 500K-23-6,hybrid,5,1,1,1
@@ -687,6 +857,8 @@ name,method,targets,best,strict,rotated
 500K-23-6,combined,5,1,1,0
 500K-23-6,draft_multi,5,1,1,0
 500K-23-6,chain_multi,5,0,0,0
+500K-23-6,expanded,5,2,2,0
+500K-23-6,peak,5,2,2,0
 500K-24-5,draft,8,0,0,0
 500K-24-5,question,8,1,1,0
 500K-24-5,hybrid,8,2,2,0
@@ -695,6 +867,8 @@ name,method,targets,best,strict,rotated
 500K-24-5,combined,8,2,2,0
 500K-24-5,draft_multi,8,0,0,0
 500K-24-5,chain_multi,8,2,2,0
+500K-24-5,expanded,8,1,1,0
+500K-24-5,peak,8,2,2,0
 500K-24-6,draft,5,3,3,0
 500K-24-6,question,5,3,3,0
 500K-24-6,hybrid,5,3,3,0
@@ -703,6 +877,8 @@ name,method,targets,best,strict,rotated
 500K-24-6,combined,5,3,3,0
 500K-24-6,draft_multi,5,3,3,0
 500K-24-6,chain_multi,5,3,3,0
+500K-24-6,expanded,5,3,3,0
+500K-24-6,peak,5,3,3,0
 500K-25-5,draft,5,3,3,0
 500K-25-5,question,5,2,1,0
 500K-25-5,hybrid,5,2,1,0
@@ -711,6 +887,8 @@ name,method,targets,best,strict,rotated
 500K-25-5,combined,5,3,3,0
 500K-25-5,draft_multi,5,3,3,0
 500K-25-5,chain_multi,5,3,3,0
+500K-25-5,expanded,5,3,3,0
+500K-25-5,peak,5,3,3,0
 500K-25-6,draft,5,3,3,1
 500K-25-6,question,5,2,2,1
 500K-25-6,hybrid,5,2,1,1
@@ -719,6 +897,8 @@ name,method,targets,best,strict,rotated
 500K-25-6,combined,5,1,1,1
 500K-25-6,draft_multi,5,3,3,1
 500K-25-6,chain_multi,5,1,1,1
+500K-25-6,expanded,5,1,1,1
+500K-25-6,peak,5,1,1,1
 500K-26-5,draft,5,2,1,1
 500K-26-5,question,5,3,2,0
 500K-26-5,hybrid,5,3,2,0
@@ -727,6 +907,8 @@ name,method,targets,best,strict,rotated
 500K-26-5,combined,5,2,1,1
 500K-26-5,draft_multi,5,2,1,0
 500K-26-5,chain_multi,5,1,1,0
+500K-26-5,expanded,5,0,0,0
+500K-26-5,peak,5,0,0,0
 500K-26-6,draft,9,7,5,0
 500K-26-6,question,9,6,3,0
 500K-26-6,hybrid,9,0,0,0
@@ -735,6 +917,8 @@ name,method,targets,best,strict,rotated
 500K-26-6,combined,9,1,1,0
 500K-26-6,draft_multi,9,7,4,0
 500K-26-6,chain_multi,9,1,1,0
+500K-26-6,expanded,9,5,4,0
+500K-26-6,peak,9,7,5,0
 500K-27-5,draft,10,2,1,0
 500K-27-5,question,10,3,1,0
 500K-27-5,hybrid,10,3,1,0
@@ -743,6 +927,8 @@ name,method,targets,best,strict,rotated
 500K-27-5,combined,10,1,1,0
 500K-27-5,draft_multi,10,2,1,0
 500K-27-5,chain_multi,10,1,1,0
+500K-27-5,expanded,10,2,1,0
+500K-27-5,peak,10,2,1,0
 500K-27-6,draft,5,3,1,0
 500K-27-6,question,5,3,1,1
 500K-27-6,hybrid,5,2,1,1
@@ -751,6 +937,8 @@ name,method,targets,best,strict,rotated
 500K-27-6,combined,5,3,1,1
 500K-27-6,draft_multi,5,1,1,0
 500K-27-6,chain_multi,5,2,1,0
+500K-27-6,expanded,5,2,1,0
+500K-27-6,peak,5,3,2,0
 500K-28-5,draft,5,1,1,0
 500K-28-5,question,5,1,1,0
 500K-28-5,hybrid,5,2,2,0
@@ -759,6 +947,8 @@ name,method,targets,best,strict,rotated
 500K-28-5,combined,5,2,2,0
 500K-28-5,draft_multi,5,1,1,0
 500K-28-5,chain_multi,5,1,1,0
+500K-28-5,expanded,5,1,1,0
+500K-28-5,peak,5,1,1,0
 500K-28-6,draft,6,6,6,0
 500K-28-6,question,6,6,6,0
 500K-28-6,hybrid,6,6,6,0
@@ -767,6 +957,8 @@ name,method,targets,best,strict,rotated
 500K-28-6,combined,6,6,6,0
 500K-28-6,draft_multi,6,6,6,0
 500K-28-6,chain_multi,6,6,6,0
+500K-28-6,expanded,6,6,6,0
+500K-28-6,peak,6,6,6,0
 500K-29-5,draft,8,8,6,0
 500K-29-5,question,8,8,6,0
 500K-29-5,hybrid,8,8,6,0
@@ -775,6 +967,8 @@ name,method,targets,best,strict,rotated
 500K-29-5,combined,8,7,5,0
 500K-29-5,draft_multi,8,8,8,0
 500K-29-5,chain_multi,8,8,7,0
+500K-29-5,expanded,8,8,6,0
+500K-29-5,peak,8,8,5,0
 500K-29-6,draft,8,6,5,0
 500K-29-6,question,8,5,4,0
 500K-29-6,hybrid,8,5,4,0
@@ -783,6 +977,8 @@ name,method,targets,best,strict,rotated
 500K-29-6,combined,8,6,5,0
 500K-29-6,draft_multi,8,6,6,0
 500K-29-6,chain_multi,8,6,6,0
+500K-29-6,expanded,8,6,5,0
+500K-29-6,peak,8,6,5,0
 500K-30-5,draft,5,3,3,0
 500K-30-5,question,5,3,3,1
 500K-30-5,hybrid,5,3,3,1
@@ -791,6 +987,8 @@ name,method,targets,best,strict,rotated
 500K-30-5,combined,5,3,3,0
 500K-30-5,draft_multi,5,3,2,1
 500K-30-5,chain_multi,5,3,2,1
+500K-30-5,expanded,5,3,3,0
+500K-30-5,peak,5,3,3,0
 500K-30-6,draft,10,5,2,0
 500K-30-6,question,10,6,4,0
 500K-30-6,hybrid,10,4,3,0
@@ -799,6 +997,8 @@ name,method,targets,best,strict,rotated
 500K-30-6,combined,10,4,1,0
 500K-30-6,draft_multi,10,5,2,0
 500K-30-6,chain_multi,10,4,1,0
+500K-30-6,expanded,10,5,2,0
+500K-30-6,peak,10,4,1,0
 500K-31-5,draft,10,2,2,0
 500K-31-5,question,10,6,6,0
 500K-31-5,hybrid,10,3,3,0
@@ -807,6 +1007,8 @@ name,method,targets,best,strict,rotated
 500K-31-5,combined,10,2,2,0
 500K-31-5,draft_multi,10,0,0,0
 500K-31-5,chain_multi,10,1,1,0
+500K-31-5,expanded,10,2,2,0
+500K-31-5,peak,10,1,1,0
 500K-31-6,draft,5,5,3,0
 500K-31-6,question,5,5,4,0
 500K-31-6,hybrid,5,5,3,0
@@ -815,6 +1017,8 @@ name,method,targets,best,strict,rotated
 500K-31-6,combined,5,5,4,0
 500K-31-6,draft_multi,5,5,3,0
 500K-31-6,chain_multi,5,5,3,0
+500K-31-6,expanded,5,5,3,0
+500K-31-6,peak,5,5,3,0
 500K-32-5,draft,5,3,1,0
 500K-32-5,question,5,3,1,0
 500K-32-5,hybrid,5,3,1,0
@@ -823,6 +1027,8 @@ name,method,targets,best,strict,rotated
 500K-32-5,combined,5,3,1,0
 500K-32-5,draft_multi,5,3,1,0
 500K-32-5,chain_multi,5,3,1,0
+500K-32-5,expanded,5,3,1,0
+500K-32-5,peak,5,3,1,0
 500K-32-6,draft,5,2,1,0
 500K-32-6,question,5,3,3,0
 500K-32-6,hybrid,5,4,4,0
@@ -831,6 +1037,8 @@ name,method,targets,best,strict,rotated
 500K-32-6,combined,5,2,1,0
 500K-32-6,draft_multi,5,2,1,0
 500K-32-6,chain_multi,5,2,1,0
+500K-32-6,expanded,5,2,1,0
+500K-32-6,peak,5,2,1,0
 500K-33-5,draft,10,3,3,0
 500K-33-5,question,10,4,3,0
 500K-33-5,hybrid,10,4,3,0
@@ -839,6 +1047,8 @@ name,method,targets,best,strict,rotated
 500K-33-5,combined,10,1,1,0
 500K-33-5,draft_multi,10,3,3,0
 500K-33-5,chain_multi,10,1,1,0
+500K-33-5,expanded,10,4,3,0
+500K-33-5,peak,10,4,2,0
 500K-33-6,draft,5,3,3,0
 500K-33-6,question,5,3,2,1
 500K-33-6,hybrid,5,1,1,0
@@ -847,6 +1057,8 @@ name,method,targets,best,strict,rotated
 500K-33-6,combined,5,2,1,0
 500K-33-6,draft_multi,5,3,3,0
 500K-33-6,chain_multi,5,2,1,0
+500K-33-6,expanded,5,3,3,0
+500K-33-6,peak,5,3,3,0
 500K-34-5,draft,5,2,2,0
 500K-34-5,question,5,2,2,0
 500K-34-5,hybrid,5,2,2,0
@@ -855,6 +1067,8 @@ name,method,targets,best,strict,rotated
 500K-34-5,combined,5,2,2,0
 500K-34-5,draft_multi,5,2,2,0
 500K-34-5,chain_multi,5,2,2,0
+500K-34-5,expanded,5,2,2,0
+500K-34-5,peak,5,2,2,0
 500K-34-6,draft,10,7,7,0
 500K-34-6,question,10,6,6,0
 500K-34-6,hybrid,10,7,6,0
@@ -863,6 +1077,8 @@ name,method,targets,best,strict,rotated
 500K-34-6,combined,10,5,5,0
 500K-34-6,draft_multi,10,8,7,0
 500K-34-6,chain_multi,10,5,5,0
+500K-34-6,expanded,10,9,9,0
+500K-34-6,peak,10,9,9,0
 500K-35-5,draft,5,3,3,0
 500K-35-5,question,5,1,1,0
 500K-35-5,hybrid,5,1,1,0
@@ -871,6 +1087,8 @@ name,method,targets,best,strict,rotated
 500K-35-5,combined,5,3,3,0
 500K-35-5,draft_multi,5,3,3,0
 500K-35-5,chain_multi,5,3,3,0
+500K-35-5,expanded,5,3,3,0
+500K-35-5,peak,5,3,3,0
 500K-35-6,draft,9,4,4,0
 500K-35-6,question,9,3,3,0
 500K-35-6,hybrid,9,4,4,0
@@ -879,6 +1097,8 @@ name,method,targets,best,strict,rotated
 500K-35-6,combined,9,5,5,0
 500K-35-6,draft_multi,9,3,3,0
 500K-35-6,chain_multi,9,6,5,0
+500K-35-6,expanded,9,4,4,0
+500K-35-6,peak,9,4,4,0
 1M-01-5,draft,10,2,2,0
 1M-01-5,question,10,2,1,1
 1M-01-5,hybrid,10,1,0,1
@@ -887,6 +1107,8 @@ name,method,targets,best,strict,rotated
 1M-01-5,combined,10,3,3,0
 1M-01-5,draft_multi,10,2,2,0
 1M-01-5,chain_multi,10,2,2,0
+1M-01-5,expanded,10,3,3,0
+1M-01-5,peak,10,2,2,0
 1M-01-6,draft,10,4,2,2
 1M-01-6,question,10,2,2,2
 1M-01-6,hybrid,10,2,2,2
@@ -895,6 +1117,8 @@ name,method,targets,best,strict,rotated
 1M-01-6,combined,10,4,2,2
 1M-01-6,draft_multi,10,3,2,0
 1M-01-6,chain_multi,10,2,1,0
+1M-01-6,expanded,10,4,2,1
+1M-01-6,peak,10,3,2,1
 1M-02-5,draft,10,3,3,0
 1M-02-5,question,10,1,1,0
 1M-02-5,hybrid,10,3,2,0
@@ -903,6 +1127,8 @@ name,method,targets,best,strict,rotated
 1M-02-5,combined,10,4,3,0
 1M-02-5,draft_multi,10,4,4,0
 1M-02-5,chain_multi,10,5,4,0
+1M-02-5,expanded,10,4,3,0
+1M-02-5,peak,10,4,3,0
 1M-02-6,draft,10,2,2,0
 1M-02-6,question,10,2,2,0
 1M-02-6,hybrid,10,2,1,1
@@ -911,6 +1137,8 @@ name,method,targets,best,strict,rotated
 1M-02-6,combined,10,2,1,1
 1M-02-6,draft_multi,10,2,2,1
 1M-02-6,chain_multi,10,2,1,2
+1M-02-6,expanded,10,1,1,0
+1M-02-6,peak,10,2,1,1
 1M-03-5,draft,10,2,2,0
 1M-03-5,question,10,1,1,1
 1M-03-5,hybrid,10,4,3,1
@@ -919,6 +1147,8 @@ name,method,targets,best,strict,rotated
 1M-03-5,combined,10,3,3,0
 1M-03-5,draft_multi,10,1,1,0
 1M-03-5,chain_multi,10,1,1,0
+1M-03-5,expanded,10,3,3,0
+1M-03-5,peak,10,3,2,0
 1M-03-6,draft,10,5,5,0
 1M-03-6,question,10,6,6,0
 1M-03-6,hybrid,10,6,6,0
@@ -927,6 +1157,8 @@ name,method,targets,best,strict,rotated
 1M-03-6,combined,10,5,5,0
 1M-03-6,draft_multi,10,8,8,1
 1M-03-6,chain_multi,10,8,8,0
+1M-03-6,expanded,10,5,5,0
+1M-03-6,peak,10,5,5,0
 1M-04-5,draft,10,3,3,0
 1M-04-5,question,10,3,3,0
 1M-04-5,hybrid,10,3,2,0
@@ -935,6 +1167,8 @@ name,method,targets,best,strict,rotated
 1M-04-5,combined,10,2,2,0
 1M-04-5,draft_multi,10,3,3,0
 1M-04-5,chain_multi,10,3,3,0
+1M-04-5,expanded,10,3,3,0
+1M-04-5,peak,10,3,3,0
 1M-04-6,draft,9,5,3,1
 1M-04-6,question,9,4,4,1
 1M-04-6,hybrid,9,3,3,1
@@ -943,6 +1177,8 @@ name,method,targets,best,strict,rotated
 1M-04-6,combined,9,4,3,1
 1M-04-6,draft_multi,9,5,3,0
 1M-04-6,chain_multi,9,4,3,0
+1M-04-6,expanded,9,4,3,1
+1M-04-6,peak,9,4,3,1
 1M-05-5,draft,10,7,4,0
 1M-05-5,question,10,7,4,0
 1M-05-5,hybrid,10,5,3,0
@@ -951,6 +1187,8 @@ name,method,targets,best,strict,rotated
 1M-05-5,combined,10,6,4,0
 1M-05-5,draft_multi,10,7,4,0
 1M-05-5,chain_multi,10,7,3,0
+1M-05-5,expanded,10,8,4,0
+1M-05-5,peak,10,8,4,0
 1M-05-6,draft,6,2,2,0
 1M-05-6,question,6,3,2,0
 1M-05-6,hybrid,6,2,1,0
@@ -959,6 +1197,8 @@ name,method,targets,best,strict,rotated
 1M-05-6,combined,6,2,1,0
 1M-05-6,draft_multi,6,2,2,0
 1M-05-6,chain_multi,6,2,1,0
+1M-05-6,expanded,6,3,3,0
+1M-05-6,peak,6,3,3,0
 1M-06-5,draft,6,1,0,0
 1M-06-5,question,6,0,0,0
 1M-06-5,hybrid,6,1,1,0
@@ -967,6 +1207,8 @@ name,method,targets,best,strict,rotated
 1M-06-5,combined,6,2,1,0
 1M-06-5,draft_multi,6,1,1,0
 1M-06-5,chain_multi,6,2,1,0
+1M-06-5,expanded,6,2,0,0
+1M-06-5,peak,6,2,0,0
 1M-06-6,draft,5,3,1,0
 1M-06-6,question,5,3,3,0
 1M-06-6,hybrid,5,3,3,0
@@ -975,6 +1217,8 @@ name,method,targets,best,strict,rotated
 1M-06-6,combined,5,3,1,0
 1M-06-6,draft_multi,5,3,1,0
 1M-06-6,chain_multi,5,3,1,0
+1M-06-6,expanded,5,3,1,0
+1M-06-6,peak,5,3,1,0
 1M-07-5,draft,5,3,3,0
 1M-07-5,question,5,2,2,0
 1M-07-5,hybrid,5,3,3,0
@@ -983,6 +1227,8 @@ name,method,targets,best,strict,rotated
 1M-07-5,combined,5,4,4,0
 1M-07-5,draft_multi,5,2,2,0
 1M-07-5,chain_multi,5,4,4,0
+1M-07-5,expanded,5,3,3,0
+1M-07-5,peak,5,2,2,0
 1M-07-6,draft,8,1,1,0
 1M-07-6,question,8,2,2,0
 1M-07-6,hybrid,8,2,2,0
@@ -991,6 +1237,8 @@ name,method,targets,best,strict,rotated
 1M-07-6,combined,8,1,1,0
 1M-07-6,draft_multi,8,1,1,0
 1M-07-6,chain_multi,8,1,1,0
+1M-07-6,expanded,8,1,1,0
+1M-07-6,peak,8,1,1,0
 1M-08-5,draft,8,2,2,0
 1M-08-5,question,8,2,2,0
 1M-08-5,hybrid,8,3,3,0
@@ -999,6 +1247,8 @@ name,method,targets,best,strict,rotated
 1M-08-5,combined,8,3,3,0
 1M-08-5,draft_multi,8,2,2,0
 1M-08-5,chain_multi,8,3,3,0
+1M-08-5,expanded,8,2,2,0
+1M-08-5,peak,8,2,2,0
 1M-08-6,draft,7,0,0,0
 1M-08-6,question,7,0,0,0
 1M-08-6,hybrid,7,1,1,0
@@ -1007,6 +1257,8 @@ name,method,targets,best,strict,rotated
 1M-08-6,combined,7,1,0,0
 1M-08-6,draft_multi,7,0,0,0
 1M-08-6,chain_multi,7,1,0,0
+1M-08-6,expanded,7,0,0,0
+1M-08-6,peak,7,0,0,0
 1M-09-5,draft,10,4,4,0
 1M-09-5,question,10,7,6,0
 1M-09-5,hybrid,10,4,4,0
@@ -1015,6 +1267,8 @@ name,method,targets,best,strict,rotated
 1M-09-5,combined,10,5,4,0
 1M-09-5,draft_multi,10,3,3,0
 1M-09-5,chain_multi,10,4,3,0
+1M-09-5,expanded,10,3,3,0
+1M-09-5,peak,10,2,2,0
 1M-09-6,draft,10,0,0,0
 1M-09-6,question,10,0,0,0
 1M-09-6,hybrid,10,1,1,0
@@ -1023,6 +1277,8 @@ name,method,targets,best,strict,rotated
 1M-09-6,combined,10,0,0,1
 1M-09-6,draft_multi,10,0,0,0
 1M-09-6,chain_multi,10,0,0,1
+1M-09-6,expanded,10,0,0,1
+1M-09-6,peak,10,0,0,1
 1M-10-5,draft,5,0,0,0
 1M-10-5,question,5,0,0,0
 1M-10-5,hybrid,5,0,0,0
@@ -1031,6 +1287,8 @@ name,method,targets,best,strict,rotated
 1M-10-5,combined,5,0,0,0
 1M-10-5,draft_multi,5,0,0,0
 1M-10-5,chain_multi,5,0,0,0
+1M-10-5,expanded,5,0,0,0
+1M-10-5,peak,5,0,0,0
 1M-10-6,draft,9,2,2,0
 1M-10-6,question,9,2,2,0
 1M-10-6,hybrid,9,0,0,0
@@ -1039,6 +1297,8 @@ name,method,targets,best,strict,rotated
 1M-10-6,combined,9,0,0,0
 1M-10-6,draft_multi,9,2,2,0
 1M-10-6,chain_multi,9,0,0,0
+1M-10-6,expanded,9,2,2,0
+1M-10-6,peak,9,2,2,0
 1M-11-5,draft,10,2,2,0
 1M-11-5,question,10,4,3,0
 1M-11-5,hybrid,10,5,5,0
@@ -1047,6 +1307,8 @@ name,method,targets,best,strict,rotated
 1M-11-5,combined,10,2,2,0
 1M-11-5,draft_multi,10,2,2,0
 1M-11-5,chain_multi,10,2,2,0
+1M-11-5,expanded,10,3,3,0
+1M-11-5,peak,10,4,4,0
 1M-11-6,draft,8,8,7,1
 1M-11-6,question,8,8,7,1
 1M-11-6,hybrid,8,8,6,1
@@ -1055,6 +1317,8 @@ name,method,targets,best,strict,rotated
 1M-11-6,combined,8,8,7,1
 1M-11-6,draft_multi,8,8,7,1
 1M-11-6,chain_multi,8,8,7,1
+1M-11-6,expanded,8,8,7,1
+1M-11-6,peak,8,8,7,1
 1M-12-5,draft,7,3,3,0
 1M-12-5,question,7,3,3,0
 1M-12-5,hybrid,7,2,1,0
@@ -1063,6 +1327,8 @@ name,method,targets,best,strict,rotated
 1M-12-5,combined,7,2,1,0
 1M-12-5,draft_multi,7,3,3,0
 1M-12-5,chain_multi,7,2,1,0
+1M-12-5,expanded,7,4,3,0
+1M-12-5,peak,7,4,3,0
 1M-12-6,draft,9,3,2,0
 1M-12-6,question,9,4,2,1
 1M-12-6,hybrid,9,3,2,1
@@ -1071,6 +1337,8 @@ name,method,targets,best,strict,rotated
 1M-12-6,combined,9,2,2,0
 1M-12-6,draft_multi,9,3,2,0
 1M-12-6,chain_multi,9,2,2,0
+1M-12-6,expanded,9,3,2,0
+1M-12-6,peak,9,3,2,0
 1M-13-5,draft,10,2,1,0
 1M-13-5,question,10,0,0,0
 1M-13-5,hybrid,10,0,0,0
@@ -1079,6 +1347,8 @@ name,method,targets,best,strict,rotated
 1M-13-5,combined,10,0,0,0
 1M-13-5,draft_multi,10,2,1,0
 1M-13-5,chain_multi,10,0,0,0
+1M-13-5,expanded,10,1,1,0
+1M-13-5,peak,10,1,1,0
 1M-13-6,draft,6,3,3,1
 1M-13-6,question,6,3,3,1
 1M-13-6,hybrid,6,3,3,1
@@ -1087,6 +1357,8 @@ name,method,targets,best,strict,rotated
 1M-13-6,combined,6,4,4,1
 1M-13-6,draft_multi,6,3,3,1
 1M-13-6,chain_multi,6,4,4,1
+1M-13-6,expanded,6,3,3,1
+1M-13-6,peak,6,3,3,1
 1M-14-5,draft,8,2,2,0
 1M-14-5,question,8,1,1,0
 1M-14-5,hybrid,8,1,1,0
@@ -1095,6 +1367,8 @@ name,method,targets,best,strict,rotated
 1M-14-5,combined,8,2,1,0
 1M-14-5,draft_multi,8,3,2,0
 1M-14-5,chain_multi,8,2,1,0
+1M-14-5,expanded,8,2,2,0
+1M-14-5,peak,8,1,1,0
 1M-14-6,draft,7,5,4,0
 1M-14-6,question,7,5,4,0
 1M-14-6,hybrid,7,5,4,0
@@ -1103,6 +1377,8 @@ name,method,targets,best,strict,rotated
 1M-14-6,combined,7,5,4,0
 1M-14-6,draft_multi,7,6,5,0
 1M-14-6,chain_multi,7,6,5,0
+1M-14-6,expanded,7,6,5,0
+1M-14-6,peak,7,5,4,0
 1M-15-5,draft,10,3,3,0
 1M-15-5,question,10,4,4,0
 1M-15-5,hybrid,10,4,4,0
@@ -1111,6 +1387,8 @@ name,method,targets,best,strict,rotated
 1M-15-5,combined,10,3,3,0
 1M-15-5,draft_multi,10,3,3,0
 1M-15-5,chain_multi,10,3,3,0
+1M-15-5,expanded,10,2,2,0
+1M-15-5,peak,10,2,2,0
 1M-15-6,draft,10,5,5,0
 1M-15-6,question,10,4,4,0
 1M-15-6,hybrid,10,5,4,0
@@ -1119,6 +1397,8 @@ name,method,targets,best,strict,rotated
 1M-15-6,combined,10,5,5,0
 1M-15-6,draft_multi,10,5,5,0
 1M-15-6,chain_multi,10,5,4,0
+1M-15-6,expanded,10,6,5,0
+1M-15-6,peak,10,5,4,0
 1M-16-5,draft,7,4,4,0
 1M-16-5,question,7,2,2,0
 1M-16-5,hybrid,7,2,2,0
@@ -1127,6 +1407,8 @@ name,method,targets,best,strict,rotated
 1M-16-5,combined,7,5,5,0
 1M-16-5,draft_multi,7,4,4,0
 1M-16-5,chain_multi,7,5,5,0
+1M-16-5,expanded,7,5,5,0
+1M-16-5,peak,7,5,5,0
 1M-16-6,draft,7,2,1,0
 1M-16-6,question,7,4,3,0
 1M-16-6,hybrid,7,3,2,0
@@ -1135,6 +1417,8 @@ name,method,targets,best,strict,rotated
 1M-16-6,combined,7,2,1,0
 1M-16-6,draft_multi,7,2,1,0
 1M-16-6,chain_multi,7,2,1,0
+1M-16-6,expanded,7,2,1,0
+1M-16-6,peak,7,1,0,0
 1M-17-5,draft,10,7,4,0
 1M-17-5,question,10,8,4,0
 1M-17-5,hybrid,10,9,5,0
@@ -1143,6 +1427,8 @@ name,method,targets,best,strict,rotated
 1M-17-5,combined,10,9,5,0
 1M-17-5,draft_multi,10,7,4,0
 1M-17-5,chain_multi,10,8,5,0
+1M-17-5,expanded,10,10,8,0
+1M-17-5,peak,10,10,8,0
 1M-17-6,draft,7,3,2,0
 1M-17-6,question,7,3,2,0
 1M-17-6,hybrid,7,3,2,0
@@ -1151,6 +1437,8 @@ name,method,targets,best,strict,rotated
 1M-17-6,combined,7,3,2,0
 1M-17-6,draft_multi,7,3,3,0
 1M-17-6,chain_multi,7,3,3,0
+1M-17-6,expanded,7,3,2,0
+1M-17-6,peak,7,3,2,0
 1M-18-5,draft,8,1,1,0
 1M-18-5,question,8,2,2,0
 1M-18-5,hybrid,8,2,2,0
@@ -1159,6 +1447,8 @@ name,method,targets,best,strict,rotated
 1M-18-5,combined,8,0,0,0
 1M-18-5,draft_multi,8,1,1,0
 1M-18-5,chain_multi,8,1,1,0
+1M-18-5,expanded,8,0,0,0
+1M-18-5,peak,8,0,0,0
 1M-18-6,draft,8,7,5,0
 1M-18-6,question,8,6,2,0
 1M-18-6,hybrid,8,6,4,0
@@ -1167,6 +1457,8 @@ name,method,targets,best,strict,rotated
 1M-18-6,combined,8,7,4,0
 1M-18-6,draft_multi,8,7,4,0
 1M-18-6,chain_multi,8,7,4,0
+1M-18-6,expanded,8,7,4,0
+1M-18-6,peak,8,7,4,0
 1M-19-5,draft,8,6,4,0
 1M-19-5,question,8,5,4,0
 1M-19-5,hybrid,8,5,4,0
@@ -1175,6 +1467,8 @@ name,method,targets,best,strict,rotated
 1M-19-5,combined,8,5,4,0
 1M-19-5,draft_multi,8,6,4,0
 1M-19-5,chain_multi,8,6,4,0
+1M-19-5,expanded,8,6,4,0
+1M-19-5,peak,8,6,4,0
 1M-19-6,draft,10,9,8,0
 1M-19-6,question,10,4,3,0
 1M-19-6,hybrid,10,4,4,0
@@ -1183,6 +1477,8 @@ name,method,targets,best,strict,rotated
 1M-19-6,combined,10,4,3,0
 1M-19-6,draft_multi,10,9,8,0
 1M-19-6,chain_multi,10,4,3,0
+1M-19-6,expanded,10,7,6,0
+1M-19-6,peak,10,7,6,0
 1M-20-5,draft,8,2,2,0
 1M-20-5,question,8,1,1,0
 1M-20-5,hybrid,8,1,1,0
@@ -1191,6 +1487,8 @@ name,method,targets,best,strict,rotated
 1M-20-5,combined,8,2,2,0
 1M-20-5,draft_multi,8,1,1,0
 1M-20-5,chain_multi,8,1,1,0
+1M-20-5,expanded,8,1,1,0
+1M-20-5,peak,8,1,1,0
 1M-20-6,draft,8,5,5,0
 1M-20-6,question,8,5,5,0
 1M-20-6,hybrid,8,5,5,0
@@ -1199,6 +1497,8 @@ name,method,targets,best,strict,rotated
 1M-20-6,combined,8,4,4,0
 1M-20-6,draft_multi,8,5,5,0
 1M-20-6,chain_multi,8,4,4,0
+1M-20-6,expanded,8,5,5,0
+1M-20-6,peak,8,5,5,0
 1M-21-5,draft,8,3,3,0
 1M-21-5,question,8,2,2,0
 1M-21-5,hybrid,8,3,3,0
@@ -1207,6 +1507,8 @@ name,method,targets,best,strict,rotated
 1M-21-5,combined,8,2,2,0
 1M-21-5,draft_multi,8,3,3,0
 1M-21-5,chain_multi,8,2,2,0
+1M-21-5,expanded,8,5,5,0
+1M-21-5,peak,8,3,3,0
 1M-21-6,draft,6,4,3,0
 1M-21-6,question,6,3,3,0
 1M-21-6,hybrid,6,3,3,0
@@ -1215,6 +1517,8 @@ name,method,targets,best,strict,rotated
 1M-21-6,combined,6,3,3,0
 1M-21-6,draft_multi,6,5,4,0
 1M-21-6,chain_multi,6,3,3,0
+1M-21-6,expanded,6,4,4,0
+1M-21-6,peak,6,4,4,0
 1M-22-5,draft,12,3,3,0
 1M-22-5,question,12,5,5,0
 1M-22-5,hybrid,12,2,2,0
@@ -1223,6 +1527,8 @@ name,method,targets,best,strict,rotated
 1M-22-5,combined,12,3,3,0
 1M-22-5,draft_multi,12,3,3,0
 1M-22-5,chain_multi,12,4,4,0
+1M-22-5,expanded,12,4,4,0
+1M-22-5,peak,12,3,3,0
 1M-22-6,draft,10,1,1,0
 1M-22-6,question,10,2,2,0
 1M-22-6,hybrid,10,3,3,0
@@ -1231,6 +1537,8 @@ name,method,targets,best,strict,rotated
 1M-22-6,combined,10,0,0,0
 1M-22-6,draft_multi,10,1,1,0
 1M-22-6,chain_multi,10,0,0,0
+1M-22-6,expanded,10,0,0,0
+1M-22-6,peak,10,1,1,0
 1M-23-5,draft,7,1,1,1
 1M-23-5,question,7,0,0,0
 1M-23-5,hybrid,7,0,0,1
@@ -1239,6 +1547,8 @@ name,method,targets,best,strict,rotated
 1M-23-5,combined,7,1,1,1
 1M-23-5,draft_multi,7,1,1,1
 1M-23-5,chain_multi,7,1,1,1
+1M-23-5,expanded,7,1,1,1
+1M-23-5,peak,7,1,1,1
 1M-23-6,draft,10,9,9,1
 1M-23-6,question,10,9,9,1
 1M-23-6,hybrid,10,10,10,1
@@ -1247,6 +1557,8 @@ name,method,targets,best,strict,rotated
 1M-23-6,combined,10,10,10,1
 1M-23-6,draft_multi,10,10,10,1
 1M-23-6,chain_multi,10,10,10,1
+1M-23-6,expanded,10,10,10,1
+1M-23-6,peak,10,10,10,1
 1M-24-5,draft,9,2,2,0
 1M-24-5,question,9,2,2,0
 1M-24-5,hybrid,9,2,2,0
@@ -1255,6 +1567,8 @@ name,method,targets,best,strict,rotated
 1M-24-5,combined,9,2,2,0
 1M-24-5,draft_multi,9,2,2,0
 1M-24-5,chain_multi,9,2,2,0
+1M-24-5,expanded,9,3,3,0
+1M-24-5,peak,9,3,2,0
 1M-24-6,draft,7,4,3,0
 1M-24-6,question,7,3,2,0
 1M-24-6,hybrid,7,4,3,0
@@ -1263,6 +1577,8 @@ name,method,targets,best,strict,rotated
 1M-24-6,combined,7,3,2,0
 1M-24-6,draft_multi,7,4,3,0
 1M-24-6,chain_multi,7,3,2,0
+1M-24-6,expanded,7,6,4,0
+1M-24-6,peak,7,6,4,0
 1M-25-5,draft,8,4,4,0
 1M-25-5,question,8,4,4,0
 1M-25-5,hybrid,8,4,3,0
@@ -1271,6 +1587,8 @@ name,method,targets,best,strict,rotated
 1M-25-5,combined,8,3,3,0
 1M-25-5,draft_multi,8,5,5,0
 1M-25-5,chain_multi,8,3,3,0
+1M-25-5,expanded,8,4,3,0
+1M-25-5,peak,8,3,3,0
 1M-25-6,draft,8,2,2,1
 1M-25-6,question,8,1,1,1
 1M-25-6,hybrid,8,1,1,1
@@ -1279,6 +1597,8 @@ name,method,targets,best,strict,rotated
 1M-25-6,combined,8,2,2,1
 1M-25-6,draft_multi,8,2,2,1
 1M-25-6,chain_multi,8,2,2,1
+1M-25-6,expanded,8,3,3,1
+1M-25-6,peak,8,3,3,1
 1M-26-5,draft,8,1,1,0
 1M-26-5,question,8,1,1,0
 1M-26-5,hybrid,8,2,2,0
@@ -1287,6 +1607,8 @@ name,method,targets,best,strict,rotated
 1M-26-5,combined,8,1,1,0
 1M-26-5,draft_multi,8,1,1,0
 1M-26-5,chain_multi,8,1,1,0
+1M-26-5,expanded,8,1,1,0
+1M-26-5,peak,8,1,1,0
 1M-26-6,draft,8,2,2,0
 1M-26-6,question,8,2,2,0
 1M-26-6,hybrid,8,2,2,0
@@ -1295,6 +1617,8 @@ name,method,targets,best,strict,rotated
 1M-26-6,combined,8,3,2,0
 1M-26-6,draft_multi,8,4,4,0
 1M-26-6,chain_multi,8,4,3,0
+1M-26-6,expanded,8,4,4,0
+1M-26-6,peak,8,3,3,0
 1M-27-5,draft,10,4,4,1
 1M-27-5,question,10,3,3,1
 1M-27-5,hybrid,10,4,4,1
@@ -1303,6 +1627,8 @@ name,method,targets,best,strict,rotated
 1M-27-5,combined,10,6,6,1
 1M-27-5,draft_multi,10,4,4,1
 1M-27-5,chain_multi,10,6,6,1
+1M-27-5,expanded,10,6,6,1
+1M-27-5,peak,10,6,6,1
 1M-27-6,draft,10,8,8,0
 1M-27-6,question,10,8,8,0
 1M-27-6,hybrid,10,7,7,0
@@ -1311,6 +1637,8 @@ name,method,targets,best,strict,rotated
 1M-27-6,combined,10,8,8,0
 1M-27-6,draft_multi,10,7,7,0
 1M-27-6,chain_multi,10,7,7,0
+1M-27-6,expanded,10,7,7,0
+1M-27-6,peak,10,7,7,0
 1M-28-5,draft,10,6,6,1
 1M-28-5,question,10,7,7,1
 1M-28-5,hybrid,10,6,6,0
@@ -1319,6 +1647,8 @@ name,method,targets,best,strict,rotated
 1M-28-5,combined,10,6,6,0
 1M-28-5,draft_multi,10,5,5,1
 1M-28-5,chain_multi,10,5,5,0
+1M-28-5,expanded,10,5,5,1
+1M-28-5,peak,10,5,5,1
 1M-28-6,draft,10,8,8,0
 1M-28-6,question,10,7,7,0
 1M-28-6,hybrid,10,8,8,0
@@ -1327,6 +1657,8 @@ name,method,targets,best,strict,rotated
 1M-28-6,combined,10,8,8,0
 1M-28-6,draft_multi,10,8,8,0
 1M-28-6,chain_multi,10,8,8,0
+1M-28-6,expanded,10,9,9,0
+1M-28-6,peak,10,9,9,0
 1M-29-5,draft,10,7,7,1
 1M-29-5,question,10,5,5,1
 1M-29-5,hybrid,10,3,3,0
@@ -1335,6 +1667,8 @@ name,method,targets,best,strict,rotated
 1M-29-5,combined,10,5,5,1
 1M-29-5,draft_multi,10,7,7,1
 1M-29-5,chain_multi,10,5,5,1
+1M-29-5,expanded,10,6,6,1
+1M-29-5,peak,10,6,6,1
 1M-29-6,draft,9,7,6,0
 1M-29-6,question,9,7,6,0
 1M-29-6,hybrid,9,8,8,0
@@ -1343,6 +1677,8 @@ name,method,targets,best,strict,rotated
 1M-29-6,combined,9,8,7,0
 1M-29-6,draft_multi,9,7,6,0
 1M-29-6,chain_multi,9,8,8,0
+1M-29-6,expanded,9,8,8,0
+1M-29-6,peak,9,8,8,0
 1M-30-5,draft,9,2,2,0
 1M-30-5,question,9,2,2,0
 1M-30-5,hybrid,9,2,2,0
@@ -1351,6 +1687,8 @@ name,method,targets,best,strict,rotated
 1M-30-5,combined,9,2,2,0
 1M-30-5,draft_multi,9,2,2,0
 1M-30-5,chain_multi,9,2,2,0
+1M-30-5,expanded,9,4,4,0
+1M-30-5,peak,9,3,3,0
 1M-30-6,draft,10,6,5,0
 1M-30-6,question,10,5,5,0
 1M-30-6,hybrid,10,5,5,0
@@ -1359,6 +1697,8 @@ name,method,targets,best,strict,rotated
 1M-30-6,combined,10,7,6,0
 1M-30-6,draft_multi,10,6,4,0
 1M-30-6,chain_multi,10,6,4,0
+1M-30-6,expanded,10,5,3,0
+1M-30-6,peak,10,6,4,0
 1M-31-5,draft,10,0,0,0
 1M-31-5,question,10,0,0,0
 1M-31-5,hybrid,10,0,0,0
@@ -1367,6 +1707,8 @@ name,method,targets,best,strict,rotated
 1M-31-5,combined,10,0,0,0
 1M-31-5,draft_multi,10,0,0,0
 1M-31-5,chain_multi,10,0,0,0
+1M-31-5,expanded,10,0,0,0
+1M-31-5,peak,10,0,0,0
 1M-31-6,draft,10,2,2,1
 1M-31-6,question,10,1,1,0
 1M-31-6,hybrid,10,2,2,1
@@ -1375,6 +1717,8 @@ name,method,targets,best,strict,rotated
 1M-31-6,combined,10,2,2,1
 1M-31-6,draft_multi,10,2,2,1
 1M-31-6,chain_multi,10,2,2,1
+1M-31-6,expanded,10,4,4,1
+1M-31-6,peak,10,4,4,1
 1M-32-5,draft,9,6,6,0
 1M-32-5,question,9,6,6,0
 1M-32-5,hybrid,9,6,6,0
@@ -1383,6 +1727,8 @@ name,method,targets,best,strict,rotated
 1M-32-5,combined,9,6,6,0
 1M-32-5,draft_multi,9,6,6,0
 1M-32-5,chain_multi,9,6,6,0
+1M-32-5,expanded,9,6,6,0
+1M-32-5,peak,9,6,6,0
 1M-32-6,draft,10,5,2,0
 1M-32-6,question,10,4,2,0
 1M-32-6,hybrid,10,6,3,0
@@ -1391,6 +1737,8 @@ name,method,targets,best,strict,rotated
 1M-32-6,combined,10,7,3,0
 1M-32-6,draft_multi,10,5,2,0
 1M-32-6,chain_multi,10,7,3,0
+1M-32-6,expanded,10,6,3,0
+1M-32-6,peak,10,6,3,0
 1M-33-5,draft,11,4,4,0
 1M-33-5,question,11,4,4,0
 1M-33-5,hybrid,11,4,4,0
@@ -1399,6 +1747,8 @@ name,method,targets,best,strict,rotated
 1M-33-5,combined,11,4,4,0
 1M-33-5,draft_multi,11,1,1,0
 1M-33-5,chain_multi,11,3,3,0
+1M-33-5,expanded,11,0,0,0
+1M-33-5,peak,11,1,1,0
 1M-33-6,draft,5,2,2,0
 1M-33-6,question,5,2,2,0
 1M-33-6,hybrid,5,2,2,0
@@ -1407,6 +1757,8 @@ name,method,targets,best,strict,rotated
 1M-33-6,combined,5,2,2,0
 1M-33-6,draft_multi,5,2,2,0
 1M-33-6,chain_multi,5,2,2,0
+1M-33-6,expanded,5,2,2,0
+1M-33-6,peak,5,2,2,0
 1M-34-5,draft,6,0,0,0
 1M-34-5,question,6,0,0,0
 1M-34-5,hybrid,6,0,0,0
@@ -1415,6 +1767,8 @@ name,method,targets,best,strict,rotated
 1M-34-5,combined,6,0,0,0
 1M-34-5,draft_multi,6,0,0,0
 1M-34-5,chain_multi,6,0,0,0
+1M-34-5,expanded,6,0,0,0
+1M-34-5,peak,6,0,0,0
 1M-34-6,draft,7,1,1,0
 1M-34-6,question,7,1,1,0
 1M-34-6,hybrid,7,2,2,0
@@ -1423,6 +1777,8 @@ name,method,targets,best,strict,rotated
 1M-34-6,combined,7,1,1,0
 1M-34-6,draft_multi,7,2,2,0
 1M-34-6,chain_multi,7,2,2,0
+1M-34-6,expanded,7,1,1,0
+1M-34-6,peak,7,1,1,0
 1M-35-5,draft,7,4,4,0
 1M-35-5,question,7,3,3,0
 1M-35-5,hybrid,7,3,3,0
@@ -1431,6 +1787,8 @@ name,method,targets,best,strict,rotated
 1M-35-5,combined,7,3,3,0
 1M-35-5,draft_multi,7,4,4,0
 1M-35-5,chain_multi,7,3,3,0
+1M-35-5,expanded,7,3,3,0
+1M-35-5,peak,7,3,3,0
 1M-35-6,draft,10,3,3,0
 1M-35-6,question,10,3,3,0
 1M-35-6,hybrid,10,5,5,0
@@ -1439,6 +1797,8 @@ name,method,targets,best,strict,rotated
 1M-35-6,combined,10,6,6,0
 1M-35-6,draft_multi,10,3,3,0
 1M-35-6,chain_multi,10,6,6,0
+1M-35-6,expanded,10,5,4,0
+1M-35-6,peak,10,5,4,0
 10M-01-5,draft,20,3,3,0
 10M-01-5,question,20,2,2,0
 10M-01-5,hybrid,20,0,0,0
@@ -1447,6 +1807,8 @@ name,method,targets,best,strict,rotated
 10M-01-5,combined,20,1,1,0
 10M-01-5,draft_multi,20,4,4,0
 10M-01-5,chain_multi,20,2,2,0
+10M-01-5,expanded,20,1,1,0
+10M-01-5,peak,20,2,2,0
 10M-01-6,draft,11,3,1,1
 10M-01-6,question,11,2,0,1
 10M-01-6,hybrid,11,1,0,1
@@ -1455,6 +1817,8 @@ name,method,targets,best,strict,rotated
 10M-01-6,combined,11,1,0,1
 10M-01-6,draft_multi,11,1,0,1
 10M-01-6,chain_multi,11,1,0,1
+10M-01-6,expanded,11,1,0,1
+10M-01-6,peak,11,1,1,1
 10M-02-5,draft,10,7,5,3
 10M-02-5,question,10,3,2,1
 10M-02-5,hybrid,10,3,2,1
@@ -1463,6 +1827,8 @@ name,method,targets,best,strict,rotated
 10M-02-5,combined,10,5,3,1
 10M-02-5,draft_multi,10,4,2,1
 10M-02-5,chain_multi,10,2,1,1
+10M-02-5,expanded,10,5,3,1
+10M-02-5,peak,10,4,2,1
 10M-02-6,draft,12,3,2,0
 10M-02-6,question,12,1,0,0
 10M-02-6,hybrid,12,0,0,0
@@ -1471,6 +1837,8 @@ name,method,targets,best,strict,rotated
 10M-02-6,combined,12,2,2,0
 10M-02-6,draft_multi,12,1,1,0
 10M-02-6,chain_multi,12,1,1,0
+10M-02-6,expanded,12,2,1,0
+10M-02-6,peak,12,2,1,0
 10M-03-5,draft,20,3,3,0
 10M-03-5,question,20,4,3,0
 10M-03-5,hybrid,20,2,1,0
@@ -1479,6 +1847,8 @@ name,method,targets,best,strict,rotated
 10M-03-5,combined,20,3,3,0
 10M-03-5,draft_multi,20,4,4,0
 10M-03-5,chain_multi,20,3,3,0
+10M-03-5,expanded,20,4,4,0
+10M-03-5,peak,20,5,5,0
 10M-03-6,draft,10,0,0,0
 10M-03-6,question,10,0,0,0
 10M-03-6,hybrid,10,0,0,0
@@ -1487,6 +1857,8 @@ name,method,targets,best,strict,rotated
 10M-03-6,combined,10,2,2,0
 10M-03-6,draft_multi,10,1,1,0
 10M-03-6,chain_multi,10,2,2,0
+10M-03-6,expanded,10,2,2,0
+10M-03-6,peak,10,1,1,0
 10M-04-5,draft,9,4,4,0
 10M-04-5,question,9,2,2,0
 10M-04-5,hybrid,9,2,2,0
@@ -1495,6 +1867,8 @@ name,method,targets,best,strict,rotated
 10M-04-5,combined,9,4,4,0
 10M-04-5,draft_multi,9,4,4,0
 10M-04-5,chain_multi,9,3,3,0
+10M-04-5,expanded,9,2,2,0
+10M-04-5,peak,9,2,2,0
 10M-04-6,draft,11,2,2,0
 10M-04-6,question,11,3,3,0
 10M-04-6,hybrid,11,3,3,0
@@ -1503,6 +1877,8 @@ name,method,targets,best,strict,rotated
 10M-04-6,combined,11,0,0,0
 10M-04-6,draft_multi,11,1,1,0
 10M-04-6,chain_multi,11,0,0,0
+10M-04-6,expanded,11,2,2,0
+10M-04-6,peak,11,2,2,0
 10M-05-5,draft,20,4,4,0
 10M-05-5,question,20,4,4,0
 10M-05-5,hybrid,20,4,4,0
@@ -1511,6 +1887,8 @@ name,method,targets,best,strict,rotated
 10M-05-5,combined,20,4,4,0
 10M-05-5,draft_multi,20,4,4,0
 10M-05-5,chain_multi,20,4,4,0
+10M-05-5,expanded,20,7,7,0
+10M-05-5,peak,20,6,6,0
 10M-05-6,draft,20,5,5,0
 10M-05-6,question,20,4,3,0
 10M-05-6,hybrid,20,3,3,0
@@ -1519,6 +1897,8 @@ name,method,targets,best,strict,rotated
 10M-05-6,combined,20,4,4,0
 10M-05-6,draft_multi,20,5,5,0
 10M-05-6,chain_multi,20,4,4,0
+10M-05-6,expanded,20,5,5,0
+10M-05-6,peak,20,5,5,0
 10M-06-5,draft,7,4,4,0
 10M-06-5,question,7,4,4,0
 10M-06-5,hybrid,7,4,4,0
@@ -1527,6 +1907,8 @@ name,method,targets,best,strict,rotated
 10M-06-5,combined,7,4,4,0
 10M-06-5,draft_multi,7,4,4,0
 10M-06-5,chain_multi,7,4,4,0
+10M-06-5,expanded,7,5,5,0
+10M-06-5,peak,7,5,5,0
 10M-06-6,draft,6,2,2,0
 10M-06-6,question,6,2,2,0
 10M-06-6,hybrid,6,4,2,0
@@ -1535,6 +1917,8 @@ name,method,targets,best,strict,rotated
 10M-06-6,combined,6,4,2,0
 10M-06-6,draft_multi,6,1,1,0
 10M-06-6,chain_multi,6,4,2,0
+10M-06-6,expanded,6,1,1,0
+10M-06-6,peak,6,1,1,0
 10M-07-5,draft,8,0,0,0
 10M-07-5,question,8,0,0,0
 10M-07-5,hybrid,8,0,0,0
@@ -1543,6 +1927,8 @@ name,method,targets,best,strict,rotated
 10M-07-5,combined,8,0,0,0
 10M-07-5,draft_multi,8,0,0,0
 10M-07-5,chain_multi,8,0,0,0
+10M-07-5,expanded,8,1,1,0
+10M-07-5,peak,8,1,1,0
 10M-07-6,draft,10,3,1,0
 10M-07-6,question,10,2,1,0
 10M-07-6,hybrid,10,3,3,0
@@ -1551,6 +1937,8 @@ name,method,targets,best,strict,rotated
 10M-07-6,combined,10,4,3,0
 10M-07-6,draft_multi,10,3,1,0
 10M-07-6,chain_multi,10,4,2,0
+10M-07-6,expanded,10,2,1,0
+10M-07-6,peak,10,2,1,0
 10M-08-5,draft,8,0,0,0
 10M-08-5,question,8,0,0,0
 10M-08-5,hybrid,8,0,0,0
@@ -1559,6 +1947,8 @@ name,method,targets,best,strict,rotated
 10M-08-5,combined,8,0,0,0
 10M-08-5,draft_multi,8,0,0,0
 10M-08-5,chain_multi,8,0,0,0
+10M-08-5,expanded,8,0,0,0
+10M-08-5,peak,8,0,0,0
 10M-08-6,draft,5,0,0,0
 10M-08-6,question,5,0,0,0
 10M-08-6,hybrid,5,0,0,0
@@ -1567,6 +1957,8 @@ name,method,targets,best,strict,rotated
 10M-08-6,combined,5,0,0,0
 10M-08-6,draft_multi,5,0,0,0
 10M-08-6,chain_multi,5,0,0,0
+10M-08-6,expanded,5,1,0,0
+10M-08-6,peak,5,0,0,0
 10M-09-5,draft,10,0,0,0
 10M-09-5,question,10,0,0,0
 10M-09-5,hybrid,10,0,0,0
@@ -1575,6 +1967,8 @@ name,method,targets,best,strict,rotated
 10M-09-5,combined,10,0,0,0
 10M-09-5,draft_multi,10,0,0,0
 10M-09-5,chain_multi,10,0,0,0
+10M-09-5,expanded,10,0,0,0
+10M-09-5,peak,10,0,0,0
 10M-09-6,draft,10,0,0,0
 10M-09-6,question,10,0,0,0
 10M-09-6,hybrid,10,0,0,0
@@ -1583,6 +1977,8 @@ name,method,targets,best,strict,rotated
 10M-09-6,combined,10,0,0,0
 10M-09-6,draft_multi,10,0,0,0
 10M-09-6,chain_multi,10,0,0,0
+10M-09-6,expanded,10,0,0,0
+10M-09-6,peak,10,0,0,0
 10M-10-5,draft,5,0,0,0
 10M-10-5,question,5,0,0,0
 10M-10-5,hybrid,5,1,1,0
@@ -1591,6 +1987,8 @@ name,method,targets,best,strict,rotated
 10M-10-5,combined,5,1,1,0
 10M-10-5,draft_multi,5,0,0,0
 10M-10-5,chain_multi,5,1,1,0
+10M-10-5,expanded,5,2,2,0
+10M-10-5,peak,5,2,2,0
 10M-10-6,draft,10,0,0,0
 10M-10-6,question,10,0,0,0
 10M-10-6,hybrid,10,0,0,0
@@ -1599,3 +1997,5 @@ name,method,targets,best,strict,rotated
 10M-10-6,combined,10,1,1,0
 10M-10-6,draft_multi,10,0,0,0
 10M-10-6,chain_multi,10,0,0,0
+10M-10-6,expanded,10,0,0,0
+10M-10-6,peak,10,0,0,0

@@ -1,0 +1,17 @@
+stage,method,possible,right,wrong,ambiguous,none,conflict
+arrival,vehicle,18,11,0,7,0,0
+arrival,history,15,10,0,0,8,0
+arrival,words,15,7,10,0,1,0
+arrival,neighbor,15,7,10,0,1,0
+arrival,filtered,15,10,0,0,8,0
+arrival,words_safe,15,5,0,0,13,0
+arrival,neighbor_safe,15,5,0,0,13,0
+arrival,filtered_safe,15,10,0,0,8,0
+final,vehicle,18,15,0,3,0,0
+final,history,18,15,0,0,3,0
+final,words,18,8,10,0,0,0
+final,neighbor,18,8,10,0,0,0
+final,filtered,18,15,0,0,3,0
+final,words_safe,18,8,0,0,10,0
+final,neighbor_safe,18,8,0,0,10,0
+final,filtered_safe,18,15,0,0,3,0
