@@ -1,0 +1,7 @@
+# AI-generated exploratory follow-up · Can we pick the useful assertion?
+
+Codex · 20 December 2026 · Reused development data · Independent review pending
+
+After seeing the 566 to 643 possible matches at width 384, freeze a separate test of whether a selector can use this extra text. Keep the exact packet, including the same 16,000-character limit. Use the [existing ranker](../../../scripts/ledger-first/timeline_axes.py) on the visible text only. For each unchanged Luna proposal select the highest ranked single assertion, withholding if fewer than two shared terms qualify. Keep the three best as a separate diagnostic. Preserve ties in report order and never infer occurrence from that order.
+
+Run every packet for the 234 blind draft cases. Predict a gain in mean one-to-one source support over original excerpts at width 384 for single selection. Report the identical 200 ordering targets on both rubric views. Also measure the number of individual draft lines that connect to a corresponding source group using the frozen local Gemma pairings, requiring two shared terms with the reference in one selected excerpt and all required source occurrences. Use only the 108 aligned questions for this stricter same-line diagnostic. Compare apparent gains to wrong-conversation references and report losses. Keep the 40 fictional visibility snapshots unchanged and the same identity controls, since there are no Luna proposals for those reports. Single offline pass. No generation, no paid calls, no tuning. No claim about semantic equivalence.
