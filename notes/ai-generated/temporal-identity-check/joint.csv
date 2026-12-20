@@ -1,0 +1,5 @@
+cut,policy,identified,vehicle_correct
+arrival,move,1,1
+arrival,checked,0,0
+final,move,2,2
+final,checked,1,1

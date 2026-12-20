@@ -1,0 +1,13 @@
+name,outcome,supported,agree
+100K-02-1,right,0,1
+500K-01-2,wrong,0,0
+500K-02-2,wrong,0,0
+500K-14-2,wrong,0,0
+500K-32-1,right,0,1
+1M-01-1,right,0,1
+1M-01-2,right,0,1
+1M-14-2,right,0,0
+1M-17-1,right,0,0
+1M-18-2,wrong,0,1
+1M-21-1,wrong,0,0
+10M-08-1,wrong,0,0
