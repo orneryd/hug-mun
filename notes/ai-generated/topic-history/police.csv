@@ -1,0 +1,16 @@
+stage,measure,search,correct,wrong,held,conflict
+arrival,identity,full,11,0,7,0
+final,identity,full,15,0,3,0
+later29,identity,full,15,0,3,0
+later30,identity,full,15,0,3,0
+later31,identity,full,15,0,3,0
+arrival,order,Pair,143,0,10,0
+arrival,order,flat,144,0,9,0
+final,order,Pair,144,0,9,0
+final,order,flat,144,0,9,0
+later29,order,Pair,144,0,9,0
+later29,order,flat,144,0,9,0
+later30,order,Pair,144,0,9,0
+later30,order,flat,144,0,9,0
+later31,order,Pair,144,0,9,0
+later31,order,flat,144,0,9,0

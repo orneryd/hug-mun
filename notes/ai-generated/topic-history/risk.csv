@@ -1,0 +1,7 @@
+shift,policy,trials,conflicts,wrong_order_trials,wrong_vehicle_trials,order_right,order_wrong,order_held,names_right,names_wrong,names_held
+1,strict,30,4,19,1,3709,40,841,391,1,148
+1,bounded,30,0,0,0,3916,0,674,450,0,90
+1,hold_then_bounded,30,4,0,0,3352,0,1238,390,0,150
+2,strict,25,18,4,0,998,8,2819,105,0,345
+2,bounded,25,4,11,1,2878,26,921,315,1,134
+2,hold_then_bounded,25,18,1,0,904,1,2920,105,0,345

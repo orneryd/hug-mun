@@ -1,0 +1,9 @@
+scope,method,n,max_chars,reports,intact,expanded
+all,prose,2000,32000,567966,6938,0
+all,roles,2000,32000,567836,6940,0
+all,flat,2000,32000,567884,7077,55
+all,Pair,2000,32000,567884,7077,55
+ordering,prose,200,32000,34633,4702,0
+ordering,roles,200,32000,34531,4705,0
+ordering,flat,200,32000,34565,4800,46
+ordering,Pair,200,32000,34565,4800,46

@@ -1,0 +1,9 @@
+scope,method,n,max_chars,added,removed,retry
+all,prose,2000,32000,1008,735,1
+all,roles,2000,32000,866,735,1
+all,flat,2000,32000,867,735,1
+all,Pair,2000,32000,867,735,1
+ordering,prose,200,32000,796,667,1
+ordering,roles,200,32000,677,667,1
+ordering,flat,200,32000,678,667,1
+ordering,Pair,200,32000,678,667,1

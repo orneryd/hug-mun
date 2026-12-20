@@ -1,0 +1,15 @@
+version,method,all,valid,complete,whole
+original,source,2000,1444,1206,1158
+original,prior,2000,1444,1206,1158
+original,direct,2000,1444,1119,1119
+original,prose,2000,1444,1183,1137
+original,roles,2000,1444,1182,1136
+original,flat,2000,1444,1182,1136
+original,Pair,2000,1444,1182,1136
+corrected,source,2000,1444,1206,1158
+corrected,prior,2000,1444,1206,1158
+corrected,direct,2000,1444,1119,1119
+corrected,prose,2000,1444,1183,1137
+corrected,roles,2000,1444,1182,1136
+corrected,flat,2000,1444,1182,1136
+corrected,Pair,2000,1444,1182,1136

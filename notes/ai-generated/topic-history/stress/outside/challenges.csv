@@ -1,0 +1,53 @@
+report,minutes,method,status,alternatives,names_right,names_wrong,names_held,names_errors,order_right,order_wrong,order_held,order_errors
+clean,0,bounded,conditional,4570,15,0,3,,129,0,24,
+clean,0,strict,conditional,180,15,0,3,,144,0,9,
+r01,-2,bounded,conflict,0,0,0,18,,0,0,153,
+r01,-2,strict,conflict,0,0,0,18,,0,0,153,
+r02,-2,bounded,conditional,204,15,0,3,,143,2,8,r01-r02 r02-r05
+r02,-2,strict,conflict,0,0,0,18,,0,0,153,
+r02,2,bounded,conditional,156,15,0,3,,142,2,9,r01-r02 r02-r04
+r02,2,strict,conflict,0,0,0,18,,0,0,153,
+r04,-2,bounded,conditional,204,15,0,3,,142,2,9,r01-r04 r02-r04
+r04,-2,strict,conflict,0,0,0,18,,0,0,153,
+r04,2,bounded,conditional,288,15,0,3,,145,0,8,
+r04,2,strict,conflict,0,0,0,18,,0,0,153,
+r06,-2,bounded,conditional,240,15,0,3,,140,3,10,r06-r07 r06-r08 r06-r19
+r06,-2,strict,conflict,0,0,0,18,,0,0,153,
+r07,-2,bounded,conditional,384,15,0,3,,140,3,10,r06-r07 r07-r08 r07-r19
+r07,-2,strict,conflict,0,0,0,18,,0,0,153,
+r07,2,bounded,conflict,0,0,0,18,,0,0,153,
+r07,2,strict,conflict,0,0,0,18,,0,0,153,
+r08,-2,bounded,conditional,96,15,0,3,,144,3,6,r06-r08 r07-r08 r08-r19
+r08,-2,strict,conflict,0,0,0,18,,0,0,153,
+r08,2,bounded,conditional,441,15,0,3,,138,3,12,r06-r08 r07-r08 r08-r19
+r08,2,strict,conflict,0,0,0,18,,0,0,153,
+r09,-2,bounded,conditional,384,15,0,3,,138,0,15,
+r09,-2,strict,conflict,0,0,0,18,,0,0,153,
+r09,2,bounded,conditional,384,15,0,3,,144,0,9,
+r09,2,strict,conflict,0,0,0,18,,0,0,153,
+r10,-2,bounded,conditional,174,15,0,3,,139,1,13,r10-r11
+r10,-2,strict,conflict,0,0,0,18,,0,0,153,
+r11,-2,bounded,conflict,0,0,0,18,,0,0,153,
+r11,-2,strict,conflict,0,0,0,18,,0,0,153,
+r11,2,bounded,conditional,2160,15,0,3,,128,1,24,r10-r11
+r11,2,strict,conditional,76,15,0,3,,141,4,8,r10-r11 r11-r13 r11-r15 r16-r17
+r13,-2,bounded,conditional,288,15,0,3,,141,0,12,
+r13,-2,strict,conflict,0,0,0,18,,0,0,153,
+r13,2,bounded,conditional,5304,15,0,3,,128,0,25,
+r13,2,strict,conditional,228,15,0,3,,142,0,11,
+r14,-2,bounded,conditional,7498,15,0,3,,129,0,24,
+r14,-2,strict,conditional,276,15,0,3,,144,0,9,
+r14,2,bounded,conflict,0,0,0,18,,0,0,153,
+r14,2,strict,conflict,0,0,0,18,,0,0,153,
+r15,-2,bounded,conditional,3504,15,0,3,,129,0,24,
+r15,-2,strict,conditional,156,15,0,3,,142,2,9,r10-r15 r11-r15
+r15,2,bounded,conditional,4210,15,0,3,,131,0,22,
+r15,2,strict,conditional,180,15,0,3,,143,1,9,r13-r15
+r17,-2,bounded,conditional,4210,15,0,3,,130,0,23,
+r17,-2,strict,conditional,180,15,0,3,,144,0,9,
+r18,-2,bounded,conditional,4186,15,0,3,,129,0,24,
+r18,-2,strict,conditional,180,15,0,3,,142,1,10,r17-r18
+r19,-2,bounded,conditional,240,15,0,3,,140,3,10,r06-r19 r07-r19 r08-r19
+r19,-2,strict,conflict,0,0,0,18,,0,0,153,
+r19,2,bounded,conditional,192,15,1,2,r19,138,3,12,r06-r19 r07-r19 r08-r19
+r19,2,strict,conflict,0,0,0,18,,0,0,153,

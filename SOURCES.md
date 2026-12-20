@@ -287,3 +287,5 @@ The [original BibTeX](archive/nornicdb/docs/research/papers/persistence-semantic
 [Which evidence can we safely leave out?](notes/ai-generated/preserve-paths/README.md) · [Methods and sources](notes/ai-generated/preserve-paths/methods.md) · 20 December 2026.
 
 [Which clock should the answer use?](notes/ai-generated/which-clock/README.md) · [Methods and sources](notes/ai-generated/which-clock/methods.md) · 20 December 2026.
+
+[Can a consistent timeline still be wrong?](notes/ai-generated/topic-history/README.md) · [Methods and sources](notes/ai-generated/topic-history/methods.md) · 20 December 2026.
