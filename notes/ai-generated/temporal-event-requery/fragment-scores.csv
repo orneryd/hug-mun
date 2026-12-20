@@ -1,0 +1,3 @@
+cut,n,correct,wrong,ambiguous,unknown,conflict,withheld,in_set,relays
+arrival,18,6,0,10,2,0,12,16,2
+final,18,11,0,5,2,0,7,16,2

@@ -17,8 +17,8 @@ from resolve_audit import labels
 from source_reader_score import outcome
 
 
-def parity(lab, notes):
-    seal = notes / "temporal-event-spans/answer-seal.csv"
+def parity(lab, notes, study):
+    seal = notes / study / "answer-seal.csv"
     assert sha(lab / "answer-seal.csv") == sha(seal)
     for r in csv_rows(seal):
         assert sha(lab / r["file"]) == r["sha256"]
@@ -33,12 +33,12 @@ def parity(lab, notes):
     return {(r["name"], r["arm"], r["method"]): r for r in decisions}
 
 
-def endpoint_hits(s, notes, lab, decisions):
+def endpoint_hits(s, notes, lab, decisions, study, readers):
     refs = {
         name: (g, reference(q)) for name, q, _, g in labels(s / "beam-full-2026-12-17")
     }
     results = []
-    for name, arm, bank, targets, lists, _ in prepare(s, notes, lab):
+    for name, arm, bank, targets, lists, _ in prepare(s, notes, lab, study, readers):
         groups, points = refs[name]
         if not groups:
             continue
@@ -70,7 +70,7 @@ def endpoint_hits(s, notes, lab, decisions):
     assert len(results) == 390
     save(lab / "answer-hits.csv", results)
     totals = []
-    for arm in READERS:
+    for arm in readers:
         rows = [r for r in results if r["arm"] == arm]
         totals.append(
             {
@@ -91,9 +91,9 @@ def endpoint_hits(s, notes, lab, decisions):
     return {(r["name"], r["arm"]): r for r in results}
 
 
-def score(s, notes, lab):
-    decisions = parity(lab, notes)
-    hits = endpoint_hits(s, notes, lab, decisions)
+def score(s, notes, lab, study="temporal-event-spans", readers=READERS):
+    decisions = parity(lab, notes, study)
+    hits = endpoint_hits(s, notes, lab, decisions, study, readers)
     totals = []
     paired_rows = []
     results = []
@@ -127,7 +127,7 @@ def score(s, notes, lab):
             results.extend(group)
             for method in ("first", "qwen"):
                 for metric in ("calendar", "checked"):
-                    for arm in READERS:
+                    for arm in readers:
                         rows = [
                             r
                             for r in group
@@ -158,7 +158,7 @@ def score(s, notes, lab):
                                 for r in group
                                 if r["arm"] == arm and r["method"] == method
                             }
-                            for arm in READERS
+                            for arm in readers
                         ]
                         paired_rows.append(
                             {

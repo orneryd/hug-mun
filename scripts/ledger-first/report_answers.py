@@ -15,8 +15,8 @@ from witness_gate import requests
 READERS = ("hybrid", "reserve")
 
 
-def prepare(s, notes, lab):
-    study = notes / "temporal-event-spans"
+def prepare(s, notes, lab, study="temporal-event-spans", readers=READERS):
+    study = notes / study
     for r in csv_rows(study / "extended.csv"):
         assert sha(lab / r["file"]) == r["sha256"]
     asks = questions(s, notes)
@@ -36,7 +36,7 @@ def prepare(s, notes, lab):
             # The temporal subset uses the same task positions as window_pack.
             assert q == blind[num - 3]["question"]
             targets = requests(ask)
-            for arm in READERS:
+            for arm in readers:
                 _, _, selected = contexts[num - 3][arm]
                 bank = []
                 for k, ids in selected.items():
@@ -72,18 +72,20 @@ def prepare(s, notes, lab):
     assert not asks
 
 
-def infer(s, notes, lab):
+def infer(s, notes, lab, study="temporal-event-spans", readers=READERS, prior=None):
     cache = lab / "answers"
     cache.mkdir(exist_ok=True)
     reuse = {
         r["request"]: r
         for r in csv_rows(notes / "temporal-assertion-choice/choices.csv")
     }
+    if prior is not None:
+        reuse.update({r["request"]: r for r in csv_rows(prior)})
     records = []
     with httpx.Client(
         base_url="http://127.0.0.1:19236", timeout=90, trust_env=False
     ) as client:
-        for n, arm, _, _, _, prompts in prepare(s, notes, lab):
+        for n, arm, _, _, _, prompts in prepare(s, notes, lab, study, readers):
             for i, p in enumerate(prompts):
                 key = digest(p)
                 path = cache / (key + ".json")

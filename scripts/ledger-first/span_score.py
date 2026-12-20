@@ -81,12 +81,20 @@ def compare(results, fn):
     return {r["name"]: fn(r) for r in results}
 
 
-def summarize(lab, all_rows, orders, temporal):
+def summarize(
+    lab,
+    all_rows,
+    orders,
+    temporal,
+    arms=ARMS,
+    baseline_arm="hybrid",
+    contrast=("compact", "reserve"),
+):
     save(lab / "orders.csv", orders)
     save(lab / "days.csv", temporal)
     totals = []
     changes = []
-    for arm in ARMS:
+    for arm in arms:
         rows = [r for r in orders if r["arm"] == arm]
         assert len(rows) == 200
         totals.append(
@@ -114,8 +122,10 @@ def summarize(lab, all_rows, orders, temporal):
         ("calendar", temporal, lambda r: r["calendar"]),
         ("suite", [r for r in all_rows if r["valid"]], lambda r: r["all"]),
     ):
-        baseline = compare([r for r in panel if r["arm"] == "hybrid"], fn)
-        for arm in ARMS[1:]:
+        baseline = compare([r for r in panel if r["arm"] == baseline_arm], fn)
+        for arm in arms:
+            if arm == baseline_arm:
+                continue
             data = compare([r for r in panel if r["arm"] == arm], fn)
             changes.append(
                 {
@@ -133,11 +143,11 @@ def summarize(lab, all_rows, orders, temporal):
     ):
         a, b = [
             compare([r for r in panel if r["arm"] == arm], lambda r, key=metric: r[key])
-            for arm in ("compact", "reserve")
+            for arm in contrast
         ]
         changes.append(
             {
-                "arm": "reserve_vs_compact",
+                "arm": contrast[1] + "_vs_" + contrast[0],
                 "metric": key,
                 "before_pct": round(100 * mean(a.values()), 3),
                 "after_pct": round(100 * mean(b.values()), 3),
@@ -148,7 +158,7 @@ def summarize(lab, all_rows, orders, temporal):
     save(lab / "paired.csv", changes)
     cells = []
     for category in ["all"] + sorted({r["category"] for r in all_rows}):
-        for arm in ARMS:
+        for arm in arms:
             sub = [
                 r
                 for r in all_rows
@@ -203,8 +213,16 @@ def fictional(notes, lab):
     assert sha(lab / "controls.csv") == sha(prior / "controls.csv")
 
 
-def score(s, notes, lab):
-    seal = notes / "temporal-event-spans/extended.csv"
+def score(
+    s,
+    notes,
+    lab,
+    study="temporal-event-spans",
+    arms=ARMS,
+    baseline="hybrid",
+    contrast=("compact", "reserve"),
+):
+    seal = notes / study / "extended.csv"
     assert sha(lab / "extended.csv") == sha(seal)
     for r in csv_rows(seal):
         assert sha(lab / r["file"]) == r["sha256"]
@@ -250,7 +268,7 @@ def score(s, notes, lab):
                     name = f"{scope}-{num}"
                     old = prior.pop(name)
                     assert inputs["question"] == q["question"] and list(record) == list(
-                        ARMS
+                        arms
                     )
                     status, refs = sources(q.get("source_chat_ids"), index)
                     assert status == old["status"]
@@ -307,7 +325,7 @@ def score(s, notes, lab):
                                     {"name": name, "arm": arm, "calendar": got}
                                 )
     assert not views and not prior and len(results) == 12000 and len(temporal) == 1170
-    summarize(lab, results, orders, temporal)
+    summarize(lab, results, orders, temporal, arms, baseline, contrast)
     fictional(notes, lab)
 
 

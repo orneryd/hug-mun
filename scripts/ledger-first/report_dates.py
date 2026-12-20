@@ -12,14 +12,14 @@ from clauses import csv_rows
 from client import DB
 from measure import save, sha
 from reader import digest
-from report_answers import prepare
+from report_answers import READERS, prepare
 
 
-def calendar(s, notes, lab):
+def calendar(s, notes, lab, study, readers):
     ledger = {}
     rows = []
     ids = {}
-    for n, arm, bank, _, _, _ in prepare(s, notes, lab):
+    for n, arm, bank, _, _, _ in prepare(s, notes, lab, study, readers):
         scope = f"{n}-{arm}"
         ledger[scope] = {"bank": bank}
         for i, x in enumerate(bank):
@@ -79,12 +79,12 @@ def choose(bank, targets, indices, scope, graph):
     }
 
 
-def freeze(s, notes, lab):
+def freeze(s, notes, lab, study="temporal-event-spans", readers=READERS):
     choices = {
         (r["name"], r["arm"], int(r["side"])): r for r in csv_rows(lab / "reader.csv")
     }
     assert len(choices) == 800
-    graph = calendar(s, notes, lab)
+    graph = calendar(s, notes, lab, study, readers)
     data = {
         "pairs": [],
         "reports": [
@@ -93,7 +93,7 @@ def freeze(s, notes, lab):
         ],
     }
     results = []
-    for n, arm, bank, targets, lists, prompts in prepare(s, notes, lab):
+    for n, arm, bank, targets, lists, prompts in prepare(s, notes, lab, study, readers):
         picks = []
         for k, (seq, p) in enumerate(zip(lists, prompts, strict=True)):
             r = choices.pop((n, arm, k))
