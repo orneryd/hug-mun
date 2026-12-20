@@ -1,0 +1,7 @@
+'Reconsider.change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reconsider.preserves' depends on axioms: [propext]
+'Reconsider.evidence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reconsider.tie' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reconsider.collision' depends on axioms: [propext]
+'Reconsider.distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reconsider.noTransfer' depends on axioms: [propext, Quot.sound]
