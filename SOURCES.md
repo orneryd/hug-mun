@@ -193,3 +193,5 @@ The [original BibTeX](archive/nornicdb/docs/research/papers/persistence-semantic
 [Reopening provisional event choices](notes/ai-generated/temporal-reconsider/README.md) · [Methods and sources](notes/ai-generated/temporal-reconsider/methods.md) · 19 December 2026.
 
 [Contradictions and event identity](notes/ai-generated/temporal-contradiction/README.md) · [Methods and sources](notes/ai-generated/temporal-contradiction/methods.md) · 19 December 2026.
+
+[Comparable Luna identities for questions and assertions](notes/ai-generated/temporal-comparable/README.md) · [Methods and sources](notes/ai-generated/temporal-comparable/methods.md) · 19 December 2026.
