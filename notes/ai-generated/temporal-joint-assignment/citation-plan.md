@@ -1,0 +1,7 @@
+# AI-generated diagnostic · Is evidence missing or paired with the wrong event?
+
+Codex · 20 December 2026 · Exploratory after the assignment and allocation results · Independent review pending
+
+The broad search covered 1,891 source groups at width 384, but matching each source group to the rubric item at the same position gave 283 two-word hits on the equal-length subset. That calculation assumes the lists correspond position by position.
+
+Keep every source and assignment unchanged. At scoring only, examine four stages. Use all indexed user assertions, all assertions of the turns already retrieved, the actual bounded excerpts, and the Qwen candidate menu. At each stage compare index pairing where possible with a maximum one-to-one mapping of source groups to reference items. Require two shared content words with one assertion and full representation of a cited alternative, including all repeated occurrences of its identifier. Analyze raw two-word matches as well as a stricter half-content condition excluding recurring evaluator instructions. Compare with another conversation’s reference items. Use both 192 and 384. Predict a larger loss from shortening excerpts than from the assignment rule on count-aligned cases. Report unequal counts separately and avoid claiming source order is wrong. Reuse the earlier synthetic evidence results. These are diagnostic bounds with reference access and no answer changes.
