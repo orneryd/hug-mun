@@ -1,0 +1,18 @@
+case,status,value,versions
+missing field,1,3,2
+before arrival,0,0,1
+same turn,0,0,1
+wrong speaker,0,0,1
+unknown,0,0,1
+quotation,0,0,1
+different visit,0,0,1
+ambiguous pronoun,0,0,1
+no information,0,0,1
+no key,0,0,1
+no live version,0,0,1
+same again,2,3,2
+conflicting date,3,0,2
+stale correction,0,3,1
+untrusted correction,0,3,1
+targeted correction,4,4,2
+replayed old version,0,4,1
