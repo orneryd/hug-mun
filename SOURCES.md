@@ -241,3 +241,5 @@ The [original BibTeX](archive/nornicdb/docs/research/papers/persistence-semantic
 [Event identity and assertion agreement](notes/ai-generated/temporal-identity-check/README.md) · [Methods, proof limits and sources](notes/ai-generated/temporal-identity-check/methods.md) · 19 December 2026.
 
 [One date link per action](notes/ai-generated/temporal-date-links/README.md) · [Methods, proofs and sources](notes/ai-generated/temporal-date-links/methods.md) · 19 December 2026.
+
+[Elapsed time with missing years](notes/ai-generated/temporal-elapsed/README.md) · [Methods, sources and proof limits](notes/ai-generated/temporal-elapsed/methods.md) · 20 December 2026.
