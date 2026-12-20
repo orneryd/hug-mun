@@ -271,3 +271,5 @@ The [original BibTeX](archive/nornicdb/docs/research/papers/persistence-semantic
 [One assertion per proposed event](notes/ai-generated/temporal-single-event/README.md) · [Methods and sources](notes/ai-generated/temporal-single-event/methods.md) · 20 December 2026.
 
 [Evidence before drafting](notes/ai-generated/temporal-prewrite/README.md) · [Methods, sources and verification](notes/ai-generated/temporal-prewrite/methods.md) · 20 December 2026.
+
+[Late corrections and adjacent evidence](notes/ai-generated/joint-evidence/README.md) · [Methods, sources and proof limits](notes/ai-generated/joint-evidence/methods.md) · 20 December 2026.

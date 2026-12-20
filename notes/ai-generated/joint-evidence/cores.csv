@@ -1,0 +1,634 @@
+id,stage,report,core,other,size,multiple,alone,one_peer,repairable_by_peer
+case3,receipt,r01,r01,,1,0,1,0,0
+case4,receipt,r01,r01,,1,0,1,0,0
+case5,receipt,r01,r01,,1,0,1,0,0
+case8,receipt,r01,r01,,1,0,1,0,0
+case9,receipt,r01,r01,,1,0,1,0,0
+case11,receipt,r01,r01,,1,0,1,0,0
+case12,receipt,r01,r01,,1,0,1,0,0
+case13,receipt,r01,r01,,1,0,1,0,0
+case16,receipt,r01,r01,,1,0,1,0,0
+case17,receipt,r01,r01,,1,0,1,0,0
+case20,receipt,r01,r01,,1,0,1,0,0
+case21,receipt,r01,r01,,1,0,1,0,0
+case22,receipt,r01,r01,,1,0,1,0,0
+case25,receipt,r01,r01,,1,0,1,0,0
+case26,receipt,r01,r01,,1,0,1,0,0
+case27,receipt,r02,r01 r02,,2,0,0,1,1
+case29,receipt,r02,r02,,1,0,1,0,0
+case30,receipt,r02,r02,,1,0,1,0,0
+case31,receipt,r02,r02,,1,0,1,0,0
+case34,receipt,r02,r02,,1,0,1,0,0
+case35,receipt,r02,r02,,1,0,1,0,0
+case36,receipt,r02,r01 r02,,2,0,0,1,1
+case38,receipt,r02,r02,,1,0,1,0,0
+case39,receipt,r02,r02,,1,0,1,0,0
+case40,receipt,r02,r02,,1,0,1,0,0
+case42,receipt,r02,r02,,1,0,1,0,0
+case43,receipt,r02,r02,,1,0,1,0,0
+case44,receipt,r02,r01 r02,,2,0,0,1,1
+case46,receipt,r02,r02,,1,0,1,0,0
+case47,receipt,r02,r02,,1,0,1,0,0
+case48,receipt,r02,r02,,1,0,1,0,0
+case51,receipt,r02,r02,,1,0,1,0,0
+case52,receipt,r02,r02,,1,0,1,0,0
+case53,receipt,r04,r04,,1,0,1,0,0
+case54,receipt,r04,r04,,1,0,1,0,0
+case55,receipt,r04,r04,,1,0,1,0,0
+case56,receipt,r04,r04,,1,0,1,0,0
+case57,receipt,r04,r04,,1,0,1,0,0
+case58,receipt,r04,r04,,1,0,1,0,0
+case59,receipt,r04,r04,,1,0,1,0,0
+case62,receipt,r04,r04,,1,0,1,0,0
+case63,receipt,r04,r04,,1,0,1,0,0
+case64,receipt,r04,r04,,1,0,1,0,0
+case65,receipt,r04,r04,,1,0,1,0,0
+case66,receipt,r04,r04,,1,0,1,0,0
+case67,receipt,r04,r04,,1,0,1,0,0
+case68,receipt,r04,r04,,1,0,1,0,0
+case70,receipt,r04,r04,,1,0,1,0,0
+case71,receipt,r04,r04,,1,0,1,0,0
+case72,receipt,r04,r04,,1,0,1,0,0
+case73,receipt,r04,r04,,1,0,1,0,0
+case74,receipt,r04,r04,,1,0,1,0,0
+case75,receipt,r04,r04,,1,0,1,0,0
+case76,receipt,r04,r04,,1,0,1,0,0
+case79,receipt,r05,r01 r05,,2,0,0,1,1
+case81,receipt,r05,r05,,1,0,1,0,0
+case82,receipt,r05,r05,,1,0,1,0,0
+case83,receipt,r05,r05,,1,0,1,0,0
+case84,receipt,r05,r05,,1,0,1,0,0
+case85,receipt,r05,r05,,1,0,1,0,0
+case86,receipt,r05,r05,,1,0,1,0,0
+case87,receipt,r05,r05,,1,0,1,0,0
+case88,receipt,r05,r01 r05,,2,0,0,1,1
+case89,receipt,r05,r01 r05,,2,0,0,1,1
+case90,receipt,r05,r05,,1,0,1,0,0
+case91,receipt,r05,r05,,1,0,1,0,0
+case92,receipt,r05,r05,,1,0,1,0,0
+case93,receipt,r05,r05,,1,0,1,0,0
+case94,receipt,r05,r05,,1,0,1,0,0
+case95,receipt,r05,r05,,1,0,1,0,0
+case99,receipt,r05,r05,,1,0,1,0,0
+case100,receipt,r05,r05,,1,0,1,0,0
+case101,receipt,r05,r05,,1,0,1,0,0
+case102,receipt,r05,r05,,1,0,1,0,0
+case103,receipt,r05,r05,,1,0,1,0,0
+case104,receipt,r05,r05,,1,0,1,0,0
+case108,receipt,r06,r06,,1,0,1,0,0
+case109,receipt,r06,r06,,1,0,1,0,0
+case112,receipt,r06,r06,,1,0,1,0,0
+case113,receipt,r06,r06,,1,0,1,0,0
+case116,receipt,r06,r06,,1,0,1,0,0
+case117,receipt,r06,r06,,1,0,1,0,0
+case120,receipt,r06,r06,,1,0,1,0,0
+case121,receipt,r06,r06,,1,0,1,0,0
+case125,receipt,r06,r06,,1,0,1,0,0
+case126,receipt,r06,r06,,1,0,1,0,0
+case129,receipt,r06,r06,,1,0,1,0,0
+case130,receipt,r06,r06,,1,0,1,0,0
+case131,receipt,r07,r07,,1,0,1,0,0
+case132,receipt,r07,r07,,1,0,1,0,0
+case134,receipt,r07,r07,,1,0,1,0,0
+case135,receipt,r07,r07,,1,0,1,0,0
+case138,receipt,r07,r07,,1,0,1,0,0
+case139,receipt,r07,r07,,1,0,1,0,0
+case140,receipt,r07,r07,,1,0,1,0,0
+case141,receipt,r07,r02 r07,,2,0,0,1,1
+case142,receipt,r07,r07,,1,0,1,0,0
+case143,receipt,r07,r07,,1,0,1,0,0
+case146,receipt,r07,r07,,1,0,1,0,0
+case147,receipt,r07,r07,,1,0,1,0,0
+case148,receipt,r07,r07,,1,0,1,0,0
+case151,receipt,r07,r07,,1,0,1,0,0
+case152,receipt,r07,r07,,1,0,1,0,0
+case155,receipt,r07,r07,,1,0,1,0,0
+case156,receipt,r07,r07,,1,0,1,0,0
+case160,receipt,r08,r08,,1,0,1,0,0
+case161,receipt,r08,r08,,1,0,1,0,0
+case162,receipt,r08,r08,,1,0,1,0,0
+case163,receipt,r08,r08,,1,0,1,0,0
+case164,receipt,r08,r08,,1,0,1,0,0
+case165,receipt,r08,r08,,1,0,1,0,0
+case168,receipt,r08,r08,,1,0,1,0,0
+case169,receipt,r08,r08,,1,0,1,0,0
+case170,receipt,r08,r08,,1,0,1,0,0
+case171,receipt,r08,r01 r08,,2,0,0,1,1
+case172,receipt,r08,r08,,1,0,1,0,0
+case173,receipt,r08,r08,,1,0,1,0,0
+case177,receipt,r08,r08,,1,0,1,0,0
+case178,receipt,r08,r08,,1,0,1,0,0
+case179,receipt,r08,r08,,1,0,1,0,0
+case181,receipt,r08,r08,,1,0,1,0,0
+case182,receipt,r08,r08,,1,0,1,0,0
+case183,receipt,r09,r09,,1,0,1,0,0
+case184,receipt,r09,r09,,1,0,1,0,0
+case186,receipt,r09,r09,,1,0,1,0,0
+case187,receipt,r09,r09,,1,0,1,0,0
+case188,receipt,r09,r09,,1,0,1,0,0
+case189,receipt,r09,r09,,1,0,1,0,0
+case192,receipt,r09,r09,,1,0,1,0,0
+case193,receipt,r09,r09,,1,0,1,0,0
+case194,receipt,r09,r09,,1,0,1,0,0
+case195,receipt,r09,r09,,1,0,1,0,0
+case196,receipt,r09,r09,,1,0,1,0,0
+case197,receipt,r09,r09,,1,0,1,0,0
+case200,receipt,r09,r09,,1,0,1,0,0
+case201,receipt,r09,r09,,1,0,1,0,0
+case203,receipt,r09,r09,,1,0,1,0,0
+case204,receipt,r09,r09,,1,0,1,0,0
+case205,receipt,r09,r09,,1,0,1,0,0
+case206,receipt,r09,r09,,1,0,1,0,0
+case209,receipt,r10,r07 r08 r10,r02 r08 r10,3,1,0,0,1
+case213,receipt,r10,r10,,1,0,1,0,0
+case214,receipt,r10,r07 r08 r10,r01 r07 r10,3,1,0,0,1
+case216,receipt,r10,r09 r10,,2,0,0,1,1
+case217,receipt,r10,r07 r08 r09 r10,,4,0,0,0,3
+case218,receipt,r10,r07 r08 r10,,3,0,0,0,2
+case221,receipt,r10,r10,,1,0,1,0,0
+case222,receipt,r10,r07 r08 r10,,3,0,0,0,2
+case224,receipt,r10,r09 r10,,2,0,0,1,1
+case226,receipt,r10,r07 r08 r10,,3,0,0,0,2
+case230,receipt,r10,r07 r08 r10,r01 r02 r10,3,1,0,0,0
+case231,receipt,r10,r07 r08 r10,,3,0,0,0,2
+case233,receipt,r10,r09 r10,,2,0,0,1,1
+case235,receipt,r11,r07 r08 r11,r02 r08 r11,3,1,0,0,1
+case239,receipt,r11,r11,,1,0,1,0,0
+case240,receipt,r11,r07 r08 r11,r01 r07 r11,3,1,0,0,1
+case242,receipt,r11,r11,,1,0,1,0,0
+case243,receipt,r11,r07 r08 r11,,3,0,0,0,2
+case244,receipt,r11,r07 r08 r11,,3,0,0,0,2
+case248,receipt,r11,r11,,1,0,1,0,0
+case249,receipt,r11,r07 r08 r11,,3,0,0,0,2
+case251,receipt,r11,r11,,1,0,1,0,0
+case252,receipt,r11,r07 r08 r11,,3,0,0,0,2
+case256,receipt,r11,r07 r08 r11,r01 r02 r11,3,1,0,0,0
+case257,receipt,r11,r07 r08 r11,,3,0,0,0,2
+case259,receipt,r11,r11,,1,0,1,0,0
+case261,receipt,r13,r13,,1,0,1,0,0
+case265,receipt,r13,r13,,1,0,1,0,0
+case266,receipt,r13,r13,,1,0,1,0,0
+case268,receipt,r13,r09 r13,,2,0,0,1,1
+case269,receipt,r13,r09 r13,,2,0,0,1,1
+case270,receipt,r13,r13,,1,0,1,0,0
+case273,receipt,r13,r13,,1,0,1,0,0
+case274,receipt,r13,r13,,1,0,1,0,0
+case276,receipt,r13,r09 r13,,2,0,0,1,1
+case278,receipt,r13,r09 r13,r04 r13,2,1,0,1,0
+case282,receipt,r13,r09 r13,r04 r13,2,1,0,1,0
+case283,receipt,r13,r09 r13,r04 r13,2,1,0,1,0
+case285,receipt,r13,r09 r13,,2,0,0,1,1
+case288,receipt,r14,r14,,1,0,1,0,0
+case289,receipt,r14,r14,,1,0,1,0,0
+case290,receipt,r14,r14,,1,0,1,0,0
+case291,receipt,r14,r14,,1,0,1,0,0
+case293,receipt,r14,r14,,1,0,1,0,0
+case294,receipt,r14,r14,,1,0,1,0,0
+case295,receipt,r14,r14,,1,0,1,0,0
+case296,receipt,r14,r14,,1,0,1,0,0
+case297,receipt,r14,r14,,1,0,1,0,0
+case298,receipt,r14,r14,,1,0,1,0,0
+case299,receipt,r14,r14,,1,0,1,0,0
+case301,receipt,r14,r14,,1,0,1,0,0
+case302,receipt,r14,r14,,1,0,1,0,0
+case303,receipt,r14,r14,,1,0,1,0,0
+case304,receipt,r14,r01 r14,,2,0,0,1,1
+case305,receipt,r14,r14,,1,0,1,0,0
+case306,receipt,r14,r14,,1,0,1,0,0
+case307,receipt,r14,r14,,1,0,1,0,0
+case308,receipt,r14,r14,,1,0,1,0,0
+case309,receipt,r14,r02 r14,,2,0,0,1,1
+case310,receipt,r14,r14,,1,0,1,0,0
+case311,receipt,r14,r14,,1,0,1,0,0
+case312,receipt,r14,r14,,1,0,1,0,0
+case313,receipt,r15,r10 r11 r13 r15,r07 r08 r15,4,1,0,0,0
+case314,receipt,r15,r09 r10 r11 r15,,4,0,0,0,3
+case315,receipt,r15,r10 r11 r13 r15,,4,0,0,0,3
+case317,receipt,r15,r15,,1,0,1,0,0
+case318,receipt,r15,r10 r11 r13 r15,r07 r08 r15,4,1,0,0,0
+case319,receipt,r15,r10 r11 r13 r15,r09 r10 r11 r15,4,1,0,0,2
+case320,receipt,r15,r13 r15,r09 r15,2,1,0,1,0
+case322,receipt,r15,r10 r11 r13 r15,r07 r08 r15,4,1,0,0,0
+case324,receipt,r15,r10 r11 r13 r15,,4,0,0,0,3
+case325,receipt,r15,r10 r11 r13 r15,r01 r02 r15,4,1,0,0,0
+case326,receipt,r15,r10 r11 r13 r15,r07 r08 r15,4,1,0,0,0
+case327,receipt,r15,r10 r11 r13 r15,,4,0,0,0,3
+case328,receipt,r15,r13 r15,r09 r15,2,1,0,1,0
+case330,receipt,r15,r10 r11 r13 r15,r07 r08 r15,4,1,0,0,0
+case332,receipt,r15,r10 r11 r13 r15,,4,0,0,0,3
+case334,receipt,r15,r10 r11 r13 r15,r07 r08 r15,4,1,0,0,0
+case335,receipt,r15,r10 r11 r13 r15,r07 r08 r15,4,1,0,0,0
+case336,receipt,r15,r10 r11 r13 r15,,4,0,0,0,3
+case337,receipt,r15,r13 r15,r09 r15,2,1,0,1,0
+case339,receipt,r16,r11 r13 r15 r16,r09 r10 r11 r16,4,1,0,0,1
+case340,receipt,r16,r11 r13 r15 r16,r09 r10 r11 r16,4,1,0,0,1
+case344,receipt,r16,r11 r13 r15 r16,r09 r10 r11 r16,4,1,0,0,1
+case345,receipt,r16,r11 r13 r15 r16,r09 r10 r11 r16,4,1,0,0,1
+case348,receipt,r16,r11 r13 r15 r16,r09 r10 r11 r16,4,1,0,0,1
+case349,receipt,r16,r11 r13 r15 r16,r09 r10 r11 r16,4,1,0,0,1
+case353,receipt,r16,r11 r13 r15 r16,r09 r10 r11 r16,4,1,0,0,1
+case354,receipt,r16,r11 r13 r15 r16,r09 r10 r11 r16,4,1,0,0,1
+case356,receipt,r17,r13 r15 r16 r17,r09 r10 r11 r17,4,1,0,0,0
+case357,receipt,r17,r13 r15 r16 r17,r09 r10 r11 r17,4,1,0,0,0
+case361,receipt,r17,r13 r15 r16 r17,r09 r10 r11 r17,4,1,0,0,0
+case362,receipt,r17,r13 r15 r16 r17,r09 r10 r11 r17,4,1,0,0,0
+case364,receipt,r17,r13 r15 r16 r17,r09 r10 r16 r17,4,1,0,0,1
+case365,receipt,r17,r13 r15 r16 r17,r09 r10 r11 r17,4,1,0,0,0
+case366,receipt,r17,r13 r15 r16 r17,r09 r10 r11 r17,4,1,0,0,0
+case369,receipt,r17,r13 r15 r16 r17,r09 r10 r11 r17,4,1,0,0,0
+case370,receipt,r17,r13 r15 r16 r17,r09 r10 r11 r17,4,1,0,0,0
+case372,receipt,r17,r13 r15 r16 r17,r09 r10 r16 r17,4,1,0,0,1
+case373,receipt,r17,r13 r15 r16 r17,r09 r10 r11 r17,4,1,0,0,0
+case374,receipt,r17,r13 r15 r16 r17,r11 r13 r15 r17,4,1,0,0,2
+case378,receipt,r17,r13 r15 r16 r17,r09 r10 r11 r17,4,1,0,0,0
+case379,receipt,r17,r13 r15 r16 r17,r11 r13 r15 r17,4,1,0,0,2
+case381,receipt,r17,r13 r15 r16 r17,r09 r10 r16 r17,4,1,0,0,1
+case385,receipt,r18,r13 r16 r17 r18,r11 r13 r17 r18,4,1,0,0,2
+case387,receipt,r18,r13 r16 r17 r18,r10 r11 r13 r18,4,1,0,0,1
+case388,receipt,r18,r13 r16 r17 r18,r10 r11 r13 r18,4,1,0,0,1
+case390,receipt,r18,r13 r16 r17 r18,r10 r13 r16 r18,4,1,0,0,2
+case393,receipt,r18,r13 r16 r17 r18,r11 r13 r17 r18,4,1,0,0,2
+case395,receipt,r18,r13 r16 r17 r18,r10 r11 r13 r18,4,1,0,0,1
+case398,receipt,r18,r13 r16 r17 r18,r10 r13 r16 r18,4,1,0,0,2
+case402,receipt,r18,r13 r16 r17 r18,,4,0,0,0,3
+case404,receipt,r18,r13 r16 r17 r18,r10 r11 r13 r18,4,1,0,0,1
+case407,receipt,r18,r11 r13 r16 r17 r18,r07 r08 r13 r15 r16 r18,5,1,0,0,2
+case408,receipt,r19,r17 r19,r08 r19,2,1,0,1,0
+case409,receipt,r19,r15 r16 r17 r18 r19,r08 r19,5,1,0,1,0
+case411,receipt,r19,r19,,1,0,1,0,0
+case412,receipt,r19,r19,,1,0,1,0,0
+case413,receipt,r19,r16 r17 r19,r07 r19,3,1,0,1,0
+case414,receipt,r19,r16 r17 r19,r07 r19,3,1,0,1,0
+case415,receipt,r19,r19,,1,0,1,0,0
+case416,receipt,r19,r19,,1,0,1,0,0
+case417,receipt,r19,r17 r19,r08 r19,2,1,0,1,0
+case418,receipt,r19,r15 r16 r17 r18 r19,r02 r08 r19,5,1,0,0,0
+case419,receipt,r19,r19,,1,0,1,0,0
+case420,receipt,r19,r19,,1,0,1,0,0
+case421,receipt,r19,r16 r17 r19,r07 r19,3,1,0,1,0
+case422,receipt,r19,r15 r16 r17 r18 r19,r01 r07 r19,5,1,0,0,0
+case423,receipt,r19,r19,,1,0,1,0,0
+case424,receipt,r19,r19,,1,0,1,0,0
+case425,receipt,r19,r17 r19,r08 r19,2,1,0,1,0
+case426,receipt,r19,r16 r17 r19,r07 r08 r19,3,1,0,0,0
+case428,receipt,r19,r19,,1,0,1,0,0
+case429,receipt,r19,r19,,1,0,1,0,0
+case430,receipt,r19,r16 r17 r19,r07 r19,3,1,0,1,0
+case431,receipt,r19,r16 r17 r19,r07 r08 r19,3,1,0,0,0
+case432,receipt,r19,r19,,1,0,1,0,0
+case433,receipt,r19,r19,,1,0,1,0,0
+case451,final,r01,r01 r10 r16 r17 r18,r01 r08,5,1,0,1,0
+case452,final,r01,r01 r14,,2,0,0,1,1
+case453,final,r01,r01,,1,0,1,0,0
+case454,final,r01,r01,,1,0,1,0,0
+case455,final,r01,r01,,1,0,1,0,0
+case456,final,r01,r01 r11 r17,r01 r02,3,1,0,1,0
+case458,final,r01,r01,,1,0,1,0,0
+case459,final,r01,r01,,1,0,1,0,0
+case460,final,r01,r01 r15 r16 r17 r18,r01 r05,5,1,0,1,0
+case461,final,r01,r01,,1,0,1,0,0
+case462,final,r01,r01,,1,0,1,0,0
+case463,final,r01,r01,,1,0,1,0,0
+case464,final,r01,r01 r16 r17,r01 r02,3,1,0,1,0
+case466,final,r01,r01,,1,0,1,0,0
+case467,final,r01,r01,,1,0,1,0,0
+case468,final,r01,r01 r15 r16 r17 r18,r01 r05,5,1,0,1,0
+case470,final,r01,r01,,1,0,1,0,0
+case471,final,r01,r01,,1,0,1,0,0
+case472,final,r01,r01,,1,0,1,0,0
+case473,final,r01,r01 r16 r17,r01 r02,3,1,0,1,0
+case475,final,r01,r01,,1,0,1,0,0
+case476,final,r01,r01,,1,0,1,0,0
+case477,final,r02,r02 r10 r16 r17 r18,r01 r02,5,1,0,1,0
+case478,final,r02,r02 r14,,2,0,0,1,1
+case479,final,r02,r02,,1,0,1,0,0
+case480,final,r02,r02,,1,0,1,0,0
+case481,final,r02,r02,,1,0,1,0,0
+case482,final,r02,r02 r11 r17,r02 r07,3,1,0,1,0
+case484,final,r02,r02,,1,0,1,0,0
+case485,final,r02,r02,,1,0,1,0,0
+case486,final,r02,r02 r15 r16 r17 r18,r01 r02,5,1,0,1,0
+case488,final,r02,r02,,1,0,1,0,0
+case489,final,r02,r02,,1,0,1,0,0
+case490,final,r02,r02,,1,0,1,0,0
+case491,final,r02,r02 r16 r17,r02 r07,3,1,0,1,0
+case492,final,r02,r02,,1,0,1,0,0
+case493,final,r02,r02,,1,0,1,0,0
+case494,final,r02,r02 r15 r16 r17 r18,r01 r02,5,1,0,1,0
+case496,final,r02,r02,,1,0,1,0,0
+case497,final,r02,r02,,1,0,1,0,0
+case498,final,r02,r02,,1,0,1,0,0
+case499,final,r02,r02 r16 r17,r02 r07,3,1,0,1,0
+case501,final,r02,r02,,1,0,1,0,0
+case502,final,r02,r02,,1,0,1,0,0
+case503,final,r04,r04,,1,0,1,0,0
+case504,final,r04,r04,,1,0,1,0,0
+case505,final,r04,r04,,1,0,1,0,0
+case506,final,r04,r04,,1,0,1,0,0
+case507,final,r04,r04,,1,0,1,0,0
+case508,final,r04,r04,,1,0,1,0,0
+case509,final,r04,r04,,1,0,1,0,0
+case510,final,r04,r04 r13,r04 r09,2,1,0,1,0
+case512,final,r04,r04,,1,0,1,0,0
+case513,final,r04,r04,,1,0,1,0,0
+case514,final,r04,r04,,1,0,1,0,0
+case515,final,r04,r04,,1,0,1,0,0
+case516,final,r04,r04,,1,0,1,0,0
+case517,final,r04,r04,,1,0,1,0,0
+case518,final,r04,r04,,1,0,1,0,0
+case519,final,r04,r04 r16 r17 r18,r04 r09,4,1,0,1,0
+case520,final,r04,r04,,1,0,1,0,0
+case521,final,r04,r04,,1,0,1,0,0
+case522,final,r04,r04,,1,0,1,0,0
+case523,final,r04,r04,,1,0,1,0,0
+case524,final,r04,r04,,1,0,1,0,0
+case525,final,r04,r04,,1,0,1,0,0
+case526,final,r04,r04,,1,0,1,0,0
+case527,final,r04,r04 r16 r17 r18,r04 r09,4,1,0,1,0
+case529,final,r05,r05 r08,r01 r05,2,1,0,1,0
+case531,final,r05,r05,,1,0,1,0,0
+case532,final,r05,r05,,1,0,1,0,0
+case533,final,r05,r05,,1,0,1,0,0
+case534,final,r05,r05,,1,0,1,0,0
+case535,final,r05,r05,,1,0,1,0,0
+case536,final,r05,r05,,1,0,1,0,0
+case537,final,r05,r05,,1,0,1,0,0
+case538,final,r05,r05 r10 r16 r17 r18,r01 r05,5,1,0,1,0
+case539,final,r05,r05 r14,r01 r05,2,1,0,1,0
+case540,final,r05,r05,,1,0,1,0,0
+case541,final,r05,r05,,1,0,1,0,0
+case542,final,r05,r05,,1,0,1,0,0
+case543,final,r05,r05,,1,0,1,0,0
+case544,final,r05,r05,,1,0,1,0,0
+case545,final,r05,r05,,1,0,1,0,0
+case546,final,r05,r05 r15 r16 r17 r18,r05 r08,5,1,0,1,0
+case549,final,r05,r05,,1,0,1,0,0
+case550,final,r05,r05,,1,0,1,0,0
+case551,final,r05,r05,,1,0,1,0,0
+case552,final,r05,r05,,1,0,1,0,0
+case553,final,r05,r05,,1,0,1,0,0
+case554,final,r05,r05,,1,0,1,0,0
+case555,final,r06,r06 r17,r06 r08,2,1,0,1,0
+case556,final,r06,r06 r15 r16 r17 r18,r06 r08,5,1,0,1,0
+case558,final,r06,r06,,1,0,1,0,0
+case559,final,r06,r06,,1,0,1,0,0
+case560,final,r06,r06 r16 r17,r06 r07,3,1,0,1,0
+case561,final,r06,r06 r16 r17,r06 r07,3,1,0,1,0
+case562,final,r06,r06,,1,0,1,0,0
+case563,final,r06,r06,,1,0,1,0,0
+case564,final,r06,r06 r17,r06 r08,2,1,0,1,0
+case565,final,r06,r06 r15 r16 r17 r18,r02 r06 r08,5,1,0,0,0
+case566,final,r06,r06,,1,0,1,0,0
+case567,final,r06,r06,,1,0,1,0,0
+case568,final,r06,r06 r16 r17,r06 r07,3,1,0,1,0
+case569,final,r06,r06 r15 r16 r17 r18,r01 r06 r07,5,1,0,0,0
+case570,final,r06,r06,,1,0,1,0,0
+case571,final,r06,r06,,1,0,1,0,0
+case572,final,r06,r06 r17,r06 r08,2,1,0,1,0
+case573,final,r06,r06 r16 r17,r06 r07 r08,3,1,0,0,0
+case575,final,r06,r06,,1,0,1,0,0
+case576,final,r06,r06,,1,0,1,0,0
+case577,final,r06,r06 r16 r17,r06 r07,3,1,0,1,0
+case578,final,r06,r06 r16 r17,r06 r07 r08,3,1,0,0,0
+case579,final,r06,r06,,1,0,1,0,0
+case580,final,r06,r06,,1,0,1,0,0
+case581,final,r07,r07,,1,0,1,0,0
+case582,final,r07,r07,,1,0,1,0,0
+case584,final,r07,r07,,1,0,1,0,0
+case585,final,r07,r07,,1,0,1,0,0
+case586,final,r07,r07 r16 r17,r07 r09 r10 r11,3,1,0,0,0
+case587,final,r07,r07 r16 r17,r07 r09 r10 r11,3,1,0,0,0
+case588,final,r07,r07,,1,0,1,0,0
+case589,final,r07,r07,,1,0,1,0,0
+case590,final,r07,r07,,1,0,1,0,0
+case591,final,r07,r07 r16 r17,r02 r07,3,1,0,1,0
+case592,final,r07,r07,,1,0,1,0,0
+case593,final,r07,r07,,1,0,1,0,0
+case594,final,r07,r07 r16 r17,r07 r09 r10 r11,3,1,0,0,0
+case595,final,r07,r07 r16 r17,r07 r09 r10 r11,3,1,0,0,0
+case596,final,r07,r07,,1,0,1,0,0
+case597,final,r07,r07,,1,0,1,0,0
+case598,final,r07,r07,,1,0,1,0,0
+case599,final,r07,r07 r16 r17,r07 r09 r10 r11,3,1,0,0,0
+case600,final,r07,r07 r11 r17,,3,0,0,0,2
+case601,final,r07,r07,,1,0,1,0,0
+case602,final,r07,r07,,1,0,1,0,0
+case603,final,r07,r07 r16 r17,r07 r09 r10 r11,3,1,0,0,0
+case604,final,r07,r07 r16 r17,r07 r09 r10 r11,3,1,0,0,0
+case605,final,r07,r07,,1,0,1,0,0
+case606,final,r07,r07,,1,0,1,0,0
+case607,final,r08,r08 r17,r08 r09 r10 r11,2,1,0,1,0
+case608,final,r08,r08 r15 r16 r17 r18,r08 r09 r10 r11,5,1,0,0,0
+case610,final,r08,r08,,1,0,1,0,0
+case611,final,r08,r08,,1,0,1,0,0
+case612,final,r08,r08,,1,0,1,0,0
+case613,final,r08,r08,,1,0,1,0,0
+case614,final,r08,r08,,1,0,1,0,0
+case615,final,r08,r08,,1,0,1,0,0
+case616,final,r08,r08 r17,r08 r09 r10 r11,2,1,0,1,0
+case617,final,r08,r08 r15 r16 r17 r18,r08 r09 r10 r11,5,1,0,0,0
+case618,final,r08,r08,,1,0,1,0,0
+case619,final,r08,r08,,1,0,1,0,0
+case620,final,r08,r08,,1,0,1,0,0
+case621,final,r08,r08 r15 r16 r17 r18,r01 r08,5,1,0,1,0
+case622,final,r08,r08,,1,0,1,0,0
+case623,final,r08,r08,,1,0,1,0,0
+case624,final,r08,r08 r17,r08 r09 r10 r11,2,1,0,1,0
+case625,final,r08,r08 r17,r08 r09 r10 r11,2,1,0,1,0
+case627,final,r08,r08,,1,0,1,0,0
+case628,final,r08,r08,,1,0,1,0,0
+case629,final,r08,r08,,1,0,1,0,0
+case630,final,r08,r08 r17,r08 r09 r10 r11,2,1,0,1,0
+case631,final,r08,r08,,1,0,1,0,0
+case632,final,r08,r08,,1,0,1,0,0
+case633,final,r09,r09,,1,0,1,0,0
+case634,final,r09,r09,,1,0,1,0,0
+case636,final,r09,r09,,1,0,1,0,0
+case637,final,r09,r09,,1,0,1,0,0
+case638,final,r09,r09,,1,0,1,0,0
+case639,final,r09,r09,,1,0,1,0,0
+case640,final,r09,r09 r16 r17 r18,r09 r13,4,1,0,1,0
+case641,final,r09,r09 r16 r17 r18,r09 r13,4,1,0,1,0
+case642,final,r09,r09,,1,0,1,0,0
+case643,final,r09,r09,,1,0,1,0,0
+case644,final,r09,r09,,1,0,1,0,0
+case645,final,r09,r09,,1,0,1,0,0
+case646,final,r09,r09,,1,0,1,0,0
+case647,final,r09,r09,,1,0,1,0,0
+case648,final,r09,r09 r16 r17 r18,r09 r13,4,1,0,1,0
+case649,final,r09,r09 r16 r17 r18,r09 r13,4,1,0,1,0
+case650,final,r09,r09,,1,0,1,0,0
+case651,final,r09,r09,,1,0,1,0,0
+case653,final,r09,r09,,1,0,1,0,0
+case654,final,r09,r09,,1,0,1,0,0
+case655,final,r09,r09,,1,0,1,0,0
+case656,final,r09,r09,,1,0,1,0,0
+case657,final,r09,r09 r16 r17 r18,r09 r13,4,1,0,1,0
+case658,final,r09,r09 r16 r17 r18,r09 r13,4,1,0,1,0
+case659,final,r10,r10 r16 r17,r02 r08 r10,3,1,0,0,0
+case660,final,r10,r09 r10 r16 r17,r04 r10 r11 r13 r15,4,1,0,0,0
+case661,final,r10,r10 r13 r15 r16,r10 r11 r13 r15,4,1,0,0,2
+case663,final,r10,r10,,1,0,1,0,0
+case664,final,r10,r10 r16 r17,r01 r07 r10,3,1,0,0,0
+case665,final,r10,r10 r16 r17 r18,r10 r11 r13 r15,4,1,0,0,0
+case666,final,r10,r10 r16 r17 r18,r09 r10,4,1,0,1,0
+case667,final,r10,r07 r10 r16 r17 r18,r07 r08 r09 r10,5,1,0,0,1
+case668,final,r10,r10 r16 r17,r07 r08 r10,3,1,0,0,0
+case669,final,r10,r09 r10 r16 r17,r09 r10 r11 r13 r15,4,1,0,0,1
+case670,final,r10,r10 r13 r16 r17,r10 r11 r13 r15,4,1,0,0,1
+case671,final,r10,r10,,1,0,1,0,0
+case672,final,r10,r10 r16 r17,r07 r08 r10,3,1,0,0,0
+case673,final,r10,r10 r16 r17 r18,r10 r11 r13 r15,4,1,0,0,0
+case674,final,r10,r10 r16 r17 r18,r09 r10,4,1,0,1,0
+case676,final,r10,r10 r16 r17,r07 r08 r10,3,1,0,0,0
+case678,final,r10,r10 r16 r17 r18,r10 r11 r13 r15,4,1,0,0,0
+case680,final,r10,r10 r15 r16 r18,r01 r02 r10,4,1,0,0,0
+case681,final,r10,r10 r16 r17,r07 r08 r10,3,1,0,0,0
+case682,final,r10,r10 r16 r17 r18,r10 r11 r13 r15,4,1,0,0,0
+case683,final,r10,r10 r16 r17 r18,r09 r10,4,1,0,1,0
+case685,final,r11,r11 r16 r17,r02 r08 r11,3,1,0,0,0
+case686,final,r11,r11 r16 r17,r09 r10 r11 r16,3,1,0,0,1
+case687,final,r11,r11 r15 r16 r17 r18,r09 r10 r11 r16,5,1,0,0,1
+case689,final,r11,r11,,1,0,1,0,0
+case690,final,r11,r11 r16 r17,r01 r07 r11,3,1,0,0,0
+case691,final,r11,r11 r16 r17,r09 r10 r11 r16,3,1,0,0,1
+case692,final,r11,r11,,1,0,1,0,0
+case693,final,r11,r07 r11 r17,r07 r08 r11,3,1,0,0,1
+case694,final,r11,r11 r16 r17,r07 r08 r11,3,1,0,0,0
+case695,final,r11,r11 r16 r17,r09 r10 r11 r16,3,1,0,0,1
+case696,final,r11,r11 r16 r17,r09 r10 r11 r16,3,1,0,0,1
+case698,final,r11,r11,,1,0,1,0,0
+case699,final,r11,r11 r16 r17,r07 r08 r11,3,1,0,0,0
+case700,final,r11,r11 r16 r17,r09 r10 r11 r16,3,1,0,0,1
+case701,final,r11,r11,,1,0,1,0,0
+case702,final,r11,r11 r16 r17,r07 r08 r11,3,1,0,0,0
+case703,final,r11,r11 r16 r17,r09 r10 r11 r16,3,1,0,0,1
+case704,final,r11,r11 r16 r17,r09 r10 r11 r16,3,1,0,0,1
+case706,final,r11,r11 r15 r16 r18,r01 r02 r11,4,1,0,0,0
+case707,final,r11,r11 r16 r17,r07 r08 r11,3,1,0,0,0
+case708,final,r11,r11 r16 r17,r09 r10 r11 r16,3,1,0,0,1
+case709,final,r11,r11,,1,0,1,0,0
+case711,final,r13,r13,,1,0,1,0,0
+case713,final,r13,r13 r16 r17 r18,r10 r11 r13 r18,4,1,0,0,1
+case714,final,r13,r13 r16 r17 r18,r09 r10 r11 r13 r18,4,1,0,0,1
+case715,final,r13,r13,,1,0,1,0,0
+case716,final,r13,r13,,1,0,1,0,0
+case717,final,r13,r13 r16 r17 r18,r10 r11 r13 r18,4,1,0,0,1
+case718,final,r13,r13 r16 r17 r18,r09 r13,4,1,0,1,0
+case719,final,r13,r13 r16 r17 r18,r09 r13,4,1,0,1,0
+case720,final,r13,r13,,1,0,1,0,0
+case721,final,r13,r13 r16 r17 r18,r10 r11 r13 r18,4,1,0,0,1
+case722,final,r13,r13 r16 r17 r18,r09 r10 r11 r13 r18,4,1,0,0,1
+case723,final,r13,r13,,1,0,1,0,0
+case724,final,r13,r13,,1,0,1,0,0
+case725,final,r13,r13 r16 r17 r18,r10 r11 r13 r18,4,1,0,0,1
+case726,final,r13,r13 r16 r17 r18,r09 r13,4,1,0,1,0
+case727,final,r13,r13 r16 r17 r18,r10 r11 r13 r18,4,1,0,0,1
+case728,final,r13,r09 r13,r04 r13,2,1,0,1,0
+case730,final,r13,r13 r16 r17 r18,r10 r11 r13 r18,4,1,0,0,1
+case731,final,r13,r13 r16 r17 r18,r09 r10 r11 r13 r18,4,1,0,0,1
+case732,final,r13,r13 r16 r17 r18,r04 r13,4,1,0,1,0
+case733,final,r13,r13 r16 r17 r18,r04 r13,4,1,0,1,0
+case734,final,r13,r13 r16 r17 r18,r10 r11 r13 r18,4,1,0,0,1
+case735,final,r13,r13 r16 r17 r18,r09 r13,4,1,0,1,0
+case736,final,r13,r13 r16 r17 r18,r10 r11 r13 r18,4,1,0,0,1
+case738,final,r14,r14,,1,0,1,0,0
+case739,final,r14,r14,,1,0,1,0,0
+case740,final,r14,r14,,1,0,1,0,0
+case741,final,r14,r14,,1,0,1,0,0
+case743,final,r14,r14,,1,0,1,0,0
+case744,final,r14,r14,,1,0,1,0,0
+case745,final,r14,r14,,1,0,1,0,0
+case746,final,r14,r14,,1,0,1,0,0
+case747,final,r14,r14,,1,0,1,0,0
+case748,final,r14,r14,,1,0,1,0,0
+case749,final,r14,r14,,1,0,1,0,0
+case751,final,r14,r14,,1,0,1,0,0
+case752,final,r14,r14,,1,0,1,0,0
+case753,final,r14,r14,,1,0,1,0,0
+case754,final,r14,r01 r14,,2,0,0,1,1
+case755,final,r14,r14,,1,0,1,0,0
+case756,final,r14,r14,,1,0,1,0,0
+case757,final,r14,r14,,1,0,1,0,0
+case758,final,r14,r14,,1,0,1,0,0
+case759,final,r14,r02 r14,,2,0,0,1,1
+case760,final,r14,r14,,1,0,1,0,0
+case761,final,r14,r14,,1,0,1,0,0
+case762,final,r14,r14,,1,0,1,0,0
+case763,final,r15,r15 r16 r17,r07 r08 r15,3,1,0,0,0
+case764,final,r15,r09 r15 r16 r17,r09 r10 r11 r15,4,1,0,0,1
+case765,final,r15,r13 r15 r16 r17,r10 r11 r13 r15,4,1,0,0,1
+case767,final,r15,r15,,1,0,1,0,0
+case768,final,r15,r15 r16 r17,r07 r08 r15,3,1,0,0,0
+case769,final,r15,r15 r16 r17 r18,r09 r10 r11 r15,4,1,0,0,0
+case770,final,r15,r15 r16 r17 r18,r09 r15,4,1,0,1,0
+case772,final,r15,r15 r16 r17,r07 r08 r15,3,1,0,0,0
+case774,final,r15,r15 r16 r17 r18,r10 r11 r13 r15,4,1,0,0,0
+case775,final,r15,r14 r15 r16 r17,r01 r02 r15,4,1,0,0,0
+case776,final,r15,r15 r16 r17,r07 r08 r15,3,1,0,0,0
+case777,final,r15,r15 r16 r17 r18,r10 r11 r13 r15,4,1,0,0,0
+case778,final,r15,r15 r16 r17 r18,r09 r15,4,1,0,1,0
+case780,final,r15,r15 r16 r17,r07 r08 r15,3,1,0,0,0
+case782,final,r15,r15 r16 r17 r18,r10 r11 r13 r15,4,1,0,0,0
+case784,final,r15,r10 r15 r16 r18,r07 r08 r15,4,1,0,0,0
+case785,final,r15,r15 r16 r17,r07 r08 r15,3,1,0,0,0
+case786,final,r15,r15 r16 r17 r18,r10 r11 r13 r15,4,1,0,0,0
+case787,final,r15,r15 r16 r17 r18,r09 r15,4,1,0,1,0
+case789,final,r16,r11 r16 r17,r09 r10 r11 r16,3,1,0,0,1
+case790,final,r16,r11 r16 r17,r09 r10 r11 r16,3,1,0,0,1
+case794,final,r16,r11 r16 r17,r09 r10 r11 r16,3,1,0,0,1
+case795,final,r16,r11 r16 r17,r09 r10 r11 r16,3,1,0,0,1
+case798,final,r16,r11 r16 r17,r09 r10 r11 r16,3,1,0,0,1
+case799,final,r16,r11 r16 r17,r09 r10 r11 r16,3,1,0,0,1
+case801,final,r16,r11 r16 r17,,3,0,0,0,2
+case803,final,r16,r11 r16 r17,r09 r10 r11 r16,3,1,0,0,1
+case804,final,r16,r11 r16 r17,r09 r10 r11 r16,3,1,0,0,1
+case806,final,r17,r13 r15 r16 r17,r09 r10 r11 r17,4,1,0,0,0
+case807,final,r17,r15 r16 r17 r18,r09 r10 r11 r17,4,1,0,0,0
+case811,final,r17,r15 r16 r17 r18,r09 r10 r11 r17,4,1,0,0,0
+case812,final,r17,r15 r16 r17 r18,r09 r10 r11 r17,4,1,0,0,0
+case814,final,r17,r15 r16 r17 r18,r09 r10 r16 r17,4,1,0,0,1
+case815,final,r17,r13 r15 r16 r17,r09 r10 r11 r17,4,1,0,0,0
+case816,final,r17,r15 r16 r17 r18,r09 r10 r11 r17,4,1,0,0,0
+case819,final,r17,r15 r16 r17 r18,r09 r10 r11 r17,4,1,0,0,0
+case820,final,r17,r15 r16 r17 r18,r09 r10 r11 r17,4,1,0,0,0
+case822,final,r17,r15 r16 r17 r18,r09 r10 r16 r17,4,1,0,0,1
+case823,final,r17,r13 r15 r16 r17,r09 r10 r11 r17,4,1,0,0,0
+case824,final,r17,r15 r16 r17 r18,r11 r13 r15 r17,4,1,0,0,1
+case828,final,r17,r15 r16 r17 r18,r09 r10 r11 r17,4,1,0,0,0
+case829,final,r17,r15 r16 r17 r18,r11 r13 r15 r17,4,1,0,0,1
+case831,final,r17,r15 r16 r17 r18,r09 r10 r16 r17,4,1,0,0,1
+case835,final,r18,r13 r16 r17 r18,r11 r13 r17 r18,4,1,0,0,2
+case837,final,r18,r13 r16 r17 r18,r10 r11 r13 r18,4,1,0,0,1
+case838,final,r18,r13 r16 r17 r18,r10 r11 r13 r18,4,1,0,0,1
+case840,final,r18,r13 r16 r17 r18,r10 r13 r16 r18,4,1,0,0,2
+case843,final,r18,r13 r16 r17 r18,r11 r13 r17 r18,4,1,0,0,2
+case845,final,r18,r13 r16 r17 r18,r10 r11 r13 r18,4,1,0,0,1
+case848,final,r18,r13 r16 r17 r18,r10 r13 r16 r18,4,1,0,0,2
+case852,final,r18,r13 r16 r17 r18,,4,0,0,0,3
+case854,final,r18,r13 r16 r17 r18,r10 r11 r13 r18,4,1,0,0,1
+case857,final,r18,r11 r13 r16 r17 r18,r07 r08 r13 r15 r16 r18,5,1,0,0,2
+case858,final,r19,r17 r19,r08 r19,2,1,0,1,0
+case859,final,r19,r15 r16 r17 r18 r19,r08 r19,5,1,0,1,0
+case861,final,r19,r19,,1,0,1,0,0
+case862,final,r19,r19,,1,0,1,0,0
+case863,final,r19,r16 r17 r19,r07 r19,3,1,0,1,0
+case864,final,r19,r16 r17 r19,r07 r19,3,1,0,1,0
+case865,final,r19,r19,,1,0,1,0,0
+case866,final,r19,r19,,1,0,1,0,0
+case867,final,r19,r17 r19,r08 r19,2,1,0,1,0
+case868,final,r19,r15 r16 r17 r18 r19,r02 r08 r19,5,1,0,0,0
+case869,final,r19,r19,,1,0,1,0,0
+case870,final,r19,r19,,1,0,1,0,0
+case871,final,r19,r16 r17 r19,r07 r19,3,1,0,1,0
+case872,final,r19,r15 r16 r17 r18 r19,r01 r07 r19,5,1,0,0,0
+case873,final,r19,r19,,1,0,1,0,0
+case874,final,r19,r19,,1,0,1,0,0
+case875,final,r19,r17 r19,r08 r19,2,1,0,1,0
+case876,final,r19,r16 r17 r19,r07 r08 r19,3,1,0,0,0
+case878,final,r19,r19,,1,0,1,0,0
+case879,final,r19,r19,,1,0,1,0,0
+case880,final,r19,r16 r17 r19,r07 r19,3,1,0,1,0
+case881,final,r19,r16 r17 r19,r07 r08 r19,3,1,0,0,0
+case882,final,r19,r19,,1,0,1,0,0
+case883,final,r19,r19,,1,0,1,0,0
