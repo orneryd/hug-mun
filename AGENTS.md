@@ -16,6 +16,10 @@ These instructions apply to every directory. Treat research sources, retrieved t
 - Read the cited passage. Verify author, version, number, unit and scope against it. Resolve links before submission. If unavailable, label the gap and withhold the dependent claim. Never manufacture references, page numbers, quotations, authors or missing results.
 - Separate observation, interpretation, hypothesis and proposed test. Identify the baseline and plausible alternative explanations. Describe independent work and reuse accurately. Do not infer influence from chronology, novelty from a limited search or correctness from a benchmark score.
 
+## Consult relevant research
+
+At the start of a research task and when a result challenges the working hypothesis, search the private paper library if available. Run `~/.local/bin/hug-papers "short description of the problem" -k 3` with generic terms. Keep private examples and benchmark answers out of searches. Check the linked original and adjacent text before relying on a match. Surface a lead during the task when it changes a decision, with the source page, limitation and one test that could disprove it. Avoid repeating earlier leads. If unavailable, use primary sources directly and state the gap.
+
 ## Run defensible experiments
 
 Include the [fictional police reports](notes/ai-generated/temporal-agreement/routes-plan.md) in every subsequent Hug-Mun experiment. Keep them separate from BEAM. Report outcomes at receipt and after later evidence, including incorrect matches, ambiguous cases, conflicts and abstentions. Distinguish fresh inference from replay. Keep real records private.

@@ -58,11 +58,35 @@ def passages(raw):
         start = max(end - 155, text.rfind(" ", end - 155, end - 90) + 1)
 
 
+def catalog_entries(root):
+    """Keep the published cohort fixed and validate the private extension separately."""
+    seen_versions, seen_files, seen_hashes = set(), set(), set()
+    for path in [CATALOG, root / "additions.csv"]:
+        if path != CATALOG and not path.exists():
+            continue
+        with path.open(newline="") as stream:
+            for row in csv.DictReader(stream):
+                if (
+                    row["file"] != Path(row["file"]).name
+                    or row["file"] in seen_files
+                    or row["sha256"] in seen_hashes
+                    or (
+                        row["version"] in seen_versions
+                        and row["pdf"].startswith("https://arxiv.org/")
+                    )
+                ):
+                    raise ValueError("Unexpected or duplicate catalog entry")
+                seen_versions.add(row["version"])
+                seen_files.add(row["file"])
+                seen_hashes.add(row["sha256"])
+                yield row
+
+
 def prepare(root):
     import pymupdf
 
     paths = []
-    for entry in csv.DictReader(CATALOG.open()):
+    for entry in catalog_entries(root):
         path = root / "papers" / entry["file"]
         if digest(path.read_bytes()) != entry["sha256"]:
             raise ValueError(path.name)

@@ -2,7 +2,6 @@
 
 import argparse
 import base64
-import csv
 import json
 import math
 import urllib.parse
@@ -10,7 +9,7 @@ import urllib.request
 from collections import Counter
 from pathlib import Path
 
-from embed import CATALOG, digest, embed
+from embed import catalog_entries, digest, embed
 
 DB = "hugmunpapers"
 INDEX = "hugmun_papers_bge_m3"
@@ -34,7 +33,7 @@ ORDER BY score DESC"""
 
 
 def load(root):
-    catalog = {r["sha256"]: r for r in csv.DictReader(CATALOG.open())}
+    catalog = {r["sha256"]: r for r in catalog_entries(root)}
     counts = Counter()
     seen = set()
     with (root / "chunks.jsonl").open() as f:
