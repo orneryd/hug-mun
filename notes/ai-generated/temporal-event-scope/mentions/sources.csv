@@ -1,0 +1,5 @@
+arm,policy,eligible,full,first,first_full,qwen,qwen_full,n,wins,losses,low_pp,high_pp
+reserve,baseline,19,8,12,5,7,4,195,0,0,0.0,0.0
+reserve,mention,77,27,48,15,31,10,195,58,0,22.56,36.92
+recursive,baseline,18,8,11,5,6,4,195,0,0,0.0,0.0
+recursive,mention,76,28,48,15,31,11,195,58,0,22.56,36.79

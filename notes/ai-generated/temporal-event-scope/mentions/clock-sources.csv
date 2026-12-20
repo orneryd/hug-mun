@@ -1,0 +1,13 @@
+scope,cut,mode,minute,truth_minute,answered
+global,arrival,explicit,5,5,5
+global,arrival,bounded,11,11,11
+global,final,explicit,5,5,5
+global,final,bounded,11,11,11
+local,arrival,explicit,6,6,6
+local,arrival,bounded,15,15,15
+local,final,explicit,6,6,6
+local,final,bounded,15,15,15
+mentions,arrival,explicit,6,6,6
+mentions,arrival,bounded,17,16,17
+mentions,final,explicit,6,6,6
+mentions,final,bounded,17,16,17
