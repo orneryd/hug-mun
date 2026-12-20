@@ -1,0 +1,7 @@
+before,after,changed,n,wins,losses,low_pp,high_pp
+random,near,0,390,0,0,0.0,0.0
+random_off,near_off,0,390,0,0,0.0,0.0
+near_off,near,161,390,18,34,-7.73,-0.26
+random_off,random,161,390,18,34,-7.73,-0.26
+original,near,48,390,7,11,-3.06,1.02
+original_off,near_off,133,390,18,21,-4.08,2.31

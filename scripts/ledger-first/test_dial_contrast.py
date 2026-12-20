@@ -21,19 +21,19 @@ class TestContrast(unittest.TestCase):
     def test_native_order(self):
         for spread, correct in ((0.04, ["1", "2"]), (0.05, ["2", "1"])):
             for returned in [correct, correct[::-1]]:
-                resp = dict(
-                    Native=["1", "2"],
-                    Fusion=[0.01, 0.01],
-                    Logits=[0, spread],
-                    Adapted=returned,
-                )
-                args = dict(
-                    Weights=[0] * 6 + [1] + [0] * 12,
-                    Documents=[
-                        dict(ID="1", Features=[0] * 5),
-                        dict(ID="2", Features=[spread, 0, 0, 0, 0]),
+                resp = {
+                    "Native": ["1", "2"],
+                    "Fusion": [0.01, 0.01],
+                    "Logits": [0, spread],
+                    "Adapted": returned,
+                }
+                args = {
+                    "Weights": [0] * 6 + [1] + [0] * 12,
+                    "Documents": [
+                        {"ID": "1", "Features": [0] * 5},
+                        {"ID": "2", "Features": [spread, 0, 0, 0, 0]},
                     ],
-                )
+                }
                 proc = SimpleNamespace(
                     stdin=io.StringIO(), stdout=io.StringIO(json.dumps(resp))
                 )

@@ -16,19 +16,28 @@ ARMS = (*METHODS, "native", "stage2")
 
 
 def reports(notes, out):
+    rows = []
+    for r, native in zip(
+        csv_rows(out / "motion.csv"), csv_rows(out / "native-motion.csv"), strict=True
+    ):
+        assert (r["cut"], r["report"]) == (native["cut"], native["report"])
+        r.update(native)
+        rows.append(r)
+    counts = movement_counts(notes, rows, ARMS[1:])
+    assert len(counts) == 36
+    save(out / "motion-scores.csv", counts)
+
+
+def movement_counts(notes, rows, arms):
     refs = {"r01": 1, "r05": 2, "r08": 3, "r10": 3}
     origins = {
         r["id"]: r["origin"]
         for r in csv_rows(notes / "temporal-agreement/routes-key.csv")
     }
     counts = defaultdict(Counter)
-    for r, native in zip(
-        csv_rows(out / "motion.csv"), csv_rows(out / "native-motion.csv"), strict=True
-    ):
-        assert (r["cut"], r["report"]) == (native["cut"], native["report"])
-        r.update(native)
+    for r in rows:
         rid = r["report"]
-        for a in ARMS[1:]:
+        for a in arms:
             uid = int(r[a])
             for group in ("all", "originals" if origins[rid] == rid else "relays"):
                 c = counts[r["cut"], a, group]
@@ -37,11 +46,7 @@ def reports(notes, out):
                 c["false_positive"] += bool(uid and uid != refs.get(rid))
                 c["miss"] += rid in refs and uid != refs[rid]
                 c["withheld"] += not uid
-    assert len(counts) == 36
-    save(
-        out / "motion-scores.csv",
-        [dict(cut=t, arm=a, group=g, **c) for (t, a, g), c in counts.items()],
-    )
+    return [dict(cut=t, arm=a, group=g, **c) for (t, a, g), c in counts.items()]
 
 
 def score(s, notes, base, lab):

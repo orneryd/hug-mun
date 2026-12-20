@@ -61,7 +61,7 @@ def run(s, notes, cache, plugin, lab):
     out.mkdir()
     expected = csv_rows(old / "native.csv") + csv_rows(old / "native-motion.csv")
     picks = [
-        dict(name=r["name"], side=r["side"]) for r in csv_rows(old / "ablation.csv")
+        {"name": r["name"], "side": r["side"]} for r in csv_rows(old / "ablation.csv")
     ]
     stats = []
     for arm, p in [
@@ -83,7 +83,7 @@ def run(s, notes, cache, plugin, lab):
             row[arm] = int(record["stage2"])
             row[arm + "_off"] = int(record.get("ungated", 0))
         for suffix, w in [("", p), ("_off", [*p[:-1], 0.0])]:
-            stats.append(dict(arm=arm + suffix, trials=512, correct=simulate(w)))
+            stats.append({"arm": arm + suffix, "trials": 512, "correct": simulate(w)})
     assert all(
         int(r["ungated"]) == a["original_off"]
         for r, a in zip(csv_rows(old / "ablation.csv"), picks, strict=True)
@@ -92,7 +92,10 @@ def run(s, notes, cache, plugin, lab):
     save(out / "simulation.csv", stats)
     save(
         out / "seal.csv",
-        [dict(file=f, sha256=sha(out / f)) for f in ("choices.csv", "simulation.csv")],
+        [
+            {"file": f, "sha256": sha(out / f)}
+            for f in ("choices.csv", "simulation.csv")
+        ],
     )
 
 

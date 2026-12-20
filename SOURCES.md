@@ -215,3 +215,5 @@ The [original BibTeX](archive/nornicdb/docs/research/papers/persistence-semantic
 [Activities, actions and source field attention](notes/ai-generated/temporal-activity-action/README.md) · [Methods and sources](notes/ai-generated/temporal-activity-action/methods.md) · 19 December 2026.
 
 [AttentionIndex, native fusion and speaker checks](notes/ai-generated/temporal-attention-dials/README.md) · [Methods and sources](notes/ai-generated/temporal-attention-dials/methods.md) · 19 December 2026.
+
+[Temporal lookalikes and the top-five evidence limit](notes/ai-generated/temporal-attention-contrasts/README.md) · 19 December 2026.
