@@ -42,6 +42,22 @@ def compare(proc, text, q, docs, p):
         "Documents": rows,
         "Weights": p,
     }
+    on = evaluate(proc, args)
+    off = evaluate(proc, args | {"Weights": [*p[:-1], 0.0]})
+    assert (on["Native"], on["Fusion"]) == (off["Native"], off["Fusion"])
+    ids = on["Native"] or []
+    return {
+        "candidates": len(ids),
+        "native": ids[0] if ids else 0,
+        "stage2": on["Adapted"][0] if ids else 0,
+        "ungated": off["Adapted"][0] if ids else 0,
+        "order": " ".join(ids),
+        "reason": "ranked" if ids else "empty",
+    }
+
+
+def evaluate(proc, args):
+    rows, p = args["Documents"], args["Weights"]
     proc.stdin.write(json.dumps(args) + "\n")
     proc.stdin.flush()
     line = proc.stdout.readline()
@@ -52,13 +68,7 @@ def compare(proc, text, q, docs, p):
     result = json.loads(line)
     ids = result["Native"] or []
     if not ids:
-        return {
-            "candidates": 0,
-            "native": 0,
-            "stage2": 0,
-            "order": "",
-            "reason": "empty",
-        }
+        return result
     features = {r["ID"]: r["Features"] for r in rows}
     x = np.array(
         [[*features[j], v * 61 / 2] for j, v in zip(ids, result["Fusion"], strict=True)]
@@ -68,13 +78,7 @@ def compare(proc, text, q, docs, p):
     assert sorted(ids) == sorted(result["Adapted"]) and len(set(ids)) == len(ids)
     order = [ids.index(i) for i in result["Adapted"]]
     assert all(score[j] <= score[i] + 1e-9 for i, j in itertools.pairwise(order))
-    return {
-        "candidates": len(ids),
-        "native": ids[0],
-        "stage2": result["Adapted"][0],
-        "order": " ".join(ids),
-        "reason": "ranked",
-    }
+    return result
 
 
 def run(s, notes, cache, base, lab, exe):
@@ -147,6 +151,20 @@ def run(s, notes, cache, base, lab, exe):
         proc.stdin.close()
         assert proc.wait() == 0
     assert len(rows) == 400 and len(motion) == 40
+    stripped = []
+    for r in [*rows, *motion]:
+        stripped.append(
+            {
+                "name": r.get("name", r.get("report")),
+                "side": r.get("side", r.get("cut")),
+                "ungated": r.pop("ungated", 0),
+            }
+        )
+    save(out / "ablation.csv", stripped)
+    save(
+        out / "ablation-seal.csv",
+        [{"file": "ablation.csv", "sha256": sha(out / "ablation.csv")}],
+    )
     save(out / "native.csv", rows)
     save(out / "native-motion.csv", motion)
     save(
