@@ -59,10 +59,13 @@ def police(notes, out):
     )
 
 
-def score(s, notes, lab, prior):
+def score(s, notes, lab, prior, guard=False):
     out = lab / "output"
     assert sha(out / "frozen.csv") == sha(
-        notes / "temporal-reconsider/results/frozen.csv"
+        notes
+        / "temporal-reconsider"
+        / ("guarded" if guard else "results")
+        / "frozen.csv"
     )
     for r in csv_rows(out / "frozen.csv"):
         assert sha(out / r["file"]) == r["sha256"]
@@ -199,7 +202,11 @@ def score(s, notes, lab, prior):
                 "outcome": k,
                 **interval(metrics[a, k], metrics[b2, k]),
             }
-            for a, b2 in (("locked", "added"), ("locked", "open"), ("added", "open"))
+            for a, b2 in (
+                [("locked", "guard")]
+                if guard
+                else [("locked", "added"), ("locked", "open"), ("added", "open")]
+            )
             for k in ("source", "day", "source_pair", "day_pair")
         ],
     )
@@ -229,7 +236,7 @@ def score(s, notes, lab, prior):
                 c["supported"] += bool(ok and metrics[arm, "day_pair"].get(n))
                 c["wrong"] += sent and not ok
                 c["withheld"] += not sent
-    assert len(totals) == 12 and all(
+    assert len(totals) == (8 if guard else 12) and all(
         c["panel"] == 200 and c["labels"] == (121 if m == "strict" else 150)
         for (_, _, m), c in totals.items()
     )
@@ -240,4 +247,5 @@ def score(s, notes, lab, prior):
 
 
 if __name__ == "__main__":
-    score(*map(Path, sys.argv[1:]))
+    assert sys.argv[5:] in ([], ["--guard"])
+    score(*map(Path, sys.argv[1:5]), guard=bool(sys.argv[5:]))

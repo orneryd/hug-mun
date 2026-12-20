@@ -1,0 +1,3 @@
+'Retention.replacement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Retention.vacancy' depends on axioms: [propext]
+'Retention.preserve' depends on axioms: [propext]

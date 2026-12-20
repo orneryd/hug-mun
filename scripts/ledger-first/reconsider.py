@@ -143,3 +143,14 @@ def verify(rows):
         batch = rows[i : i + 600]
         assert proof("Reconsider", batch) == [outcome(r) for r in batch]
     print(len(rows), "reconsideration checks matched Lean", flush=True)
+
+
+def retain(original, proposed, verified, checks):
+    checks.append({"original": original, "proposed": proposed, "verified": verified})
+    return proposed if not original or (proposed and proposed == verified) else original
+
+
+def verify_retention(checks):
+    expected = [retain(c["original"], c["proposed"], c["verified"], []) for c in checks]
+    assert proof("Retention", checks) == expected
+    print(len(checks), "retention decisions matched Lean", flush=True)

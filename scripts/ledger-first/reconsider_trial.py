@@ -15,7 +15,16 @@ from qualified_rules import verify_gate
 from qualified_trial import spans
 from question_audit import proposals
 from reader import digest, load
-from reconsider import bid, choose, describe, outcome, strength, verify
+from reconsider import (
+    bid,
+    choose,
+    describe,
+    outcome,
+    retain,
+    strength,
+    verify,
+    verify_retention,
+)
 from reconstruct_luna import inputs
 from requery import cost, index
 from requery_trial import build_panel
@@ -32,7 +41,7 @@ def requests(s, notes):
         yield n, {k: describe(ws, x[k]) for k in "ab"}
 
 
-def police(s, notes, prior, out, checks):
+def police(s, notes, prior, out, checks, retained):
     reports, spec = fictional(notes / "temporal-agreement")
     dist = shortest(spec["minimum_minutes_undirected"])
     checked = {
@@ -77,6 +86,8 @@ def police(s, notes, prior, out, checks):
             }
             checks.append(gate)
             chosen, accepted = outcome(gate)
+            if retained is not None:
+                assert retain(old, chosen, accepted, retained) == chosen
             assert (f"v{accepted}" if accepted else "") == ref["answer"]
             rows.append(
                 {
@@ -107,7 +118,20 @@ def candidates(scope, arm, old, locked, table, bank, added):
     return bids
 
 
-def trial(s, notes, lab, prior):
+def trial(s, notes, lab, prior, guard=False):
+    retained = [] if guard else None
+    if guard:
+        root = notes / "temporal-reconsider/results"
+        assert sha(root / "selections.csv") == next(
+            r["sha256"]
+            for r in csv_rows(root / "frozen.csv")
+            if r["file"] == "selections.csv"
+        )
+        observed = {
+            (r["name"], r["side"]): r
+            for r in csv_rows(root / "selections.csv")
+            if r["arm"] == "open"
+        }
     out = lab / "output"
     stage = prior / "prior/prior/prior"
     dates = prior_verified(s, notes, stage, lab)
@@ -165,11 +189,21 @@ def trial(s, notes, lab, prior):
             for k in "ab"
         }
         locked = {}
-        for arm in ARMS:
+        for arm in ("locked", "guard") if guard else ARMS:
             name = n + "/" + arm
             selected = record.copy()
             bids = candidates(scope, arm, old, locked, table, bank, added)
             picks = {k: choose(bids[k], bids[z]) for k, z in (("a", "b"), ("b", "a"))}
+            if arm == "guard":
+                for k, u in picks.items():
+                    record0 = observed[n, k]
+                    assert u == int(record0["uid"]) and old[k] == int(record0["old"])
+                    keep = retain(
+                        old[k], u, u if int(record0["verified"]) else 0, retained
+                    )
+                    if keep != u:
+                        bids[k]["protectedChoice"] = True
+                    picks[k] = keep
             assert not picks["a"] or picks["a"] != picks["b"]
             for k, u in picks.items():
                 if old[k] != u:
@@ -232,8 +266,10 @@ def trial(s, notes, lab, prior):
             predictions.append(
                 {"name": n, "arm": arm, "context": r["context"], "ready": sum(ok[:2])}
             )
-    assert len(pairs) == 600 and len(rows) == 1200
-    police(s, notes, prior, out, checks)
+    assert len(pairs) == (400 if guard else 600) and len(rows) == 2 * len(pairs)
+    police(s, notes, prior, out, checks, retained)
+    if guard:
+        verify_retention(retained)
     verify(checks)
     verify_gate(gates)
     verify_times(pairs)
@@ -259,4 +295,5 @@ def trial(s, notes, lab, prior):
 
 
 if __name__ == "__main__":
-    trial(*map(Path, sys.argv[1:]))
+    assert sys.argv[5:] in ([], ["--guard"])
+    trial(*map(Path, sys.argv[1:5]), guard=bool(sys.argv[5:]))
