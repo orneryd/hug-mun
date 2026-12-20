@@ -1,0 +1,161 @@
+report,cut,arm,options,reason,answer
+r01,arrival,plate,1 2,ambiguous,0
+r01,arrival,travel,1,accepted,1
+r01,arrival,checked,1,accepted,1
+r01,arrival,raw,1,accepted,1
+r01,final,plate,1 2,ambiguous,0
+r01,final,travel,1,accepted,1
+r01,final,checked,1,accepted,1
+r01,final,raw,1,accepted,1
+r02,arrival,plate,1 2,ambiguous,0
+r02,arrival,travel,2,accepted,2
+r02,arrival,checked,2,accepted,2
+r02,arrival,raw,2,accepted,2
+r02,final,plate,1 2,ambiguous,0
+r02,final,travel,2,accepted,2
+r02,final,checked,2,accepted,2
+r02,final,raw,2,accepted,2
+r03,arrival,plate,1 2,ambiguous,0
+r03,arrival,travel,1,accepted,1
+r03,arrival,checked,1,accepted,1
+r03,arrival,raw,1,accepted,1
+r03,final,plate,1 2,ambiguous,0
+r03,final,travel,1,accepted,1
+r03,final,checked,1,accepted,1
+r03,final,raw,1,accepted,1
+r04,arrival,plate,3,accepted,3
+r04,arrival,travel,3,accepted,3
+r04,arrival,checked,3,accepted,3
+r04,arrival,raw,3,accepted,3
+r04,final,plate,3,accepted,3
+r04,final,travel,3,accepted,3
+r04,final,checked,3,accepted,3
+r04,final,raw,3,accepted,3
+r05,arrival,plate,1,accepted,1
+r05,arrival,travel,1,accepted,1
+r05,arrival,checked,1,accepted,1
+r05,arrival,raw,1,accepted,1
+r05,final,plate,1,accepted,1
+r05,final,travel,1,accepted,1
+r05,final,checked,1,accepted,1
+r05,final,raw,1,accepted,1
+r06,arrival,plate,1 2,ambiguous,0
+r06,arrival,travel,1 2 3,ambiguous,0
+r06,arrival,checked,1 2,ambiguous,0
+r06,arrival,raw,1 2,ambiguous,0
+r06,final,plate,1 2,ambiguous,0
+r06,final,travel,1 2 3,ambiguous,0
+r06,final,checked,1 2,ambiguous,0
+r06,final,raw,1 2,ambiguous,0
+r07,arrival,plate,2,accepted,2
+r07,arrival,travel,1 2 3,ambiguous,0
+r07,arrival,checked,2,accepted,2
+r07,arrival,raw,2,accepted,2
+r07,final,plate,2,accepted,2
+r07,final,travel,1 2 3,ambiguous,0
+r07,final,checked,2,accepted,2
+r07,final,raw,2,accepted,2
+r08,arrival,plate,1 2 3,ambiguous,0
+r08,arrival,travel,1 2 3,ambiguous,0
+r08,arrival,checked,1 2 3,ambiguous,0
+r08,arrival,raw,1,accepted,1
+r08,final,plate,1 2 3,ambiguous,0
+r08,final,travel,1 2 3,ambiguous,0
+r08,final,checked,1 2 3,ambiguous,0
+r08,final,raw,1,accepted,1
+r09,arrival,plate,3,accepted,3
+r09,arrival,travel,1 2 3,ambiguous,0
+r09,arrival,checked,3,accepted,3
+r09,arrival,raw,3,accepted,3
+r09,final,plate,3,accepted,3
+r09,final,travel,1 2 3,ambiguous,0
+r09,final,checked,3,accepted,3
+r09,final,raw,3,accepted,3
+r10,arrival,plate,1 2 3,ambiguous,0
+r10,arrival,travel,1 2 3,ambiguous,0
+r10,arrival,checked,1 2 3,ambiguous,0
+r10,arrival,raw,1 2 3,ambiguous,0
+r10,final,plate,1 2 3,ambiguous,0
+r10,final,travel,1,accepted,1
+r10,final,checked,1,accepted,1
+r10,final,raw,1,accepted,1
+r11,arrival,plate,1 2 3,ambiguous,0
+r11,arrival,travel,1 2 3,ambiguous,0
+r11,arrival,checked,1 2 3,ambiguous,0
+r11,arrival,raw,1 2,ambiguous,0
+r11,final,plate,1 2 3,ambiguous,0
+r11,final,travel,2,accepted,2
+r11,final,checked,2,accepted,2
+r11,final,raw,2,accepted,2
+r12,arrival,plate,1 2 3,ambiguous,0
+r12,arrival,travel,1 2 3,ambiguous,0
+r12,arrival,checked,1 2 3,ambiguous,0
+r12,arrival,raw,1 2 3,ambiguous,0
+r12,final,plate,1 2 3,ambiguous,0
+r12,final,travel,1,accepted,1
+r12,final,checked,1,accepted,1
+r12,final,raw,1,accepted,1
+r13,arrival,plate,3,accepted,3
+r13,arrival,travel,1 2 3,ambiguous,0
+r13,arrival,checked,3,accepted,3
+r13,arrival,raw,3,accepted,3
+r13,final,plate,3,accepted,3
+r13,final,travel,3,accepted,3
+r13,final,checked,3,accepted,3
+r13,final,raw,3,accepted,3
+r14,arrival,plate,1 2,ambiguous,0
+r14,arrival,travel,1,accepted,1
+r14,arrival,checked,1,accepted,1
+r14,arrival,raw,1,accepted,1
+r14,final,plate,1 2,ambiguous,0
+r14,final,travel,1,accepted,1
+r14,final,checked,1,accepted,1
+r14,final,raw,1,accepted,1
+r15,arrival,plate,1 2 3,ambiguous,0
+r15,arrival,travel,1 2 3,ambiguous,0
+r15,arrival,checked,1 2 3,ambiguous,0
+r15,arrival,raw,2,accepted,2
+r15,final,plate,1 2 3,ambiguous,0
+r15,final,travel,1,accepted,1
+r15,final,checked,1,accepted,1
+r15,final,raw,,conflict,0
+r16,arrival,plate,1 2 3,ambiguous,0
+r16,arrival,travel,1 2 3,ambiguous,0
+r16,arrival,checked,1 2 3,ambiguous,0
+r16,arrival,raw,1 2,ambiguous,0
+r16,final,plate,1 2 3,ambiguous,0
+r16,final,travel,2,accepted,2
+r16,final,checked,2,accepted,2
+r16,final,raw,2,accepted,2
+r17,arrival,plate,1 2 3,ambiguous,0
+r17,arrival,travel,1 2 3,ambiguous,0
+r17,arrival,checked,1 2 3,ambiguous,0
+r17,arrival,raw,1,accepted,1
+r17,final,plate,1 2 3,ambiguous,0
+r17,final,travel,1,accepted,1
+r17,final,checked,1,accepted,1
+r17,final,raw,1,accepted,1
+r18,arrival,plate,1 2 3,ambiguous,0
+r18,arrival,travel,1 2 3,ambiguous,0
+r18,arrival,checked,1 2 3,ambiguous,0
+r18,arrival,raw,1 2 3,ambiguous,0
+r18,final,plate,1 2 3,ambiguous,0
+r18,final,travel,3,accepted,3
+r18,final,checked,3,accepted,3
+r18,final,raw,3,accepted,3
+r19,arrival,plate,1 2,ambiguous,0
+r19,arrival,travel,1 2 3,ambiguous,0
+r19,arrival,checked,1 2,ambiguous,0
+r19,arrival,raw,1 2,ambiguous,0
+r19,final,plate,1 2,ambiguous,0
+r19,final,travel,1 2 3,ambiguous,0
+r19,final,checked,1 2,ambiguous,0
+r19,final,raw,1 2,ambiguous,0
+r20,arrival,plate,1 2 3,ambiguous,0
+r20,arrival,travel,1 2 3,unknown,0
+r20,arrival,checked,1 2 3,unknown,0
+r20,arrival,raw,1 2 3,unknown,0
+r20,final,plate,1 2 3,ambiguous,0
+r20,final,travel,1 2 3,unknown,0
+r20,final,checked,1 2 3,unknown,0
+r20,final,raw,1 2 3,unknown,0

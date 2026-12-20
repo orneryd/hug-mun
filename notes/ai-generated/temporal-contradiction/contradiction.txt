@@ -1,0 +1,8 @@
+'Contradiction.missing' depends on axioms: [propext, Quot.sound]
+'Contradiction.agreement' depends on axioms: [propext]
+'Contradiction.conflict' depends on axioms: [propext, Quot.sound]
+'Contradiction.protectedChoice' depends on axioms: [propext]
+'Contradiction.removal' depends on axioms: [propext, Quot.sound]
+'Contradiction.replacement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Contradiction.ambiguity' depends on axioms: [propext]
+'Contradiction.sharedProposal' depends on axioms: [propext]
