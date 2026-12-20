@@ -237,3 +237,5 @@ The [original BibTeX](archive/nornicdb/docs/research/papers/persistence-semantic
 [Missing years and conditional clocks](notes/ai-generated/temporal-event-year/README.md) · [Methods, proofs and sources](notes/ai-generated/temporal-event-year/methods.md) · 19 December 2026.
 
 [Scope of temporal evidence](notes/ai-generated/temporal-event-scope/README.md) · [Methods, prior inputs and proof limits](notes/ai-generated/temporal-event-scope/methods.md) · 19 December 2026.
+
+[Event identity and assertion agreement](notes/ai-generated/temporal-identity-check/README.md) · [Methods, proof limits and sources](notes/ai-generated/temporal-identity-check/methods.md) · 19 December 2026.

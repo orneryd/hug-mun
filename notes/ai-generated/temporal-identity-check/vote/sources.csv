@@ -1,0 +1,11 @@
+arm,method,vs,short,visible,selected,matched,n,wins,losses,low_pp,high_pp
+reserve,first,first,77,97,157,48,195,0,0,0.0,0.0
+reserve,qwen,first,77,97,78,31,195,5,22,-13.27,-4.08
+reserve,vote,first,77,97,93,37,195,2,13,-9.18,-2.53
+reserve,fallback,first,77,97,155,45,195,2,5,-4.12,1.03
+reserve,backed,qwen,77,97,43,25,195,0,6,-5.67,-1.02
+recursive,first,first,76,96,156,48,195,0,0,0.0,0.0
+recursive,qwen,first,76,96,76,31,195,5,22,-13.33,-4.08
+recursive,vote,first,76,96,96,40,195,4,12,-7.73,-0.51
+recursive,fallback,first,76,96,153,49,195,4,3,-2.06,3.09
+recursive,backed,qwen,76,96,44,26,195,0,5,-5.61,-0.51
