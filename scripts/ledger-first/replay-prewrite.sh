@@ -22,22 +22,24 @@ export LEAN_PATH="$out/build" GOMAXPROCS=1 VECLIB_MAXIMUM_THREADS=1 OPENBLAS_NUM
 cd "$d"
 if [[ "$phase" != finish ]]; then
     mkdir "$out"
-    mkdir "$out/build" "$out/police"
+    mkdir "$out/build" "$out/police" "$out/context"
     python3 prewrite.py "$s" "$notes" "$base" "$out"
     python3 prewrite_reports.py build "$notes" "$base" "$repeat/windows" "$out/police"
-    for file in "$study"/{reader,routing,seal}.csv "$study"/police/{reader,seal}.csv; do
+    python3 prewrite_reports.py build "$notes" "$base" "$repeat/windows" "$out/context"
+    for file in "$study"/{reader,routing,seal}.csv "$study"/{police,context}/{reader,seal}.csv; do
         cmp "$file" "$out/${file#"$study/"}"
     done
     echo "Prewrite graph replay passed"
 fi
 if [[ "$phase" == build ]]; then exit 0; fi
-for dir in answers police/answers judgments; do
+for dir in answers police/answers context/answers judgments; do
     test -d "$cache/$dir"
     if [[ ! -e "$out/$dir" ]]; then ln -s "$cache/$dir" "$out/$dir"; fi
 done
 python3 prewrite_reader.py read offline "$notes" "$out"
 python3 prewrite_reader.py grade offline "$s" "$notes" "$base" "$out"
 python3 prewrite_reports.py score "$notes" "$out/police"
+python3 prewrite_reports.py score "$notes" "$out/context"
 python3 prewrite_score.py "$s" "$notes" "$base" "$packets" "$out"
 cd "$root/evidence/identity"
 for family in SourceInventory Prewrite; do
@@ -50,7 +52,7 @@ done
 for phase in windows pages decoded; do
     lean --run PrewriteMain.lean "$phase" < "$out/$phase.jsonl"
 done
-for file in "$study"/*.csv "$study"/police/*.csv; do
+for file in "$study"/*.csv "$study"/{police,context}/*.csv; do
     cmp "$file" "$out/${file#"$study/"}"
 done
 echo "Prewrite replay passed"

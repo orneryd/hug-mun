@@ -38,6 +38,10 @@ def prepare(notes, base, windows, out):
         for r in csv_rows(notes / PRIOR / "inputs.csv")
         if r["name"] in views
     }
+    texts = {
+        int(r["id"][1:]): r["text"]
+        for r in csv_rows(notes / "temporal-agreement/reports.csv")
+    }
     rows = []
     files = set()
     options = []
@@ -51,6 +55,10 @@ def prepare(notes, base, windows, out):
         eligible = {int(k[1:]) for k in flags if flags[k] == "1"}
         new = admit(old, eligible, bank)
         for arm, menu in (("lex", old), ("graph", new)):
+            if out.name == "context":
+                for k, a, b, text in menu:
+                    assert texts[k][a:b] == text
+                menu = [[k, 0, len(texts[k]), texts[k]] for k, _, _, _ in menu]
             req = make(event, menu, True)
             h = digest(req) if req else ""
             if req:
@@ -74,8 +82,9 @@ def prepare(notes, base, windows, out):
 
 
 def score(notes, out):
-    verify(notes, out, "seal.csv", STUDY + "/police")
-    assert sha(out / "answers.csv") == sha(notes / STUDY / "police/answers.csv")
+    assert out.name in ("police", "context")
+    verify(notes, out, "seal.csv", STUDY + "/" + out.name)
+    assert sha(out / "answers.csv") == sha(notes / STUDY / out.name / "answers.csv")
     answers = {}
     for r in csv_rows(out / "answers.csv"):
         f = out / "answers" / (r["request"] + ".json")
