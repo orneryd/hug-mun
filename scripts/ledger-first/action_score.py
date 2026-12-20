@@ -49,6 +49,14 @@ def evaluate(s, notes, base, packets, out, bands=False):
         baseline = PRIOR
         control = "expanded"
         comparisons = (("parallel", "linked"), ("linked", "reserve"))
+    measure(
+        s, notes, base, packets, out, study, baseline, control, methods, comparisons
+    )
+
+
+def measure(
+    s, notes, base, packets, out, study, baseline, control, methods, comparisons
+):
     verify(notes, out, "seal.csv", study)
     verify(notes, out, "report-lock.csv", study)
     report_scores(notes, out, "report-links.csv", RULES)
@@ -93,7 +101,7 @@ def evaluate(s, notes, base, packets, out, bands=False):
         comparisons,
         inspect=inspect,
     )
-    if bands:
+    if control == "linked":
         old = {
             (r["name"], r["item"]): int(r["linked"])
             for r in csv_rows(notes / STUDY / "misses.csv")
