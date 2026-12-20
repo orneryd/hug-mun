@@ -213,3 +213,5 @@ The [original BibTeX](archive/nornicdb/docs/research/papers/persistence-semantic
 [Speaker-relative ownership and event stage](notes/ai-generated/temporal-stage-owner/README.md) · [Methods and sources](notes/ai-generated/temporal-stage-owner/methods.md) · 19 December 2026.
 
 [Activities, actions and source field attention](notes/ai-generated/temporal-activity-action/README.md) · [Methods and sources](notes/ai-generated/temporal-activity-action/methods.md) · 19 December 2026.
+
+[AttentionIndex, native fusion and speaker checks](notes/ai-generated/temporal-attention-dials/README.md) · [Methods and sources](notes/ai-generated/temporal-attention-dials/methods.md) · 19 December 2026.

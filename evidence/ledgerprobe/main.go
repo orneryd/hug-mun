@@ -13,14 +13,19 @@ import (
 	"strings"
 	"time"
 
+	"github.com/orneryd/hug-mun/evidence/attention"
+	"github.com/orneryd/nornicdb/pkg/heimdall"
 	nd "github.com/orneryd/nornicdb/pkg/nornicdb"
 )
 
 type request struct {
-	Query  string         `json:"query"`
-	Params map[string]any `json:"params"`
-	Mark   string         `json:"mark"`
-	AsOf   string         `json:"asof"`
+	Begin  bool            `json:"begin_attention"`
+	Fit    *attention.Plan `json:"fit_attention"`
+	Index  bool            `json:"use_attention"`
+	Query  string          `json:"query"`
+	Params map[string]any  `json:"params"`
+	Mark   string          `json:"mark"`
+	AsOf   string          `json:"asof"`
 }
 
 type response struct {
@@ -65,6 +70,7 @@ func execute(ctx context.Context, db *nd.DB, input io.Reader, output io.Writer) 
 	dec.DisallowUnknownFields()
 	dec.UseNumber()
 	enc := json.NewEncoder(output)
+	var index *attention.Index
 	marks := map[string]time.Time{}
 	for {
 		var q request
@@ -77,7 +83,28 @@ func execute(ctx context.Context, db *nd.DB, input io.Reader, output io.Writer) 
 			return err
 		}
 		var result response
-		if q.Mark != "" {
+		if q.Begin {
+			if index != nil || db == nil || q.Fit != nil || q.Query != "" {
+				return fmt.Errorf("invalid start")
+			}
+			index = attention.New(db.GetStorage())
+			manager := heimdall.GetSubsystemManager()
+			if err := manager.RegisterStartedPlugin(ctx, index, "embedded", true); err != nil {
+				return err
+			}
+			defer manager.ShutdownAll()
+		} else if q.Fit != nil {
+			if index == nil || q.Query != "" {
+				return fmt.Errorf("invalid fit")
+			}
+			nodes, edges := index.Metrics()["nodes"], index.Metrics()["edges"]
+			active, masked, err := index.Fit(*q.Fit)
+			if err != nil {
+				result.Error = err.Error()
+			} else {
+				result.Rows = [][]any{{nodes, edges, active, masked, index.Weights()}}
+			}
+		} else if q.Mark != "" {
 			if _, exists := marks[q.Mark]; exists || q.Query != "" || q.AsOf != "" {
 				return fmt.Errorf("invalid mark")
 			}
@@ -92,6 +119,15 @@ func execute(ctx context.Context, db *nd.DB, input io.Reader, output io.Writer) 
 					q.Params = map[string]any{}
 				}
 				q.Params["recordedAt"] = at
+			}
+			if q.Index {
+				if index == nil || q.Params == nil || q.Params["adapted"] != nil {
+					return fmt.Errorf("invalid index binding")
+				}
+				q.Params["adapted"] = index.Weights()
+				if len(q.Params["adapted"].([]float64)) != 19 {
+					return fmt.Errorf("index unavailable")
+				}
 			}
 			r, err := db.ExecuteCypher(ctx, q.Query, q.Params)
 			if err != nil {

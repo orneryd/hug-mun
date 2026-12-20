@@ -1,0 +1,41 @@
+report,cut,candidates,native,stage2,order,reason
+r01,arrival,3,1,1,1 2 3,ranked
+r01,final,3,1,1,1 2 3,ranked
+r02,arrival,0,0,0,,no_docs
+r02,final,0,0,0,,no_docs
+r03,arrival,0,0,0,,no_docs
+r03,final,0,0,0,,no_docs
+r04,arrival,0,0,0,,no_docs
+r04,final,0,0,0,,no_docs
+r05,arrival,3,2,2,2 1 3,ranked
+r05,final,3,2,2,2 1 3,ranked
+r06,arrival,0,0,0,,no_docs
+r06,final,0,0,0,,no_docs
+r07,arrival,0,0,0,,no_docs
+r07,final,0,0,0,,no_docs
+r08,arrival,3,3,3,3 2 1,ranked
+r08,final,3,3,3,3 2 1,ranked
+r09,arrival,0,0,0,,no_docs
+r09,final,0,0,0,,no_docs
+r10,arrival,3,3,3,3 2 1,ranked
+r10,final,3,3,3,3 2 1,ranked
+r11,arrival,0,0,0,,no_docs
+r11,final,0,0,0,,no_docs
+r12,arrival,0,0,0,,no_docs
+r12,final,0,0,0,,no_docs
+r13,arrival,0,0,0,,no_docs
+r13,final,0,0,0,,no_docs
+r14,arrival,0,0,0,,no_docs
+r14,final,0,0,0,,no_docs
+r15,arrival,0,0,0,,no_docs
+r15,final,0,0,0,,no_docs
+r16,arrival,0,0,0,,no_docs
+r16,final,0,0,0,,no_docs
+r17,arrival,0,0,0,,no_docs
+r17,final,0,0,0,,no_docs
+r18,arrival,0,0,0,,no_docs
+r18,final,0,0,0,,no_docs
+r19,arrival,0,0,0,,no_docs
+r19,final,0,0,0,,no_docs
+r20,arrival,0,0,0,,no_docs
+r20,final,0,0,0,,no_docs

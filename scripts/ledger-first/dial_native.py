@@ -1,12 +1,13 @@
 """Replay the release search service on the frozen per-question candidate windows."""
 
+import itertools
 import json
 import subprocess
 import sys
 from pathlib import Path
 
 import numpy as np
-from activity_fields import fields, LABELS
+from activity_fields import LABELS, fields
 from activity_vectors import frames, unit
 from clauses import csv_rows
 from contradiction_trial import records
@@ -18,26 +19,29 @@ from reader import digest, load
 
 def compare(proc, text, q, docs, p):
     if not text.strip() or not q.any() or not docs:
-        return dict(
-            candidates=0,
-            native=0,
-            stage2=0,
-            order="",
-            reason="no_query" if not q.any() else "no_docs",
-        )
+        return {
+            "candidates": 0,
+            "native": 0,
+            "stage2": 0,
+            "order": "",
+            "reason": "no_query" if not q.any() else "no_docs",
+        }
     rows = []
     for uid, words, x, role, old in docs:
         rows.append(
-            dict(
-                ID=str(uid),
-                Text=words,
-                Vector=unit(x.sum(axis=0)).tolist(),
-                Features=[*(q * x).sum(axis=1).tolist(), role, int(old)],
-            )
+            {
+                "ID": str(uid),
+                "Text": words,
+                "Vector": unit(x.sum(axis=0)).tolist(),
+                "Features": [*(q * x).sum(axis=1).tolist(), role, int(old)],
+            }
         )
-    args = dict(
-        Text=text, Vector=unit(q.sum(axis=0)).tolist(), Documents=rows, Weights=p
-    )
+    args = {
+        "Text": text,
+        "Vector": unit(q.sum(axis=0)).tolist(),
+        "Documents": rows,
+        "Weights": p,
+    }
     proc.stdin.write(json.dumps(args) + "\n")
     proc.stdin.flush()
     line = proc.stdout.readline()
@@ -48,7 +52,13 @@ def compare(proc, text, q, docs, p):
     result = json.loads(line)
     ids = result["Native"] or []
     if not ids:
-        return dict(candidates=0, native=0, stage2=0, order="", reason="empty")
+        return {
+            "candidates": 0,
+            "native": 0,
+            "stage2": 0,
+            "order": "",
+            "reason": "empty",
+        }
     features = {r["ID"]: r["Features"] for r in rows}
     x = np.array(
         [[*features[j], v * 61 / 2] for j, v in zip(ids, result["Fusion"], strict=True)]
@@ -57,14 +67,14 @@ def compare(proc, text, q, docs, p):
     assert np.allclose(score, result["Logits"], rtol=0, atol=1e-9)
     assert sorted(ids) == sorted(result["Adapted"]) and len(set(ids)) == len(ids)
     order = [ids.index(i) for i in result["Adapted"]]
-    assert all(score[j] <= score[i] + 1e-9 for i, j in zip(order, order[1:]))
-    return dict(
-        candidates=len(ids),
-        native=ids[0],
-        stage2=result["Adapted"][0],
-        order=" ".join(ids),
-        reason="ranked",
-    )
+    assert all(score[j] <= score[i] + 1e-9 for i, j in itertools.pairwise(order))
+    return {
+        "candidates": len(ids),
+        "native": ids[0],
+        "stage2": result["Adapted"][0],
+        "order": " ".join(ids),
+        "reason": "ranked",
+    }
 
 
 def run(s, notes, cache, base, lab, exe):
@@ -75,7 +85,8 @@ def run(s, notes, cache, base, lab, exe):
     for r in csv_rows(out / "sealed.csv"):
         assert sha(out / r["file"]) == r["sha256"]
     assert csv_rows(out / "events.csv")[0]["matching_weights"] == "19"
-    p = load(out / "adapted.json")["weights"]
+    p = load(lab / "plugin-weights.json")
+    assert p == load(out / "adapted.json")["weights"]
     sources, queries = frames(s, notes, cache)
     text = fields(s, notes)
     keys = {
@@ -141,7 +152,7 @@ def run(s, notes, cache, base, lab, exe):
     save(
         out / "native-seal.csv",
         [
-            dict(file=f, sha256=sha(out / f))
+            {"file": f, "sha256": sha(out / f)}
             for f in ("events.csv", "native.csv", "native-motion.csv")
         ],
     )

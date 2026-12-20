@@ -8,6 +8,7 @@ from activity_vectors import frames
 from clauses import csv_rows
 from client import DB
 from contradiction_trial import records
+from dial_index import ingest
 from dial_rank import channels, rank
 from measure import save, sha
 from question_audit import proposals
@@ -153,9 +154,10 @@ def run_reports(db, notes, sources, queries, models, stats):
 def freeze(s, notes, cache, base, lab):
     out = lab / "output"
     study = notes / "temporal-attention-dials/results"
+    seals = {r["file"]: r["sha256"] for r in csv_rows(study / "sealed.csv")}
     models = []
     for name in ("weights.json", "adapted.json"):
-        assert sha(out / name) == sha(study / name)
+        assert sha(out / name) == seals[name]
         models.append(load(out / name)["weights"])
     for r in csv_rows(notes / "temporal-activity-action/results/vector-seal.csv"):
         assert (
@@ -165,6 +167,9 @@ def freeze(s, notes, cache, base, lab):
     sources, queries = frames(s, notes, cache)
     stats = Counter()
     with DB(lab / "probe/db", lab / "plugin-run.log") as db:
+        status = ingest(db, sources, models, lab / "plugin-weights.json")
+        print(status, flush=True)
+        save(out / "events.csv", [status])
         save(
             out / "motion.csv", run_reports(db, notes, sources, queries, models, stats)
         )

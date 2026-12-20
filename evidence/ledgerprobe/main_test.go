@@ -51,3 +51,51 @@ func TestBadMarks(t *testing.T) {
 		}
 	}
 }
+
+func TestAttentionImport(t *testing.T) {
+	var in, out bytes.Buffer
+	enc := json.NewEncoder(&in)
+	write := func(v any) {
+		t.Helper()
+		if err := enc.Encode(v); err != nil {
+			t.Fatal(err)
+		}
+	}
+	write(request{Begin: true})
+	var rows []map[string]any
+	for i := range 9 {
+		rows = append(rows, map[string]any{"i": i, "x": []json.Number{"1.0", "-1.0", "0.0"}})
+	}
+	// JSON integers have distinct types in this client. Preserve float tokens.
+
+	write(request{Query: "UNWIND $rows AS r CREATE (a:IndexAction {ordinal:r.i,frame:r.x})-[:INDEX_SUPPORT]->(:IndexSource {ordinal:r.i}) RETURN count(a)", Params: map[string]any{"rows": rows}})
+	draws := make([][]int, 9)
+	for i := range draws {
+		draws[i] = []int{0}
+		for j := range 8 {
+			draws[i] = append(draws[i], (i+j+1)%9)
+		}
+	}
+	weights := make([]float64, 19)
+	weights[18] = 1
+	write(map[string]any{"fit_attention": map[string]any{"count": 9, "initial": weights, "draws": draws}})
+	write(request{Index: true, Params: map[string]any{"i": 1}, Query: "RETURN $adapted"})
+	if err := run(&in, &out); err != nil {
+		t.Fatal(err)
+	}
+	dec := json.NewDecoder(&out)
+	var got [4]response
+	for i := range got {
+		if err := dec.Decode(&got[i]); err != nil || got[i].Error != "" {
+			t.Fatal(i, err, got[i].Error)
+		}
+	}
+	row := got[2].Rows[0]
+	if row[0] != 18.0 || row[1] != 9.0 || row[2] != 9.0 || row[3] != 9.0 {
+		t.Fatal(row)
+	}
+	p := got[3].Rows[0][0].([]any)
+	if p[18] != row[4].([]any)[18] || p[18].(float64) >= 1 || p[18].(float64) <= 0 {
+		t.Fatal(p)
+	}
+}

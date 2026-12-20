@@ -1,0 +1,240 @@
+diff --git a/experiments/evidence/attention/main.go b/experiments/evidence/attention/main.go
+new file mode 100644
+index 000000000..ed1605136
+--- /dev/null
++++ b/experiments/evidence/attention/main.go
+@@ -0,0 +1,162 @@
++// Command attention compares native fusion and a request-local, frozen
++// attention model on the same five candidates. Input is trusted study JSONL.
++package main
++
++import (
++	"context"
++	"encoding/json"
++	"errors"
++	"fmt"
++	"io"
++	"math"
++	"os"
++	"slices"
++	"sort"
++
++	"github.com/orneryd/nornicdb/pkg/search"
++	"github.com/orneryd/nornicdb/pkg/storage"
++)
++
++type document struct {
++	ID, Text string
++	Vector   []float32
++	// Corresponding action, theme and actor cosines, role compatibility and incumbent.
++	Features [5]float64
++}
++type request struct {
++	Text      string
++	Vector    []float32
++	Documents []document
++	Weights   []float64
++}
++type response struct {
++	Native, Adapted []string
++	Fusion, Logits  []float64
++}
++
++type attentionIndex struct {
++	weights  []float64
++	features map[string][5]float64
++	trace    response
++}
++
++func (*attentionIndex) Name() string                     { return "attention_index" }
++func (*attentionIndex) Enabled() bool                    { return true }
++func (*attentionIndex) IsAvailable(context.Context) bool { return true }
++
++func (a *attentionIndex) Rerank(ctx context.Context, _ string, rows []search.RerankCandidate) ([]search.RerankResult, error) {
++	out := make([]search.RerankResult, 0, len(rows))
++	p := a.weights
++	for i, c := range rows {
++		if err := ctx.Err(); err != nil {
++			return nil, err
++		}
++		x, ok := a.features[c.ID]
++		if !ok {
++			return nil, errors.New("candidate outside the request")
++		}
++		// Scale by the maximum native RRF score for two unit votes at k=60.
++		score := p[11] * c.Score * 61 / 2
++		var mass, mix float64
++		for j, v := range x {
++			score += p[6+j] * v
++			if j < 3 {
++				w := math.Exp(p[12+j] + p[15+j]*v)
++				mix += w * v
++				mass += w
++			}
++		}
++		score += p[18] * (mix / mass)
++		if math.IsNaN(score) || math.IsInf(score, 0) {
++			return nil, errors.New("invalid logit")
++		}
++		a.trace.Native = append(a.trace.Native, c.ID)
++		a.trace.Fusion = append(a.trace.Fusion, c.Score)
++		a.trace.Logits = append(a.trace.Logits, score)
++		out = append(out, search.RerankResult{ID: c.ID, OriginalRank: i + 1, BiScore: c.Score, CrossScore: score, FinalScore: score})
++	}
++	sort.SliceStable(out, func(i, j int) bool { return out[i].FinalScore > out[j].FinalScore })
++	return out, nil
++}
++
++func ids(r *search.SearchResponse) []string {
++	var result []string
++	for _, v := range r.Results {
++		result = append(result, v.ID)
++	}
++	return result
++}
++
++func run(ctx context.Context, q request) (response, error) {
++	if len(q.Weights) != 19 || q.Text == "" || len(q.Vector) == 0 {
++		return response{}, errors.New("invalid request")
++	}
++	base := storage.NewMemoryEngine()
++	defer base.Close()
++	engine := storage.NewNamespacedEngine(base, "nornic")
++	svc := search.NewService(engine, len(q.Vector), nil)
++	defer svc.Close()
++	svc.SetSearchResultCachePolicy(0, 0)
++	index := &attentionIndex{weights: q.Weights, features: make(map[string][5]float64)}
++	for _, v := range q.Documents {
++		if _, ok := index.features[v.ID]; ok || v.ID == "" || v.Text == "" || len(v.Vector) != len(q.Vector) {
++			return response{}, errors.New("invalid document")
++		}
++		index.features[v.ID] = v.Features
++		node := &storage.Node{ID: storage.NodeID(v.ID), Labels: []string{"Document"}, Properties: map[string]any{"content": v.Text}, ChunkEmbeddings: [][]float32{v.Vector}}
++		if _, err := engine.CreateNode(ctx, node); err != nil {
++			return response{}, err
++		}
++		if err := svc.IndexNode(node); err != nil {
++			return response{}, err
++		}
++	}
++	opts := search.DefaultSearchOptions()
++	zero := 0.0
++	opts.Limit, opts.RerankTopK = 5, 5
++	opts.MinSimilarity, opts.MinRRFScore = &zero, 0
++	opts.RRFK, opts.VectorWeight, opts.BM25Weight = 60, 1, 1
++	opts.RerankEnabled = false
++	first, err := svc.Search(ctx, q.Text, q.Vector, opts)
++	if err != nil {
++		return response{}, err
++	}
++	svc.SetReranker(index)
++	opts.RerankEnabled = true
++	second, err := svc.Search(ctx, q.Text, q.Vector, opts)
++	if err != nil {
++		return response{}, err
++	}
++	result := index.trace
++	result.Adapted = ids(second)
++	if !slices.Equal(ids(first), result.Native) || len(result.Adapted) != len(result.Native) || len(result.Native) > 5 {
++		return response{}, fmt.Errorf("unmatched shortlist %v vs %v vs %v", ids(first), result.Native, result.Adapted)
++	}
++	return result, nil
++}
++
++func compare(in io.Reader, out io.Writer) error {
++	dec, enc := json.NewDecoder(in), json.NewEncoder(out)
++	dec.DisallowUnknownFields()
++	for {
++		var q request
++		if err := dec.Decode(&q); err == io.EOF {
++			return nil
++		} else if err != nil {
++			return err
++		}
++		r, err := run(context.Background(), q)
++		if err != nil {
++			return err
++		}
++		if err = enc.Encode(r); err != nil {
++			return err
++		}
++	}
++}
++func main() {
++	if err := compare(os.Stdin, os.Stdout); err != nil {
++		fmt.Fprintln(os.Stderr, err)
++		os.Exit(1)
++	}
++}
+diff --git a/experiments/evidence/attention/main_test.go b/experiments/evidence/attention/main_test.go
+new file mode 100644
+index 000000000..ebb2ba718
+--- /dev/null
++++ b/experiments/evidence/attention/main_test.go
+@@ -0,0 +1,66 @@
++package main
++
++import (
++	"bytes"
++	"context"
++	"encoding/json"
++	"math"
++	"strings"
++	"testing"
++
++	"github.com/orneryd/nornicdb/pkg/search"
++	"github.com/stretchr/testify/require"
++)
++
++func TestNativePair(t *testing.T) {
++	q := request{Text: "repair", Vector: []float32{1, 0}, Weights: make([]float64, 19), Documents: []document{
++		{ID: "first", Text: "repair", Vector: []float32{1, 0}},
++		{ID: "second", Text: "repair later", Vector: []float32{0.7, 0.7}, Features: [5]float64{1, 0, 0, 0, 0}},
++	}}
++	q.Weights[18] = 3
++	input, err := json.Marshal(q)
++	require.NoError(t, err)
++	out := new(bytes.Buffer)
++	require.NoError(t, compare(bytes.NewReader(input), out))
++	var r response
++	require.NoError(t, json.Unmarshal(out.Bytes(), &r))
++	require.Equal(t, []string{"first", "second"}, r.Native)
++	require.Equal(t, []string{"second", "first"}, r.Adapted)
++	require.InDelta(t, 2.0/61, r.Fusion[0], 1e-12)
++	require.Equal(t, []float64{0, 1}, r.Logits)
++	ctx, cancel := context.WithCancel(t.Context())
++	cancel()
++	_, err = run(ctx, q)
++	require.Error(t, err)
++	require.Error(t, compare(bytes.NewReader(input), brokenWriter{}))
++	q.Documents = append(q.Documents, q.Documents[0])
++	_, err = run(t.Context(), q)
++	require.ErrorContains(t, err, "invalid document")
++	require.Error(t, compare(strings.NewReader("{}"), out))
++	require.Error(t, compare(strings.NewReader("{"), out))
++}
++
++func TestProvider(t *testing.T) {
++	p := &attentionIndex{weights: make([]float64, 19), features: map[string][5]float64{"x": {}, "y": {}}}
++	require.True(t, p.Enabled() && p.IsAvailable(t.Context()))
++	require.Equal(t, "attention_index", p.Name())
++	rows := []search.RerankCandidate{{ID: "y"}, {ID: "x"}}
++	ranked, err := p.Rerank(t.Context(), "", rows)
++	require.NoError(t, err)
++	require.Equal(t, "y", ranked[0].ID)
++	require.Equal(t, 2, ranked[1].OriginalRank)
++	ctx, cancel := context.WithCancel(t.Context())
++	cancel()
++	_, err = p.Rerank(ctx, "", rows)
++	require.ErrorIs(t, err, context.Canceled)
++	p.weights[18] = math.Inf(1)
++	_, err = p.Rerank(t.Context(), "", rows)
++	require.ErrorContains(t, err, "invalid logit")
++	delete(p.features, "y")
++	_, err = p.Rerank(t.Context(), "", rows)
++	require.ErrorContains(t, err, "outside")
++}
++
++type brokenWriter struct{}
++
++func (brokenWriter) Write([]byte) (int, error) { return 0, context.Canceled }

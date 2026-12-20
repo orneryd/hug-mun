@@ -68,7 +68,7 @@ def rank(db, values, ref, role, old, valid, models, stats):
         return dict.fromkeys(METHODS, 0)
     scores = {}
     for uid, a, b in db.run(
-        CYPHER, {"candidates": rows, "frozen": models[0], "adapted": models[1]}
+        CYPHER, {"candidates": rows, "frozen": models[0]}, use_attention=True
     ):
         assert uid not in scores
         for observed, p in zip((a, b), models, strict=True):

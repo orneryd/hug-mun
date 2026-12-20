@@ -6,6 +6,7 @@ from pathlib import Path
 
 import numpy as np
 from activity_vectors import frames
+from clauses import csv_rows
 from dial_train import gradient
 from measure import sha
 
@@ -40,7 +41,11 @@ def adapt(sources, weights):
 
 def fit(s, notes, cache, out):
     root = notes / "temporal-attention-dials/results"
-    assert sha(out / "weights.json") == sha(root / "weights.json")
+    assert sha(out / "weights.json") == next(
+        r["sha256"]
+        for r in csv_rows(root / "sealed.csv")
+        if r["file"] == "weights.json"
+    )
     source, _ = frames(s, notes, cache)
     inputs = {k: x for (kind, k), (x, _) in source.items() if kind == "source"}
     model = adapt(inputs, json.loads((out / "weights.json").read_text())["weights"])
