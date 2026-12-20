@@ -273,3 +273,5 @@ The [original BibTeX](archive/nornicdb/docs/research/papers/persistence-semantic
 [Evidence before drafting](notes/ai-generated/temporal-prewrite/README.md) · [Methods, sources and verification](notes/ai-generated/temporal-prewrite/methods.md) · 20 December 2026.
 
 [Late corrections and adjacent evidence](notes/ai-generated/joint-evidence/README.md) · [Methods, sources and proof limits](notes/ai-generated/joint-evidence/methods.md) · 20 December 2026.
+
+[Which evidence would distinguish the remaining histories?](notes/ai-generated/clarify/README.md) · [Methods, sources and proof limits](notes/ai-generated/clarify/methods.md) · 20 December 2026.

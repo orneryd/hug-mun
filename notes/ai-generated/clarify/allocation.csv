@@ -1,0 +1,4 @@
+method,used,outside,eligible,related,changed,maximum,extra_cited,lost_cited,new_support,lost_support
+mixed,18779,625,80287,21081,1869,32000,6,0,10,0
+flat,16559,1199,80365,21107,1873,32000,3,0,8,0
+Pair,16553,1202,80287,21081,1869,32000,3,0,9,0

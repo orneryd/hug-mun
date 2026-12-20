@@ -1,0 +1,91 @@
+stage,cut,subject,worlds,possible,ask,time_suffices
+arrival,6,r01,1,v1,,0
+arrival,7,r02,1,v2,,0
+arrival,8,r04,1,v3,,0
+arrival,9,r05,5,v1,,0
+arrival,11,r06,8,v1 v2,r06.tag3|r06.tag5,0
+arrival,12,r07,8,v2,,0
+arrival,13,r08,6,v1,,0
+arrival,14,r09,6,v3,,0
+arrival,16,r10,12,v1 v2,r10.tag3|r10.tag5,0
+arrival,17,r11,12,v1 v2,r11.tag3|r11.tag5,0
+arrival,19,r13,12,v3,,0
+arrival,20,r14,8,v1,,0
+arrival,21,r15,8,v1 v2,r15.tag3|r15.tag5,0
+arrival,22,r16,24,v1 v2,r16.tag3|r16.tag5,0
+arrival,23,r17,12,v1,,0
+arrival,24,r18,12,v3,,0
+arrival,25,r19,24,v1 v2,r19.tag3|r19.tag5,0
+arrival,26,r20,180,v1 v2 v3,r20.tag3|r20.tag5,0
+final,26,r01,180,v1,,0
+final,26,r02,180,v2,,0
+final,26,r04,180,v3,,0
+final,26,r05,180,v1,,0
+final,26,r06,180,v1 v2,r06.tag3|r06.tag5,0
+final,26,r07,180,v2,,0
+final,26,r08,180,v1,,0
+final,26,r09,180,v3,,0
+final,26,r10,180,v1,,0
+final,26,r11,180,v2,,0
+final,26,r13,180,v3,,0
+final,26,r14,180,v1,,0
+final,26,r15,180,v1,,0
+final,26,r16,180,v2,,0
+final,26,r17,180,v1,,0
+final,26,r18,180,v3,,0
+final,26,r19,180,v1 v2,r19.tag3|r19.tag5,0
+final,26,r20,180,v1 v2 v3,r20.tag3|r20.tag5,0
+later29,29,r01,180,v1,,0
+later29,29,r02,180,v2,,0
+later29,29,r04,180,v3,,0
+later29,29,r05,180,v1,,0
+later29,29,r06,180,v1 v2,r06.tag3|r06.tag5,0
+later29,29,r07,180,v2,,0
+later29,29,r08,180,v1,,0
+later29,29,r09,180,v3,,0
+later29,29,r10,180,v1,,0
+later29,29,r11,180,v2,,0
+later29,29,r13,180,v3,,0
+later29,29,r14,180,v1,,0
+later29,29,r15,180,v1,,0
+later29,29,r16,180,v2,,0
+later29,29,r17,180,v1,,0
+later29,29,r18,180,v3,,0
+later29,29,r19,180,v1 v2,r19.tag3|r19.tag5,0
+later29,29,r20,180,v1 v2 v3,r20.tag3|r20.tag5,0
+later30,30,r01,180,v1,,0
+later30,30,r02,180,v2,,0
+later30,30,r04,180,v3,,0
+later30,30,r05,180,v1,,0
+later30,30,r06,180,v1 v2,r06.tag3|r06.tag5,0
+later30,30,r07,180,v2,,0
+later30,30,r08,180,v1,,0
+later30,30,r09,180,v3,,0
+later30,30,r10,180,v1,,0
+later30,30,r11,180,v2,,0
+later30,30,r13,180,v3,,0
+later30,30,r14,180,v1,,0
+later30,30,r15,180,v1,,0
+later30,30,r16,180,v2,,0
+later30,30,r17,180,v1,,0
+later30,30,r18,180,v3,,0
+later30,30,r19,180,v1 v2,r19.tag3|r19.tag5,0
+later30,30,r20,180,v1 v2 v3,r20.tag3|r20.tag5,0
+later31,31,r01,180,v1,,0
+later31,31,r02,180,v2,,0
+later31,31,r04,180,v3,,0
+later31,31,r05,180,v1,,0
+later31,31,r06,180,v1 v2,r06.tag3|r06.tag5,0
+later31,31,r07,180,v2,,0
+later31,31,r08,180,v1,,0
+later31,31,r09,180,v3,,0
+later31,31,r10,180,v1,,0
+later31,31,r11,180,v2,,0
+later31,31,r13,180,v3,,0
+later31,31,r14,180,v1,,0
+later31,31,r15,180,v1,,0
+later31,31,r16,180,v2,,0
+later31,31,r17,180,v1,,0
+later31,31,r18,180,v3,,0
+later31,31,r19,180,v1 v2,r19.tag3|r19.tag5,0
+later31,31,r20,180,v1 v2 v3,r20.tag3|r20.tag5,0

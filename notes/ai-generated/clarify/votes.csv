@@ -1,0 +1,213 @@
+id,arm,advice,chars,tokens
+case511r,short,CHECK,712,189
+case511r,evidence,CHECK,1219,369
+case583r,evidence,CHECK,1267,370
+case583r,short,CHECK,706,185
+case377d,short,CHECK,724,195
+case377d,evidence,CHECK,1445,443
+case679r,evidence,CHECK,1409,425
+case679r,short,CHECK,711,190
+case427d,short,CHECK,730,195
+case427d,evidence,CHECK,1443,438
+case836d,evidence,CHECK,1437,436
+case836d,short,CHECK,704,186
+case791r,short,CHECK,702,187
+case791r,evidence,CHECK,1268,371
+case211r,evidence,CHECK,1474,443
+case211r,short,CHECK,711,190
+case477d,short,CHECK,733,189
+case477d,evidence,CHECK,1387,421
+case495r,evidence,CHECK,1418,428
+case495r,short,CHECK,720,189
+case773r,short,CHECK,703,192
+case773r,evidence,CHECK,1348,419
+case511d,evidence,CHECK,1230,369
+case511d,short,CHECK,723,189
+case898r,short,CHECK,731,187
+case898r,evidence,CHECK,1428,419
+case300d,evidence,CHECK,1294,375
+case300d,short,CHECK,726,189
+case591d,short,CHECK,712,181
+case591d,evidence,CHECK,1125,328
+case24d,evidence,CHECK,873,226
+case24d,short,CHECK,722,175
+case137r,short,ASK r07,688,173
+case137r,evidence,ASK r02,976,265
+case45d,evidence,CHECK,846,216
+case45d,short,CHECK,695,165
+case79d,short,ASK r01,703,177
+case79d,evidence,ASK r05,1019,280
+case245r,evidence,CHECK,1131,320
+case245r,short,CHECK,708,182
+case361d,short,CHECK,717,189
+case361d,evidence,CHECK,1226,374
+case185r,evidence,ASK r09,983,276
+case185r,short,ASK r09,695,179
+case24r,short,CHECK,711,175
+case24r,evidence,CHECK,862,226
+case719d,evidence,CHECK,1215,367
+case719d,short,ASK r16,691,180
+case211d,short,CHECK,722,190
+case211d,evidence,CHECK,1485,443
+case836r,evidence,CHECK,1426,436
+case836r,short,CHECK,693,186
+case285d,short,ASK r09,673,168
+case285d,evidence,ASK r13,965,270
+case69r,evidence,CHECK,836,222
+case69r,short,CHECK,685,171
+case427r,short,CHECK,719,195
+case427r,evidence,CHECK,1432,438
+case474r,evidence,CHECK,1444,431
+case474r,short,CHECK,747,199
+case770d,short,CHECK,707,186
+case770d,evidence,CHECK,1231,373
+case407d,evidence,CHECK,1367,418
+case407d,short,CHECK,706,186
+case621d,short,CHECK,735,196
+case621d,evidence,CHECK,1381,430
+case345d,evidence,CHECK,1236,370
+case345d,short,CHECK,715,187
+case877d,short,CHECK,730,195
+case877d,evidence,CHECK,1443,438
+case185d,evidence,ASK r04,994,276
+case185d,short,ASK r09,706,179
+case377r,short,CHECK,713,195
+case377r,evidence,CHECK,1434,443
+case45r,evidence,CHECK,835,216
+case45r,short,CHECK,684,165
+case435r,short,CHECK,732,187
+case435r,evidence,CHECK,1471,434
+case4d,evidence,CHECK,877,228
+case4d,short,CHECK,724,175
+case737d,short,CHECK,735,195
+case737d,evidence,CHECK,1444,442
+case108d,evidence,CHECK,884,229
+case108d,short,CHECK,731,176
+case565d,short,CHECK,769,202
+case565d,evidence,CHECK,1414,435
+case712d,evidence,CHECK,1229,368
+case712d,short,CHECK,689,180
+case519d,short,CHECK,725,189
+case519d,evidence,CHECK,1249,376
+case583d,evidence,CHECK,1278,370
+case583d,short,CHECK,717,185
+case27d,short,ASK r02,706,171
+case27d,evidence,ASK r01,1022,274
+case877r,evidence,CHECK,1432,438
+case877r,short,CHECK,719,195
+case272r,short,CHECK,669,174
+case272r,evidence,CHECK,1099,323
+case773d,evidence,CHECK,1359,419
+case773d,short,CHECK,714,192
+case898d,short,CHECK,742,187
+case898d,evidence,CHECK,1439,419
+case737r,evidence,CHECK,1433,442
+case737r,short,CHECK,724,195
+case790d,short,CHECK,706,181
+case790d,evidence,CHECK,1133,328
+case547d,evidence,CHECK,1444,439
+case547d,short,CHECK,728,195
+case272d,short,CHECK,680,174
+case272d,evidence,CHECK,1110,323
+case245d,evidence,CHECK,1142,320
+case245d,short,CHECK,719,182
+case495d,short,CHECK,731,189
+case495d,evidence,CHECK,1429,428
+case652d,evidence,CHECK,1228,367
+case652d,short,CHECK,724,191
+case687d,short,CHECK,739,194
+case687d,evidence,CHECK,1382,425
+case406r,evidence,CHECK,1391,419
+case406r,short,CHECK,693,186
+case697d,short,CHECK,737,194
+case697d,evidence,CHECK,1471,443
+case857d,evidence,CHECK,1367,418
+case857d,short,CHECK,706,186
+case652r,short,CHECK,713,191
+case652r,evidence,CHECK,1217,367
+case107r,evidence,ASK r01,1185,337
+case107r,short,CHECK,736,188
+case791d,short,CHECK,713,187
+case791d,evidence,CHECK,1279,371
+case171d,evidence,ASK r01,1024,281
+case171d,short,ASK r08,708,178
+case859d,short,CHECK,730,193
+case859d,evidence,CHECK,1375,426
+case712r,evidence,CHECK,1218,368
+case712r,short,CHECK,678,180
+case355r,short,CHECK,702,187
+case355r,evidence,CHECK,1269,372
+case538d,evidence,CHECK,1384,427
+case538d,short,CHECK,730,195
+case69d,short,CHECK,696,171
+case69d,evidence,CHECK,847,222
+case329d,evidence,CHECK,1272,371
+case329d,short,CHECK,705,186
+case609d,short,CHECK,731,194
+case609d,evidence,CHECK,1419,431
+case217d,evidence,CHECK,1281,380
+case217d,short,CHECK,715,184
+case574r,short,CHECK,756,202
+case574r,evidence,CHECK,1477,438
+case474d,evidence,CHECK,1455,431
+case474d,short,CHECK,758,199
+case97r,short,CHECK,690,177
+case97r,evidence,ASK r01,1005,279
+case759d,evidence,ASK r14,999,270
+case759d,short,ASK r14,710,177
+case97d,short,CHECK,701,177
+case97d,evidence,ASK r01,1016,279
+case574d,evidence,CHECK,1488,438
+case574d,short,CHECK,767,202
+case180d,short,CHECK,715,184
+case180d,evidence,CHECK,1165,334
+case460d,evidence,CHECK,1406,433
+case460d,short,CHECK,760,199
+case609r,short,CHECK,720,194
+case609r,evidence,CHECK,1408,431
+case355d,evidence,CHECK,1280,372
+case355d,short,CHECK,713,187
+case435d,short,CHECK,743,187
+case435d,evidence,CHECK,1482,434
+case679d,evidence,CHECK,1420,425
+case679d,short,CHECK,722,190
+case648d,short,ASK r09,726,191
+case648d,evidence,CHECK,1250,378
+case107d,evidence,CHECK,1196,337
+case107d,short,CHECK,747,188
+case811d,short,CHECK,717,189
+case811d,evidence,CHECK,1232,375
+case318d,evidence,CHECK,1239,370
+case318d,short,CHECK,707,186
+case180r,short,CHECK,704,184
+case180r,evidence,CHECK,1154,334
+case827d,evidence,CHECK,1445,443
+case827d,short,CHECK,724,195
+case300r,short,CHECK,715,189
+case300r,evidence,CHECK,1283,375
+case304d,evidence,ASK r14,1026,280
+case304d,short,ASK r14,710,177
+case71d,short,CHECK,698,171
+case71d,evidence,CHECK,850,223
+case667d,evidence,CHECK,1383,423
+case667d,short,CHECK,724,190
+case137d,short,CHECK,699,173
+case137d,evidence,ASK r02,987,265
+case409d,evidence,CHECK,1375,426
+case409d,short,CHECK,730,193
+case257d,short,CHECK,721,182
+case257d,evidence,CHECK,1147,328
+case204d,evidence,CHECK,852,226
+case204d,short,ASK r09,699,173
+case406d,short,CHECK,704,186
+case406d,evidence,CHECK,1402,419
+case547r,evidence,CHECK,1433,439
+case547r,short,CHECK,717,195
+case827r,short,CHECK,713,195
+case827r,evidence,CHECK,1434,443
+case141d,evidence,ASK r02,992,268
+case141d,short,ASK r07,703,175
+case697r,short,CHECK,726,194
+case697r,evidence,CHECK,1460,443
+case329r,evidence,CHECK,1261,371
+case329r,short,CHECK,694,186

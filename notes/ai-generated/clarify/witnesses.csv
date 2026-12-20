@@ -1,0 +1,6 @@
+report,left,right,fixed_clock_examples,example_minute
+r06,v1,v2,90,10
+r19,v1,v2,90,10
+r20,v1,v2,36,9
+r20,v1,v3,24,11
+r20,v2,v3,0,

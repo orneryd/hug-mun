@@ -1,0 +1,5 @@
+subset,channel,n,offered,joint,flat,neither
+all,cross,2000,1900,1889,1899,105
+all,near,2000,1900,1892,1896,105
+ordering,cross,200,190,190,190,10
+ordering,near,200,190,190,190,10

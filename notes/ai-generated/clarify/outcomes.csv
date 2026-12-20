@@ -1,0 +1,6 @@
+stage,n,correct,wrong,ambiguous,conflicts,true_in_set
+arrival,18,11,0,7,0,18
+final,18,15,0,3,0,18
+later29,18,15,0,3,0,18
+later30,18,15,0,3,0,18
+later31,18,15,0,3,0,18
