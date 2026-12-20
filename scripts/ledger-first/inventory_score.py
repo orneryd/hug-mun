@@ -78,12 +78,15 @@ def measure_packets(
     comparisons,
     extras=(),
     inspect=None,
+    unpack_page=None,
 ):
     last = None
     pages = {}
     ordering = []
     ceilings = []
-    with (out / "pages.jsonl").open("w") as checks:
+    with (out / ("pages.jsonl" if unpack_page is None else "decoded.jsonl")).open(
+        "w"
+    ) as checks:
         for name, cat, width, status, refs, bank, _, groups, ref in records(
             s, base, packets
         ):
@@ -102,9 +105,12 @@ def measure_packets(
             assert set(variants) == set(methods)
             for m in methods:
                 rows = variants[m]
-                cost, addresses = check(bank, rows)
+                if unpack_page is None:
+                    cost, addresses = check(bank, rows)
+                    _, view = render(bank, rows, set())
+                else:
+                    cost, addresses, view = unpack_page(bank, rows)
                 print(json.dumps([cost, addresses], separators=(",", ":")), file=checks)
-                _, view = render(bank, rows, set())
                 complete = {
                     k
                     for k in view.keys() & refs

@@ -18,6 +18,47 @@ from measure import save, sha
 from reader import digest, load
 
 
+def align_pair(task, out, s, base, env, client, model, folder):
+    phase, r = task
+    key = r["request"] + ".json"
+    request = load(out / phase / "pack" / key)
+    file = out / "answers" / key
+    assert digest(request) == r["request"] and sha(file) == r["sha"]
+    a = load(file)
+    assert a["request"] == r["request"]
+    scope, num = r["name"].rsplit("-", 1)
+    cat, q = rubrics(s / "beam-full-2026-12-17/data", scope)[int(num) - 1]
+    other, alt = rubrics(base / "corrected", scope)[int(num) - 1]
+    assert cat == other == "event_ordering" and q["rubric"] == alt["rubric"]
+    assert (
+        q["question"]
+        == alt["question"]
+        == json.loads(request["messages"][1]["content"])["question"]
+    )
+    judge_model = Evaluator(client, model, folder)
+    result = env["event_ordering_score"](
+        reference_list=q["rubric"],
+        system_list=a["text"].split("\n"),
+        align_type="llm",
+        llm=judge_model,
+    )
+    assert math.isfinite(result["tau_norm"]) and all(
+        x["kind"] == "pair" for x in judge_model.calls
+    )
+    row = {
+        "name": r["name"],
+        "arm": r["arm"],
+        "group": r["group"],
+        "tau": result["tau_norm"],
+        "recall": result["recall"],
+        "precision": result["precision"],
+        "calls": len(judge_model.calls),
+        "trace": digest(judge_model.calls),
+    }
+    print(r["name"], r["arm"], row["calls"], flush=True)
+    return row, judge_model.calls
+
+
 def grade(s, notes, base, out, mode):
     assert mode in ("check", "offline", "live")
     prior = {(r["name"], r["arm"]): r for r in csv_rows(notes / PRIOR / "grades.csv")}
@@ -41,44 +82,7 @@ def grade(s, notes, base, out, mode):
         model = server(client, JUDGE) if mode == "live" else None
 
         def one(task):
-            phase, r = task
-            key = r["request"] + ".json"
-            request = load(out / phase / "pack" / key)
-            file = out / "answers" / key
-            assert digest(request) == r["request"] and sha(file) == r["sha"]
-            a = load(file)
-            assert a["request"] == r["request"]
-            scope, num = r["name"].rsplit("-", 1)
-            cat, q = rubrics(s / "beam-full-2026-12-17/data", scope)[int(num) - 1]
-            other, alt = rubrics(base / "corrected", scope)[int(num) - 1]
-            assert cat == other == "event_ordering" and q["rubric"] == alt["rubric"]
-            assert (
-                q["question"]
-                == alt["question"]
-                == json.loads(request["messages"][1]["content"])["question"]
-            )
-            judge_model = Evaluator(client, model, folder)
-            result = env["event_ordering_score"](
-                reference_list=q["rubric"],
-                system_list=a["text"].split("\n"),
-                align_type="llm",
-                llm=judge_model,
-            )
-            assert math.isfinite(result["tau_norm"]) and all(
-                x["kind"] == "pair" for x in judge_model.calls
-            )
-            row = {
-                "name": r["name"],
-                "arm": r["arm"],
-                "group": r["group"],
-                "tau": result["tau_norm"],
-                "recall": result["recall"],
-                "precision": result["precision"],
-                "calls": len(judge_model.calls),
-                "trace": digest(judge_model.calls),
-            }
-            print(r["name"], r["arm"], row["calls"], flush=True)
-            return row, judge_model.calls
+            return align_pair(task, out, s, base, env, client, model, folder)
 
         with ThreadPoolExecutor(max_workers=4) as pool:
             for result, calls in pool.map(one, tasks):
