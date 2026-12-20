@@ -1,0 +1,8 @@
+import PathAdmission
+#print axioms PathAdmission.no_empty_publication
+#print axioms PathAdmission.admission_needs_witness
+#print axioms PathAdmission.rejected_stays_out
+#print axioms PathAdmission.actual_endpoints
+#print axioms PathAdmission.narrowing_cannot_repair
+#print axioms PathAdmission.revision_requires_change
+#print axioms PathAdmission.every_pair_still_insufficient

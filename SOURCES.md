@@ -281,3 +281,5 @@ The [original BibTeX](archive/nornicdb/docs/research/papers/persistence-semantic
 [Can neighboring turns fill in missing events?](notes/ai-generated/chain-gaps/README.md) · [Methods, sources and calibration](notes/ai-generated/chain-gaps/methods.md) · 20 December 2026.
 
 [Can two reports describe the same event?](notes/ai-generated/event-equivalence/README.md) · [Methods and sources](notes/ai-generated/event-equivalence/methods.md) · 20 December 2026.
+
+[Can a correction rescue an impossible timeline?](notes/ai-generated/path-admission/README.md) · [Methods and sources](notes/ai-generated/path-admission/methods.md) · 20 December 2026.
