@@ -1,0 +1,10 @@
+advice,current,error,id,outcome,past,states
+CORRECT,ready,TEMPORAL_NO_OVERLAP,A,duplicate,testing,2
+CORRECT,ready,TEMPORAL_NO_OVERLAP,B,held,testing,2
+CORRECT,ready,TEMPORAL_NO_OVERLAP,C,corrected,paused,2
+CORRECT,ready,TEMPORAL_NO_OVERLAP,D,held,testing,2
+CORRECT,ready,TEMPORAL_NO_OVERLAP,E,held,testing,2
+CORRECT,ready,CARDINALITY,F,held,testing,2
+,ready,,G,added,testing,3
+,ready,,H,added,testing,3
+CORRECT,ready,TEMPORAL_NO_OVERLAP,I,held,testing,2

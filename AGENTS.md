@@ -22,6 +22,10 @@ At the start of a research task and when a result challenges the working hypothe
 
 ## Run defensible experiments
 
+Use guided retrieval and explicit relationship-to-relationship links together in the primary experimental path. Keep separate controls for attribution. Report which paths actually executed, fallback frequency and cases without an eligible path. Preserve ordinary historical baselines. Distinguish exact relationship links projected onto nodes from native hyperedges.
+
+Apply cardinality and temporal constraints at admission to trusted state. Retain conflicting reports separately. Record failed proposals, review advice and corrections in the graph with effective and recorded times. Send a rejected semantic claim for model review with its authorized evidence. Require independent deterministic checks and a successful constrained write before changing trusted state. Preserve the prior account. Keep infrastructure errors separate from claim conflicts.
+
 Keep AttentionIndex and the optional title/body attention vote off in new experiments. Enable either only in a separate comparison when earlier data motivates a specific use or adjustment. Record the hypothesis, unchanged control, retrieval budget and failure criterion. Preserve historical replay settings and identify any attention-enabled arms explicitly.
 
 Include the [fictional police reports](notes/ai-generated/temporal-agreement/routes-plan.md) in every subsequent Hug-Mun experiment. Keep them separate from BEAM. Report outcomes at receipt and after later evidence, including incorrect matches, ambiguous cases, conflicts and abstentions. Distinguish fresh inference from replay. Keep real records private.
