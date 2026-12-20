@@ -1,0 +1,7 @@
+# AI-generated exploratory protocol · Offset reports
+
+Codex · 19 December 2026 · After viewing the primary results · Independent review pending
+
+The [fictional key](../temporal-agreement/routes-key.csv) places each timed proximity observation at its named site. The [primary predictions](results/routes.csv) therefore give no exposure to landmarks offset from the vehicle. This follow-up uses the same inputs and clocks as the fresh arm after extraction. No text is regenerated. Do not mix these results into the original scores.
+
+Enumerate every adjacent replacement of a reported proximity landmark on the [fixture map](../temporal-agreement/map.json). Separately shift each explicitly approximate reported clock by −2 and +2 minutes when the new center is nonnegative and no later than receipt. Neither operation changes the fictional vehicle or its underlying route. Keep all other fields fixed. Use only direct observations with a site and clock. Give each policy the same perturbed input. Report both cutoffs. Compare the point assumption with one road of latitude for location, or ±1 versus ±2 minutes of tolerance for time. Keep the other coordinate at baseline. Predict fewer exclusions of the keyed candidate when widening. Count wrong unique assignments, conflicts, ambiguity, unknowns, withheld answers and correct matches. Freeze before calculating the results. These are dependent stress cases, not new independent observations.
