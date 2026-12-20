@@ -1,0 +1,11 @@
+case,score,actor,action,obj,conflict,negative,supported,strict
+1,354,True,True,True,False,False,True,True
+2,354,True,True,True,False,False,True,True
+3,0,False,True,True,True,False,False,False
+4,104,True,False,True,False,False,False,False
+5,180,True,True,False,False,False,False,False
+6,354,True,True,True,False,False,True,True
+7,324,False,True,True,False,False,True,False
+8,0,True,True,True,False,True,False,False
+9,324,False,True,True,False,False,True,False
+10,354,True,True,True,False,False,True,True
