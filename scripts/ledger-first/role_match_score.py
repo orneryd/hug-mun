@@ -225,17 +225,8 @@ def score(s, notes, base, packets, out):
     )
 
 
-def evaluate(
-    s, notes, base, packets, out, picks, extra, expected, rankers, queries, comparisons
-):
-    _, matrices = controls(notes, packets)
-    _, items = data(s)
-    rotated = {
-        k: items[(j + 2) % len(items)][1]["rubric"] for j, (k, _, _) in enumerate(items)
-    }
+def records(s, base, packets):
     src = s / "beam-full-2026-12-17/sources"
-    results = []
-    coverage = []
     edits = 0
     for split, path in files(src / "100K/data.parquet", src, src / "10M"):
         for batch in pq.ParquetFile(path).iter_batches(
@@ -266,59 +257,108 @@ def evaluate(
                 status, refs = sources(q.get("source_chat_ids"), index)
                 for n in LIMITS:
                     key = f"{name}_{n}"
-                    choices = (
-                        picks.pop(key) | extra.pop(key)
-                        if extra is not None
-                        else picks.pop(key)
+                    if cat == "event_ordering":
+                        assert q["rubric"] == alt["rubric"]
+                        groups = group_sources(q, turns)
+                    else:
+                        groups = None
+                    yield (
+                        name,
+                        cat,
+                        n,
+                        status,
+                        refs,
+                        bank,
+                        parts[key],
+                        groups,
+                        q["rubric"],
                     )
-                    record = {
+    assert edits == 3
+
+
+def rotated_references(s):
+    _, items = data(s)
+    return {
+        k: items[(j + 2) % len(items)][1]["rubric"] for j, (k, _, _) in enumerate(items)
+    }
+
+
+def evaluate(
+    s,
+    notes,
+    base,
+    packets,
+    out,
+    picks,
+    extra,
+    expected,
+    rankers,
+    queries,
+    comparisons,
+    *,
+    graph_methods=(),
+    audit=None,
+):
+    _, matrices = controls(notes, packets)
+    rotated = rotated_references(s)
+    results = []
+    coverage = []
+    for name, cat, n, status, refs, bank, packet, groups, ref in records(
+        s, base, packets
+    ):
+        key = f"{name}_{n}"
+        choices = (
+            picks.pop(key) | extra.pop(key) if extra is not None else picks.pop(key)
+        )
+        record = {
+            "name": name,
+            "category": cat,
+            "width": n,
+            "status": status,
+            "refs": len(refs),
+        }
+        for m in queries:
+            addresses = {f"u{t}" for t, _ in choices[m][0]}
+            if m in graph_methods:
+                assert addresses <= bank.keys()
+            else:
+                assert addresses <= packet["ptr"].keys()
+            record[m] = len(addresses & refs)
+        coverage.append(record)
+        if cat != "event_ordering":
+            continue
+        _, material = unpack_packet(bank, packet, "uncertain")
+        if audit is not None:
+            audit(key, choices, bank, material, groups, ref, matrices[name])
+        for m in rankers:
+            selected = choices[m][1:]
+            for row in witnesses(
+                bank if m in graph_methods else material,
+                selected,
+                groups,
+                ref,
+                rotated[name],
+                matrices[name],
+            ):
+                if m == rankers[0]:
+                    old = expected.pop((name, n, row["limit"]))
+                    assert all(int(old[k]) == v for k, v in row.items())
+                cited, matched = citation(
+                    selected, groups, ref, matrices[name], row["limit"]
+                )
+                assert row["linked"] <= cited <= matched
+                results.append(
+                    {
                         "name": name,
-                        "category": cat,
                         "width": n,
-                        "status": status,
-                        "refs": len(refs),
+                        "method": m,
+                        **row,
+                        "cited": cited,
+                        "matched": matched,
                     }
-                    for m in queries:
-                        addresses = {f"u{t}" for t, _ in choices[m][0]}
-                        assert addresses <= parts[key]["ptr"].keys()
-                        record[m] = len(addresses & refs)
-                    coverage.append(record)
-                    if cat != "event_ordering":
-                        continue
-                    groups = group_sources(q, turns)
-                    ref = q["rubric"]
-                    assert ref == alt["rubric"]
-                    _, material = unpack_packet(bank, parts[key], "uncertain")
-                    for m in rankers:
-                        selected = choices[m][1:]
-                        for row in witnesses(
-                            material,
-                            selected,
-                            groups,
-                            ref,
-                            rotated[name],
-                            matrices[name],
-                        ):
-                            if m == rankers[0]:
-                                old = expected.pop((name, n, row["limit"]))
-                                assert all(int(old[k]) == v for k, v in row.items())
-                            cited, matched = citation(
-                                selected, groups, ref, matrices[name], row["limit"]
-                            )
-                            assert row["linked"] <= cited <= matched
-                            results.append(
-                                {
-                                    "name": name,
-                                    "width": n,
-                                    "method": m,
-                                    **row,
-                                    "cited": cited,
-                                    "matched": matched,
-                                }
-                            )
+                )
     assert (
-        edits == 3
-        and not expected
+        not expected
         and not picks
         and not extra
         and len(results) == 800 * len(rankers)
