@@ -1,0 +1,12 @@
+advice,base,changed,checked,decided,decision,error,id,prior,received,snapshot,version
+HOLD,base,0,base,2026-01-11,declined,TEMPORAL_NO_OVERLAP,delayed,past,2026-01-10,False,base
+HOLD,base,0,base,2026-01-11,declined,TEMPORAL_NO_OVERLAP,first,past,2026-01-11,False,base
+HOLD,base,0,base,2026-01-12,declined,TEMPORAL_NO_OVERLAP,second,past,2026-01-12,False,base
+HOLD,base,0,base,2026-01-13,declined,TEMPORAL_NO_OVERLAP,obsolete,past,2026-01-13,False,base
+HOLD,base,0,base,2026-01-14,declined,TEMPORAL_NO_OVERLAP,crossing,past,2026-01-14,False,base
+HOLD,base,0,base,2026-01-15,declined,TEMPORAL_NO_OVERLAP,repeat,past,2026-01-15,False,base
+HOLD,base,0,base,2026-01-16,declined,TEMPORAL_NO_OVERLAP,rumor,past,2026-01-16,False,base
+HOLD,base,0,base,2026-01-17,declined,TEMPORAL_NO_OVERLAP,denied,past,2026-01-17,False,base
+HOLD,base,0,base,2026-01-18,declined,TEMPORAL_NO_OVERLAP,reversed,past,2026-01-18,False,base
+HOLD,base,0,base,2026-01-19,declined,TEMPORAL_NO_OVERLAP,future,ready,2026-01-19,False,base
+HOLD,base,0,base,2026-01-20,declined,CARDINALITY,pointer,ready,2026-01-20,False,base

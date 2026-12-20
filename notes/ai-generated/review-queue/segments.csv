@@ -1,0 +1,12 @@
+advice,base,changed,checked,decided,decision,error,id,prior,received,snapshot,version
+CORRECT,base,0,revision-first,2026-01-11,stale,TEMPORAL_NO_OVERLAP,delayed,past,2026-01-10,True,revision-first
+CORRECT,base,4,base,2026-01-11,approved,TEMPORAL_NO_OVERLAP,first,past,2026-01-11,True,revision-first
+CORRECT,revision-first,2,revision-first,2026-01-12,approved,TEMPORAL_NO_OVERLAP,second,first,2026-01-12,True,revision-second
+CORRECT,revision-second,0,revision-second,2026-01-13,ineligible,TEMPORAL_NO_OVERLAP,obsolete,second,2026-01-13,False,revision-second
+CORRECT,revision-second,0,revision-second,2026-01-14,ineligible,TEMPORAL_NO_OVERLAP,crossing,second,2026-01-14,False,revision-second
+CORRECT,revision-second,0,revision-second,2026-01-15,ineligible,TEMPORAL_NO_OVERLAP,repeat,second,2026-01-15,False,revision-second
+CORRECT,revision-second,0,revision-second,2026-01-16,ineligible,TEMPORAL_NO_OVERLAP,rumor,second,2026-01-16,False,revision-second
+CORRECT,revision-second,0,revision-second,2026-01-17,ineligible,TEMPORAL_NO_OVERLAP,denied,second,2026-01-17,False,revision-second
+CORRECT,revision-second,0,revision-second,2026-01-18,ineligible,TEMPORAL_NO_OVERLAP,reversed,second,2026-01-18,False,revision-second
+CORRECT,revision-second,0,revision-second,2026-01-19,ineligible,TEMPORAL_NO_OVERLAP,future,ready,2026-01-19,False,revision-second
+CORRECT,revision-second,0,revision-second,2026-01-20,ineligible,CARDINALITY,pointer,ready,2026-01-20,False,revision-second
