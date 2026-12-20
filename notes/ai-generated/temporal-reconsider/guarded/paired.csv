@@ -1,0 +1,5 @@
+from,to,outcome,n,wins,losses,low_pp,high_pp
+locked,guard,source,390,8,0,0.76,3.71
+locked,guard,day,390,8,0,0.76,3.71
+locked,guard,source_pair,195,4,0,0.51,4.12
+locked,guard,day_pair,195,4,0,0.51,4.12

@@ -1,0 +1,7 @@
+arm,split,n,selected,empty,sources,dates,full_matches,paired_sources,paired_dates,verified,added_passage,replaced,repair,loss,wrong_to_wrong,right_to_right,good_fill,bad_fill
+locked,all,390,238,152,123,109,51,32,29,9,0,0,0,0,0,0,0,0
+locked,remaining,352,200,152,85,71,44,13,10,9,0,0,0,0,0,0,0,0
+guard,all,390,262,128,131,117,53,36,33,9,5,0,0,0,0,0,8,16
+guard,remaining,352,224,128,93,79,46,17,14,9,5,0,0,0,0,0,8,16
+locked,partial,38,38,0,38,38,7,19,19,0,0,0,0,0,0,0,0,0
+guard,partial,38,38,0,38,38,7,19,19,0,0,0,0,0,0,0,0,0
