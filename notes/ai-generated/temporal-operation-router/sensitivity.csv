@@ -1,0 +1,9 @@
+cut,minutes,n,correct,wrong,withheld
+arrival,0,153,133,3,17
+arrival,1,153,132,0,21
+arrival,2,153,132,0,21
+arrival,5,153,129,0,24
+final,0,153,133,3,17
+final,1,153,132,0,21
+final,2,153,132,0,21
+final,5,153,129,0,24

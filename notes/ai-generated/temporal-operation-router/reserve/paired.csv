@@ -1,0 +1,16 @@
+arm,metric,before_pct,after_pct,n,wins,losses,low_pp,high_pp
+reserve_broad,complete,21.5,28.5,200,14,0,3.5,11.0
+reserve_route,complete,21.5,28.5,200,14,0,3.5,11.0
+reserve_broad,coverage,53.234,61.328,200,105,0,6.57,9.72
+reserve_route,coverage,53.234,61.328,200,105,0,6.57,9.72
+reserve_broad,ordered,37.607,45.596,200,101,0,6.06,10.08
+reserve_route,ordered,37.607,45.596,200,101,0,6.06,10.08
+reserve_broad,lexical,51.774,55.657,108,29,11,1.54,6.48
+reserve_route,lexical,51.774,55.657,108,29,11,1.54,6.48
+reserve_broad,calendar,59.487,28.205,195,2,63,-37.95,-24.49
+reserve_route,calendar,59.487,59.487,195,0,0,0.0,0.0
+reserve_broad,suite,75.485,79.017,1444,51,0,2.43,4.78
+reserve_route,suite,75.485,76.247,1444,11,0,0.34,1.26
+reserve_route_vs_reserve_broad,complete,28.5,28.5,200,0,0,0.0,0.0
+reserve_route_vs_reserve_broad,calendar,28.205,59.487,195,63,2,24.49,37.95
+reserve_route_vs_reserve_broad,suite,79.017,76.247,1444,0,40,-3.89,-1.8

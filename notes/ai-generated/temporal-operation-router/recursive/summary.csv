@@ -1,0 +1,4 @@
+arm,groups,hit,complete,aligned,lexical,pairs,ordered,reversed,tied,mean_pct,lexical_den,calendar
+recursive_base,2745,1270,41,108,354,30952,7281,215,11,55.44,783,115
+recursive_broad,2745,1457,55,108,391,30952,8712,231,13,63.471,783,55
+recursive_route,2745,1457,55,108,391,30952,8712,231,13,63.471,783,115

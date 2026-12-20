@@ -13,6 +13,7 @@ from competing_audit import interval
 from dual_pack import sources
 from identity_slots_dates import verify
 from measure import files, group_sources, save, unpack
+from operation_router_dense import restore_compact
 from operation_router_more import SIZES
 from operation_router_pack import NAME, restore
 from operation_router_trial import compare
@@ -96,6 +97,7 @@ def stronger(groups, rubric, selected):
 
 def score(s, notes, prior, lab):
     verify(notes, lab, "extra-seal.csv", NAME)
+    verify(notes, lab, "dense-seal.csv", NAME)
     score_clocks(notes, lab)
     score_units(s, prior, lab)
     routes = {
@@ -104,6 +106,7 @@ def score(s, notes, prior, lab):
         if r["route"] == "sequence"
     }
     rows = []
+    projected = []
     src = s / "beam-full-2026-12-17/sources"
     for split, path in files(src / "100K/data.parquet", src, src / "10M"):
         for batch in pq.ParquetFile(path).iter_batches(
@@ -122,6 +125,8 @@ def score(s, notes, prior, lab):
                 for cat, group in ast.literal_eval(raw["probing_questions"]).items()
                 for q in group
             ]
+            dense = load(lab / "dense" / file)
+            initial = load(prior / "view" / file)
             clips = load(lab / "clips" / file)
             extra = load(lab / "extra" / file)
             for i, (cat, q) in enumerate(tasks, 1):
@@ -133,6 +138,45 @@ def score(s, notes, prior, lab):
                     groups = group_sources(q, turns)
                 for arm in READERS:
                     routes.pop((n, arm))
+                    original = initial[i - 1][arm][2]
+                    original_text = {
+                        k: [
+                            bank[k][j]
+                            for j in ids
+                            if any(c.isalnum() for c in bank[k][j][2])
+                        ]
+                        for k, ids in original.items()
+                    }
+                    selections = [
+                        (
+                            "original",
+                            192,
+                            {k: xs for k, xs in original_text.items() if xs},
+                        )
+                    ]
+                    for limit, method in product((192, *SIZES), ("short", "dense")):
+                        _, content = restore_compact(
+                            bank, dense.pop(f"{n}_{arm}_{limit}_{method}")
+                        )
+                        selections.append((method, limit, content))
+                    for method, limit, content in selections:
+                        if cat == "event_ordering":
+                            metrics = ordering(groups, q["rubric"], content)
+                            strength = (
+                                stronger(groups, q["rubric"], content)
+                                if metrics["aligned"]
+                                else 0
+                            )
+                            projected.append(
+                                dict(
+                                    name=n,
+                                    arm=arm,
+                                    method=method,
+                                    limit=limit,
+                                    stronger=strength,
+                                    **metrics,
+                                )
+                            )
                     for limit in (192, *SIZES):
                         parts = (
                             clips[i - 1][arm]
@@ -166,7 +210,7 @@ def score(s, notes, prior, lab):
                         if cat == "temporal_reasoning":
                             r["calendar"] = int(dates(q, groups, selected) or 0)
                         rows.append(r)
-            assert not extra
+            assert not extra and not dense
     assert not routes
     save(lab / "breadth.csv", rows)
     totals = []
@@ -202,6 +246,39 @@ def score(s, notes, prior, lab):
                 )
             )
     save(lab / "extended.csv", totals)
+    save(lab / "projected.csv", projected)
+    strengths = []
+    for arm in READERS:
+        base = {
+            r["name"]: r["complete"]
+            for r in rows
+            if r["arm"] == arm
+            and r["limit"] == 192
+            and r["category"] == "event_ordering"
+        }
+        for method, limit in [
+            ("original", 192),
+            *product(("short", "dense"), (192, *SIZES)),
+        ]:
+            block = [
+                r
+                for r in projected
+                if r["arm"] == arm and r["limit"] == limit and r["method"] == method
+            ]
+            assert len(block) == 200
+            strengths.append(
+                dict(
+                    arm=arm,
+                    method=method,
+                    limit=limit,
+                    **{
+                        k: sum(r[k] for r in block)
+                        for k in ("complete", "hit", "lexical", "stronger")
+                    },
+                    **interval(base, {r["name"]: r["complete"] for r in block}),
+                )
+            )
+    save(lab / "strength.csv", strengths)
 
 
 if __name__ == "__main__":

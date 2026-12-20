@@ -245,3 +245,5 @@ The [original BibTeX](archive/nornicdb/docs/research/papers/persistence-semantic
 [Elapsed time with missing years](notes/ai-generated/temporal-elapsed/README.md) · [Methods, sources and proof limits](notes/ai-generated/temporal-elapsed/methods.md) · 20 December 2026.
 
 [Activity instances and competing dates](notes/ai-generated/temporal-activity-instance/README.md) · [Methods, proofs and sources](notes/ai-generated/temporal-activity-instance/methods.md) · 20 December 2026.
+
+[Operation routing and interval order](notes/ai-generated/temporal-operation-router/README.md) · [Methods, proofs and sources](notes/ai-generated/temporal-operation-router/methods.md) · 20 December 2026.

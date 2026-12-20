@@ -1,0 +1,4 @@
+arm,groups,hit,complete,aligned,lexical,pairs,ordered,reversed,tied,mean_pct,lexical_den,calendar
+reserve_base,2745,1142,43,108,357,30952,5067,96,11,53.234,783,116
+reserve_broad,2745,1358,57,108,388,30952,6617,126,13,61.328,783,55
+reserve_route,2745,1358,57,108,388,30952,6617,126,13,61.328,783,116

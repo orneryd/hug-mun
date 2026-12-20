@@ -1,0 +1,9 @@
+cut,mode,axis,n,correct,wrong,withheld,true_ties,predicted_ties,relay
+arrival,explicit,receipt,153,110,43,0,14,0,37
+arrival,explicit,observed,153,15,0,138,14,2,37
+arrival,m720,receipt,153,110,43,0,14,0,37
+arrival,m720,observed,153,105,0,48,14,8,37
+final,explicit,receipt,153,110,43,0,14,0,37
+final,explicit,observed,153,15,0,138,14,2,37
+final,m720,receipt,153,110,43,0,14,0,37
+final,m720,observed,153,105,0,48,14,8,37
