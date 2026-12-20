@@ -225,3 +225,5 @@ The [original BibTeX](archive/nornicdb/docs/research/papers/persistence-semantic
 [Timelines with linked source excerpts](notes/ai-generated/temporal-source-links/README.md) · [Methods and sources](notes/ai-generated/temporal-source-links/methods.md) · 19 December 2026.
 
 [Checking source words before calculating elapsed days](notes/ai-generated/temporal-source-witness/README.md) · [Methods and sources](notes/ai-generated/temporal-source-witness/methods.md) · 19 December 2026.
+
+[One assertion per event](notes/ai-generated/temporal-assertion-choice/README.md) · [Methods and sources](notes/ai-generated/temporal-assertion-choice/methods.md) · 19 December 2026.

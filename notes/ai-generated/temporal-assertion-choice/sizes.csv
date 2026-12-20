@@ -1,0 +1,3 @@
+panel,n,calls,invalid,mean_chars,max_chars,mean_tokens,max_tokens
+temporal,200,400,0,2417.1,3871,618.1,969
+fiction,20,20,0,350.1,399,102.2,114

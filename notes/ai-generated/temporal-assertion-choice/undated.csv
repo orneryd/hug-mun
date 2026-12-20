@@ -1,0 +1,7 @@
+metric,arm,before,after,n,wins,losses,low_pp,high_pp
+source,all,108,129,195,32,11,4.12,17.53
+source,interleave,108,133,195,28,3,7.81,18.18
+calendar,all,100,77,195,0,23,-16.49,-7.57
+calendar,interleave,100,94,195,0,6,-5.64,-1.02
+first,all,58,66,195,22,14,-1.04,9.79
+first,interleave,58,58,195,0,0,0.0,0.0
