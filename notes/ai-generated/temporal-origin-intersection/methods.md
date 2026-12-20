@@ -29,3 +29,16 @@ bash scripts/ledger-first/replay-origin-intersection.sh "$(mktemp -d)/study"
 ```
 
 The recorded run rebuilt the [previous pipeline](../../../scripts/ledger-first/replay-precision.sh) separately and passed its verified directory as the [wrapper’s](../../../scripts/ledger-first/replay-origin-intersection.sh) optional second argument. The linker warned about duplicate -lobjc. Fourteen prior focused tests and the new constructed cases passed. A fresh offline replay matched every table byte for byte.
+
+## Early evidence follow-up
+
+[Plan](early-plan.md) c372b80 · [Diagnostic](../../../scripts/ledger-first/origin_early.py) and [frozen decisions](early/distinct.csv) 36ad88d. Inspect the same identity candidates before requiring a grounded selected role. Count positions with at least one candidate passing each condition. A peer must come from another turn. Related mentions share a canonical action and at least one identifying field without a veto. Date compatibility requires the same month and day with no conflicting explicit years. The attribution check requires different known observers and wording. Neither related wording nor a shared day grants answer credit. Full predictions, original intersections and claim decisions matched the primary study byte for byte.
+
+For plates, first require the detail policy. Where no shared motion cue exists, count the registered vehicles agreeing on every shared visible character at the cutoff. Require exactly one. Constructed checks include a shared prefix, a distinguishing fragment and incompatible characters. Using the same verified precision directory and the primary Lean build, run the [follow-up replay](../../../scripts/ledger-first/replay-origin-early.sh) from the repository root.
+
+```bash
+export LEAN_PATH="$primary/build"
+bash scripts/ledger-first/replay-origin-early.sh "$(mktemp -d)/early" "$precision"
+```
+
+Here primary is the primary replay directory and precision its prior study directory. All follow-up tables reproduced byte for byte. The additional run compared 2,009 typed intersections including controls and the unchanged primary inputs against Lean. The plate selectivity predicate itself is tested in Python.

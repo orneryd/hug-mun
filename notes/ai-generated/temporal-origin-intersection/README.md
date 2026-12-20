@@ -39,6 +39,20 @@ All methods retained nine verified dates and two complete pairs. For original an
 
 In a [constructed history](results/histories.csv) the candidate sets were {1, 2, 3}, {2, 3, 4} and {1, 2, 4}. Only 2 appeared in all three. Withdrawing the third report reopened the choice between 2 and 3. A separate example kept the conclusion because independent support survived. The 19 checks use supplied provenance and revision links. They test how to reason over typed records. Automatic extraction of those links remains open.
 
+## Exploratory follow-up
+
+We [looked earlier](early-plan.md) in the same contexts. Fourteen of the 17 ambiguous endpoints had another candidate in a different turn. Thirteen had a related mention. Seven had a proposal for the requested time relationship. Only one had a grounded relationship in the other turn, and it failed the date compatibility test. Four had compatible days, a separate overlapping count. The parser found no independent source among the related mentions. [All 17 cases](early/leads.csv)
+
+We also checked whether the shared characters in a partial plate distinguish one of the three registered vehicles. The behavior rule stayed available. This prevented the known wrong assignment for the shifted landmark. It retained the correct match for the original sighting. We designed the change after seeing the failure. It needs new cases with unseen vehicles and misleading independent observations.
+
+| Follow-up at receipt → final | Correct | Wrong | Ambiguous | Conflict | Unknown | Withheld |
+|---|---:|---:|---:|---:|---:|---:|
+| Original 18 | 5 → 10 | 0 → 0 | 11 → 6 | 0 → 0 | 2 → 2 | 13 → 8 |
+| 16 location variants | 1 → 4 | 0 → 0 | 15 → 12 | 0 → 0 | 0 → 0 | 15 → 12 |
+| 3 clock variants | 2 → 3 | 0 → 0 | 1 → 0 | 0 → 0 | 0 → 0 | 1 → 0 |
+
+[Case records](early/distinct.csv) · [Counts](early/distinct-summary.csv). All BEAM predictions remained unchanged.
+
 ## Next test
 
-Search for provisional corroboration before requiring the requested date link. Keep exact answer checks in place. Measure how many of the 17 positions have usable supporting evidence. For the fictional reports, measure how many vehicles could share a clue before using it to join two observations.
+Distinguish a later clarification by the same narrator from independent corroboration. Test whether a speaker can add an event detail, revise a date or resolve a pronoun without becoming a second witness. Include two similar events and later contradictions. Measure incorrect joins alongside successful ones.
