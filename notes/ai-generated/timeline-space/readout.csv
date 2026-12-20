@@ -1,0 +1,9 @@
+group,arm,n,exact,contains,length
+fiction,legend,1,0,0,0
+fiction,plain,1,0,1,0
+full,legend,12,0,0,11
+full,plain,12,0,0,10
+short,legend,12,0,0,0
+short,plain,12,5,9,0
+short,three,12,4,10,0
+short,three_legend,12,0,0,0

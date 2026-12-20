@@ -1,0 +1,6 @@
+case,tick,sources,active_account,last_receipt
+first,27,first,10,10
+independent,28,first independent,disputed,12
+correction,29,correction independent,12,12
+quote,30,correction independent,12,10
+asof_before_correction,30,first independent,disputed,12

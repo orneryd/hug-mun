@@ -293,3 +293,5 @@ The [original BibTeX](archive/nornicdb/docs/research/papers/persistence-semantic
 [Where did BEAM lose credit?](notes/ai-generated/document-evidence/README.md) · [Methods and sources](notes/ai-generated/document-evidence/methods.md) · 20 December 2026.
 
 [Where does the second search lose evidence?](notes/ai-generated/evidence-gaps/README.md) · [Methods and sources](notes/ai-generated/evidence-gaps/methods.md) · 20 December 2026.
+
+[Can the reader use the extra evidence?](notes/ai-generated/timeline-space/README.md) · [Methods and sources](notes/ai-generated/timeline-space/methods.md) · 20 December 2026.
