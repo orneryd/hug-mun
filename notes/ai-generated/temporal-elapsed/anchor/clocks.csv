@@ -1,0 +1,3 @@
+cut,mode,n,relay,correct,wrong,ambiguous,unknown,conflict,withheld,time_right,time_wrong,time_withheld,reason_ambiguous,reason_absent,reason_outside,reason_unknown,reason_conflict,reason_qualified,reason_unspecified,joint_right,joint_wrong
+arrival,nearest,18,2,6,0,10,2,0,12,15,0,3,0,0,0,1,0,2,0,5,0
+final,nearest,18,2,11,0,5,2,0,7,15,0,3,0,0,0,1,0,2,0,9,0

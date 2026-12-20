@@ -1,0 +1,9 @@
+arm,method,policy,unselected,explicit,absent,invalid,ambiguous,placed,pairs
+reserve,first,within,96,142,158,0,0,4,60
+reserve,first,nearest,96,142,12,0,0,150,146
+reserve,qwen,within,252,60,85,0,0,3,25
+reserve,qwen,nearest,252,60,8,0,1,79,69
+recursive,first,within,98,144,154,0,0,4,62
+recursive,first,nearest,98,144,24,0,0,134,139
+recursive,qwen,within,254,59,83,0,0,4,25
+recursive,qwen,nearest,254,59,14,0,1,72,65
