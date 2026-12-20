@@ -1,0 +1,41 @@
+report,cut,before,fields,qualified,status,after,pool
+r01,arrival,0,2,0,ambiguous,0,1 2
+r01,final,1,2,0,accepted,1,1
+r02,arrival,2,0,0,accepted,2,2
+r02,final,2,0,0,accepted,2,2
+r03,arrival,0,0,0,unknown,0,
+r03,final,0,0,0,unknown,0,
+r04,arrival,3,0,0,accepted,3,3
+r04,final,3,0,0,accepted,3,3
+r05,arrival,1,0,0,accepted,1,1
+r05,final,1,0,0,accepted,1,1
+r06,arrival,0,2,1,ambiguous,0,1 2 3
+r06,final,0,2,1,ambiguous,0,1 2 3
+r07,arrival,2,0,0,accepted,2,2
+r07,final,2,0,0,accepted,2,2
+r08,arrival,0,2,1,ambiguous,0,1 2 3
+r08,final,0,2,1,ambiguous,0,1 2 3
+r09,arrival,0,2,0,accepted,3,3
+r09,final,0,2,0,accepted,3,3
+r10,arrival,0,0,0,ambiguous,0,1 2 3
+r10,final,0,0,0,ambiguous,0,1 2 3
+r11,arrival,0,2,1,ambiguous,0,1 2
+r11,final,2,2,1,accepted,2,2
+r12,arrival,0,0,0,unknown,0,
+r12,final,0,0,0,unknown,0,
+r13,arrival,3,1,0,accepted,3,3
+r13,final,3,1,0,accepted,3,3
+r14,arrival,0,0,0,unknown,0,
+r14,final,0,0,0,unknown,0,
+r15,arrival,0,0,0,ambiguous,0,1 2 3
+r15,final,0,0,0,ambiguous,0,1 3
+r16,arrival,0,2,1,ambiguous,0,1 2 3
+r16,final,2,2,1,accepted,2,2
+r17,arrival,0,1,1,ambiguous,0,1 2 3
+r17,final,1,1,1,accepted,1,1
+r18,arrival,0,0,0,ambiguous,0,1 2 3
+r18,final,3,0,0,accepted,3,3
+r19,arrival,0,2,0,ambiguous,0,1 2
+r19,final,0,2,0,ambiguous,0,1 2
+r20,arrival,0,0,0,unknown,0,
+r20,final,0,0,0,unknown,0,
