@@ -231,6 +231,21 @@ def score(s, notes, prior, router, lab):
     verify(notes, router, "seal.csv", NAME)
     verify(notes, router, "dense-seal.csv", NAME)
     police(notes, lab)
+    methods = {
+        n: ["previous"]
+        + (
+            [m + suffix for m in MODES for suffix in ("", "_action")]
+            if n in SIZES
+            else []
+        )
+        + (list(UNION) if n in EXTENDED else [])
+        for n in sorted(set(SIZES + EXTENDED))
+    }
+    coverage(s, notes, prior, router, lab, methods, "direct", True)
+
+
+def coverage(s, notes, prior, router, lab, methods, route_arm, include_union=False):
+    """Audit compact report pointers from a sealed sequence retrieval trial."""
     for f in ("police.csv", "answers.csv"):
         shutil.copyfile(router / f, lab / f)
     reports(notes, lab)
@@ -241,16 +256,6 @@ def score(s, notes, prior, router, lab):
         (r["name"], int(r["limit"])): r
         for r in csv_rows(router / "projected.csv")
         if r["arm"] == "reserve" and r["method"] == "dense"
-    }
-    methods = {
-        n: ["previous"]
-        + (
-            [m + suffix for m in MODES for suffix in ("", "_action")]
-            if n in SIZES
-            else []
-        )
-        + (list(UNION) if n in EXTENDED else [])
-        for n in sorted(set(SIZES + EXTENDED))
     }
     rows = []
     audit = defaultdict(Counter)
@@ -270,7 +275,8 @@ def score(s, notes, prior, router, lab):
             initial = load(prior / "view" / file)
             dense = load(router / "dense" / file)
             packets = load(lab / "packets" / file)
-            packets.update(load(lab / "union" / file))
+            if include_union:
+                packets.update(load(lab / "union" / file))
             tasks = [
                 (cat, q)
                 for cat, group in ast.literal_eval(raw["probing_questions"]).items()
@@ -286,7 +292,7 @@ def score(s, notes, prior, router, lab):
                         for x in corrected[cat]
                     )
                     groups = group_sources(q, turns)
-                routed = f"{name}_direct_192" in packets
+                routed = f"{name}_{route_arm}_192" in packets
                 if not routed:
                     assert cat != "event_ordering"
                     content = {

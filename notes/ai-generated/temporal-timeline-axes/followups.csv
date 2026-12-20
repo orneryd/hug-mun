@@ -1,0 +1,15 @@
+policy,depth,branches,worst,best,uniform,simulated,next_field
+fixed,0,1,12,12,12.0,12,r05_minute
+fixed,1,2,9,9,9.0,9,r06_vehicle
+fixed,2,4,8,8,8.0,8,r16_minute
+fixed,3,12,7,7,7.0,7,r19_vehicle
+fixed,4,24,6,6,6.0,6,r20_minute
+fixed,5,120,1,0,0.667,1,r20_vehicle
+fixed,6,180,0,0,0.0,0,
+adaptive,0,1,12,12,12.0,12,r20_minute
+adaptive,1,5,7,6,6.733,7,r05_minute
+adaptive,2,10,4,3,3.667,4,r06_vehicle
+adaptive,3,20,3,2,2.667,3,r16_minute
+adaptive,4,60,2,1,1.667,2,r19_vehicle
+adaptive,5,120,1,0,0.667,1,r20_vehicle
+adaptive,6,180,0,0,0.0,0,

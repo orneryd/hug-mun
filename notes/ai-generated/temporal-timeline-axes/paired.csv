@@ -1,0 +1,17 @@
+limit,before,after,field,change_pp,n,wins,losses,low_pp,high_pp
+192,previous,terms,complete,0.0,200,0,0,0.0,0.0
+192,previous,terms,hit,0.0,200,0,0,0.0,0.0
+192,previous,terms,supported,2.416,108,32,22,-0.33,5.11
+192,previous,terms,correct,2.095,108,31,20,-0.79,5.11
+192,previous,expand,complete,0.0,200,0,0,0.0,0.0
+192,previous,expand,hit,1.458,200,41,16,0.57,2.41
+192,previous,expand,supported,2.928,108,33,23,0.17,5.73
+192,previous,expand,correct,2.465,108,30,20,-0.51,5.56
+384,previous,terms,complete,0.5,200,1,0,0.0,1.5
+384,previous,terms,hit,0.056,200,1,0,0.0,0.17
+384,previous,terms,supported,3.265,108,36,24,-0.3,6.87
+384,previous,terms,correct,2.072,108,31,18,-1.71,6.02
+384,previous,expand,complete,0.0,200,1,1,-1.5,1.5
+384,previous,expand,hit,0.218,200,13,5,-0.18,0.62
+384,previous,expand,supported,2.91,108,38,26,-0.63,6.51
+384,previous,expand,correct,1.748,108,32,20,-2.03,5.67

@@ -120,7 +120,7 @@ def pilot(s, prior, lab, extend=False):
     )
 
 
-def infer(folder):
+def infer(folder, alphabet=None):
     cache = folder / "cache"
     cache.mkdir(exist_ok=True)
     rows = []
@@ -142,7 +142,7 @@ def infer(folder):
                 valid = ans["finish_reason"] == "stop" and (
                     value == "?"
                     or 0 < len(value) <= r["n"]
-                    and set(value) <= set(string.ascii_uppercase[: r["n"]])
+                    and set(value) <= set(alphabet or string.ascii_uppercase[: r["n"]])
                 )
                 f.write_text(
                     json.dumps(

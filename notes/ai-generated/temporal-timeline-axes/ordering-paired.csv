@@ -1,0 +1,10 @@
+before,after,delta_pp,n,wins,losses,low_pp,high_pp
+draft,strong,-0.2895,200,27,33,-0.72,0.11
+draft,early,-0.3473,200,28,34,-0.84,0.06
+draft,day,-0.0236,200,0,2,-0.07,0.0
+draft,qwen,-0.5671,200,31,40,-1.11,-0.07
+draft,isolated,-0.5671,200,31,40,-1.11,-0.07
+draft,oracle,4.481,200,108,0,3.65,5.34
+day,strong,-0.2658,200,29,31,-0.69,0.13
+strong,qwen,-0.2776,200,40,42,-0.75,0.19
+qwen,isolated,0.0,200,0,0,0.0,0.0
