@@ -201,3 +201,5 @@ The [original BibTeX](archive/nornicdb/docs/research/papers/persistence-semantic
 [Uncertainty attached to assertions and time relationships](notes/ai-generated/temporal-qualifier-scope/README.md) · [Methods and sources](notes/ai-generated/temporal-qualifier-scope/methods.md) · 19 December 2026.
 
 [Event certainty and precision of time and location](notes/ai-generated/temporal-precision/README.md) · [Methods and sources](notes/ai-generated/temporal-precision/methods.md) · 19 December 2026.
+
+[Independent observations and candidate intersections](notes/ai-generated/temporal-origin-intersection/README.md) · [Methods and sources](notes/ai-generated/temporal-origin-intersection/methods.md) · 19 December 2026.

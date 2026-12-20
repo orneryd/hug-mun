@@ -4,6 +4,8 @@ Research on memory, evidence and corrections in [NornicDB](https://github.com/or
 
 **When three reports repeat one observation, what should an agent still believe?** The examples trace a claim to its sources, replay what was known at a given time and identify decisions that need another look.
 
+[Public research site and BEAM progress](https://hug-mun-architecture.corkyfern6.chatgpt.site/#beam) · [Interactive memory guide](https://hug-mun-architecture.corkyfern6.chatgpt.site/#lab)
+
 ## Read
 
 | Material | Entry point |
