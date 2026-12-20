@@ -1,0 +1,13 @@
+advice,applied,best,days,error,id,matches,version
+CORRECT,True,past,4 5 6 7,TEMPORAL_NO_OVERLAP,whole,1,v2
+CORRECT,True,past,5 6,TEMPORAL_NO_OVERLAP,inside,1,v2
+CORRECT,True,past,4 5,TEMPORAL_NO_OVERLAP,left,1,v2
+CORRECT,True,past,6 7,TEMPORAL_NO_OVERLAP,right,1,v2
+CORRECT,False,earlier,,TEMPORAL_NO_OVERLAP,crossing,0,v1
+CORRECT,False,past,,TEMPORAL_NO_OVERLAP,ambiguous,2,v1
+CORRECT,False,past,,TEMPORAL_NO_OVERLAP,unauthorized,1,v1
+CORRECT,False,earlier,,TEMPORAL_NO_OVERLAP,stale,0,v1
+CORRECT,False,past,,TEMPORAL_NO_OVERLAP,rumor,1,v1
+CORRECT,False,past,,TEMPORAL_NO_OVERLAP,duplicate,1,v1
+CORRECT,False,earlier,,TEMPORAL_NO_OVERLAP,inverted,0,v1
+CORRECT,False,earlier,,CARDINALITY,cardinality,0,v1

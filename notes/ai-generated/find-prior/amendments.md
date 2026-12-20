@@ -1,0 +1,7 @@
+# AI-generated control protocol · A late change to part of a period
+
+Codex · 20 December 2026 · Exploratory development fixtures · Independent review pending
+
+Remove prior report identifiers from the input. Keep subject, property, dates, previous value, correction intent and permission as trusted fixture inputs. Predict that only a single matching source covering the entire interval will permit a revision following a positive review. Compare local Qwen3 0.6B binary review to forced approval and forced refusal. Use the earlier binary prompt once per rejection. Check every constructed case after a close and reopen, including duplicates, ambiguity, a boundary crossing, unrelated records, stale values and insufficient permission. Stop after one run per arm. Measure accepted correct and incorrect changes, preserved originals, current state and the exact day-by-day difference. One writer, isolated synthetic January 2026 history per case, no answer benchmark.
+
+An initial forced-approval pilot chose the preceding testing period on two of the four valid amendments. Retain this broad comparison. In the exploratory second pass, link only eligible targets when any exist, otherwise keep broad subject and property links for review. Preserve the full count of eligible candidates for the decision. Pass the selected text, the incoming report and the violation class to the same reviewer. Both passes use fixed three-coordinate test vectors.

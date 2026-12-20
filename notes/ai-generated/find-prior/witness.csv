@@ -1,0 +1,37 @@
+report,stage,possible,eligible,Joint,Joint_pair,Flat,Flat_pair,Recent,Recent_pair,Destination,Destination_pair
+r01,arrival,v1,,,0,r01,0,,0,,0
+r02,arrival,v2,,,0,r02 r01,0,r02 r01,0,,0
+r04,arrival,v3,,,0,r04 r01,0,r04 r02,0,,0
+r05,arrival,v1,,,0,r05 r01,0,r05 r04,0,,0
+r06,arrival,v1 v2,,,0,r06 r01,0,r06 r05,0,,0
+r07,arrival,v2,,,0,r07 r01,0,r02 r01,0,,0
+r08,arrival,v1,,,0,r08 r01,0,r02 r01,0,,0
+r09,arrival,v3,,,0,r09 r04,0,r09 r08,0,,0
+r10,arrival,v1 v2,,,0,r10 r08,0,r05 r04,0,,0
+r11,arrival,v1 v2,,,0,r11 r02,0,r02 r01,0,,0
+r13,arrival,v3,,,0,r13 r09,0,r10 r09,0,,0
+r14,arrival,v1,,,0,r14 r01,0,r14 r13,0,,0
+r15,arrival,v1 v2,,,0,r15 r10,0,r15 r14,0,,0
+r16,arrival,v1 v2,,,0,r16 r01,0,r02 r01,0,,0
+r17,arrival,v1,,r17 r11,0,r17 r09,0,r09 r08,0,r17 r11,0
+r18,arrival,v3,,r17 r10,0,r18 r13,0,r14 r13,0,r17 r10,0
+r19,arrival,v1 v2,,r17 r10,0,r19 r08,0,r19 r18,0,r17 r10,0
+r20,arrival,v1 v2 v3,,,0,r20 r10,0,r11 r10,0,,0
+r01,final,v1,,r17 r16,0,r01 r05,0,r05 r04,0,r17 r16,0
+r02,final,v2,,r17 r11,0,r02 r11,0,r11 r10,0,r17 r11,0
+r04,final,v3,,r17 r11,0,r04 r05,0,r05 r04,0,r17 r11,0
+r05,final,v1,,r17 r11,0,r05 r01,0,r05 r04,0,r17 r11,0
+r06,final,v1 v2,,r17 r16,0,r06 r08,0,r20 r19,0,r17 r16,0
+r07,final,v2,,r17 r11,0,r07 r11,0,r08 r07,0,r17 r11,0
+r08,final,v1,,r17 r16,0,r08 r16,0,r17 r16,0,r17 r16,0
+r09,final,v3,,r17 r15,0,r09 r17,0,r18 r17,0,r17 r15,0
+r10,final,v1,r17,r17 r10,1,r10 r15,0,r11 r10,0,r17 r10,1
+r11,final,v2,r17,r17 r11,1,r11 r02,0,r02 r01,0,r17 r11,1
+r13,final,v3,,r17 r16,0,r13 r18,0,r14 r13,0,r17 r16,0
+r14,final,v1,,r17 r11,0,r14 r01,0,r15 r14,0,r17 r11,0
+r15,final,v1,r17,r17 r15,1,r15 r10,0,r15 r14,0,r17 r15,1
+r16,final,v2,r17,r17 r16,1,r16 r01,0,r02 r01,0,r17 r16,1
+r17,final,v1,,r17 r11,0,r17 r09,0,r09 r08,0,r17 r11,0
+r18,final,v3,,r17 r10,0,r18 r13,0,r14 r13,0,r17 r10,0
+r19,final,v1 v2,,r17 r10,0,r19 r08,0,r19 r18,0,r17 r10,0
+r20,final,v1 v2 v3,,,0,r20 r10,0,r11 r10,0,,0
