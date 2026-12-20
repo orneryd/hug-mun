@@ -114,7 +114,9 @@ def validate(panel, words, obj):
     return obj
 
 
-def acquire(s, notes, lab, *, builder=packet, validator=validate, cap=2_000_000):
+def acquire(
+    s, notes, lab, *, builder=packet, validator=validate, cap=2_000_000, inventory=jobs
+):
     if not __debug__ or os.getenv("ALLOW_LUNA") != "1":
         raise RuntimeError("Explicit opt-in required")
     sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "beam-full"))
@@ -122,7 +124,7 @@ def acquire(s, notes, lab, *, builder=packet, validator=validate, cap=2_000_000)
 
     assert 0 < cap <= 2_000_000
     api.CAP = cap
-    work = {identity(builder(p, w)): (p, w) for p, w in jobs(s, notes)}
+    work = {identity(builder(p, w)): (p, w) for p, w in inventory(s, notes)}
     print(Counter(p for p, _ in work.values()), flush=True)
     client = api.Client(lab)
 

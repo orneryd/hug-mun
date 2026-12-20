@@ -40,7 +40,7 @@ def query_roles(s, notes, prior, raw):
         yield n, q
 
 
-def run(s, notes, lab, prior):
+def run(s, notes, lab, prior, *, experiment=None):
     out = lab / "output"
     stage = prior / "prior/prior/prior/prior/prior/prior"
     dates = prior_verified(s, notes, stage, lab)
@@ -62,9 +62,20 @@ def run(s, notes, lab, prior):
     qs = dict(query_roles(s, notes, prior_fields, raw))
     panels = {}
     rows, preds, tests, requests, gates = [], [], [], [], []
-    symbols = police(s, notes, raw, out, policy=policy)
+    arms = experiment.arms if experiment else ARMS
+    symbols = (
+        experiment.reports(s, notes, raw, out)
+        if experiment
+        else police(s, notes, raw, out, policy=policy)
+    )
     with DB(stage / "prior/prior/ledgerprobe", lab / "facts.log") as db:
-        claims = install_claims(db, sources(s, notes), prior_fields, raw)
+        windows = sources(s, notes)
+        original = install_claims(db, windows, prior_fields, raw)
+        readings = (
+            experiment.install(db, windows, prior_fields, raw, original)
+            if experiment
+            else {arm: original for arm in arms}
+        )
         for n, scope, context, turns, bank in records(s, notes, prior / "prior/prior"):
             assert context == base[n]["context"]
             selected = initial[n].copy()
@@ -83,7 +94,8 @@ def run(s, notes, lab, prior):
                 options[k] = {
                     uid for uid, x in desc.items() if supports(compare(qs[n][k][0], x))
                 }
-            for arm in ARMS:
+            for arm in arms:
+                claims = readings[arm]
                 name = n + "/" + arm
                 panel, req, _, _ = build_panel(
                     name, scope, turns, bank, selected, typed[n], dates, asks[n], gates
@@ -124,8 +136,10 @@ def run(s, notes, lab, prior):
                         "oldRole": f["role"],
                         "asked": f["requested"],
                         "proposed": qs[n][k][1],
-                        "sourcePass": arm in ("both", "source"),
-                        "questionPass": arm in ("both", "question"),
+                        "sourcePass": experiment is not None
+                        or arm in ("both", "source"),
+                        "questionPass": experiment is not None
+                        or arm in ("both", "question"),
                         "links": links,
                     }
                     tests.append(g)

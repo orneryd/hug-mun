@@ -1,0 +1,121 @@
+report,cut,arm,place,pattern,options,reason,answer
+r01,arrival,checked,B,Q7???,1,accepted,1
+r01,arrival,fresh,,Q7???,,unknown,0
+r01,arrival,supplement,B,Q7???,1,accepted,1
+r01,final,checked,B,Q7???,1,accepted,1
+r01,final,fresh,,Q7???,,unknown,0
+r01,final,supplement,B,Q7???,1,accepted,1
+r02,arrival,checked,J,Q7???,2,accepted,2
+r02,arrival,fresh,J,Q7???,2,accepted,2
+r02,arrival,supplement,J,Q7???,2,accepted,2
+r02,final,checked,J,Q7???,2,accepted,2
+r02,final,fresh,J,Q7???,2,accepted,2
+r02,final,supplement,J,Q7???,2,accepted,2
+r03,arrival,checked,B,Q7???,1,accepted,1
+r03,arrival,fresh,,?????,,unknown,0
+r03,arrival,supplement,B,Q7???,1,accepted,1
+r03,final,checked,B,Q7???,1,accepted,1
+r03,final,fresh,,?????,,unknown,0
+r03,final,supplement,B,Q7???,1,accepted,1
+r04,arrival,checked,Q,R2???,3,accepted,3
+r04,arrival,fresh,Q,?????,3,accepted,3
+r04,arrival,supplement,Q,R2???,3,accepted,3
+r04,final,checked,Q,R2???,3,accepted,3
+r04,final,fresh,Q,?????,3,accepted,3
+r04,final,supplement,Q,R2???,3,accepted,3
+r05,arrival,checked,B,Q7M??,1,accepted,1
+r05,arrival,fresh,B,?????,1,accepted,1
+r05,arrival,supplement,B,Q7M??,1,accepted,1
+r05,final,checked,B,Q7M??,1,accepted,1
+r05,final,fresh,B,?????,1,accepted,1
+r05,final,supplement,B,Q7M??,1,accepted,1
+r06,arrival,checked,C,Q7???,1 2,ambiguous,0
+r06,arrival,fresh,C,?????,1 2 3,ambiguous,0
+r06,arrival,supplement,C,Q7???,1 2,ambiguous,0
+r06,final,checked,C,Q7???,1 2,ambiguous,0
+r06,final,fresh,C,?????,1 2 3,ambiguous,0
+r06,final,supplement,C,Q7???,1 2,ambiguous,0
+r07,arrival,checked,C,???49,2,accepted,2
+r07,arrival,fresh,,???49,,unknown,0
+r07,arrival,supplement,C,???49,2,accepted,2
+r07,final,checked,C,???49,2,accepted,2
+r07,final,fresh,,???49,,unknown,0
+r07,final,supplement,C,???49,2,accepted,2
+r08,arrival,checked,C,?????,1 2 3,ambiguous,0
+r08,arrival,fresh,C,?????,1 2 3,ambiguous,0
+r08,arrival,supplement,C,?????,1 2 3,ambiguous,0
+r08,final,checked,C,?????,1 2 3,ambiguous,0
+r08,final,fresh,C,?????,1 2 3,ambiguous,0
+r08,final,supplement,C,?????,1 2 3,ambiguous,0
+r09,arrival,checked,C,?2??8,3,accepted,3
+r09,arrival,fresh,C,?????,1 2 3,ambiguous,0
+r09,arrival,supplement,C,?2??8,3,accepted,3
+r09,final,checked,C,?2??8,3,accepted,3
+r09,final,fresh,C,?????,1 2 3,ambiguous,0
+r09,final,supplement,C,?2??8,3,accepted,3
+r10,arrival,checked,D,?????,1 2 3,ambiguous,0
+r10,arrival,fresh,,?????,,unknown,0
+r10,arrival,supplement,D,?????,1 2 3,ambiguous,0
+r10,final,checked,D,?????,1,accepted,1
+r10,final,fresh,,?????,,unknown,0
+r10,final,supplement,D,?????,1,accepted,1
+r11,arrival,checked,Q,?????,1 2 3,ambiguous,0
+r11,arrival,fresh,,Q7???,,unknown,0
+r11,arrival,supplement,Q,Q7???,1 2,ambiguous,0
+r11,final,checked,Q,?????,2,accepted,2
+r11,final,fresh,,Q7???,,unknown,0
+r11,final,supplement,Q,Q7???,2,accepted,2
+r12,arrival,checked,D,?????,1 2 3,ambiguous,0
+r12,arrival,fresh,,?????,,unknown,0
+r12,arrival,supplement,D,?????,1 2 3,ambiguous,0
+r12,final,checked,D,?????,1,accepted,1
+r12,final,fresh,,?????,,unknown,0
+r12,final,supplement,D,?????,1,accepted,1
+r13,arrival,checked,B,R????,3,accepted,3
+r13,arrival,fresh,,R????,,unknown,0
+r13,arrival,supplement,B,R????,3,accepted,3
+r13,final,checked,B,R????,3,accepted,3
+r13,final,fresh,,R????,,unknown,0
+r13,final,supplement,B,R????,3,accepted,3
+r14,arrival,checked,A,Q7???,1,accepted,1
+r14,arrival,fresh,,?????,,unknown,0
+r14,arrival,supplement,A,Q7???,1,accepted,1
+r14,final,checked,A,Q7???,1,accepted,1
+r14,final,fresh,,?????,,unknown,0
+r14,final,supplement,A,Q7???,1,accepted,1
+r15,arrival,checked,D,?????,1 2 3,ambiguous,0
+r15,arrival,fresh,,?????,,unknown,0
+r15,arrival,supplement,D,?????,1 2 3,ambiguous,0
+r15,final,checked,D,?????,1,accepted,1
+r15,final,fresh,,?????,,unknown,0
+r15,final,supplement,D,?????,1,accepted,1
+r16,arrival,checked,L,?????,1 2 3,ambiguous,0
+r16,arrival,fresh,L,?????,1 2 3,ambiguous,0
+r16,arrival,supplement,L,?????,1 2 3,ambiguous,0
+r16,final,checked,L,?????,2,accepted,2
+r16,final,fresh,L,?????,2,accepted,2
+r16,final,supplement,L,?????,2,accepted,2
+r17,arrival,checked,E,?????,1 2 3,ambiguous,0
+r17,arrival,fresh,E,?????,1 2 3,ambiguous,0
+r17,arrival,supplement,E,?????,1 2 3,ambiguous,0
+r17,final,checked,E,?????,1,accepted,1
+r17,final,fresh,E,?????,1,accepted,1
+r17,final,supplement,E,?????,1,accepted,1
+r18,arrival,checked,A,?????,1 2 3,ambiguous,0
+r18,arrival,fresh,A,?????,1 2 3,ambiguous,0
+r18,arrival,supplement,A,?????,1 2 3,ambiguous,0
+r18,final,checked,A,?????,3,accepted,3
+r18,final,fresh,A,?????,3,accepted,3
+r18,final,supplement,A,?????,3,accepted,3
+r19,arrival,checked,C,Q7???,1 2,ambiguous,0
+r19,arrival,fresh,,?????,,unknown,0
+r19,arrival,supplement,C,Q7???,1 2,ambiguous,0
+r19,final,checked,C,Q7???,1 2,ambiguous,0
+r19,final,fresh,,?????,,unknown,0
+r19,final,supplement,C,Q7???,1 2,ambiguous,0
+r20,arrival,checked,C,?????,,unknown,0
+r20,arrival,fresh,C,?????,,unknown,0
+r20,arrival,supplement,C,?????,,unknown,0
+r20,final,checked,C,?????,,unknown,0
+r20,final,fresh,C,?????,,unknown,0
+r20,final,supplement,C,?????,,unknown,0
