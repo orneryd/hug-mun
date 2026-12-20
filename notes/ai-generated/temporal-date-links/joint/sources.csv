@@ -1,0 +1,17 @@
+arm,method,policy,visible,short,possible,matched,n,wins,losses,low_pp,high_pp
+reserve,first,single,116,93,59,48,195,0,0,0.0,0.0
+reserve,first,local,116,93,59,54,195,6,0,1.02,5.67
+reserve,first,veto,116,93,59,52,195,4,0,0.51,4.12
+reserve,first,shared,116,93,59,52,195,4,0,0.51,4.12
+reserve,qwen,single,116,93,39,31,195,0,0,0.0,0.0
+reserve,qwen,local,116,93,39,34,195,3,0,0.0,3.57
+reserve,qwen,veto,116,93,39,34,195,3,0,0.0,3.57
+reserve,qwen,shared,116,93,39,34,195,3,0,0.0,3.57
+recursive,first,single,115,92,59,48,195,0,0,0.0,0.0
+recursive,first,local,115,92,59,54,195,6,0,1.02,5.67
+recursive,first,veto,115,92,59,52,195,4,0,0.51,4.12
+recursive,first,shared,115,92,59,52,195,4,0,0.51,4.12
+recursive,qwen,single,115,92,38,31,195,0,0,0.0,0.0
+recursive,qwen,local,115,92,38,34,195,3,0,0.0,3.57
+recursive,qwen,veto,115,92,38,34,195,3,0,0.0,3.57
+recursive,qwen,shared,115,92,38,34,195,3,0,0.0,3.57
