@@ -244,6 +244,10 @@ def score(notes, out):
         assert all(
             str(row[key]) == v for key, v in previous[stage, i].items() if key in row
         )
+        row["alternative"] = row["qwen_safe"] or row["history"]
+        assert bool(row["alternative"]) == bool(row["history"]) and (
+            not row["alternative"] or row["alternative"] in agreed
+        )
         rows.append(row)
     assert len(rows) == 36 and not views
     save(out / "reports-run.csv", rows)

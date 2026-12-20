@@ -11,6 +11,7 @@ import numpy as np
 from clauses import csv_rows
 from client import DB
 from identity_slots_dates import verify
+from joint_assignment import greedy
 from layout_reader import ARMS, SEED, SPLITS, STUDY
 from layout_select import accept
 from measure import save, sha
@@ -18,6 +19,7 @@ from reader import load
 from repeated_search import STUDY as PRIOR
 from role_match_score import records, rotated_references
 from selective_open_witness import controls, witnesses
+from timeline_axes import keywords
 from timeline_axes_graph import graph
 
 
@@ -114,6 +116,65 @@ def project(notes, base, layouts, out):
     print(len(rows), len(writes))
 
 
+def losses(name, bank, groups, ref, matrix, opts, picks):
+    n = len(ref)
+    matched = greedy(
+        [[j for j in range(n) if matrix[i * n + j] == "1"] for i in range(len(opts))]
+    )
+    linked = {j: i for i, j in matched.items()}
+    for j, item in enumerate(ref):
+        i = linked.get(j)
+        first = False
+        supported = []
+        if i is None:
+            reason = "unpaired"
+        elif len(groups) != n:
+            reason = "group_count"
+        else:
+            words = keywords(item)
+            valid = {
+                k: {
+                    a
+                    for a, span in enumerate(bank.get(k, []))
+                    if len(keywords(span[2]) & words) >= 2
+                }
+                for group in groups[j]
+                for k in group
+            }
+            usable = [g for g in groups[j] if g and all(valid[k] for k in g)]
+            singles = {g[0] for g in usable if len(g) == 1}
+            supported = [
+                a
+                for a in opts[i]
+                if "u" + str(a[0]) in singles and a[1] in valid["u" + str(a[0])]
+            ]
+            first = bool(opts[i] and opts[i][0] in supported)
+            if not usable:
+                reason = "no_span"
+            elif not singles:
+                reason = "multiple"
+            elif not supported:
+                reason = (
+                    "other_span"
+                    if any("u" + str(t) in singles for t, _ in opts[i])
+                    else "other_turn"
+                )
+            elif not picks[i]:
+                reason = "abstained"
+            elif picks[i][0] not in supported:
+                reason = "misselected"
+            else:
+                reason = "supported"
+        yield {
+            "name": name,
+            "item": j + 1,
+            "line": i + 1 if i is not None else "",
+            "stage": reason,
+            "first": int(first),
+            "viable": len(supported),
+        }
+
+
 def audit(s, notes, base, packets, layouts, out):
     project(notes, base, layouts, out)
     grouped = load(out / "suggestions.json")
@@ -127,6 +188,7 @@ def audit(s, notes, base, packets, layouts, out):
     }
     rows = []
     totals = []
+    loss = []
     routed = []
     seen = 0
     for name, cat, n, _, _, bank, _, groups, ref in records(s, base, packets):
@@ -152,6 +214,7 @@ def audit(s, notes, base, packets, layouts, out):
         )
         if cat != "event_ordering":
             continue
+        loss.extend(losses(name, bank, groups, ref, bits[name], opts, picks))
         methods = {
             "first": first,
             "three": opts,
@@ -204,6 +267,10 @@ def audit(s, notes, base, packets, layouts, out):
                     **compare({name: (old[name], v) for name, v in arm(m).items()}),
                 )
             )
+    assert len(loss) == totals[0]["targets"]
+    assert sum(r["first"] for r in loss) == totals[0]["linked"]
+    assert sum(r["stage"] == "supported" for r in loss) == totals[1]["linked"]
+    save(out / "loss.csv", loss)
     save(out / "routed.csv", routed)
     save(out / "ordering.csv", rows)
     save(out / "ordering-total.csv", totals)

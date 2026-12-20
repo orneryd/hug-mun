@@ -3,7 +3,7 @@ import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from layout_audit import compare
+from layout_audit import compare, losses
 from layout_call import invoke
 from layout_judge import Evaluator, payload
 from layout_reader import SPLITS, body, sampling
@@ -64,6 +64,37 @@ class LayoutTests(unittest.TestCase):
         self.assertEqual(
             [res[k] for k in ("wins", "delta", "lower", "upper")], [40, 1, 1, 1]
         )
+
+    def test_loss_stages(self):
+        def stage(group, opts, pick, bits="1"):
+            raw = list(
+                losses(
+                    "test",
+                    {
+                        "u1": [(0, 9, "green bike"), (10, 14, "blue")],
+                        "u2": [(0, 9, "green bike")],
+                    },
+                    group,
+                    ["green bike"],
+                    bits,
+                    [opts],
+                    [pick],
+                )
+            )
+            return raw[0]["stage"]
+
+        one = [[["u1"]]]
+        a = [1, 0]
+        b = [1, 1]
+        self.assertEqual(stage(one, [a], [a], "0"), "unpaired")
+        self.assertEqual(stage([], [], []), "group_count")
+        self.assertEqual(stage([[["u3"]]], [], []), "no_span")
+        self.assertEqual(stage([[["u1", "u2"]]], [a], [a]), "multiple")
+        self.assertEqual(stage(one, [], []), "other_turn")
+        self.assertEqual(stage(one, [b], []), "other_span")
+        self.assertEqual(stage(one, [a], []), "abstained")
+        self.assertEqual(stage(one, [a, [2, 0]], [[2, 0]]), "misselected")
+        self.assertEqual(stage(one, [a], [a]), "supported")
 
     def test_local_cache(self):
         with TemporaryDirectory() as folder:
