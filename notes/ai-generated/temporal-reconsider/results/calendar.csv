@@ -1,0 +1,13 @@
+arm,view,mode,panel,outside,labels,right,supported,wrong,withheld
+locked,original,strict,200,1,121,1,1,0,120
+locked,original,expanded,200,0,150,2,2,0,148
+locked,corrected-v1,strict,200,1,121,1,1,0,120
+locked,corrected-v1,expanded,200,0,150,2,2,0,148
+added,original,strict,200,1,121,1,1,0,120
+added,original,expanded,200,0,150,2,2,0,148
+added,corrected-v1,strict,200,1,121,1,1,0,120
+added,corrected-v1,expanded,200,0,150,2,2,0,148
+open,original,strict,200,1,121,1,1,0,120
+open,original,expanded,200,0,150,2,2,0,148
+open,corrected-v1,strict,200,1,121,1,1,0,120
+open,corrected-v1,expanded,200,0,150,2,2,0,148

@@ -1,0 +1,3 @@
+cut,reports,fills,repairs,lost,unverified_leads,unverified_wrong,correct,wrong,withheld,ambiguous,conflict,unknown
+arrival,18,3,0,0,3,1,8,0,10,9,0,1
+final,18,4,1,0,1,0,14,0,4,3,0,1
