@@ -6,6 +6,7 @@ from tempfile import TemporaryDirectory
 from layout_audit import compare, losses
 from layout_call import invoke
 from layout_judge import Evaluator, payload
+from layout_parent import prepare, search
 from layout_reader import SPLITS, body, sampling
 from layout_reports import readings, tests, vote
 from layout_select import accept
@@ -95,6 +96,23 @@ class LayoutTests(unittest.TestCase):
         self.assertEqual(stage(one, [a], []), "abstained")
         self.assertEqual(stage(one, [a, [2, 0]], [[2, 0]]), "misselected")
         self.assertEqual(stage(one, [a], [a]), "supported")
+
+    def test_parent(self):
+        bank = {
+            1: [(0, 4, "blue"), (6, 10, "bike")],
+            2: [(0, 9, "blue bike")],
+            3: [(0, 4, "blue")],
+        }
+        result = search("blue bike", *prepare(bank, ["blue bike"]), {1: 1})
+        self.assertEqual(result["span"], [[2, 0]])
+        self.assertEqual(result["two"], [[2, 0]])
+        self.assertEqual(result["one"], [[1, 1], [2, 0]])
+        self.assertTrue(
+            all(
+                not x
+                for x in search("blue bike", *prepare({}, ["blue bike"]), {}).values()
+            )
+        )
 
     def test_local_cache(self):
         with TemporaryDirectory() as folder:
