@@ -119,9 +119,12 @@ def select(execute, bank, choices, q, qvec, vector):
     return chosen, stats
 
 
-def pack(bank, rows, selected, want, idf, priority, limit=32000, conserve=False):
+def pack(
+    bank, rows, selected, want, idf, priority, limit=32000, conserve=False, *, retain=()
+):
     # Protect every candidate anchor. Check a change on a copy before committing it.
     protected = {(k, j) for k, a, b in selected for j in (a, b)}
+    protected.update(retain)
     existing = {(k, j): [k, j, lo, hi] for k, j, lo, hi in rows}
     count = Counter(k for k, j in existing)
 

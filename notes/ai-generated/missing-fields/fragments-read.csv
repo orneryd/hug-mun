@@ -1,0 +1,17 @@
+mode,stage,method,groups,paths,targets,eligible,found,other_own,max_chars
+local,arrival,Flat,18,18,13,9,9,0,1522
+local,arrival,Neighbor,18,16,13,9,8,0,1522
+local,arrival,Shuffle,18,15,13,9,6,3,1522
+local,arrival,Pair,18,16,13,9,8,0,1522
+local,final,Flat,18,18,13,9,9,0,1522
+local,final,Neighbor,18,17,13,9,8,0,1522
+local,final,Shuffle,18,17,13,9,6,3,1522
+local,final,Pair,18,17,13,9,8,0,1522
+source,arrival,Flat,25,23,13,13,12,2,1522
+source,arrival,Neighbor,25,19,13,13,9,3,1522
+source,arrival,Shuffle,25,19,13,13,8,5,1522
+source,arrival,Pair,25,19,13,13,10,2,1522
+source,final,Flat,36,34,13,13,12,2,1522
+source,final,Neighbor,36,26,13,13,9,3,1522
+source,final,Shuffle,36,29,13,13,8,5,1522
+source,final,Pair,36,26,13,13,10,2,1522
