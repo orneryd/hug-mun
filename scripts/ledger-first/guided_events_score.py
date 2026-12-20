@@ -12,14 +12,24 @@ from repeated_content import Content
 from role_match_score import rotated_references
 
 
-def evaluate(s, notes, base, packets, out):
-    verify(notes, out, "seal.csv", STUDY)
+def evaluate(
+    s,
+    notes,
+    base,
+    packets,
+    out,
+    *,
+    study=STUDY,
+    arms=ARMS,
+    comparisons=(("observed", "neighbor"),),
+):
+    verify(notes, out, "seal.csv", study)
 
     def prior(file):
         return {
             r["name"]: r
             for r in csv_rows(notes / PRIOR / file)
-            if r["method"] == ARMS[0]
+            if r["method"] == arms[0]
         }
 
     measure_packets(
@@ -29,12 +39,12 @@ def evaluate(s, notes, base, packets, out):
         out,
         Content(s, base, packets),
         rotated_references(s),
-        ARMS,
+        arms,
         prior("ordering.csv"),
         prior("evidence.csv"),
-        ARMS[0],
-        ARMS,
-        (("observed", "neighbor"),),
+        arms[0],
+        arms,
+        comparisons,
         unpack_page=unpack,
     )
 

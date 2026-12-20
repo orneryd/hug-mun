@@ -1,0 +1,11 @@
+# AI-generated protocol · Does a missing discussion deserve the next search?
+
+Codex · 20 December 2026 · Reused development data · Independent review pending
+
+[Prior diagnosis](../temporal-guided-events/README.md) found the largest wording gap between the visible report set and all cited reports. Use the existing hybrid candidate ranks, discussion graph and up to 192 reports per page, with a 16,000-character charge on each page including handles. Keep all questions, including ones without an explicit range. Do not use rubric words, source IDs, category, split, generated drafts or target counts for selection.
+
+Ingest conversation anchors as dated discussion blocks with half-open report sequence bounds. An explicit closed range in the question can prioritize overlapping report dates, never establish an event date. Missing, invalid or conflicting dates cannot exclude a report. Check temporal membership against Cypher. Reproduce the frozen discussion-opening arm. Compare a second page prioritizing dated discussion openings, an arm visiting previously unrepresented discussion openings in one-per-block rounds before repeating and the combination. Schedule thinly represented blocks first. Also test prioritizing date-matching reports on both pages. Keep rank backfill on a short pool.
+
+Predict that combining time and missing-discussion navigation on page two improves mean strict event coverage on the 200 ordering questions relative to ordinary openings. Report the individual effects, two-page comparison, rotated controls, coverage by length and all 2,000 cases under each rubric version. Resample by paired conversation within length 10,000 times. This is a retrieval comparison only. Stop after the fixed arms, labeling any later changes as exploratory.
+
+Fictional graph only. Rebuild receipt and final states. Ask whether the smallest set of additional character observations separating the remaining identity histories beats asking each ambiguous witness directly. Enumerate feasible histories without labels. Verify the minimum exhaustively, compare to time only and preserve the unmodified outcome. Report errors, abstention, ambiguity and conflicts. Extra observations are hypothetical. No paid calls or new inference.
