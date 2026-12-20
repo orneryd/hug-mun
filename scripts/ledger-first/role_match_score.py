@@ -6,6 +6,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 import pyarrow.parquet as pq
+
 from clauses import csv_rows
 from dual_pack import sources
 from identity_slots_dates import verify
@@ -64,6 +65,10 @@ def other_sets(notes, out):
         )
     assert len(synthetic) == len(expected) == 20
     save(out / "contrast-scores.csv", results)
+    report_scores(notes, out, "reports-expanded.csv", RANKERS)
+
+
+def report_scores(notes, out, filename, rankers):
     truth = {
         r["id"]: r["entity"]
         for r in csv_rows(notes / "temporal-agreement/routes-key.csv")
@@ -73,12 +78,12 @@ def other_sets(notes, out):
         r["id"]: int(r["received"])
         for r in csv_rows(notes / "temporal-agreement/reports.csv")
     }
-    reports = csv_rows(out / "reports-expanded.csv")
+    reports = csv_rows(out / filename)
     result = []
     for stage in ("arrival", "final"):
         rows = [r for r in reports if r["stage"] == stage]
         assert {r["report"] for r in rows} == set(truth) and len(rows) == 18
-        for m in ("vehicle", "history", *RANKERS, *(m + "_safe" for m in RANKERS)):
+        for m in ("vehicle", "history", *rankers, *(m + "_safe" for m in rankers)):
             counts = Counter()
             possible = 0
             for r in rows:
@@ -128,14 +133,14 @@ def citation(picks, groups, ref, bits, limit):
     return hit, len(mapping)
 
 
-def aggregate(rows, suite, out):
+def aggregate(rows, suite, out, rankers, queries, comparisons):
     totals = []
     deltas = []
     cats = []
     for n in LIMITS:
         for limit in (1, 3):
             group = [r for r in rows if r["width"] == n and r["limit"] == limit]
-            for m in RANKERS:
+            for m in rankers:
                 part = [r for r in group if r["method"] == m]
                 assert len(part) == 200 and sum(r["paired"] for r in part) == 621
                 totals.append(
@@ -160,7 +165,7 @@ def aggregate(rows, suite, out):
                         },
                     }
                 )
-            for a, b in COMPARE:
+            for a, b in comparisons:
                 for num, den in (
                     ("linked", "eligible"),
                     ("cited", "eligible"),
@@ -176,7 +181,7 @@ def aggregate(rows, suite, out):
         assert len(valid) == 1444
         for cat in ["all", *sorted({r["category"] for r in all_rows})]:
             part = [r for r in valid if cat in ("all", r["category"])]
-            for m in QUERIES:
+            for m in queries:
                 cats.append(
                     {
                         "category": cat,
@@ -192,9 +197,9 @@ def aggregate(rows, suite, out):
         expanded = [
             {"name": r["name"], "method": m, "hits": r[m], "refs": r["refs"]}
             for r in valid
-            for m in QUERIES
+            for m in queries
         ]
-        for a, b in COMPARE + (("lexical", DIRECT),):
+        for a, b in comparisons + ((rankers[0], DIRECT),):
             deltas.append(
                 {"width": n, "limit": 3, **paired(expanded, a, b, "hits", "refs")}
             )
@@ -208,7 +213,6 @@ def score(s, notes, base, packets, out):
     verify(notes, packets, "seal.csv", PREV)
     verify(notes, out, "extra-seal.csv", STUDY)
     other_sets(notes, out)
-    _, matrices = controls(notes, packets)
     picks = load(out / "choices.json")
     extra = load(out / "extra.json")
     expected = {
@@ -216,6 +220,15 @@ def score(s, notes, base, packets, out):
         for r in csv_rows(notes / PREV / "witnesses.csv")
         if r["method"] == "uncertain"
     }
+    evaluate(
+        s, notes, base, packets, out, picks, extra, expected, RANKERS, QUERIES, COMPARE
+    )
+
+
+def evaluate(
+    s, notes, base, packets, out, picks, extra, expected, rankers, queries, comparisons
+):
+    _, matrices = controls(notes, packets)
     _, items = data(s)
     rotated = {
         k: items[(j + 2) % len(items)][1]["rubric"] for j, (k, _, _) in enumerate(items)
@@ -253,7 +266,11 @@ def score(s, notes, base, packets, out):
                 status, refs = sources(q.get("source_chat_ids"), index)
                 for n in LIMITS:
                     key = f"{name}_{n}"
-                    choices = picks.pop(key) | extra.pop(key)
+                    choices = (
+                        picks.pop(key) | extra.pop(key)
+                        if extra is not None
+                        else picks.pop(key)
+                    )
                     record = {
                         "name": name,
                         "category": cat,
@@ -261,7 +278,7 @@ def score(s, notes, base, packets, out):
                         "status": status,
                         "refs": len(refs),
                     }
-                    for m in QUERIES:
+                    for m in queries:
                         addresses = {f"u{t}" for t, _ in choices[m][0]}
                         assert addresses <= parts[key]["ptr"].keys()
                         record[m] = len(addresses & refs)
@@ -272,7 +289,7 @@ def score(s, notes, base, packets, out):
                     ref = q["rubric"]
                     assert ref == alt["rubric"]
                     _, material = unpack_packet(bank, parts[key], "uncertain")
-                    for m in RANKERS:
+                    for m in rankers:
                         selected = choices[m][1:]
                         for row in witnesses(
                             material,
@@ -282,7 +299,7 @@ def score(s, notes, base, packets, out):
                             rotated[name],
                             matrices[name],
                         ):
-                            if m == "lexical":
+                            if m == rankers[0]:
                                 old = expected.pop((name, n, row["limit"]))
                                 assert all(int(old[k]) == v for k, v in row.items())
                             cited, matched = citation(
@@ -304,12 +321,12 @@ def score(s, notes, base, packets, out):
         and not expected
         and not picks
         and not extra
-        and len(results) == 800 * len(RANKERS)
+        and len(results) == 800 * len(rankers)
         and len(coverage) == 4000
     )
     save(out / "ordering.csv", results)
     save(out / "coverage.csv", coverage)
-    aggregate(results, coverage, out)
+    aggregate(results, coverage, out, rankers, queries, comparisons)
 
 
 if __name__ == "__main__":

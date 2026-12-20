@@ -12,7 +12,7 @@ from role_match_graph import lookup
 from role_match_graph import projection as role_projection
 
 
-def reports(notes, base, windows, out, parsed, checks):
+def reports(notes, base, windows, out, parsed, checks, selector=rank, methods=METHODS):
     items, spec, roads, texts = inputs(notes, windows)
     for i, row in items.items():
         row["pattern"] = mask(row["pattern"], texts[i]["text"])
@@ -70,7 +70,7 @@ def reports(notes, base, windows, out, parsed, checks):
                 if (items[i]["received"] if stage == "arrival" else cuts[-1]) != cut:
                     continue
                 assert set(mat) == {f"u{j}" for j in pool if j != i}
-                choices, decisions = rank(
+                choices, decisions = selector(
                     mat, [query], parsed, lookup(links, mat), {j: False for j in pool}
                 )
                 checks.extend(decisions)
@@ -93,7 +93,7 @@ def reports(notes, base, windows, out, parsed, checks):
                     "agreed": len(compatible),
                     "history": rid(min(compatible)) if compatible else "",
                 }
-                for m in METHODS:
+                for m in methods:
                     ids = [t for t, _ in choices[m][0]]
                     row[m] = rid(ids[0]) if ids else ""
                     row[m + "_safe"] = next(

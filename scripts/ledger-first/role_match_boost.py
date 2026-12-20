@@ -22,26 +22,37 @@ EXTRA = ("small", "prior", "near")
 DIRECT = "hybrid"
 
 
+def candidates(text, hits, lengths, idf, ranks):
+    """Lexical and hybrid components for the unchanged two-word shortlist."""
+    weights = Counter()
+    count = Counter()
+    for w in sorted(keywords(text)):
+        for addr in hits[w]:
+            weights[addr] += idf[w]
+            count[addr] += 1
+    eligible = {k for k, v in count.items() if v >= 2}
+    return {
+        (t, j): (
+            weights[t, j] / math.sqrt(8 + lengths[t, j]),
+            1 / math.sqrt(ranks[t]) if t in ranks else 0,
+        )
+        for t, j in eligible
+    }
+
+
 def boost(mat, queries, parsed, positions, ranks, speaker=True):
     bank = {int(k[1:]): v for k, v in mat.items()}
     hits, lengths, idf = index(bank, {w for q in queries for w in keywords(q)})
     frames = local_frames(mat, parsed)
     result = {m: [] for m in ("lexical", *EXTRA)}
     for text in queries:
-        weights = Counter()
-        count = Counter()
-        for w in sorted(keywords(text)):
-            for addr in hits[w]:
-                weights[addr] += idf[w]
-                count[addr] += 1
-        eligible = {k for k, v in count.items() if v >= 2}
+        eligible = candidates(text, hits, lengths, idf, ranks)
         occupied = {positions[t] for t, _ in eligible}
         scores = {m: {} for m in result}
         for addr in eligible:
             t = addr[0]
-            base = weights[addr] / math.sqrt(8 + lengths[addr])
+            base, prior = eligible[addr]
             factor = frame_score(parsed[text][1], frames[addr], speaker)[0] / 16
-            prior = 1 / math.sqrt(ranks[t]) if t in ranks else 0
             close = any(positions[t] + i in occupied for i in (-3, -2, -1, 1, 2, 3))
             scores["lexical"][addr] = base
             scores["small"][addr] = base + factor
