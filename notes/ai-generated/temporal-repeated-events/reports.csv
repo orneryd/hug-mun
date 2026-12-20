@@ -1,0 +1,13 @@
+stage,method,possible,right,wrong,ambiguous,none,conflict
+arrival,vehicle,18,11,0,7,0,0
+arrival,history,15,10,0,0,8,0
+arrival,lexical,15,9,7,0,2,0
+arrival,fields,15,9,7,0,2,0
+arrival,lexical_safe,15,8,0,0,10,0
+arrival,fields_safe,15,8,0,0,10,0
+final,vehicle,18,15,0,3,0,0
+final,history,18,15,0,0,3,0
+final,lexical,18,11,7,0,0,0
+final,fields,18,11,7,0,0,0
+final,lexical_safe,18,13,0,0,5,0
+final,fields_safe,18,13,0,0,5,0

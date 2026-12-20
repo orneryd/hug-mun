@@ -257,3 +257,5 @@ The [original BibTeX](archive/nornicdb/docs/research/papers/persistence-semantic
 [Self-contained event lines and linked witness reports](notes/ai-generated/temporal-line-evidence/README.md) · [Protocol, methods and verification](notes/ai-generated/temporal-line-evidence/methods.md) · 20 December 2026.
 
 [Actor context study bibliography and software versions](notes/ai-generated/temporal-actor-context/methods.md) · 20 December 2026.
+
+[Repeated event study bibliography and software versions](notes/ai-generated/temporal-repeated-events/methods.md) · 20 December 2026.

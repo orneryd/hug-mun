@@ -1,0 +1,17 @@
+case,choice,expected,correct
+time,2,2,1
+place,2,2,1
+object,2,2,1
+deadline,2,2,1
+plan,2,2,1
+denial,2,2,1
+year,2,2,1
+unknown,0,0,1
+tie,0,0,1
+same,0,0,1
+wrong,0,0,1
+reversed,1,1,1
+agent,1,1,1
+two,2,2,1
+future,0,0,1
+partial,2,2,1
