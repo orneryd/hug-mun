@@ -275,3 +275,5 @@ The [original BibTeX](archive/nornicdb/docs/research/papers/persistence-semantic
 [Late corrections and adjacent evidence](notes/ai-generated/joint-evidence/README.md) · [Methods, sources and proof limits](notes/ai-generated/joint-evidence/methods.md) · 20 December 2026.
 
 [Which evidence would distinguish the remaining histories?](notes/ai-generated/clarify/README.md) · [Methods, sources and proof limits](notes/ai-generated/clarify/methods.md) · 20 December 2026.
+
+[Which missing observation should we ask for?](notes/ai-generated/next-question/README.md) · [Methods and sources](notes/ai-generated/next-question/methods.md) · 20 December 2026.

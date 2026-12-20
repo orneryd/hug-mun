@@ -1,0 +1,15 @@
+version,method,all,valid,complete,whole
+original,source,2000,1444,1206,1158
+original,previous,2000,1444,1207,1159
+original,mixed,2000,1444,1207,1159
+original,similar,2000,1444,1206,1158
+original,plain,2000,1444,1206,1158
+original,flat,2000,1444,1206,1158
+original,Pair,2000,1444,1206,1158
+corrected,source,2000,1444,1206,1158
+corrected,previous,2000,1444,1207,1159
+corrected,mixed,2000,1444,1207,1159
+corrected,similar,2000,1444,1206,1158
+corrected,plain,2000,1444,1206,1158
+corrected,flat,2000,1444,1206,1158
+corrected,Pair,2000,1444,1206,1158

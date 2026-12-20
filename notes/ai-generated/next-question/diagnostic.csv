@@ -1,0 +1,8 @@
+name,metric,targets,similar,Pair,offers,similar_used,Pair_used,similar_chars,Pair_chars,similar_separated,Pair_separated
+500K-21-6,strict,5,3,4,24,12,9,31998,31997,23,44
+500K-29-5,strict,8,6,7,24,11,6,31999,31999,23,30
+500K-29-6,strict,8,5,6,24,13,13,31999,32000,25,45
+1M-03-6,strict,10,7,8,24,14,8,31990,32000,23,29
+1M-26-6,strict,8,2,3,24,9,7,31997,31999,10,16
+10M-04-5,strict,9,2,3,24,10,10,31999,31984,60,74
+500K-08-11,found,2,2,1,24,5,3,31996,31995,37,35

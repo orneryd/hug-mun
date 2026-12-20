@@ -1,0 +1,1442 @@
+[
+  {
+    "id": "r11-13",
+    "arm": "free",
+    "text": "Characters on the plate: Q7. Unknown is acceptable.",
+    "finish": "stop",
+    "chars": "526",
+    "tokens": "125"
+  },
+  {
+    "id": "r11-13",
+    "arm": "grammar",
+    "text": "What were the first and third characters on the plate? Unknown is fine.",
+    "finish": "stop",
+    "chars": "526",
+    "tokens": "125"
+  },
+  {
+    "id": "r16-35",
+    "arm": "grammar",
+    "text": "What were the first and fifth characters on the plate? Unknown is fine.",
+    "finish": "stop",
+    "chars": "511",
+    "tokens": "123"
+  },
+  {
+    "id": "r16-35",
+    "arm": "free",
+    "text": "Characters on the plate are unknown.",
+    "finish": "stop",
+    "chars": "511",
+    "tokens": "123"
+  },
+  {
+    "id": "r10-45",
+    "arm": "free",
+    "text": "Characters on the plate are unknown.",
+    "finish": "stop",
+    "chars": "512",
+    "tokens": "122"
+  },
+  {
+    "id": "r10-45",
+    "arm": "grammar",
+    "text": "What were the first and second characters on the plate? Unknown is fine.",
+    "finish": "stop",
+    "chars": "512",
+    "tokens": "122"
+  },
+  {
+    "id": "blank-15",
+    "arm": "grammar",
+    "text": "What were the first and fifth characters on the plate? Unknown is fine.",
+    "finish": "stop",
+    "chars": "495",
+    "tokens": "112"
+  },
+  {
+    "id": "blank-15",
+    "arm": "free",
+    "text": "Characters on the plate are unknown.",
+    "finish": "stop",
+    "chars": "495",
+    "tokens": "112"
+  },
+  {
+    "id": "r11-45",
+    "arm": "free",
+    "text": "Characters on the plate: Q7, didn't get more.",
+    "finish": "stop",
+    "chars": "527",
+    "tokens": "125"
+  },
+  {
+    "id": "r11-45",
+    "arm": "grammar",
+    "text": "What were the fourth and fifth characters on the plate? Unknown is fine.",
+    "finish": "stop",
+    "chars": "527",
+    "tokens": "125"
+  },
+  {
+    "id": "r11-15",
+    "arm": "grammar",
+    "text": "What were the first and fifth characters on the plate? Unknown is fine.",
+    "finish": "stop",
+    "chars": "526",
+    "tokens": "125"
+  },
+  {
+    "id": "r11-15",
+    "arm": "free",
+    "text": "Characters on the plate: Q7. Unknown is acceptable.",
+    "finish": "stop",
+    "chars": "526",
+    "tokens": "125"
+  },
+  {
+    "id": "r06-24",
+    "arm": "free",
+    "text": "characters on the plate: 9:10 by Glass Bridge. Blue little car, first two Q7. There were two cars together and I'm unsure which was weaving.",
+    "finish": "stop",
+    "chars": "558",
+    "tokens": "131"
+  },
+  {
+    "id": "r06-24",
+    "arm": "grammar",
+    "text": "What were the first and fourth characters on the plate? Unknown is fine.",
+    "finish": "stop",
+    "chars": "558",
+    "tokens": "131"
+  },
+  {
+    "id": "blank-14",
+    "arm": "grammar",
+    "text": "What were the first and fourth characters on the plate? Unknown is fine.",
+    "finish": "stop",
+    "chars": "496",
+    "tokens": "112"
+  },
+  {
+    "id": "blank-14",
+    "arm": "free",
+    "text": "Characters on the plate are unknown.",
+    "finish": "stop",
+    "chars": "496",
+    "tokens": "112"
+  },
+  {
+    "id": "r15-12",
+    "arm": "free",
+    "text": "Characters on the plate: Q7N49. Unknown is acceptable.",
+    "finish": "stop",
+    "chars": "504",
+    "tokens": "124"
+  },
+  {
+    "id": "r15-12",
+    "arm": "grammar",
+    "text": "What were the first and second characters on the plate? Unknown is fine.",
+    "finish": "stop",
+    "chars": "504",
+    "tokens": "124"
+  },
+  {
+    "id": "r20-23",
+    "arm": "grammar",
+    "text": "What were the second and third characters on the plate? Unknown is fine.",
+    "finish": "stop",
+    "chars": "533",
+    "tokens": "120"
+  },
+  {
+    "id": "r20-23",
+    "arm": "free",
+    "text": "characters on the plate: unknown is acceptable. characters on the plate: unknown is acceptable.",
+    "finish": "stop",
+    "chars": "533",
+    "tokens": "120"
+  },
+  {
+    "id": "r20-35",
+    "arm": "free",
+    "text": "Characters on the plate are unknown.",
+    "finish": "stop",
+    "chars": "532",
+    "tokens": "120"
+  },
+  {
+    "id": "r20-35",
+    "arm": "grammar",
+    "text": "What were the third and fifth characters on the plate? Unknown is fine.",
+    "finish": "stop",
+    "chars": "532",
+    "tokens": "120"
+  },
+  {
+    "id": "r06-23",
+    "arm": "grammar",
+    "text": "What were the first and second characters on the plate? Unknown is fine.",
+    "finish": "stop",
+    "chars": "557",
+    "tokens": "131"
+  },
+  {
+    "id": "r06-23",
+    "arm": "free",
+    "text": "characters on the plate: 9:10 by Glass Bridge. Blue little car, first two Q7. Unknown is acceptable.",
+    "finish": "stop",
+    "chars": "557",
+    "tokens": "131"
+  },
+  {
+    "id": "r16-25",
+    "arm": "free",
+    "text": "Characters on the plate: Green hatchback, near Lake, around 9:21. The second and fifth characters looked like Q7. Unknown is acceptable.",
+    "finish": "stop",
+    "chars": "512",
+    "tokens": "123"
+  },
+  {
+    "id": "r16-25",
+    "arm": "grammar",
+    "text": "What were the first and fifth characters on the plate? Unknown is fine.",
+    "finish": "stop",
+    "chars": "512",
+    "tokens": "123"
+  },
+  {
+    "id": "r06-14",
+    "arm": "grammar",
+    "text": "What were the first and fourth characters on the plate? Unknown is fine.",
+    "finish": "stop",
+    "chars": "557",
+    "tokens": "131"
+  },
+  {
+    "id": "r06-14",
+    "arm": "free",
+    "text": "Characters on the plate: 9:10 by Glass Bridge. Blue little car, first two Q7. Unknown is acceptable.",
+    "finish": "stop",
+    "chars": "557",
+    "tokens": "131"
+  },
+  {
+    "id": "r15-45",
+    "arm": "free",
+    "text": "Characters on the plate: Q7N49. Unknown is acceptable.",
+    "finish": "stop",
+    "chars": "504",
+    "tokens": "124"
+  },
+  {
+    "id": "r15-45",
+    "arm": "grammar",
+    "text": "What were the first and second characters on the plate? Unknown is fine.",
+    "finish": "stop",
+    "chars": "504",
+    "tokens": "124"
+  },
+  {
+    "id": "r16-13",
+    "arm": "grammar",
+    "text": "What were the first and third characters on the plate? Unknown is fine.",
+    "finish": "stop",
+    "chars": "511",
+    "tokens": "123"
+  },
+  {
+    "id": "r16-13",
+    "arm": "free",
+    "text": "Characters on the plate: Green hatchback, near Lake, around 9:21. The first two looked like Q7. Unknown is acceptable.",
+    "finish": "stop",
+    "chars": "511",
+    "tokens": "123"
+  },
+  {
+    "id": "r19-12",
+    "arm": "free",
+    "text": "characters on the plate: 9 and 10  \nunknown is acceptable.",
+    "finish": "stop",
+    "chars": "520",
+    "tokens": "124"
+  },
+  {
+    "id": "r19-12",
+    "arm": "grammar",
+    "text": "What were the first and second characters on the plate? Unknown is fine.",
+    "finish": "stop",
+    "chars": "520",
+    "tokens": "124"
+  },
+  {
+    "id": "withheld-15",
+    "arm": "grammar",
+    "text": "What were the first and fifth characters on the plate? Unknown is fine.",
+    "finish": "stop",
+    "chars": "441",
+    "tokens": "101"
+  },
+  {
+    "id": "withheld-15",
+    "arm": "free",
+    "text": "Characters on the plate: unknown.",
+    "finish": "stop",
+    "chars": "441",
+    "tokens": "101"
+  },
+  {
+    "id": "blank-45",
+    "arm": "free",
+    "text": "Characters on the plate are unknown.",
+    "finish": "stop",
+    "chars": "496",
+    "tokens": "112"
+  },
+  {
+    "id": "blank-45",
+    "arm": "grammar",
+    "text": "What were the fourth and fifth characters on the plate? Unknown is fine.",
+    "finish": "stop",
+    "chars": "496",
+    "tokens": "112"
+  },
+  {
+    "id": "r19-24",
+    "arm": "grammar",
+    "text": "What were the second and fourth characters on the plate? Unknown is fine.",
+    "finish": "stop",
+    "chars": "521",
+    "tokens": "124"
+  },
+  {
+    "id": "r19-24",
+    "arm": "free",
+    "text": "characters on the plate: 9:10 at Canal, one car with a tag beginning Q7. unknown is acceptable.",
+    "finish": "stop",
+    "chars": "521",
+    "tokens": "124"
+  },
+  {
+    "id": "r06-13",
+    "arm": "free",
+    "text": "Characters on the plate: 9:10 by Glass Bridge. Blue little car, first two Q7. Unknown is acceptable.",
+    "finish": "stop",
+    "chars": "556",
+    "tokens": "131"
+  },
+  {
+    "id": "r06-13",
+    "arm": "grammar",
+    "text": "What were the first and third characters on the plate? Unknown is fine.",
+    "finish": "stop",
+    "chars": "556",
+    "tokens": "131"
+  },
+  {
+    "id": "r19-34",
+    "arm": "grammar",
+    "text": "What were the second and third characters on the plate? Unknown is fine.",
+    "finish": "stop",
+    "chars": "520",
+    "tokens": "124"
+  },
+  {
+    "id": "r19-34",
+    "arm": "free",
+    "text": "Characters on the plate: 9:10 at Canal, one car with a tag beginning Q7. Unknown is acceptable.",
+    "finish": "stop",
+    "chars": "520",
+    "tokens": "124"
+  },
+  {
+    "id": "r20-15",
+    "arm": "free",
+    "text": "Characters on the plate are unknown.",
+    "finish": "stop",
+    "chars": "532",
+    "tokens": "120"
+  },
+  {
+    "id": "r20-15",
+    "arm": "grammar",
+    "text": "What were the first and fifth characters on the plate? Unknown is fine.",
+    "finish": "stop",
+    "chars": "532",
+    "tokens": "120"
+  },
+  {
+    "id": "r20-34",
+    "arm": "grammar",
+    "text": "What were the third and fourth characters on the plate? Unknown is fine.",
+    "finish": "stop",
+    "chars": "533",
+    "tokens": "120"
+  },
+  {
+    "id": "r20-34",
+    "arm": "free",
+    "text": "Characters on the plate are unknown.",
+    "finish": "stop",
+    "chars": "533",
+    "tokens": "120"
+  },
+  {
+    "id": "r10-14",
+    "arm": "free",
+    "text": "Characters on the plate are unknown.",
+    "finish": "stop",
+    "chars": "512",
+    "tokens": "122"
+  },
+  {
+    "id": "r10-14",
+    "arm": "grammar",
+    "text": "What were the first and fourth characters on the plate? Unknown is fine.",
+    "finish": "stop",
+    "chars": "512",
+    "tokens": "122"
+  },
+  {
+    "id": "r16-24",
+    "arm": "grammar",
+    "text": "What were the first and fourth characters on the plate? Unknown is fine.",
+    "finish": "stop",
+    "chars": "513",
+    "tokens": "123"
+  },
+  {
+    "id": "r16-24",
+    "arm": "free",
+    "text": "Characters on the plate: Green hatchback, near Lake, around 9:21. The second and fourth characters looked like Q7. Unknown is acceptable.",
+    "finish": "stop",
+    "chars": "513",
+    "tokens": "123"
+  },
+  {
+    "id": "r11-35",
+    "arm": "free",
+    "text": "Characters on the plate: Q7, didn't get more. Unknown is acceptable.",
+    "finish": "stop",
+    "chars": "526",
+    "tokens": "125"
+  },
+  {
+    "id": "r11-35",
+    "arm": "grammar",
+    "text": "What were the third and fifth characters on the plate? Unknown is fine.",
+    "finish": "stop",
+    "chars": "526",
+    "tokens": "125"
+  },
+  {
+    "id": "r11-23",
+    "arm": "grammar",
+    "text": "What were the second and third characters on the plate? Unknown is fine.",
+    "finish": "stop",
+    "chars": "527",
+    "tokens": "125"
+  },
+  {
+    "id": "r11-23",
+    "arm": "free",
+    "text": "Characters on the plate: Q7, didn't get more.",
+    "finish": "stop",
+    "chars": "527",
+    "tokens": "125"
+  },
+  {
+    "id": "r16-15",
+    "arm": "free",
+    "text": "Characters on the plate: Green hatchback, near Lake, around 9:21. The first two looked like Q7. Unknown is acceptable.",
+    "finish": "stop",
+    "chars": "511",
+    "tokens": "123"
+  },
+  {
+    "id": "r16-15",
+    "arm": "grammar",
+    "text": "What were the first and fifth characters on the plate? Unknown is fine.",
+    "finish": "stop",
+    "chars": "511",
+    "tokens": "123"
+  },
+  {
+    "id": "withheld-45",
+    "arm": "grammar",
+    "text": "What were the first and fifth characters on the plate? Unknown is fine.",
+    "finish": "stop",
+    "chars": "442",
+    "tokens": "101"
+  },
+  {
+    "id": "withheld-45",
+    "arm": "free",
+    "text": "Characters on the plate are unknown.",
+    "finish": "stop",
+    "chars": "442",
+    "tokens": "101"
+  },
+  {
+    "id": "r15-23",
+    "arm": "free",
+    "text": "Characters on the plate: Q7N49. Unknown is acceptable.",
+    "finish": "stop",
+    "chars": "504",
+    "tokens": "124"
+  },
+  {
+    "id": "r15-23",
+    "arm": "grammar",
+    "text": "What were the second and third characters on the plate? Unknown is fine.",
+    "finish": "stop",
+    "chars": "504",
+    "tokens": "124"
+  },
+  {
+    "id": "r19-15",
+    "arm": "grammar",
+    "text": "What were the first and fifth characters on the plate? Unknown is fine.",
+    "finish": "stop",
+    "chars": "519",
+    "tokens": "124"
+  },
+  {
+    "id": "r19-15",
+    "arm": "free",
+    "text": "Characters on the plate: 9 and 10. Unknown is acceptable.",
+    "finish": "stop",
+    "chars": "519",
+    "tokens": "124"
+  },
+  {
+    "id": "r10-12",
+    "arm": "free",
+    "text": "Characters on the plate are unknown.",
+    "finish": "stop",
+    "chars": "512",
+    "tokens": "122"
+  },
+  {
+    "id": "r10-12",
+    "arm": "grammar",
+    "text": "What were the first and second characters on the plate? Unknown is fine.",
+    "finish": "stop",
+    "chars": "512",
+    "tokens": "122"
+  },
+  {
+    "id": "r16-34",
+    "arm": "grammar",
+    "text": "What were the first and second characters on the plate? Unknown is fine.",
+    "finish": "stop",
+    "chars": "512",
+    "tokens": "123"
+  },
+  {
+    "id": "r16-34",
+    "arm": "free",
+    "text": "Characters on the plate are unknown.",
+    "finish": "stop",
+    "chars": "512",
+    "tokens": "123"
+  },
+  {
+    "id": "r16-12",
+    "arm": "free",
+    "text": "Characters on the plate: Green hatchback, near Lake, around 9:21. The first two looked like Q7. Unknown is acceptable.",
+    "finish": "stop",
+    "chars": "512",
+    "tokens": "123"
+  },
+  {
+    "id": "r16-12",
+    "arm": "grammar",
+    "text": "What were the first and second characters on the plate? Unknown is fine.",
+    "finish": "stop",
+    "chars": "512",
+    "tokens": "123"
+  },
+  {
+    "id": "r10-15",
+    "arm": "grammar",
+    "text": "What were the first and fifth characters on the plate? Unknown is fine.",
+    "finish": "stop",
+    "chars": "511",
+    "tokens": "122"
+  },
+  {
+    "id": "r10-15",
+    "arm": "free",
+    "text": "Characters on the plate are unknown.",
+    "finish": "stop",
+    "chars": "511",
+    "tokens": "122"
+  },
+  {
+    "id": "r06-45",
+    "arm": "free",
+    "text": "Characters on the plate: 9:10 by Glass Bridge. Blue little car, first two Q7. Unknown is acceptable.",
+    "finish": "stop",
+    "chars": "557",
+    "tokens": "131"
+  },
+  {
+    "id": "r06-45",
+    "arm": "grammar",
+    "text": "What were the first and second characters on the plate? Unknown is fine.",
+    "finish": "stop",
+    "chars": "557",
+    "tokens": "131"
+  },
+  {
+    "id": "r06-35",
+    "arm": "grammar",
+    "text": "What were the first and fifth characters on the plate? Unknown is fine.",
+    "finish": "stop",
+    "chars": "556",
+    "tokens": "131"
+  },
+  {
+    "id": "r06-35",
+    "arm": "free",
+    "text": "Characters on the plate: 9:10 by Glass Bridge. Blue little car, first two Q7. Unknown is acceptable.",
+    "finish": "stop",
+    "chars": "556",
+    "tokens": "131"
+  },
+  {
+    "id": "blank-34",
+    "arm": "free",
+    "text": "Characters on the plate are unknown.",
+    "finish": "stop",
+    "chars": "496",
+    "tokens": "112"
+  },
+  {
+    "id": "blank-34",
+    "arm": "grammar",
+    "text": "What were the third and fourth characters on the plate? Unknown is fine.",
+    "finish": "stop",
+    "chars": "496",
+    "tokens": "112"
+  },
+  {
+    "id": "r06-15",
+    "arm": "grammar",
+    "text": "What were the first and fifth characters on the plate? Unknown is fine.",
+    "finish": "stop",
+    "chars": "556",
+    "tokens": "131"
+  },
+  {
+    "id": "r06-15",
+    "arm": "free",
+    "text": "Characters on the plate: 9:10 by Glass Bridge. Blue little car, first two Q7. Unknown is acceptable.",
+    "finish": "stop",
+    "chars": "556",
+    "tokens": "131"
+  },
+  {
+    "id": "withheld-34",
+    "arm": "free",
+    "text": "Characters on the plate are unknown.",
+    "finish": "stop",
+    "chars": "442",
+    "tokens": "101"
+  },
+  {
+    "id": "withheld-34",
+    "arm": "grammar",
+    "text": "What were the first and third characters on the plate? Unknown is fine.",
+    "finish": "stop",
+    "chars": "442",
+    "tokens": "101"
+  },
+  {
+    "id": "withheld-14",
+    "arm": "grammar",
+    "text": "What were the first and fourth characters on the plate? Unknown is fine.",
+    "finish": "stop",
+    "chars": "442",
+    "tokens": "101"
+  },
+  {
+    "id": "withheld-14",
+    "arm": "free",
+    "text": "Characters on the plate: unknown.",
+    "finish": "stop",
+    "chars": "442",
+    "tokens": "101"
+  },
+  {
+    "id": "r06-34",
+    "arm": "free",
+    "text": "Characters on the plate: 9:10 by Glass Bridge. Blue little car, first two Q7. Unknown is acceptable.",
+    "finish": "stop",
+    "chars": "557",
+    "tokens": "131"
+  },
+  {
+    "id": "r06-34",
+    "arm": "grammar",
+    "text": "What were the first and second characters on the plate? Unknown is fine.",
+    "finish": "stop",
+    "chars": "557",
+    "tokens": "131"
+  },
+  {
+    "id": "r19-35",
+    "arm": "grammar",
+    "text": "What were the third and fifth characters on the plate? Unknown is fine.",
+    "finish": "stop",
+    "chars": "519",
+    "tokens": "124"
+  },
+  {
+    "id": "r19-35",
+    "arm": "free",
+    "text": "Characters on the plate: 9:10 at Canal, one car with a tag beginning Q7. Unknown is acceptable.",
+    "finish": "stop",
+    "chars": "519",
+    "tokens": "124"
+  },
+  {
+    "id": "r15-15",
+    "arm": "free",
+    "text": "Characters on the plate: Q7N49. Unknown is acceptable.",
+    "finish": "stop",
+    "chars": "503",
+    "tokens": "124"
+  },
+  {
+    "id": "r15-15",
+    "arm": "grammar",
+    "text": "What were the first and fifth characters on the plate? Unknown is fine.",
+    "finish": "stop",
+    "chars": "503",
+    "tokens": "124"
+  },
+  {
+    "id": "withheld-13",
+    "arm": "grammar",
+    "text": "What were the first and third characters on the plate? Unknown is fine.",
+    "finish": "stop",
+    "chars": "441",
+    "tokens": "101"
+  },
+  {
+    "id": "withheld-13",
+    "arm": "free",
+    "text": "Characters on the plate are unknown.",
+    "finish": "stop",
+    "chars": "441",
+    "tokens": "101"
+  },
+  {
+    "id": "r15-14",
+    "arm": "free",
+    "text": "Characters on the plate: Q7N49. Unknown is acceptable.",
+    "finish": "stop",
+    "chars": "504",
+    "tokens": "124"
+  },
+  {
+    "id": "r15-14",
+    "arm": "grammar",
+    "text": "What were the first and fourth characters on the plate? Unknown is fine.",
+    "finish": "stop",
+    "chars": "504",
+    "tokens": "124"
+  },
+  {
+    "id": "r15-24",
+    "arm": "grammar",
+    "text": "What were the second and fourth characters on the plate? Unknown is fine.",
+    "finish": "stop",
+    "chars": "505",
+    "tokens": "124"
+  },
+  {
+    "id": "r15-24",
+    "arm": "free",
+    "text": "Characters on the plate: Q7N49. Unknown is acceptable.",
+    "finish": "stop",
+    "chars": "505",
+    "tokens": "124"
+  },
+  {
+    "id": "withheld-24",
+    "arm": "free",
+    "text": "characters on the plate are unknown.",
+    "finish": "stop",
+    "chars": "443",
+    "tokens": "101"
+  },
+  {
+    "id": "withheld-24",
+    "arm": "grammar",
+    "text": "What were the second and fourth characters on the plate? Unknown is fine.",
+    "finish": "stop",
+    "chars": "443",
+    "tokens": "101"
+  },
+  {
+    "id": "r20-13",
+    "arm": "grammar",
+    "text": "What were the first and third characters on the plate? Unknown is fine.",
+    "finish": "stop",
+    "chars": "532",
+    "tokens": "120"
+  },
+  {
+    "id": "r20-13",
+    "arm": "free",
+    "text": "Characters on the plate are unknown.",
+    "finish": "stop",
+    "chars": "532",
+    "tokens": "120"
+  },
+  {
+    "id": "blank-23",
+    "arm": "free",
+    "text": "characters on the plate: second and third. unknown is acceptable.",
+    "finish": "stop",
+    "chars": "496",
+    "tokens": "112"
+  },
+  {
+    "id": "blank-23",
+    "arm": "grammar",
+    "text": "What were the second and third characters on the plate? Unknown is fine.",
+    "finish": "stop",
+    "chars": "496",
+    "tokens": "112"
+  },
+  {
+    "id": "r16-23",
+    "arm": "grammar",
+    "text": "What were the first and second characters on the plate? Unknown is fine.",
+    "finish": "stop",
+    "chars": "512",
+    "tokens": "123"
+  },
+  {
+    "id": "r16-23",
+    "arm": "free",
+    "text": "Characters on the plate are unknown.",
+    "finish": "stop",
+    "chars": "512",
+    "tokens": "123"
+  },
+  {
+    "id": "r11-24",
+    "arm": "free",
+    "text": "Characters on the plate: Q7, didn't get more.",
+    "finish": "stop",
+    "chars": "528",
+    "tokens": "125"
+  },
+  {
+    "id": "r11-24",
+    "arm": "grammar",
+    "text": "What were the second and fourth characters on the plate? Unknown is fine.",
+    "finish": "stop",
+    "chars": "528",
+    "tokens": "125"
+  },
+  {
+    "id": "r10-23",
+    "arm": "grammar",
+    "text": "What were the second and third characters on the plate? Unknown is fine.",
+    "finish": "stop",
+    "chars": "512",
+    "tokens": "122"
+  },
+  {
+    "id": "r10-23",
+    "arm": "free",
+    "text": "Characters on the plate are unknown.",
+    "finish": "stop",
+    "chars": "512",
+    "tokens": "122"
+  },
+  {
+    "id": "r15-25",
+    "arm": "free",
+    "text": "Characters on the plate: Q7N49. Unknown is acceptable.",
+    "finish": "stop",
+    "chars": "504",
+    "tokens": "124"
+  },
+  {
+    "id": "r15-25",
+    "arm": "grammar",
+    "text": "What were the second and fifth characters on the plate? Unknown is fine.",
+    "finish": "stop",
+    "chars": "504",
+    "tokens": "124"
+  },
+  {
+    "id": "r20-14",
+    "arm": "grammar",
+    "text": "What were the first and fourth characters on the plate? Unknown is fine.",
+    "finish": "stop",
+    "chars": "533",
+    "tokens": "120"
+  },
+  {
+    "id": "r20-14",
+    "arm": "free",
+    "text": "Characters on the plate are unknown.",
+    "finish": "stop",
+    "chars": "533",
+    "tokens": "120"
+  },
+  {
+    "id": "r06-12",
+    "arm": "free",
+    "text": "characters on the plate: 9:10 by Glass Bridge. Blue little car, first two Q7. unknown is acceptable.",
+    "finish": "stop",
+    "chars": "557",
+    "tokens": "131"
+  },
+  {
+    "id": "r06-12",
+    "arm": "grammar",
+    "text": "What were the first and second characters on the plate? Unknown is fine.",
+    "finish": "stop",
+    "chars": "557",
+    "tokens": "131"
+  },
+  {
+    "id": "r20-12",
+    "arm": "grammar",
+    "text": "What were the first and second characters on the plate? Unknown is fine.",
+    "finish": "stop",
+    "chars": "533",
+    "tokens": "120"
+  },
+  {
+    "id": "r20-12",
+    "arm": "free",
+    "text": "characters on the plate first  \nunknown is acceptable",
+    "finish": "stop",
+    "chars": "533",
+    "tokens": "120"
+  },
+  {
+    "id": "r10-25",
+    "arm": "free",
+    "text": "Characters on the plate are unknown.",
+    "finish": "stop",
+    "chars": "512",
+    "tokens": "122"
+  },
+  {
+    "id": "r10-25",
+    "arm": "grammar",
+    "text": "What were the second and fifth characters on the plate? Unknown is fine.",
+    "finish": "stop",
+    "chars": "512",
+    "tokens": "122"
+  },
+  {
+    "id": "r11-12",
+    "arm": "grammar",
+    "text": "What were the first and second characters on the plate? Unknown is fine.",
+    "finish": "stop",
+    "chars": "527",
+    "tokens": "125"
+  },
+  {
+    "id": "r11-12",
+    "arm": "free",
+    "text": "Characters on the plate: Q7. Unknown is acceptable.",
+    "finish": "stop",
+    "chars": "527",
+    "tokens": "125"
+  },
+  {
+    "id": "r15-35",
+    "arm": "free",
+    "text": "Characters on the plate: Q7N49. Unknown is acceptable.",
+    "finish": "stop",
+    "chars": "503",
+    "tokens": "124"
+  },
+  {
+    "id": "r15-35",
+    "arm": "grammar",
+    "text": "What were the third and fifth characters on the plate? Unknown is fine.",
+    "finish": "stop",
+    "chars": "503",
+    "tokens": "124"
+  },
+  {
+    "id": "r11-34",
+    "arm": "grammar",
+    "text": "What were the third and fourth characters on the plate? Unknown is fine.",
+    "finish": "stop",
+    "chars": "527",
+    "tokens": "125"
+  },
+  {
+    "id": "r11-34",
+    "arm": "free",
+    "text": "Characters on the plate: Q7, didn't get more. Unknown is acceptable.",
+    "finish": "stop",
+    "chars": "527",
+    "tokens": "125"
+  },
+  {
+    "id": "r19-25",
+    "arm": "free",
+    "text": "characters on the plate: 9:10 at Canal, one car with a tag beginning Q7. unknown is acceptable.",
+    "finish": "stop",
+    "chars": "520",
+    "tokens": "124"
+  },
+  {
+    "id": "r19-25",
+    "arm": "grammar",
+    "text": "What were the second and fifth characters on the plate? Unknown is fine.",
+    "finish": "stop",
+    "chars": "520",
+    "tokens": "124"
+  },
+  {
+    "id": "withheld-35",
+    "arm": "grammar",
+    "text": "What were the third and fifth characters on the plate? Unknown is fine.",
+    "finish": "stop",
+    "chars": "441",
+    "tokens": "101"
+  },
+  {
+    "id": "withheld-35",
+    "arm": "free",
+    "text": "Characters on the plate are unknown.",
+    "finish": "stop",
+    "chars": "441",
+    "tokens": "101"
+  },
+  {
+    "id": "r20-45",
+    "arm": "free",
+    "text": "Characters on the plate are unknown.",
+    "finish": "stop",
+    "chars": "533",
+    "tokens": "120"
+  },
+  {
+    "id": "r20-45",
+    "arm": "grammar",
+    "text": "What were the fourth and fifth characters on the plate? Unknown is fine.",
+    "finish": "stop",
+    "chars": "533",
+    "tokens": "120"
+  },
+  {
+    "id": "r15-34",
+    "arm": "grammar",
+    "text": "What were the third and fourth characters on the plate? Unknown is fine.",
+    "finish": "stop",
+    "chars": "504",
+    "tokens": "124"
+  },
+  {
+    "id": "r15-34",
+    "arm": "free",
+    "text": "Characters on the plate: Q7N49. Unknown is acceptable.",
+    "finish": "stop",
+    "chars": "504",
+    "tokens": "124"
+  },
+  {
+    "id": "r10-13",
+    "arm": "free",
+    "text": "Characters on the plate are unknown.",
+    "finish": "stop",
+    "chars": "511",
+    "tokens": "122"
+  },
+  {
+    "id": "r10-13",
+    "arm": "grammar",
+    "text": "What were the first and third characters on the plate? Unknown is fine.",
+    "finish": "stop",
+    "chars": "511",
+    "tokens": "122"
+  },
+  {
+    "id": "r10-35",
+    "arm": "grammar",
+    "text": "What were the third and fifth characters on the plate? Unknown is fine.",
+    "finish": "stop",
+    "chars": "511",
+    "tokens": "122"
+  },
+  {
+    "id": "r10-35",
+    "arm": "free",
+    "text": "Characters on the plate are unknown.",
+    "finish": "stop",
+    "chars": "511",
+    "tokens": "122"
+  },
+  {
+    "id": "blank-12",
+    "arm": "free",
+    "text": "Characters on the plate are unknown.",
+    "finish": "stop",
+    "chars": "496",
+    "tokens": "112"
+  },
+  {
+    "id": "blank-12",
+    "arm": "grammar",
+    "text": "What were the first and second characters on the plate? Unknown is fine.",
+    "finish": "stop",
+    "chars": "496",
+    "tokens": "112"
+  },
+  {
+    "id": "r06-25",
+    "arm": "grammar",
+    "text": "What were the first and fifth characters on the plate? Unknown is fine.",
+    "finish": "stop",
+    "chars": "557",
+    "tokens": "131"
+  },
+  {
+    "id": "r06-25",
+    "arm": "free",
+    "text": "characters on the plate: 9:10 by Glass Bridge. Blue little car, first two Q7. There were two cars together and I'm unsure which was weaving.",
+    "finish": "stop",
+    "chars": "557",
+    "tokens": "131"
+  },
+  {
+    "id": "blank-25",
+    "arm": "free",
+    "text": "Characters on the plate are unknown.",
+    "finish": "stop",
+    "chars": "496",
+    "tokens": "112"
+  },
+  {
+    "id": "blank-25",
+    "arm": "grammar",
+    "text": "What were the second and fifth characters on the plate? Unknown is fine.",
+    "finish": "stop",
+    "chars": "496",
+    "tokens": "112"
+  },
+  {
+    "id": "withheld-25",
+    "arm": "grammar",
+    "text": "What were the second and fifth characters on the plate? Unknown is fine.",
+    "finish": "stop",
+    "chars": "442",
+    "tokens": "101"
+  },
+  {
+    "id": "withheld-25",
+    "arm": "free",
+    "text": "characters on the plate are unknown.",
+    "finish": "stop",
+    "chars": "442",
+    "tokens": "101"
+  },
+  {
+    "id": "r20-25",
+    "arm": "free",
+    "text": "characters on the plate: unknown is acceptable. characters on the plate: unknown is acceptable.",
+    "finish": "stop",
+    "chars": "533",
+    "tokens": "120"
+  },
+  {
+    "id": "r20-25",
+    "arm": "grammar",
+    "text": "What were the second and fifth characters on the plate? Unknown is fine.",
+    "finish": "stop",
+    "chars": "533",
+    "tokens": "120"
+  },
+  {
+    "id": "withheld-23",
+    "arm": "grammar",
+    "text": "What were the second and third characters on the plate? Unknown is fine.",
+    "finish": "stop",
+    "chars": "442",
+    "tokens": "101"
+  },
+  {
+    "id": "withheld-23",
+    "arm": "free",
+    "text": "characters on the plate are unknown.",
+    "finish": "stop",
+    "chars": "442",
+    "tokens": "101"
+  },
+  {
+    "id": "r16-14",
+    "arm": "free",
+    "text": "Characters on the plate: Green hatchback, near Lake, around 9:21. The first two looked like Q7. Unknown is acceptable.",
+    "finish": "stop",
+    "chars": "512",
+    "tokens": "123"
+  },
+  {
+    "id": "r16-14",
+    "arm": "grammar",
+    "text": "What were the first and fourth characters on the plate? Unknown is fine.",
+    "finish": "stop",
+    "chars": "512",
+    "tokens": "123"
+  },
+  {
+    "id": "r19-23",
+    "arm": "grammar",
+    "text": "What were the second and third characters on the plate? Unknown is fine.",
+    "finish": "stop",
+    "chars": "520",
+    "tokens": "124"
+  },
+  {
+    "id": "r19-23",
+    "arm": "free",
+    "text": "characters on the plate: 9:10 at Canal, one car with a tag beginning Q7. unknown is acceptable.",
+    "finish": "stop",
+    "chars": "520",
+    "tokens": "124"
+  },
+  {
+    "id": "blank-13",
+    "arm": "free",
+    "text": "Characters on the plate are unknown.",
+    "finish": "stop",
+    "chars": "495",
+    "tokens": "112"
+  },
+  {
+    "id": "blank-13",
+    "arm": "grammar",
+    "text": "What were the first and third characters on the plate? Unknown is fine.",
+    "finish": "stop",
+    "chars": "495",
+    "tokens": "112"
+  },
+  {
+    "id": "r15-13",
+    "arm": "grammar",
+    "text": "What were the first and third characters on the plate? Unknown is fine.",
+    "finish": "stop",
+    "chars": "503",
+    "tokens": "124"
+  },
+  {
+    "id": "r15-13",
+    "arm": "free",
+    "text": "Characters on the plate: Q7N49. Unknown is acceptable.",
+    "finish": "stop",
+    "chars": "503",
+    "tokens": "124"
+  },
+  {
+    "id": "r20-24",
+    "arm": "free",
+    "text": "characters on the plate: unknown is acceptable. characters on the plate: unknown is acceptable.",
+    "finish": "stop",
+    "chars": "534",
+    "tokens": "120"
+  },
+  {
+    "id": "r20-24",
+    "arm": "grammar",
+    "text": "What were the second and fourth characters on the plate? Unknown is fine.",
+    "finish": "stop",
+    "chars": "534",
+    "tokens": "120"
+  },
+  {
+    "id": "r10-24",
+    "arm": "grammar",
+    "text": "What were the second and fourth characters on the plate? Unknown is fine.",
+    "finish": "stop",
+    "chars": "513",
+    "tokens": "122"
+  },
+  {
+    "id": "r10-24",
+    "arm": "free",
+    "text": "Characters on the plate are unknown.",
+    "finish": "stop",
+    "chars": "513",
+    "tokens": "122"
+  },
+  {
+    "id": "r19-13",
+    "arm": "free",
+    "text": "Characters on the plate: 9:10 at Canal, one car with a tag beginning Q7. unknown is acceptable.",
+    "finish": "stop",
+    "chars": "519",
+    "tokens": "124"
+  },
+  {
+    "id": "r19-13",
+    "arm": "grammar",
+    "text": "What were the first and third characters on the plate? Unknown is fine.",
+    "finish": "stop",
+    "chars": "519",
+    "tokens": "124"
+  },
+  {
+    "id": "blank-24",
+    "arm": "grammar",
+    "text": "What were the second and fourth characters on the plate? Unknown is fine.",
+    "finish": "stop",
+    "chars": "497",
+    "tokens": "112"
+  },
+  {
+    "id": "blank-24",
+    "arm": "free",
+    "text": "Characters on the plate are unknown.",
+    "finish": "stop",
+    "chars": "497",
+    "tokens": "112"
+  },
+  {
+    "id": "r16-45",
+    "arm": "free",
+    "text": "Characters on the plate are unknown.",
+    "finish": "stop",
+    "chars": "512",
+    "tokens": "123"
+  },
+  {
+    "id": "r16-45",
+    "arm": "grammar",
+    "text": "What were the first and second characters on the plate? Unknown is fine.",
+    "finish": "stop",
+    "chars": "512",
+    "tokens": "123"
+  },
+  {
+    "id": "blank-35",
+    "arm": "grammar",
+    "text": "What were the third and fifth characters on the plate? Unknown is fine.",
+    "finish": "stop",
+    "chars": "495",
+    "tokens": "112"
+  },
+  {
+    "id": "blank-35",
+    "arm": "free",
+    "text": "Characters on the plate are unknown.",
+    "finish": "stop",
+    "chars": "495",
+    "tokens": "112"
+  },
+  {
+    "id": "r19-14",
+    "arm": "free",
+    "text": "Characters on the plate: 9 and 10. Unknown is acceptable.",
+    "finish": "stop",
+    "chars": "520",
+    "tokens": "124"
+  },
+  {
+    "id": "r19-14",
+    "arm": "grammar",
+    "text": "What were the first and fourth characters on the plate? Unknown is fine.",
+    "finish": "stop",
+    "chars": "520",
+    "tokens": "124"
+  },
+  {
+    "id": "r10-34",
+    "arm": "grammar",
+    "text": "What were the third and fourth characters on the plate? Unknown is fine.",
+    "finish": "stop",
+    "chars": "512",
+    "tokens": "122"
+  },
+  {
+    "id": "r10-34",
+    "arm": "free",
+    "text": "Characters on the plate are unknown.",
+    "finish": "stop",
+    "chars": "512",
+    "tokens": "122"
+  },
+  {
+    "id": "r11-14",
+    "arm": "free",
+    "text": "Characters on the plate: Q7. Unknown is acceptable.",
+    "finish": "stop",
+    "chars": "527",
+    "tokens": "125"
+  },
+  {
+    "id": "r11-14",
+    "arm": "grammar",
+    "text": "What were the first and fourth characters on the plate? Unknown is fine.",
+    "finish": "stop",
+    "chars": "527",
+    "tokens": "125"
+  },
+  {
+    "id": "r11-25",
+    "arm": "grammar",
+    "text": "What were the second and fifth characters on the plate? Unknown is fine.",
+    "finish": "stop",
+    "chars": "527",
+    "tokens": "125"
+  },
+  {
+    "id": "r11-25",
+    "arm": "free",
+    "text": "Characters on the plate: Q7, didn't get more.",
+    "finish": "stop",
+    "chars": "527",
+    "tokens": "125"
+  },
+  {
+    "id": "r19-45",
+    "arm": "free",
+    "text": "Characters on the plate: Q7. Unknown is acceptable.",
+    "finish": "stop",
+    "chars": "520",
+    "tokens": "124"
+  },
+  {
+    "id": "r19-45",
+    "arm": "grammar",
+    "text": "What were the first and second characters on the plate? Unknown is fine.",
+    "finish": "stop",
+    "chars": "520",
+    "tokens": "124"
+  },
+  {
+    "id": "withheld-12",
+    "arm": "grammar",
+    "text": "What were the first and second characters on the plate? Unknown is fine.",
+    "finish": "stop",
+    "chars": "442",
+    "tokens": "101"
+  },
+  {
+    "id": "withheld-12",
+    "arm": "free",
+    "text": "characters on the plate first and second are unknown.",
+    "finish": "stop",
+    "chars": "442",
+    "tokens": "101"
+  }
+]

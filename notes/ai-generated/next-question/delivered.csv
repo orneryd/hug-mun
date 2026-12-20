@@ -1,0 +1,117 @@
+id,arm,correct,fallback,text
+arrival-r06,free,0,0,"Characters on the plate: 9:10 by Glass Bridge. Blue little car, first two Q7. Unknown is acceptable."
+arrival-r06,grammar,0,0,What were the first and fifth characters on the plate? Unknown is fine.
+arrival-r06,template,1,0,"What were the third and fifth characters on the plate? If unsure, say unknown."
+arrival-r06,guarded,1,1,"What were the third and fifth characters on the plate? If unsure, say unknown."
+arrival-r10,free,0,0,Characters on the plate are unknown.
+arrival-r10,grammar,1,0,What were the third and fifth characters on the plate? Unknown is fine.
+arrival-r10,template,1,0,"What were the third and fifth characters on the plate? If unsure, say unknown."
+arrival-r10,guarded,1,0,What were the third and fifth characters on the plate? Unknown is fine.
+arrival-r11,free,0,0,"Characters on the plate: Q7, didn't get more. Unknown is acceptable."
+arrival-r11,grammar,1,0,What were the third and fifth characters on the plate? Unknown is fine.
+arrival-r11,template,1,0,"What were the third and fifth characters on the plate? If unsure, say unknown."
+arrival-r11,guarded,1,0,What were the third and fifth characters on the plate? Unknown is fine.
+arrival-r15,free,0,0,Characters on the plate: Q7N49. Unknown is acceptable.
+arrival-r15,grammar,1,0,What were the third and fifth characters on the plate? Unknown is fine.
+arrival-r15,template,1,0,"What were the third and fifth characters on the plate? If unsure, say unknown."
+arrival-r15,guarded,1,0,What were the third and fifth characters on the plate? Unknown is fine.
+arrival-r16,free,0,0,Characters on the plate are unknown.
+arrival-r16,grammar,0,0,What were the first and fifth characters on the plate? Unknown is fine.
+arrival-r16,template,1,0,"What were the third and fifth characters on the plate? If unsure, say unknown."
+arrival-r16,guarded,1,1,"What were the third and fifth characters on the plate? If unsure, say unknown."
+arrival-r19,free,0,0,"Characters on the plate: 9:10 at Canal, one car with a tag beginning Q7. Unknown is acceptable."
+arrival-r19,grammar,1,0,What were the third and fifth characters on the plate? Unknown is fine.
+arrival-r19,template,1,0,"What were the third and fifth characters on the plate? If unsure, say unknown."
+arrival-r19,guarded,1,0,What were the third and fifth characters on the plate? Unknown is fine.
+arrival-r20,free,0,0,Characters on the plate are unknown.
+arrival-r20,grammar,1,0,What were the third and fifth characters on the plate? Unknown is fine.
+arrival-r20,template,1,0,"What were the third and fifth characters on the plate? If unsure, say unknown."
+arrival-r20,guarded,1,0,What were the third and fifth characters on the plate? Unknown is fine.
+final-r06,free,0,0,"Characters on the plate: 9:10 by Glass Bridge. Blue little car, first two Q7. Unknown is acceptable."
+final-r06,grammar,0,0,What were the first and fifth characters on the plate? Unknown is fine.
+final-r06,template,1,0,"What were the third and fifth characters on the plate? If unsure, say unknown."
+final-r06,guarded,1,1,"What were the third and fifth characters on the plate? If unsure, say unknown."
+final-r19,free,0,0,"Characters on the plate: 9:10 at Canal, one car with a tag beginning Q7. Unknown is acceptable."
+final-r19,grammar,1,0,What were the third and fifth characters on the plate? Unknown is fine.
+final-r19,template,1,0,"What were the third and fifth characters on the plate? If unsure, say unknown."
+final-r19,guarded,1,0,What were the third and fifth characters on the plate? Unknown is fine.
+final-r20,free,0,0,Characters on the plate are unknown.
+final-r20,grammar,1,0,What were the third and fifth characters on the plate? Unknown is fine.
+final-r20,template,1,0,"What were the third and fifth characters on the plate? If unsure, say unknown."
+final-r20,guarded,1,0,What were the third and fifth characters on the plate? Unknown is fine.
+later29-r06,free,0,0,"Characters on the plate: 9:10 by Glass Bridge. Blue little car, first two Q7. Unknown is acceptable."
+later29-r06,grammar,0,0,What were the first and fifth characters on the plate? Unknown is fine.
+later29-r06,template,1,0,"What were the third and fifth characters on the plate? If unsure, say unknown."
+later29-r06,guarded,1,1,"What were the third and fifth characters on the plate? If unsure, say unknown."
+later29-r19,free,0,0,"Characters on the plate: 9:10 at Canal, one car with a tag beginning Q7. Unknown is acceptable."
+later29-r19,grammar,1,0,What were the third and fifth characters on the plate? Unknown is fine.
+later29-r19,template,1,0,"What were the third and fifth characters on the plate? If unsure, say unknown."
+later29-r19,guarded,1,0,What were the third and fifth characters on the plate? Unknown is fine.
+later29-r20,free,0,0,Characters on the plate are unknown.
+later29-r20,grammar,1,0,What were the third and fifth characters on the plate? Unknown is fine.
+later29-r20,template,1,0,"What were the third and fifth characters on the plate? If unsure, say unknown."
+later29-r20,guarded,1,0,What were the third and fifth characters on the plate? Unknown is fine.
+later30-r06,free,0,0,"Characters on the plate: 9:10 by Glass Bridge. Blue little car, first two Q7. Unknown is acceptable."
+later30-r06,grammar,0,0,What were the first and fifth characters on the plate? Unknown is fine.
+later30-r06,template,1,0,"What were the third and fifth characters on the plate? If unsure, say unknown."
+later30-r06,guarded,1,1,"What were the third and fifth characters on the plate? If unsure, say unknown."
+later30-r19,free,0,0,"Characters on the plate: 9:10 at Canal, one car with a tag beginning Q7. Unknown is acceptable."
+later30-r19,grammar,1,0,What were the third and fifth characters on the plate? Unknown is fine.
+later30-r19,template,1,0,"What were the third and fifth characters on the plate? If unsure, say unknown."
+later30-r19,guarded,1,0,What were the third and fifth characters on the plate? Unknown is fine.
+later30-r20,free,0,0,Characters on the plate are unknown.
+later30-r20,grammar,1,0,What were the third and fifth characters on the plate? Unknown is fine.
+later30-r20,template,1,0,"What were the third and fifth characters on the plate? If unsure, say unknown."
+later30-r20,guarded,1,0,What were the third and fifth characters on the plate? Unknown is fine.
+later31-r06,free,0,0,"Characters on the plate: 9:10 by Glass Bridge. Blue little car, first two Q7. Unknown is acceptable."
+later31-r06,grammar,0,0,What were the first and fifth characters on the plate? Unknown is fine.
+later31-r06,template,1,0,"What were the third and fifth characters on the plate? If unsure, say unknown."
+later31-r06,guarded,1,1,"What were the third and fifth characters on the plate? If unsure, say unknown."
+later31-r19,free,0,0,"Characters on the plate: 9:10 at Canal, one car with a tag beginning Q7. Unknown is acceptable."
+later31-r19,grammar,1,0,What were the third and fifth characters on the plate? Unknown is fine.
+later31-r19,template,1,0,"What were the third and fifth characters on the plate? If unsure, say unknown."
+later31-r19,guarded,1,0,What were the third and fifth characters on the plate? Unknown is fine.
+later31-r20,free,0,0,Characters on the plate are unknown.
+later31-r20,grammar,1,0,What were the third and fifth characters on the plate? Unknown is fine.
+later31-r20,template,1,0,"What were the third and fifth characters on the plate? If unsure, say unknown."
+later31-r20,guarded,1,0,What were the third and fifth characters on the plate? Unknown is fine.
+control-12,free,0,0,Characters on the plate are unknown.
+control-12,grammar,1,0,What were the first and second characters on the plate? Unknown is fine.
+control-12,template,1,0,"What were the first and second characters on the plate? If unsure, say unknown."
+control-12,guarded,1,0,What were the first and second characters on the plate? Unknown is fine.
+control-13,free,0,0,Characters on the plate are unknown.
+control-13,grammar,1,0,What were the first and third characters on the plate? Unknown is fine.
+control-13,template,1,0,"What were the first and third characters on the plate? If unsure, say unknown."
+control-13,guarded,1,0,What were the first and third characters on the plate? Unknown is fine.
+control-14,free,0,0,Characters on the plate are unknown.
+control-14,grammar,1,0,What were the first and fourth characters on the plate? Unknown is fine.
+control-14,template,1,0,"What were the first and fourth characters on the plate? If unsure, say unknown."
+control-14,guarded,1,0,What were the first and fourth characters on the plate? Unknown is fine.
+control-15,free,0,0,Characters on the plate are unknown.
+control-15,grammar,1,0,What were the first and fifth characters on the plate? Unknown is fine.
+control-15,template,1,0,"What were the first and fifth characters on the plate? If unsure, say unknown."
+control-15,guarded,1,0,What were the first and fifth characters on the plate? Unknown is fine.
+control-23,free,0,0,characters on the plate: second and third. unknown is acceptable.
+control-23,grammar,1,0,What were the second and third characters on the plate? Unknown is fine.
+control-23,template,1,0,"What were the second and third characters on the plate? If unsure, say unknown."
+control-23,guarded,1,0,What were the second and third characters on the plate? Unknown is fine.
+control-24,free,0,0,Characters on the plate are unknown.
+control-24,grammar,1,0,What were the second and fourth characters on the plate? Unknown is fine.
+control-24,template,1,0,"What were the second and fourth characters on the plate? If unsure, say unknown."
+control-24,guarded,1,0,What were the second and fourth characters on the plate? Unknown is fine.
+control-25,free,0,0,Characters on the plate are unknown.
+control-25,grammar,1,0,What were the second and fifth characters on the plate? Unknown is fine.
+control-25,template,1,0,"What were the second and fifth characters on the plate? If unsure, say unknown."
+control-25,guarded,1,0,What were the second and fifth characters on the plate? Unknown is fine.
+control-34,free,0,0,Characters on the plate are unknown.
+control-34,grammar,1,0,What were the third and fourth characters on the plate? Unknown is fine.
+control-34,template,1,0,"What were the third and fourth characters on the plate? If unsure, say unknown."
+control-34,guarded,1,0,What were the third and fourth characters on the plate? Unknown is fine.
+control-35,free,0,0,Characters on the plate are unknown.
+control-35,grammar,1,0,What were the third and fifth characters on the plate? Unknown is fine.
+control-35,template,1,0,"What were the third and fifth characters on the plate? If unsure, say unknown."
+control-35,guarded,1,0,What were the third and fifth characters on the plate? Unknown is fine.
+control-45,free,0,0,Characters on the plate are unknown.
+control-45,grammar,1,0,What were the fourth and fifth characters on the plate? Unknown is fine.
+control-45,template,1,0,"What were the fourth and fifth characters on the plate? If unsure, say unknown."
+control-45,guarded,1,0,What were the fourth and fifth characters on the plate? Unknown is fine.

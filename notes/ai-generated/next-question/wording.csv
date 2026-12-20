@@ -1,0 +1,59 @@
+id,arm,text,finish,chars,tokens
+arrival-r06,free,"Characters on the plate: 9:10 by Glass Bridge. Blue little car, first two Q7. Unknown is acceptable.",stop,556,131
+arrival-r06,grammar,What were the first and fifth characters on the plate? Unknown is fine.,stop,556,131
+arrival-r10,grammar,What were the third and fifth characters on the plate? Unknown is fine.,stop,511,122
+arrival-r10,free,Characters on the plate are unknown.,stop,511,122
+arrival-r11,free,"Characters on the plate: Q7, didn't get more. Unknown is acceptable.",stop,526,125
+arrival-r11,grammar,What were the third and fifth characters on the plate? Unknown is fine.,stop,526,125
+arrival-r15,grammar,What were the third and fifth characters on the plate? Unknown is fine.,stop,503,124
+arrival-r15,free,Characters on the plate: Q7N49. Unknown is acceptable.,stop,503,124
+arrival-r16,free,Characters on the plate are unknown.,stop,511,123
+arrival-r16,grammar,What were the first and fifth characters on the plate? Unknown is fine.,stop,511,123
+arrival-r19,grammar,What were the third and fifth characters on the plate? Unknown is fine.,stop,519,124
+arrival-r19,free,"Characters on the plate: 9:10 at Canal, one car with a tag beginning Q7. Unknown is acceptable.",stop,519,124
+arrival-r20,free,Characters on the plate are unknown.,stop,532,120
+arrival-r20,grammar,What were the third and fifth characters on the plate? Unknown is fine.,stop,532,120
+final-r06,grammar,What were the first and fifth characters on the plate? Unknown is fine.,stop,556,131
+final-r06,free,"Characters on the plate: 9:10 by Glass Bridge. Blue little car, first two Q7. Unknown is acceptable.",stop,556,131
+final-r19,free,"Characters on the plate: 9:10 at Canal, one car with a tag beginning Q7. Unknown is acceptable.",stop,519,124
+final-r19,grammar,What were the third and fifth characters on the plate? Unknown is fine.,stop,519,124
+final-r20,grammar,What were the third and fifth characters on the plate? Unknown is fine.,stop,532,120
+final-r20,free,Characters on the plate are unknown.,stop,532,120
+later29-r06,free,"Characters on the plate: 9:10 by Glass Bridge. Blue little car, first two Q7. Unknown is acceptable.",stop,556,131
+later29-r06,grammar,What were the first and fifth characters on the plate? Unknown is fine.,stop,556,131
+later29-r19,grammar,What were the third and fifth characters on the plate? Unknown is fine.,stop,519,124
+later29-r19,free,"Characters on the plate: 9:10 at Canal, one car with a tag beginning Q7. Unknown is acceptable.",stop,519,124
+later29-r20,free,Characters on the plate are unknown.,stop,532,120
+later29-r20,grammar,What were the third and fifth characters on the plate? Unknown is fine.,stop,532,120
+later30-r06,grammar,What were the first and fifth characters on the plate? Unknown is fine.,stop,556,131
+later30-r06,free,"Characters on the plate: 9:10 by Glass Bridge. Blue little car, first two Q7. Unknown is acceptable.",stop,556,131
+later30-r19,free,"Characters on the plate: 9:10 at Canal, one car with a tag beginning Q7. Unknown is acceptable.",stop,519,124
+later30-r19,grammar,What were the third and fifth characters on the plate? Unknown is fine.,stop,519,124
+later30-r20,grammar,What were the third and fifth characters on the plate? Unknown is fine.,stop,532,120
+later30-r20,free,Characters on the plate are unknown.,stop,532,120
+later31-r06,free,"Characters on the plate: 9:10 by Glass Bridge. Blue little car, first two Q7. Unknown is acceptable.",stop,556,131
+later31-r06,grammar,What were the first and fifth characters on the plate? Unknown is fine.,stop,556,131
+later31-r19,grammar,What were the third and fifth characters on the plate? Unknown is fine.,stop,519,124
+later31-r19,free,"Characters on the plate: 9:10 at Canal, one car with a tag beginning Q7. Unknown is acceptable.",stop,519,124
+later31-r20,free,Characters on the plate are unknown.,stop,532,120
+later31-r20,grammar,What were the third and fifth characters on the plate? Unknown is fine.,stop,532,120
+control-12,grammar,What were the first and second characters on the plate? Unknown is fine.,stop,496,112
+control-12,free,Characters on the plate are unknown.,stop,496,112
+control-13,free,Characters on the plate are unknown.,stop,495,112
+control-13,grammar,What were the first and third characters on the plate? Unknown is fine.,stop,495,112
+control-14,grammar,What were the first and fourth characters on the plate? Unknown is fine.,stop,496,112
+control-14,free,Characters on the plate are unknown.,stop,496,112
+control-15,free,Characters on the plate are unknown.,stop,495,112
+control-15,grammar,What were the first and fifth characters on the plate? Unknown is fine.,stop,495,112
+control-23,grammar,What were the second and third characters on the plate? Unknown is fine.,stop,496,112
+control-23,free,characters on the plate: second and third. unknown is acceptable.,stop,496,112
+control-24,free,Characters on the plate are unknown.,stop,497,112
+control-24,grammar,What were the second and fourth characters on the plate? Unknown is fine.,stop,497,112
+control-25,grammar,What were the second and fifth characters on the plate? Unknown is fine.,stop,496,112
+control-25,free,Characters on the plate are unknown.,stop,496,112
+control-34,free,Characters on the plate are unknown.,stop,496,112
+control-34,grammar,What were the third and fourth characters on the plate? Unknown is fine.,stop,496,112
+control-35,grammar,What were the third and fifth characters on the plate? Unknown is fine.,stop,495,112
+control-35,free,Characters on the plate are unknown.,stop,495,112
+control-45,free,Characters on the plate are unknown.,stop,496,112
+control-45,grammar,What were the fourth and fifth characters on the plate? Unknown is fine.,stop,496,112
