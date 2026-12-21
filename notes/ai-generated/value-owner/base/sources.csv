@@ -1,0 +1,4 @@
+arm,n,mapped,first,complete,wins,losses,abstentions,abstentions_with_rows,empty,changed
+frozen,2000,1733,1211,1259,0,0,200,200,0,0
+clause,2000,1733,1211,1261,3,1,200,200,0,665
+argument,2000,1733,1211,1259,2,2,200,200,0,557

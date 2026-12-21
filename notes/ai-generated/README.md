@@ -6,6 +6,8 @@ These working notes are separate from [TJ Sweet’s manuscript](../../archive/no
 
 ## Current experiments
 
+[Which object does a value describe?](value-owner/README.md) · 21 December 2026 · Splitting coordinated descriptions helped controlled cases. On BEAM, 37 of 49 incomplete literal results had all the evidence deeper in the same page.
+
 [Does the evidence contain the requested detail?](requested-slot/README.md) · 21 December 2026 · A field warning can guide a follow-up. Using it to hide rows would lose 61 of 330 previously complete literal results in the exploratory test.
 
 [When two messages say the same thing](distinct-evidence/README.md) · 21 December 2026 · Keeping every source and reusing exact text fitted more evidence into fixed-size responses. The audit separates the 200 abstention tests from 67 incomplete or ambiguous source mappings.

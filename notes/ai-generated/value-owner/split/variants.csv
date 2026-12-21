@@ -1,0 +1,17 @@
+panel,arm,n,complete,wins,losses,available,total_pages,hits
+original,frozen,379,330,0,0,367,447,439
+original,argument,379,332,7,5,367,454,443
+original,frozen_value,379,300,9,39,367,585,403
+original,frozen_specific,379,324,0,6,367,488,431
+original,frozen_source,379,276,10,64,367,762,380
+original,argument_value,379,301,12,41,367,595,406
+original,argument_specific,379,326,7,11,367,492,435
+original,argument_source,379,275,11,66,367,765,379
+corrected,frozen,379,330,0,0,367,447,439
+corrected,argument,379,332,7,5,367,454,443
+corrected,frozen_value,379,300,9,39,367,585,403
+corrected,frozen_specific,379,324,0,6,367,488,431
+corrected,frozen_source,379,276,10,64,367,762,380
+corrected,argument_value,379,301,12,41,367,595,406
+corrected,argument_specific,379,326,7,11,367,492,435
+corrected,argument_source,379,275,11,66,367,765,379

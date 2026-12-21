@@ -1,0 +1,7 @@
+metric,arm,delta,low,high
+sources,clause,2,-2.0,6.0
+sources,argument,0,-4.0,4.0
+original,clause,2,-3.0,7.0
+original,argument,2,-4.0,8.0
+corrected,clause,2,-3.0,7.0
+corrected,argument,2,-4.0,8.0
