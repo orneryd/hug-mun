@@ -6,6 +6,8 @@ These working notes are separate from [TJ Sweet’s manuscript](../../archive/no
 
 ## Current experiments
 
+[Can a query return enough evidence to answer without guessing?](evidence-rows/README.md) · 21 December 2026 · BEAM field coverage, ambiguity, corrections and stale evidence.
+
 [Can NornicDB return source rows offline?](offline-rows/README.md) · 21 December 2026 · [Interactive Metal and Qwen comparison](https://nornicdb-graphrows.corkyfern6.chatgpt.site/).
 
 [Can a graph steer an open language model while it writes?](weight-bridge/README.md) · 21 December 2026 · Qwen conversion, pretrained MMfreeLM and token steering.

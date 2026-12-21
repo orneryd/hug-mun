@@ -12,6 +12,8 @@ The [original BibTeX](archive/nornicdb/docs/research/papers/persistence-semantic
 
 ## Experiments and assessment
 
+- [Evidence rows and ambiguity](notes/ai-generated/evidence-rows/README.md#implementation-and-replay), 21 December 2026. Hug-Mun [frozen research inputs and scripts](https://github.com/orneryd/hug-mun/tree/caf04c8c454095e617c4af5f99fc0fae519a76bc/scripts/claim-anchors), [NornicDB integration](https://github.com/orneryd/NornicDB/tree/b883a448b5d36704bb82cf041e24e381317e94ce/pkg/search), [BEAM-10M](https://huggingface.co/datasets/Mohammadta/BEAM-10M/tree/9b2096193fe74e2837e4713e483351e19817773c/data) and [fictional fixture](notes/ai-generated/temporal-agreement/routes-plan.md).
+
 - Mohammad Tavakoli et al., [Beyond a Million Tokens](https://arxiv.org/abs/2510.27246). [BEAM dataset revision](https://huggingface.co/datasets/Mohammadta/BEAM/tree/3205395e897e7318c7b094ef4e6047b9b82dbb03/data). The 500K Parquet file used for transfer had SHA-256 `af05921c979355038e1761b7cde3d2dd713200dd3071b278de0200f6c7f30122`.
 - [MiniLM embeddings](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/tree/1110a243fdf4706b3f48f1d95db1a4f5529b4d41) and [MS MARCO reranker](https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2/tree/233902d25c440f23af6f7d6e94d2946bac0bee0a).
 - Xiaoyang Li et al., [A Benchmark and Diagnostic Study of Epistemic Admission in Shared Agent Memory](https://arxiv.org/abs/2609.30813), especially [Appendix S](https://arxiv.org/pdf/2609.30813#page=34).

@@ -1,0 +1,17 @@
+kind,role,issue,prefix_role,count
+date,by_bound,reported,by_bound,464
+date,completed,reported,completed,2
+date,deadline,reported,deadline,38
+date,occurred,reported,occurred,24
+date,scheduled,reported,scheduled,29
+date,unknown,attachment_open,unknown,452
+date,unknown,qualified,by_bound,20
+date,unknown,qualified,completed,4
+date,unknown,qualified,deadline,2
+date,unknown,qualified,occurred,15
+date,unknown,qualified,scheduled,1
+date,unknown,qualified,unknown,12693
+date,unknown,report_clock,unknown,59
+date,unknown,role_open,unknown,2264
+quantity,unbound,measure_open,unbound,16526
+quantity,unbound,qualified,unbound,38586

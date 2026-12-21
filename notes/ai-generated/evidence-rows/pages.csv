@@ -1,0 +1,6 @@
+rows_per_endpoint,with_hint,endpoints,examined,found,aligned,pairs,with_hint_pairs,aligned_pairs
+5,11,390,1579,238,2,100,1,1
+10,11,390,2980,249,2,107,1,1
+25,11,390,6200,253,2,109,1,1
+exhaustive,11,390,13580,256,2,110,1,1
+inventory,11,390,282440,297,2,132,1,1

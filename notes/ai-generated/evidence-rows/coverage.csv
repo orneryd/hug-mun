@@ -1,0 +1,4 @@
+arm,mapped,parsed,stored,any_row,top1,top5,role_compatible,prefix_compatible,complete_day,pairs,won,lost,low_pp,high_pp
+base,390,324,297,312,164,228,2,2,101,93,0,0,0.0,0.0
+guided,390,324,297,312,164,230,2,2,101,95,2,0,0.0,2.58
+all,390,324,297,322,162,238,2,2,107,100,7,0,1.05,6.25

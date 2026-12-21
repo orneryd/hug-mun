@@ -1,0 +1,326 @@
+[
+  {
+    "alternatives": [
+      "Cedar"
+    ],
+    "basis": {
+      "expired": [],
+      "origins": [
+        "witness"
+      ],
+      "retired": [],
+      "sources": [
+        "a",
+        "quote"
+      ],
+      "support": [
+        {
+          "claims": [
+            "a",
+            "quote"
+          ],
+          "origin": "witness",
+          "value": "Cedar"
+        }
+      ]
+    },
+    "next": "independent_source",
+    "params": {
+      "field": "place",
+      "known": 2,
+      "slot": "bike-7/repair/place"
+    },
+    "question": "Where was the repair?",
+    "since": 2,
+    "status": "single_origin",
+    "value": null
+  },
+  {
+    "alternatives": [
+      "Cedar"
+    ],
+    "basis": {
+      "expired": [],
+      "origins": [
+        "receipt",
+        "witness"
+      ],
+      "retired": [],
+      "sources": [
+        "a",
+        "b",
+        "quote"
+      ],
+      "support": [
+        {
+          "claims": [
+            "b"
+          ],
+          "origin": "receipt",
+          "value": "Cedar"
+        },
+        {
+          "claims": [
+            "a",
+            "quote"
+          ],
+          "origin": "witness",
+          "value": "Cedar"
+        }
+      ]
+    },
+    "next": "none",
+    "params": {
+      "field": "place",
+      "known": 3,
+      "slot": "bike-7/repair/place"
+    },
+    "question": "Where was the repair?",
+    "since": 3,
+    "status": "corroborated",
+    "value": "Cedar"
+  },
+  {
+    "alternatives": [
+      "Cedar",
+      "Maple"
+    ],
+    "basis": {
+      "expired": [
+        "quote"
+      ],
+      "origins": [
+        "receipt",
+        "shop",
+        "witness"
+      ],
+      "retired": [],
+      "sources": [
+        "a",
+        "b",
+        "c"
+      ],
+      "support": [
+        {
+          "claims": [
+            "b"
+          ],
+          "origin": "receipt",
+          "value": "Cedar"
+        },
+        {
+          "claims": [
+            "a"
+          ],
+          "origin": "witness",
+          "value": "Cedar"
+        },
+        {
+          "claims": [
+            "c"
+          ],
+          "origin": "shop",
+          "value": "Maple"
+        }
+      ]
+    },
+    "next": "check_disagreement",
+    "params": {
+      "field": "place",
+      "known": 4,
+      "slot": "bike-7/repair/place"
+    },
+    "question": "Where was the repair?",
+    "since": 4,
+    "status": "conflict",
+    "value": null
+  },
+  {
+    "alternatives": [
+      "Cedar"
+    ],
+    "basis": {
+      "expired": [
+        "quote"
+      ],
+      "origins": [
+        "receipt",
+        "shop",
+        "witness"
+      ],
+      "retired": [
+        "c"
+      ],
+      "sources": [
+        "a",
+        "b",
+        "d"
+      ],
+      "support": [
+        {
+          "claims": [
+            "b"
+          ],
+          "origin": "receipt",
+          "value": "Cedar"
+        },
+        {
+          "claims": [
+            "d"
+          ],
+          "origin": "shop",
+          "value": "Cedar"
+        },
+        {
+          "claims": [
+            "a"
+          ],
+          "origin": "witness",
+          "value": "Cedar"
+        }
+      ]
+    },
+    "next": "none",
+    "params": {
+      "field": "place",
+      "known": 6,
+      "slot": "bike-7/repair/place"
+    },
+    "question": "Where was the repair?",
+    "since": 6,
+    "status": "corroborated",
+    "value": "Cedar"
+  },
+  {
+    "alternatives": [
+      "Cedar"
+    ],
+    "basis": {
+      "expired": [
+        "b",
+        "d",
+        "quote"
+      ],
+      "origins": [
+        "witness"
+      ],
+      "retired": [
+        "c"
+      ],
+      "sources": [
+        "a"
+      ],
+      "support": [
+        {
+          "claims": [
+            "a"
+          ],
+          "origin": "witness",
+          "value": "Cedar"
+        }
+      ]
+    },
+    "next": "independent_source",
+    "params": {
+      "field": "place",
+      "known": 9,
+      "slot": "bike-7/repair/place"
+    },
+    "question": "Where was the repair?",
+    "since": 9,
+    "status": "single_origin",
+    "value": null
+  },
+  {
+    "alternatives": [],
+    "basis": {
+      "expired": [
+        "a",
+        "b",
+        "d",
+        "quote"
+      ],
+      "origins": [],
+      "retired": [
+        "c"
+      ],
+      "sources": [],
+      "support": []
+    },
+    "next": "refresh_evidence",
+    "params": {
+      "field": "place",
+      "known": 20,
+      "slot": "bike-7/repair/place"
+    },
+    "question": "Where was the repair?",
+    "since": 20,
+    "status": "stale",
+    "value": null
+  },
+  {
+    "alternatives": [
+      "10"
+    ],
+    "basis": {
+      "place": "C",
+      "source": "r06"
+    },
+    "next": "none",
+    "params": {
+      "field": "minute",
+      "known": 31,
+      "slot": "r06"
+    },
+    "question": "When was report r06?",
+    "since": 11,
+    "status": "conditional",
+    "value": "10"
+  },
+  {
+    "alternatives": [
+      "v1",
+      "v2"
+    ],
+    "basis": {
+      "place": "C",
+      "source": "r06"
+    },
+    "next": "distinguish_candidates",
+    "params": {
+      "field": "actor",
+      "known": 31,
+      "slot": "r06"
+    },
+    "question": "Which vehicle was in report r06?",
+    "since": 11,
+    "status": "open",
+    "value": null
+  },
+  {
+    "alternatives": [
+      "[\"v1\",9]",
+      "[\"v1\",10]",
+      "[\"v1\",11]",
+      "[\"v2\",9]",
+      "[\"v2\",10]",
+      "[\"v3\",11]",
+      "[\"v3\",12]",
+      "[\"v3\",13]"
+    ],
+    "basis": {
+      "place": "C",
+      "source": "r20"
+    },
+    "next": "distinguish_candidates",
+    "params": {
+      "field": "joint",
+      "known": 31,
+      "slot": "r20"
+    },
+    "question": "Which vehicle and minute were in report r20?",
+    "since": 26,
+    "status": "open",
+    "value": null
+  }
+]
