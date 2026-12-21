@@ -6,6 +6,8 @@ These working notes are separate from [TJ Sweet’s manuscript](../../archive/no
 
 ## Current experiments
 
+[Can one strong assertion pick the right full reply?](reply-assertions/README.md) · 21 December 2026 · Changed 1,004 deliveries but tied whole-reply scoring. Limiting swaps to 2,000 bytes matched a previous high of 1,466 complete sets.
+
 [Does the reply add what the question needs?](reply-contribution/README.md) · 21 December 2026 · Comparing each reply with its parent tied reply-only scoring and lost four complete sets against the speaker-aware reader.
 
 [Does following every reply link help?](reply-frontier/README.md) · 21 December 2026 · Reached 1,365 previously missing replies, selected nine and lost five complete sets. All user reports were preserved.

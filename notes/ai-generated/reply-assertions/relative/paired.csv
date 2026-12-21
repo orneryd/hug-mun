@@ -1,0 +1,12 @@
+cap,arm,control,delta,low,high
+full,increment,conditional,-4,-8.0,-1.0
+full,peak,increment,0,0.0,0.0
+full,peak,conditional,-4,-8.0,-1.0
+full,local,conditional,-4,-8.0,-1.0
+full,peak,local,0,0.0,0.0
+full,first,conditional,-1,-5.0,3.0
+full,peak,first,-3,-7.0,1.0
+full,tight,conditional,1,0.0,3.0
+full,peak,tight,-5,-10.0,-1.0
+full,no_boost,conditional,-5,-10.0,-1.0
+full,peak,no_boost,1,0.0,3.0
