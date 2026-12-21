@@ -12,6 +12,8 @@ The [original BibTeX](archive/nornicdb/docs/research/papers/persistence-semantic
 
 ## Experiments and assessment
 
+- [Reply passage study](notes/ai-generated/reply-spans/README.md), 21 December 2026. Shih-Ting Lin and Greg Durrett, [Tradeoffs in Sentence Selection Techniques for Open-Domain Question Answering, v1, p. 1](https://arxiv.org/pdf/2009.09120v1#page=1). Junli Liang, Pengfei Zhou, Wangqiu Zhou, Wenjie Qing, Qi Zhao, Ziwen Wang, Qi Song and Xiangyang Li, [SentGraph: Hierarchical Sentence Graph for Multi-hop Retrieval-Augmented Question Answering, v1, p. 2](https://arxiv.org/pdf/2601.03014v1#page=2). Chen et al., [Dense X Retrieval v3, p. 2](https://arxiv.org/pdf/2312.06648v3#page=2).
+
 - [Selective reply study](notes/ai-generated/reply-read/README.md), 21 December 2026. Vikas Yadav, Steven Bethard and Mihai Surdeanu, [Unsupervised Alignment-based Iterative Evidence Retrieval for Multi-hop Question Answering, v1, p. 5, equation 5](https://arxiv.org/pdf/2005.01218v1#page=5). Sahil Sen, Elias Lumer, Anmol Gulati and Vamse Kumar Subbiah, [Chronos: Temporal-Aware Conversational Agents with Structured Event Retrieval for Long-Term Memory, v1, p. 6](https://arxiv.org/pdf/2603.16862v1#page=6).
 
 - [Selective source reads](notes/ai-generated/source-cursor/README.md), 21 December 2026. Fangyuan Xu, Weijia Shi and Eunsol Choi, [RECOMP: Improving Retrieval-Augmented LMs with Compression and Selective Augmentation, v1, §3.1, p. 3](https://arxiv.org/pdf/2310.04408v1#page=3).
