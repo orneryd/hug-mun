@@ -9,3 +9,9 @@ Reuse the citation-pairs pilot for diagnosis. Primary endpoint is selection of t
 ## Exploratory extension
 
 After seeing the mixed, four- and six-bit results, test which allocation repaired the drop in row selection. Compare the mixed and uniform four-bit inputs in a two-by-two design. Swap only the tied vocabulary or only the feed-forward matrices. Check identical attention weights, use the same protocol and refit the readout. Keep these two runs separate from the planned panel. This is a reused diagnostic, with no promotion.
+
+## Transfer and conditional fidelity
+
+Following the size comparison, lock 12 new two-status requests and 12 non-answer controls before reading results. Use the same two-entity harness. Predict that a second selector can recover missed requests. Score each model separately and retrospectively check the second result only where ternary asked for clarification without rows or writes. No live fallback. A control must release no facts. Include out-of-window, ambiguous, vetoed and unsupported requests. Keep this separate from the first comparison.
+
+Measure field fidelity separately with direct, already-bound reads. Require every requested fact and attached source, preservation of competing reports, explicit contradiction for incompatible exclusive values and explicit paradox for impossible time order. Include missing evidence and clarify without selecting a winner. Test the explanation contract separately from the original unmodified Heimdall scores. No operator reply, data change or promotion.
