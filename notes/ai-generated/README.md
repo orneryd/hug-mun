@@ -6,6 +6,8 @@ These working notes are separate from [TJ Sweet’s manuscript](../../archive/no
 
 ## Current experiments
 
+[Does indexing actions help when only 24 rows fit?](action-rows/README.md) · 21 December 2026 · Compact source spans, verb-free observations and conflicts outside a result list.
+
 [Does a shorter topic search help recover missing reports?](topic-query/README.md) · 21 December 2026 · Equal-budget search, follow-up cost and preserving ambiguous alternatives.
 
 [Which conversations belong on a timeline?](mention-calendar/README.md) · 21 December 2026 · Native date and discussion indexes, source coverage, and ordering errors from using receipt time.

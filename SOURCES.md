@@ -12,6 +12,8 @@ The [original BibTeX](archive/nornicdb/docs/research/papers/persistence-semantic
 
 ## Experiments and assessment
 
+- [Action rows and dispute visibility](notes/ai-generated/action-rows/README.md#methods-and-replay), 21 December 2026. Chen et al., [Dense X Retrieval v3](https://arxiv.org/pdf/2312.06648v3#page=2), p. 2.
+
 - [Query reduction and evidence retention](notes/ai-generated/topic-query/README.md#evidence-and-replay), 21 December 2026. Kim et al., [ConQueR v1](https://arxiv.org/pdf/2305.12662v1#page=1), p. 1.
 
 - [Turn and date indexes](notes/ai-generated/mention-calendar/README.md#sources-and-replay), 21 December 2026. Sen et al., [Chronos v1](https://arxiv.org/pdf/2603.16862v1#page=5), p. 5. Zou et al., [ES-Mem v2](https://arxiv.org/pdf/2601.07582v2#page=4), pp. 4–5.
