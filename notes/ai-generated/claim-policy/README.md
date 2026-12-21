@@ -29,6 +29,8 @@ The [packing check](results/stress.json) stored int8 in **32 bytes** including p
 
 The [24 new questions](../../../scripts/claim-policy/panel.py) each change expected action when the reports or read boundary change. No masked text matched a native router training question exactly. The 48 snapshots reduced to 24 distinct feature patterns, **all seen during training**. One changed question affects the paired rate by 4.2 percentage points. These are correlated, single-author examples. On 100,000 additional generated graphs the int8 head agreed with its teacher on every case, including 76 with unseen feature patterns. A [separate grid](results/boundary.json) combined defects, cycles, broken revisions and competing values in 12,288 graphs. It matched the teacher on all 667 cases with 27 unseen patterns and all other cases. These measure fidelity to one program. They cannot establish whether that program represents a real report correctly.
 
+**Separate transfer check.** After freezing all heads, we ran the ingestion study’s [18 independently authored controls](https://github.com/orneryd/hug-mun/blob/52488b502a7610c53550c6489271d95a8c9784bb/scripts/speaker-paths/contract_panel.py) read-only. Int8 chose correctly in both orders on 18/18, ternary 5/18 and binary 4/18. [Matched cases](results/peer.json). The [projection results](../speaker-paths/projection.csv) show why this does not solve retrieval. All 399 unbound BEAM field groups remained unknown. The model cannot supply missing bindings, effective intervals or evidence completeness.
+
 **Stock Qwen was sensitive to the prompt.** The [local run](../../../scripts/claim-policy/trial.py) used the supplied question, bound request and visible reports, with explicit rules, thinking disabled, greedy decoding and six output tokens. Both variants began with B on every presentation and continued with extra words. We scored the leading standalone letter. Exact one-letter compliance was zero. In the exploratory [shorter prompt with constrained decoding](../../../scripts/claim-policy/rotation.py), Qwen got 109/384 individual choices right. Across four label orders it got 14, 14, 12 and 14 of 48 right in both report orders. Only 3/48 held across all eight presentations. [Raw rotations](results/rotate.jsonl). No fine-tuning or weight changes to Qwen. This compares interfaces and prompts on a narrow classification task. It does not rank general language ability.
 
 **Question routing remains separate.** On the 16 questions covered by the published current and dated operations, published ternary chose 15 correctly, published int8 14 and stock Qwen 13. Both frozen native selectors matched Go on all 16 predictions each. Eight strict order questions lack a matching operation and were excluded only from routing. For “Where does Tern Gate stand as we speak?” both native selectors chose related entities. Qwen chose a dated state. The requested operation was current state. Test this gap next on independently worded requests, including events with similar names and competing dates. The existing routers and the new heads serve different stages.
@@ -39,7 +41,7 @@ Use the [previous local environment and source references](../assistant-transfer
 
 Two isolated NornicDB reads returned 119/119 synthetic reports through Cypher, 114 visible by their knowledge cutoffs. Preflight caught two duplicate visible IDs before fitting. Initial readback then stopped on an ID shared with a future report. Matching returned rows by scope, ID and recorded time preserved both before cutoff filtering. No post-training question or key changes. Access and subject binding assumed. The read path used direct assertion-to-source links. No guided traversal, native relationship endpoints, AttentionIndex or fallback inside the policy. No fresh BEAM answer scoring.
 
-The separate [upstream controls](../assistant-scope/README.md#measurement) reproduced all 100 native link histories including 57 withheld groups and both fictional dispatch CSVs. Receipt had 20 unanimous directions, 22 further matches with 22 extras and 17 undated. Required fields gave 17 correct singles, zero wrong, 40 absent and one conflict. Final and tick 31 had 64 unanimous, 20 further with 18 extras and 34 undated, 26 correct singles, zero wrong, 23 absent and nine conflicts. The first replay lacked PyArrow. The existing data environment completed it. No new fictional report inference.
+The separate [upstream controls](../assistant-scope/README.md#measurement) reproduced all 100 native link histories including 57 cardinality conflicts and both fictional dispatch CSVs. Receipt had 20 unanimous directions, 22 further matches with 22 extras and 17 undated. Required fields gave 17 correct singles, zero wrong, 40 absent and one conflict. Final and tick 31 had 64 unanimous, 20 further with 18 extras and 34 undated, 26 correct singles, zero wrong, 23 absent and nine conflicts. The first replay lacked PyArrow. The existing data environment completed it. No new fictional report inference.
 
 ```bash
 set -e
@@ -55,6 +57,14 @@ python stress.py "$U"
 python boundary.py "$U"
 python replay.py "$U"
 python -m unittest test_claim
+```
+
+The optional peer check requires the upstream data Python environment with PyArrow. Set DATA_PY to its absolute interpreter path. From scripts/claim-policy run the following in Bash.
+
+```bash
+script_dir=$PWD
+source ../speaker-paths/env.sh
+PYTHONPATH="$script_dir:$script_dir/../size-study:$PYTHONPATH" "$DATA_PY" "$script_dir/peer.py" "$U"
 ```
 
 To verify scoring without any model, run report.py with this note's results directory as U. The archive contains observations and hashes. Weights stay outside Git.

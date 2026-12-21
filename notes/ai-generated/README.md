@@ -6,6 +6,8 @@ These working notes are separate from [TJ Sweet’s manuscript](../../archive/no
 
 ## Current experiments
 
+[When should a small model ask for clarification?](claim-policy/README.md) · 21 December 2026 · A 40-weight int8 classifier matched the rules on 48/48 bound snapshots. The frozen ternary router selected 15/16 supported operations.
+
 [Does following the speaker find the missing evidence?](speaker-paths/README.md) · 21 December 2026 · Four follow-up pages with user preference completed 1,441/1,733 citation sets versus 1,397. The shared read contract kept 399 unresolved field groups open.
 
 [How small can the model be if the database supplies the facts?](size-study/README.md) · 21 December 2026 · The 472 MB model and BF16 each answered 18/24 graph questions. The [read contract](size-study/contract.md) preserved 34 reports and distinguished contradictory claims from impossible timelines.

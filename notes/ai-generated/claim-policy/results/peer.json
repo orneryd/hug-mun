@@ -1,0 +1,35 @@
+{
+ "1": [
+  "missing page",
+  "unbound",
+  "exclude",
+  "invalid range"
+ ],
+ "2": [
+  "lost predecessor",
+  "missing page",
+  "unbound",
+  "exclude",
+  "invalid range"
+ ],
+ "8": [
+  "simple",
+  "opposed",
+  "unaffected",
+  "independent rule",
+  "before receipt",
+  "before effect",
+  "revised",
+  "lost predecessor",
+  "missing page",
+  "unbound",
+  "unknown date",
+  "forecast",
+  "exclude",
+  "indirect",
+  "cycle",
+  "separate fact",
+  "invalid range",
+  "same quote"
+ ]
+}

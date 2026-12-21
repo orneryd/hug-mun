@@ -395,3 +395,5 @@ The [counterfactual pair study](notes/ai-generated/counter-pairs/README.md#repro
 The [citation pairing and fusion study](notes/ai-generated/citation-pairs/README.md#scope-and-reproduction) records the 21 December 2026 model, Metal implementation, host, read protocol and comparison inputs.
 
 The [size comparison and decision contract](notes/ai-generated/size-study/README.md#method-and-reproduction) records the 21 December 2026 checkpoint variants, database fixture, model controls and replay commands.
+
+The [clarification study](notes/ai-generated/claim-policy/README.md#reproduction-and-limits) records the 21 December 2026 training, graph read, frozen router files, Qwen control and independent projection inputs.
