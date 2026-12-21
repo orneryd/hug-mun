@@ -12,6 +12,8 @@ The [original BibTeX](archive/nornicdb/docs/research/papers/persistence-semantic
 
 ## Experiments and assessment
 
+- Guillaume Brouillette, Faustin Kagabo, Usef Faghihi and Nadia Ghazzali, [Finding the Right Balance: Relevance and Diversity in LLM Retrieval](https://arxiv.org/abs/2610.09412v1), §4.2, p. 8. [Distinct evidence study](notes/ai-generated/distinct-evidence/README.md).
+
 - Bhuwan Dhingra, Manzil Zaheer, Vidhisha Balachandran, Graham Neubig, Ruslan Salakhutdinov and William W. Cohen, [Differentiable Reasoning over a Virtual Knowledge Base](https://arxiv.org/abs/2002.10640v1), p. 2. [Shared mention study](notes/ai-generated/entity-hops/README.md).
 
 - Harsh Trivedi, Niranjan Balasubramanian, Tushar Khot and Ashish Sabharwal, [Interleaving Retrieval with Chain-of-Thought Reasoning for Knowledge-Intensive Multi-Step Questions](https://arxiv.org/abs/2212.10509v2), p. 2. [Follow-up query study](notes/ai-generated/next-read/README.md).

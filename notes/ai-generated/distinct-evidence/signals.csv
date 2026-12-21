@@ -1,0 +1,13 @@
+group,arm,n,empty_query,missing,no_match,no_pair,specific
+abstention,detail,200,0,134,0,7,5
+abstention,literal,200,0,135,0,7,5
+abstention,mention,200,0,135,0,7,5
+abstention,shape,200,0,135,0,7,5
+abstention,walk,200,0,133,0,7,5
+abstention,whole,200,0,121,0,7,5
+other,detail,1800,0,1074,3,63,142
+other,literal,1800,0,1092,3,63,142
+other,mention,1800,0,1092,3,63,142
+other,shape,1800,0,1092,3,63,142
+other,walk,1800,0,1084,3,63,142
+other,whole,1800,0,962,3,62,133

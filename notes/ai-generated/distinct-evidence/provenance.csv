@@ -1,0 +1,10 @@
+stage,mode,queries,needed,recovered,extra,other_entity,different_minute,different_color,exact,empty
+arrival,cited,20,2,2,0,0,0,0,20,18
+arrival,identifier,20,2,1,27,16,24,19,12,13
+arrival,wording,20,2,0,0,0,0,0,18,20
+final,cited,20,4,4,0,0,0,0,20,16
+final,identifier,20,4,2,54,32,48,38,10,12
+final,wording,20,4,0,0,0,0,0,16,20
+later31,cited,20,4,4,0,0,0,0,20,16
+later31,identifier,20,4,2,54,32,48,38,10,12
+later31,wording,20,4,0,0,0,0,0,16,20
