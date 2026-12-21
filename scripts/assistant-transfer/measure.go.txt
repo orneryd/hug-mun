@@ -1,0 +1,51 @@
+package main
+
+import (
+	"encoding/json"
+	"os"
+	"testing"
+)
+
+func setup(t testing.TB) (*router, []string) {
+	t.Helper()
+	raw, err := os.ReadFile(os.Getenv("MODEL"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	r, err := load(string(raw))
+	if err != nil {
+		t.Fatal(err)
+	}
+	b, err := os.ReadFile(os.Getenv("INPUTS"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	var inputs []string
+	if err = json.Unmarshal(b, &inputs); err != nil || len(inputs) == 0 {
+		t.Fatal("invalid input")
+	}
+	return r, inputs
+}
+func TestClasses(t *testing.T) {
+	r, inputs := setup(t)
+	out := map[string][]string{}
+	for _, s := range inputs {
+		out[s] = []string{r.choose(s)}
+	}
+	b, err := json.Marshal(out)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err = os.WriteFile(os.Getenv("OUTPUT"), b, 0600); err != nil {
+		t.Fatal(err)
+	}
+}
+func BenchmarkSelect(b *testing.B) {
+	r, inputs := setup(b)
+	b.ReportAllocs()
+	i := 0
+	for b.Loop() {
+		r.choose(inputs[i%len(inputs)])
+		i++
+	}
+}

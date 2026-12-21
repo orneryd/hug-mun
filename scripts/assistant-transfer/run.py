@@ -68,7 +68,7 @@ def build(out, name):
     folder.mkdir(exist_ok=True)
     target = folder / "plugins"
     target.mkdir(exist_ok=True)
-    is_qwen = name in ("stock", "adapter")
+    is_table = name in ("stock", "adapter", "oracle")
     raw = (out / (name + ".json")).read_bytes()
     files = []
     for fn in ("plugin.go", "read.go", "model.go", "artifact.go"):
@@ -76,9 +76,9 @@ def build(out, name):
         if fn == "artifact.go":
             text = "package main\nconst artifact = " + json.dumps(raw.decode()) + "\n"
         if fn == "model.go":
-            if is_qwen:
-                # The precomputed lookup includes only a selector's decisions and elapsed time.
-                # It contains no graph identifiers, expected operations or expected answers.
+            if is_table:
+                # Qwen tables store only operation and time. The separate oracle
+                # table supplies known labels for a host ceiling diagnostic only.
                 text = """package main
 import "encoding/json"
 type router struct{weights map[string][]any;bits int}
