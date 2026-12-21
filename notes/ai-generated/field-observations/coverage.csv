@@ -1,0 +1,9 @@
+version,arm,eligible,complete,targets,found,offered,distinct_other,unsupported,clean
+original,visible,379,344,503,455,8789,5783,8277,0
+original,take3,379,220,503,309,1136,697,808,7
+original,take6,379,273,503,374,2250,1476,1843,1
+original,take12,379,317,503,423,4382,2983,3911,0
+corrected,visible,379,344,503,455,8789,5783,8277,0
+corrected,take3,379,220,503,309,1136,697,808,7
+corrected,take6,379,273,503,374,2250,1476,1843,1
+corrected,take12,379,317,503,423,4382,2983,3911,0

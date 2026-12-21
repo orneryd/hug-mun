@@ -1,0 +1,5 @@
+version,control,scopes,n,wins,losses,difference_pp,lo,hi
+original,first,99,379,46,61,-3.958,-9.115,1.127
+original,local,99,379,26,36,-2.639,-6.597,1.299
+corrected,first,99,379,46,61,-3.958,-9.115,1.127
+corrected,local,99,379,26,36,-2.639,-6.597,1.299
