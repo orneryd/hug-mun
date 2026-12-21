@@ -402,3 +402,5 @@ The [clarification study](notes/ai-generated/claim-policy/README.md#reproduction
 The [next evidence study](notes/ai-generated/evidence-choice/README.md#reproduce) records the 21 December 2026 catalog and model inputs, synthetic panel, source attribution control and archived results.
 
 The [scope closure study](notes/ai-generated/scope-end/README.md#reproduction) records the 21 December 2026 ordered graph reader, frozen model inputs, Lean verification and omission controls.
+
+[Native logical cursor](notes/ai-generated/logical-cursor/README.md), 21 December 2026. Fariz Darari, Simon Razniewski, Radityo Eko Prasojo and Werner Nutt, [Enabling Fine-grained RDF Data Completeness Assessment, arXiv 1604.08377v1, p. 5, Definition 1](https://arxiv.org/pdf/1604.08377v1#page=5). The study links the implementation, frozen controls, data terms and proof.

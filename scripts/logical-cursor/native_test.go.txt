@@ -1,0 +1,264 @@
+// Research-only replay. Independent source receipts are written before graph construction.
+package main
+
+import (
+	"context"
+	"encoding/hex"
+	"encoding/json"
+	"errors"
+	"fmt"
+	"math"
+	"os"
+	"path/filepath"
+	"slices"
+	"strconv"
+	"strings"
+	"testing"
+
+	"github.com/orneryd/nornicdb/pkg/storage"
+	lc "github.com/orneryd/nornicdb/pkg/storage/logicalcursor"
+)
+
+type report struct{ ID, Text string }
+type request struct{ Reports, Replies []report }
+
+func check(err error) {
+	if err != nil {
+		panic(err)
+	}
+}
+func read(path string, v any) { b, e := os.ReadFile(path); check(e); check(json.Unmarshal(b, v)) }
+
+func receipts(root, name string) ([]lc.Receipt, int64) {
+	cutoff := int64(math.MaxInt64)
+	file := name
+	fiction := strings.HasPrefix(name, "fiction-")
+	if fiction {
+		file = "fiction"
+	}
+	var raw [][]json.RawMessage
+	read(filepath.Join(root, "receipts", file+".json"), &raw)
+	var ledger []lc.Receipt
+	for _, v := range raw {
+		var item lc.Receipt
+		var digest string
+		check(json.Unmarshal(v[0], &item.ID))
+		check(json.Unmarshal(v[1], &item.Recorded))
+		check(json.Unmarshal(v[2], &digest))
+		b, e := hex.DecodeString(digest)
+		check(e)
+		item.Digest = [32]byte(b)
+		ledger = append(ledger, item)
+		if name == "fiction-arrival-"+string(item.ID) {
+			cutoff = item.Recorded
+		}
+	}
+	if strings.HasPrefix(name, "fiction-arrival-") {
+		if cutoff == math.MaxInt64 {
+			panic("unknown source")
+		}
+		ledger = slices.DeleteFunc(ledger, func(x lc.Receipt) bool { return x.Recorded > cutoff })
+	}
+	return ledger, cutoff
+}
+
+func TestNative(t *testing.T) {
+	ctx := context.Background()
+	root := os.Getenv("TRIAL_DIR")
+	paths, e := filepath.Glob(filepath.Join(root, "queries", "*.json"))
+	check(e)
+	if len(paths) != 154 {
+		t.Fatal(len(paths))
+	}
+	db, e := storage.NewBadgerEngine(t.TempDir())
+	check(e)
+	defer db.Close()
+	// The fictional feed has no recorded field in the frozen request transport.
+	// Obtain those times independently from the source CSV.
+	ticks := map[string]int64{}
+	read(filepath.Join(root, "ticks.json"), &ticks)
+	for _, p := range paths {
+		name := strings.TrimSuffix(filepath.Base(p), ".json")
+
+		ns := storage.NewNamespacedEngine(db, name)
+		s := lc.Scope{Database: name, Stream: "conversation", Revision: "frozen", Principal: "authorized replay"}
+		raw, cut := receipts(root, name)
+		ledger, e := lc.Seal(s, raw)
+		check(e)
+		var in request
+		read(p, &in)
+		cards := []*storage.Edge{}
+		for _, r := range append(in.Reports, in.Replies...) {
+			tick, ok := ticks[r.ID]
+			if !ok {
+				tick, e = strconv.ParseInt(r.ID[1:], 10, 64)
+				check(e)
+			}
+			card := edge(storage.EdgeID(r.ID), "REPORT")
+			card.Properties = map[string]any{"content": r.Text, "recorded": tick}
+			cards = append(cards, card)
+		}
+		links := publish(ns, s, cards)
+		authorize := func(_ context.Context, b lc.Scope, _ *storage.Edge) bool { return b == s }
+		cursor, e := lc.Open(ctx, ns, s, ledger, cut, authorize)
+		check(e)
+		// Remove the first NEXT after opening. A new cursor must reject this gap,
+		// while the pinned one must finish normally.
+		check(ns.DeleteEdge(ctx, links[0].ID))
+		probe, e := lc.Open(ctx, ns, s, ledger, cut, authorize)
+		check(e)
+		state, e := probe.Check(ctx)
+		if !errors.Is(e, lc.ErrIncomplete) || state != lc.Incomplete {
+			t.Fatal("missed omission", name)
+		}
+		order := []storage.EdgeID{}
+		for {
+			row, state, e := cursor.Next(ctx)
+			check(e)
+			if state == lc.Complete {
+				break
+			}
+			if state != lc.More {
+				t.Fatal("unsealed", name)
+			}
+			order = append(order, row.ID)
+		}
+		if len(order) != len(raw) {
+			t.Fatal("count check after closure", name)
+		}
+		data, e := json.Marshal(order)
+		check(e)
+		check(os.WriteFile(filepath.Join(root, "native", filepath.Base(p)), data, 0600))
+		t.Log(name, len(order))
+	}
+}
+
+func edge(id storage.EdgeID, kind string) *storage.Edge {
+	return &storage.Edge{ID: id, Type: kind, StartNode: "root", EndNode: "root"}
+}
+
+func publish(ns *storage.NamespacedEngine, s lc.Scope, cards []*storage.Edge) []*storage.Edge {
+	ctx := context.Background()
+	_, e := ns.CreateNode(ctx, &storage.Node{ID: "root", Labels: []string{"Source"}})
+	check(e)
+	start, end := lc.Markers(s)
+	cards = append([]*storage.Edge{edge(start, "START"), edge(end, "END")}, cards...)
+	slices.SortFunc(cards[2:], func(a, b *storage.Edge) int {
+		x, y := a.Properties["recorded"].(int64), b.Properties["recorded"].(int64)
+		if x != y {
+			return int(x - y)
+		}
+		return strings.Compare(string(a.ID), string(b.ID))
+	})
+	for chunk := range slices.Chunk(cards, 128) {
+		check(ns.BulkCreateEdges(ctx, chunk))
+	}
+	var links []*storage.Edge
+	prev := start
+	for _, card := range cards[2:] {
+		links = append(links, lc.Link(s, prev, card.ID))
+		prev = card.ID
+	}
+	links = append(links, lc.Link(s, prev, end))
+	for chunk := range slices.Chunk(links, 256) {
+		check(ns.BulkCreateEdges(ctx, chunk))
+	}
+	return links
+}
+
+type panelCase struct {
+	Req struct {
+		Scope, Subject, Predicate, Rule string
+		Known                           int64
+	}
+	Archive []struct{ Row json.RawMessage }
+}
+
+func TestPanel(t *testing.T) {
+	root := os.Getenv("TRIAL_DIR")
+	var cases []panelCase
+	read(filepath.Join(root, "panel.json"), &cases)
+	if len(cases) != 40 {
+		t.Fatal("panel size")
+	}
+	ctx := t.Context()
+	db, e := storage.NewBadgerEngine(t.TempDir())
+	check(e)
+	defer db.Close()
+	type result struct {
+		Rows   []json.RawMessage
+		Closed []bool
+	}
+	results := []result{}
+	omissions := 0
+	for i, c := range cases {
+		q := c.Req
+		var ledger []lc.Receipt
+		cards := []*storage.Edge{}
+		for j, r := range c.Archive {
+			var h struct {
+				Scope, Subject, Predicate string
+				Recorded                  int64
+			}
+			check(json.Unmarshal(r.Row, &h))
+			if h.Scope != q.Scope || h.Predicate != q.Predicate || (q.Rule != "strict_order" && h.Subject != q.Subject) {
+				continue
+			}
+			id := storage.EdgeID(fmt.Sprintf("c%d", j))
+			ledger = append(ledger, lc.Admit(id, h.Recorded, string(r.Row)))
+			row := edge(id, "REPORT")
+			row.Properties = map[string]any{"recorded": h.Recorded, "content": string(r.Row)}
+			cards = append(cards, row)
+		}
+		slices.SortFunc(ledger, func(a, b lc.Receipt) int {
+			if a.Recorded != b.Recorded {
+				return int(a.Recorded - b.Recorded)
+			}
+			return strings.Compare(string(a.ID), string(b.ID))
+		})
+		for skip := -1; skip < len(cards); skip++ {
+			if skip >= 0 && cards[skip].Properties["recorded"].(int64) > q.Known {
+				continue
+			}
+			name := fmt.Sprintf("panel-%d-%d", i, skip)
+			ns := storage.NewNamespacedEngine(db, name)
+			s := lc.Scope{Database: name, Stream: q.Scope, Revision: "v1", Principal: "replay"}
+			trusted, e := lc.Seal(s, ledger)
+			check(e)
+			indexed := slices.Clone(cards)
+			if skip >= 0 {
+				indexed = slices.Delete(indexed, skip, skip+1)
+			}
+			publish(ns, s, indexed)
+			cursor, e := lc.Open(ctx, ns, s, trusted, q.Known, func(_ context.Context, b lc.Scope, _ *storage.Edge) bool { return b == s })
+			check(e)
+			obs := result{Rows: []json.RawMessage{}}
+			for {
+				state, e := cursor.Check(ctx)
+				if skip >= 0 && errors.Is(e, lc.ErrIncomplete) && state == lc.Incomplete {
+					omissions++
+					break
+				}
+				check(e)
+				obs.Closed = append(obs.Closed, state == lc.Complete)
+				if state == lc.Complete {
+					if skip >= 0 {
+						t.Fatal("omitted report certified")
+					}
+					results = append(results, obs)
+					break
+				}
+				row, status, e := cursor.Next(ctx)
+				check(e)
+				if status != lc.More {
+					t.Fatal("expected body")
+				}
+				obs.Rows = append(obs.Rows, json.RawMessage(row.Content))
+			}
+		}
+	}
+	data, e := json.Marshal(map[string]any{"caught": omissions, "results": results})
+	check(e)
+	check(os.WriteFile(filepath.Join(root, "decisions.json"), data, 0600))
+	t.Log("omissions caught", omissions)
+}
