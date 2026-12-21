@@ -6,6 +6,8 @@ These working notes are separate from [TJ Sweet’s manuscript](../../archive/no
 
 ## Current experiments
 
+[Which observation belongs to the question?](bound-reader/README.md) · 21 December 2026 · Role and time clues, compact pages and partial identifiers.
+
 [How far should an evidence search follow the conversation?](chain-reader/README.md) · 21 December 2026 · Exchange links, complete citation sets, reading cost and full-history controls.
 
 [Can a query return the evidence without deciding what is true?](field-observations/README.md) · 21 December 2026 · Report addresses, paged observations, field disputes and follow-up retrieval.

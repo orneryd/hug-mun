@@ -1,0 +1,23 @@
+case,target,first,order,words,type,both,bound,flags,temporal,candidates,decisions
+actor,$40,$40,0,0,0,0,1,,,2,0
+recipient,$90,$90,0,1,0,1,1,,,2,0
+object,$40,$40,0,1,0,1,1,,,2,0
+activity,$30,$30,0,0,0,0,1,,,2,0
+deadline,May 8,May 8,0,1,0,1,1,year_open,deadline,2,0
+completion,May 1,May 1,0,1,0,1,1,completion_context year_open,,2,0
+duration,2 hours,2 hours,0,0,0,0,1,,duration,2,0
+deviation,4 hours,4 hours,0,1,0,1,1,,deviation,2,0
+intention,,$45,,,,,,planned,,1,0
+negation,,$45,,,,,,negative predicate_cue,,1,0
+alternative,,$5,,,,,,,,2,0
+unclear,,,,,,,,,,0,0
+cancel,,May 8,,,,,,cancel_or_deny year_open,,1,0
+no_year,,May 8,,,,,,year_open,,1,0
+actor-reverse,$40,$40,1,1,1,1,1,,,2,0
+recipient-reverse,$90,$90,1,1,1,1,1,,,2,0
+object-reverse,$40,$40,1,1,1,1,1,,,2,0
+activity-reverse,$30,$30,1,1,1,1,1,,,2,0
+deadline-reverse,May 8,May 8,1,1,1,1,1,year_open,deadline,2,0
+completion-reverse,May 1,May 1,1,1,1,1,1,completion_context year_open,,2,0
+duration-reverse,2 hours,2 hours,1,1,1,1,1,,duration,2,0
+deviation-reverse,4 hours,4 hours,1,1,1,1,1,,deviation,2,0

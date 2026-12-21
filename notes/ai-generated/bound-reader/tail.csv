@@ -1,0 +1,15 @@
+scope,position,version,dimension,matches,in_initial,term,verb,indexed
+10M-01,12,original,ratio,1,0,1,0,1
+10M-01,12,corrected,ratio,1,0,1,0,1
+10M-02,6,original,identifier,6,0,1,0,0
+10M-02,6,corrected,identifier,6,0,1,0,0
+10M-08,19,original,calendar,1,0,0,0,0
+10M-08,19,corrected,calendar,1,0,0,0,0
+10M-09,18,original,dollar,1,0,1,0,0
+10M-09,18,corrected,dollar,1,0,1,0,0
+1M-10,5,original,identifier,1,0,0,0,0
+1M-10,5,corrected,identifier,1,0,0,0,0
+500K-10,7,original,identifier,2,0,2,1,1
+500K-10,7,corrected,identifier,2,0,2,1,1
+500K-33,6,original,calendar,1,0,0,0,0
+500K-33,6,corrected,calendar,1,0,0,0,0
