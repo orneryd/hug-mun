@@ -1,0 +1,20 @@
+{
+ "now":["How does [term] stand at the moment?", "Current condition for [term], please."],
+ "at":["On [date], how was [term] marked?", "Which status held for [term] as of [date]?"],
+ "before":["Prior to [term], how did [term] stand?", "What did the status for [term] say immediately preceding [term]?"],
+ "after":["Once [term] happened, what became of [term]?", "Next state of [term] following [term], please."],
+ "history":["Walk me through every transition for [term].", "Trace how [term] changed through the years."],
+ "evidence":["Which excerpt substantiates that claim about [term]?", "Cite the passage behind the current condition of [term]."],
+ "resolve":["Which entity goes by the nickname [term]?", "Give the official name behind [term]."],
+ "count":["How large is the set of [term] entries?", "I only want the total number of [term]."],
+ "list":["Which individuals make up [term]?", "I want each member of [term] by name."],
+ "related":["What sits one hop away from [term]?", "Which entities does [term] point to?"],
+ "schema":["Which node labels are defined here?", "Read out the database label inventory."],
+ "recall":["Show the whole object stored for [term].", "What are all the fields on the [term] entry?"],
+ "discover":["Look up passages close in meaning to [term].", "Find text that mentions [term] in the collection."],
+ "store":["Please save [term] as a new record.", "Write [term] into the database for later."],
+ "link":["Connect [term] with [term] using a new edge.", "Add a relationship from [term] over to [term]."],
+ "tasks":["Mark the [term] task as finished.", "What is on my outstanding task queue?"],
+ "clarify":["Could you check that thing for me?", "Pick one of [term] or [term] for me to inspect."],
+ "skip":["Leave [term] alone and cancel my lookup.", "On second thought please disregard the search for [term]."]
+}

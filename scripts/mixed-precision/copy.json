@@ -1,0 +1,98 @@
+[
+  [
+    "Copy only the status and bracketed reference for the quartz. Omit the item name and any other text.\nquartz: idle [V655]\nfurnace: in reserve [U278]",
+    "idle [V655]"
+  ],
+  [
+    "Copy only the status and bracketed reference for the sedan. Omit the item name and any other text.\npenstock: off duty [V982]\nsedan: on loan [U699]",
+    "on loan [U699]"
+  ],
+  [
+    "Copy only the status and bracketed reference for the kettle. Omit the item name and any other text.\nkettle: intact [T815]\norchard: awaiting pickup [U757]",
+    "intact [T815]"
+  ],
+  [
+    "Copy only the status and bracketed reference for the parcel. Omit the item name and any other text.\ncobbler: in transit [V842]\nparcel: confirmed [T848]",
+    "confirmed [T848]"
+  ],
+  [
+    "Copy only the status and bracketed reference for the shed. Omit the item name and any other text.\nshed: out for delivery [V200]\npasture: intact [T639]",
+    "out for delivery [V200]"
+  ],
+  [
+    "Copy only the status and bracketed reference for the beacon. Omit the item name and any other text.\nwardrobe: on loan [V447]\nbeacon: in transit [V171]",
+    "in transit [V171]"
+  ],
+  [
+    "Copy only the status and bracketed reference for the whistle. Omit the item name and any other text.\nwhistle: off duty [V955]\nlantern: confirmed [U369]",
+    "off duty [V955]"
+  ],
+  [
+    "Copy only the status and bracketed reference for the mailbox. Omit the item name and any other text.\nplatform: awaiting pickup [U574]\nmailbox: idle [U125]",
+    "idle [U125]"
+  ],
+  [
+    "Copy only the status and bracketed reference for the kiosk. Omit the item name and any other text.\nkiosk: in storage [V550]\nengine: on loan [V719]",
+    "in storage [V550]"
+  ],
+  [
+    "Copy only the status and bracketed reference for the furnace. Omit the item name and any other text.\ncounter: awaiting pickup [T684]\nfurnace: idle [V725]",
+    "idle [V725]"
+  ],
+  [
+    "Copy only the status and bracketed reference for the penstock. Omit the item name and any other text.\npenstock: idle [T380]\ntrolley: off duty [V279]",
+    "idle [T380]"
+  ],
+  [
+    "Copy only the status and bracketed reference for the orchard. Omit the item name and any other text.\nfountain: out for delivery [V778]\norchard: idle [V937]",
+    "idle [V937]"
+  ],
+  [
+    "Copy only the status and bracketed reference for the cobbler. Omit the item name and any other text.\ncobbler: being checked [T733]\nspool: in storage [U120]",
+    "being checked [T733]"
+  ],
+  [
+    "Copy only the status and bracketed reference for the pasture. Omit the item name and any other text.\nwinch: being checked [U406]\npasture: idle [U192]",
+    "idle [U192]"
+  ],
+  [
+    "Copy only the status and bracketed reference for the wardrobe. Omit the item name and any other text.\nwardrobe: on loan [U379]\narch: being checked [V749]",
+    "on loan [U379]"
+  ],
+  [
+    "Copy only the status and bracketed reference for the lantern. Omit the item name and any other text.\nquartz: in reserve [T510]\nlantern: out for delivery [T107]",
+    "out for delivery [T107]"
+  ],
+  [
+    "Copy only the status and bracketed reference for the platform. Omit the item name and any other text.\nplatform: in reserve [V589]\nsedan: in storage [T296]",
+    "in reserve [V589]"
+  ],
+  [
+    "Copy only the status and bracketed reference for the engine. Omit the item name and any other text.\nkettle: confirmed [T646]\nengine: on loan [V710]",
+    "on loan [V710]"
+  ],
+  [
+    "Copy only the status and bracketed reference for the counter. Omit the item name and any other text.\ncounter: intact [V593]\nparcel: out for delivery [U245]",
+    "intact [V593]"
+  ],
+  [
+    "Copy only the status and bracketed reference for the trolley. Omit the item name and any other text.\nshed: being checked [T994]\ntrolley: confirmed [U847]",
+    "confirmed [U847]"
+  ],
+  [
+    "Copy only the status and bracketed reference for the fountain. Omit the item name and any other text.\nfountain: in storage [U673]\nbeacon: being checked [T589]",
+    "in storage [U673]"
+  ],
+  [
+    "Copy only the status and bracketed reference for the spool. Omit the item name and any other text.\nwhistle: empty [T191]\nspool: idle [V248]",
+    "idle [V248]"
+  ],
+  [
+    "Copy only the status and bracketed reference for the winch. Omit the item name and any other text.\nwinch: empty [U815]\nmailbox: off duty [T929]",
+    "empty [U815]"
+  ],
+  [
+    "Copy only the status and bracketed reference for the arch. Omit the item name and any other text.\nkiosk: on loan [T893]\narch: in reserve [U955]",
+    "in reserve [U955]"
+  ]
+]
