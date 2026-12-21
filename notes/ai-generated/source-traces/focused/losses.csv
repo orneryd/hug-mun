@@ -1,0 +1,13 @@
+mapped,view,questions,targets,matches,ordered,allMatched,allOrdered
+all,allCited,200,1536,1251,1177,63,45
+all,packed,200,1536,858,769,14,8
+all,wholeTurns,200,1536,1022,925,28,16
+complete,allCited,61,382,309,288,18,14
+complete,packed,61,382,278,256,9,8
+complete,wholeTurns,61,382,309,288,18,14
+missing,allCited,130,1086,892,848,44,31
+missing,packed,130,1086,548,486,5,0
+missing,wholeTurns,130,1086,676,607,10,2
+unmapped,allCited,9,68,50,41,1,0
+unmapped,packed,9,68,32,27,0,0
+unmapped,wholeTurns,9,68,37,30,0,0

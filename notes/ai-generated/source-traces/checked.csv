@@ -1,0 +1,15 @@
+group,case,cases,needed,correct,wrong,missed
+constructed,all,1100,500,393,0,107
+constructed,change,100,0,0,0,0
+constructed,competing,100,0,0,0,0
+constructed,mixed,100,100,99,0,1
+constructed,newDetail,100,0,0,0,0
+constructed,own,100,0,0,0,0
+constructed,quoteOnly,100,0,0,0,0
+constructed,quoted,100,100,99,0,1
+constructed,relayed,100,100,98,0,2
+constructed,sameWords,100,0,0,0,0
+constructed,summary,100,100,97,0,3
+constructed,unmarkedCopy,100,100,0,0,100
+fixture,all,20,2,2,0,0
+fixture,fiction,20,2,2,0,0

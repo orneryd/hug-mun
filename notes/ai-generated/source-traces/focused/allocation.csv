@@ -1,0 +1,9 @@
+scope,method,n,max_chars,tokens,removed,added,changed,offered,outside
+all,loose,2000,32000,13782427,798,301,251,869,121
+all,flat,2000,32000,13783974,0,0,0,0,0
+all,Pair,2000,32000,13783974,0,0,0,0,0
+all,sibling,2000,32000,13781429,1310,660,443,1760,0
+ordering,loose,200,32000,1348639,93,38,32,70,14
+ordering,flat,200,32000,1348818,0,0,0,0,0
+ordering,Pair,200,32000,1348818,0,0,0,0,0
+ordering,sibling,200,32000,1348463,166,82,57,160,0

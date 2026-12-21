@@ -299,3 +299,5 @@ The [original BibTeX](archive/nornicdb/docs/research/papers/persistence-semantic
 [Can we retrieve both ends of a timeline?](notes/ai-generated/literal-evidence/README.md) · [Methods and sources](notes/ai-generated/literal-evidence/methods.md) · 20 December 2026.
 
 [Which memories should fade?](notes/ai-generated/episode-context/README.md) · [Methods and sources](notes/ai-generated/episode-context/methods.md) · 20 December 2026.
+
+[Can a quotation be traced without a source ID?](notes/ai-generated/source-traces/README.md) · [Methods and sources](notes/ai-generated/source-traces/methods.md) · 20 December 2026.
