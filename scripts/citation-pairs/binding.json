@@ -1,0 +1,226 @@
+[
+ {
+  "lines": [
+   "slate: under warranty [U790]",
+   "tunnel: in the yard [U567]"
+  ],
+  "copy": "Return the condition and bracketed source for slate only."
+ },
+ {
+  "lines": [
+   "turnstile: out of order [V136]",
+   "rig: repainted [V142]"
+  ],
+  "copy": "For turnstile, copy just the state followed by its citation."
+ },
+ {
+  "lines": [
+   "awning: en route [Z135]",
+   "shuttle: at a standstill [X102]"
+  ],
+  "copy": "Give the value and bracketed reference for awning."
+ },
+ {
+  "lines": [
+   "lantern: in customs [X496]",
+   "canoe: on display [U359]"
+  ],
+  "copy": "What is the status and source of lantern? Omit the name."
+ },
+ {
+  "lines": [
+   "viaduct: locked [U379]",
+   "pulley: under cover [U228]"
+  ],
+  "copy": "Return the condition and bracketed source for viaduct only."
+ },
+ {
+  "lines": [
+   "piano: at the wharf [X132]",
+   "crane: in reserve [X370]"
+  ],
+  "copy": "For piano, copy just the state followed by its citation."
+ },
+ {
+  "lines": [
+   "scaffold: in the cellar [X910]",
+   "scooter: refunded [Z603]"
+  ],
+  "copy": "Give the value and bracketed reference for scaffold."
+ },
+ {
+  "lines": [
+   "tunnel: in the yard [U105]",
+   "mural: approved [W837]"
+  ],
+  "copy": "What is the status and source of tunnel? Omit the name."
+ },
+ {
+  "lines": [
+   "rig: repainted [Z542]",
+   "telescope: delayed [U236]"
+  ],
+  "copy": "Return the condition and bracketed source for rig only."
+ },
+ {
+  "lines": [
+   "shuttle: at a standstill [Z946]",
+   "beacon: in port [X986]"
+  ],
+  "copy": "For shuttle, copy just the state followed by its citation."
+ },
+ {
+  "lines": [
+   "canoe: on display [Z384]",
+   "blender: on sale [W150]"
+  ],
+  "copy": "Give the value and bracketed reference for canoe."
+ },
+ {
+  "lines": [
+   "pulley: under cover [V212]",
+   "winch: awaiting pickup [W278]"
+  ],
+  "copy": "What is the status and source of pulley? Omit the name."
+ },
+ {
+  "lines": [
+   "crane: in reserve [U140]",
+   "kite: off site [Y797]"
+  ],
+  "copy": "Return the condition and bracketed source for crane only."
+ },
+ {
+  "lines": [
+   "scooter: refunded [Y254]",
+   "tent: functional [Z586]"
+  ],
+  "copy": "For scooter, copy just the state followed by its citation."
+ },
+ {
+  "lines": [
+   "mural: approved [W399]",
+   "raft: on trial [W695]"
+  ],
+  "copy": "Give the value and bracketed reference for mural."
+ },
+ {
+  "lines": [
+   "telescope: delayed [Y400]",
+   "saddlebag: in dry dock [U558]"
+  ],
+  "copy": "What is the status and source of telescope? Omit the name."
+ },
+ {
+  "lines": [
+   "beacon: in port [Y705]",
+   "glider: dismantled [Z883]"
+  ],
+  "copy": "Return the condition and bracketed source for beacon only."
+ },
+ {
+  "lines": [
+   "blender: on sale [W919]",
+   "bench: in crates [V192]"
+  ],
+  "copy": "For blender, copy just the state followed by its citation."
+ },
+ {
+  "lines": [
+   "winch: awaiting pickup [V879]",
+   "jet: back home [Y452]"
+  ],
+  "copy": "Give the value and bracketed reference for winch."
+ },
+ {
+  "lines": [
+   "kite: off site [U411]",
+   "loom: scrapped [X511]"
+  ],
+  "copy": "What is the status and source of kite? Omit the name."
+ },
+ {
+  "lines": [
+   "tent: functional [Y753]",
+   "oven: at the station [V498]"
+  ],
+  "copy": "Return the condition and bracketed source for tent only."
+ },
+ {
+  "lines": [
+   "raft: on trial [Z205]",
+   "kiln: at capacity [U203]"
+  ],
+  "copy": "For raft, copy just the state followed by its citation."
+ },
+ {
+  "lines": [
+   "saddlebag: in dry dock [Z704]",
+   "bridge: running [Z808]"
+  ],
+  "copy": "Give the value and bracketed reference for saddlebag."
+ },
+ {
+  "lines": [
+   "glider: dismantled [V606]",
+   "lathe: late [Y280]"
+  ],
+  "copy": "What is the status and source of glider? Omit the name."
+ },
+ {
+  "lines": [
+   "bench: in crates [V332]",
+   "tram: occupied [X858]"
+  ],
+  "copy": "Return the condition and bracketed source for bench only."
+ },
+ {
+  "lines": [
+   "jet: back home [V462]",
+   "slate: under warranty [W966]"
+  ],
+  "copy": "For jet, copy just the state followed by its citation."
+ },
+ {
+  "lines": [
+   "loom: scrapped [Z415]",
+   "turnstile: out of order [W567]"
+  ],
+  "copy": "Give the value and bracketed reference for loom."
+ },
+ {
+  "lines": [
+   "oven: at the station [W565]",
+   "awning: en route [Z638]"
+  ],
+  "copy": "What is the status and source of oven? Omit the name."
+ },
+ {
+  "lines": [
+   "kiln: at capacity [U904]",
+   "lantern: in customs [Z984]"
+  ],
+  "copy": "Return the condition and bracketed source for kiln only."
+ },
+ {
+  "lines": [
+   "bridge: running [Z755]",
+   "viaduct: locked [U823]"
+  ],
+  "copy": "For bridge, copy just the state followed by its citation."
+ },
+ {
+  "lines": [
+   "lathe: late [Z729]",
+   "piano: at the wharf [U313]"
+  ],
+  "copy": "Give the value and bracketed reference for lathe."
+ },
+ {
+  "lines": [
+   "tram: occupied [Y565]",
+   "scaffold: in the cellar [U642]"
+  ],
+  "copy": "What is the status and source of tram? Omit the name."
+ }
+]

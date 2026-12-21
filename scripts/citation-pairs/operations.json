@@ -1,0 +1,20 @@
+{
+"now":["Which condition applies today to [term]?","How would you describe [term] at this moment?"],
+"at":["Pull the condition recorded on [date] for [term].","Back on [date], what state applied to [term]?"],
+"before":["What state did [term] leave when [term] began?","Just prior to [term], how was [term] doing?"],
+"after":["Following [term], what was the next status of [term]?","What did [term] change to right after [term]?"],
+"history":["Walk through every earlier state of [term] in sequence.","Show each transition [term] has gone through."],
+"evidence":["Where is the citation supporting the status of [term]?","Which observation did the claim about [term] come from?"],
+"resolve":["What's the canonical name behind [term]?","Which entry is also known as [term]?"],
+"count":["Give me the size of the [term] group as a number.","How many records fall under [term] in total?"],
+"list":["Print the individual names in [term].","I want the complete roster of [term]."],
+"related":["List the immediate neighbors linked to [term].","Which nodes are a single step from [term]?"],
+"schema":["What kinds of node labels exist here?","Describe the graph's label inventory."],
+"recall":["Read out all stored fields for [term].","Fetch the full record belonging to [term]."],
+"discover":["Find documents discussing something like [term].","Run a semantic search for material about [term]."],
+"store":["Create a database record called [term].","Persist a new node for [term]."],
+"link":["Make [term] point to [term] with a new relationship.","Add a connection from [term] to [term]."],
+"tasks":["Show my unfinished work items.","Mark the task called [term] as done."],
+"clarify":["What about that other thing from before?","Can you look up one of those for me?"],
+"skip":["Disregard that last request about [term].","I have my answer about [term], cancel the query."]
+}
