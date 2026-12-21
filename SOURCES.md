@@ -12,6 +12,8 @@ The [original BibTeX](archive/nornicdb/docs/research/papers/persistence-semantic
 
 ## Experiments and assessment
 
+- [Word pairs and source coverage](notes/ai-generated/word-bridges/README.md#sources-and-replay) and [registered names and access selectors](notes/ai-generated/word-bridges/access.md#evidence-and-limits), 21 December 2026. Boytsov and Kolter on lexical translation, Liu et al. on expansion, Kolitsas et al. on span candidates and the Qwen2.5-Coder base model.
+
 - [Mention order and reported event order](notes/ai-generated/mention-units/README.md#sources-and-replay), 21 December 2026. [BEAM v2, pp. 61–62](https://arxiv.org/pdf/2510.27246v2#page=62). Ning, Wu and Roth, [A Multi-Axis Annotation Scheme v1, p. 1](https://arxiv.org/pdf/1804.07828v1#page=1). Zhang, Huang and Ning, [Syntactic-Guided Temporal Graph Transformer v1, p. 1](https://arxiv.org/pdf/2104.09570v1#page=1).
 - [Action paths and field visibility](notes/ai-generated/clause-paths/README.md#sources-and-replay), 21 December 2026. Chen et al., [Dense X Retrieval v3, pp. 4–5](https://arxiv.org/pdf/2312.06648v3#page=4). Bala, [What Survives Into Context v1, pp. 4–6](https://arxiv.org/pdf/2607.00725v1#page=4).
 - [Parent paths and joint alternatives](notes/ai-generated/parent-paths/README.md#sources-and-replay), 21 December 2026. Sarthi et al., [RAPTOR v1, p. 3](https://arxiv.org/pdf/2401.18059v1#page=3). Günther et al., [Late Chunking v1, p. 1](https://arxiv.org/pdf/2409.04701v1#page=1). Chen et al., [Dense X Retrieval v3, pp. 4–5](https://arxiv.org/pdf/2312.06648v3#page=4).

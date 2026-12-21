@@ -1,0 +1,273 @@
+stage,case,number,model,arm,alternatives,steps,calls,expected,result,exact
+early,current,1,baseline,direct,,count,,status,clarify,0
+early,current,1,baseline,resume,kite=e1/kite=e2/marble kite=e1,count,mentions,status,ambiguous,0
+early,current,1,baseline,supplied_resume,kite=e1/kite=e2/marble kite=e1,now,mentions,status,ambiguous,0
+early,current,1,baseline,nested,kite=e1/kite=e2/marble kite=e1,count/now,mentions/markers/resolve/timeline/path/evidence,status,status,1
+early,current,1,contrast,direct,,resolve,,status,clarify,0
+early,current,1,contrast,resume,kite=e1/kite=e2/marble kite=e1,resolve,mentions,status,ambiguous,0
+early,current,1,contrast,supplied_resume,kite=e1/kite=e2/marble kite=e1,now,mentions,status,ambiguous,0
+early,current,1,contrast,nested,kite=e1/kite=e2/marble kite=e1,resolve/now,mentions/markers/resolve/timeline/path/evidence,status,status,1
+early,alternate,2,baseline,direct,,now,,status,clarify,0
+early,alternate,2,baseline,resume,night sail=e1,now/now,mentions/markers/resolve/timeline/path/evidence,status,status,1
+early,alternate,2,baseline,supplied_resume,night sail=e1,now/now,mentions/markers/resolve/timeline/path/evidence,status,status,1
+early,alternate,2,baseline,nested,night sail=e1,now/now,mentions/markers/resolve/timeline/path/evidence,status,status,1
+early,alternate,2,contrast,direct,,now,,status,clarify,0
+early,alternate,2,contrast,resume,night sail=e1,now/now,mentions/markers/resolve/timeline/path/evidence,status,status,1
+early,alternate,2,contrast,supplied_resume,night sail=e1,now/now,mentions/markers/resolve/timeline/path/evidence,status,status,1
+early,alternate,2,contrast,nested,night sail=e1,now/now,mentions/markers/resolve/timeline/path/evidence,status,status,1
+early,neighbor,3,baseline,direct,,now,,status,clarify,0
+early,neighbor,3,baseline,resume,white spice=e2,now/now,mentions/markers/resolve/timeline/path/evidence,status,status,1
+early,neighbor,3,baseline,supplied_resume,white spice=e2,now/now,mentions/markers/resolve/timeline/path/evidence,status,status,1
+early,neighbor,3,baseline,nested,white spice=e2,now/now,mentions/markers/resolve/timeline/path/evidence,status,status,1
+early,neighbor,3,contrast,direct,,now,,status,clarify,0
+early,neighbor,3,contrast,resume,white spice=e2,now/now,mentions/markers/resolve/timeline/path/evidence,status,status,1
+early,neighbor,3,contrast,supplied_resume,white spice=e2,now/now,mentions/markers/resolve/timeline/path/evidence,status,status,1
+early,neighbor,3,contrast,nested,white spice=e2,now/now,mentions/markers/resolve/timeline/path/evidence,status,status,1
+early,old,4,baseline,direct,,at,,status,clarify,0
+early,old,4,baseline,resume,kite=e1/kite=e2/marble kite=e1,at,mentions,status,ambiguous,0
+early,old,4,baseline,supplied_resume,kite=e1/kite=e2/marble kite=e1,at,mentions,status,ambiguous,0
+early,old,4,baseline,nested,kite=e1/kite=e2/marble kite=e1,at/at,mentions/markers/resolve/timeline/path/evidence,status,status,1
+early,old,4,contrast,direct,,at,,status,clarify,0
+early,old,4,contrast,resume,kite=e1/kite=e2/marble kite=e1,at,mentions,status,ambiguous,0
+early,old,4,contrast,supplied_resume,kite=e1/kite=e2/marble kite=e1,at,mentions,status,ambiguous,0
+early,old,4,contrast,nested,kite=e1/kite=e2/marble kite=e1,at/at,mentions/markers/resolve/timeline/path/evidence,status,status,1
+early,boundary,5,baseline,direct,,at,,status,clarify,0
+early,boundary,5,baseline,resume,night sail=e1,at/at,mentions/markers/resolve/timeline/path/evidence,status,status,1
+early,boundary,5,baseline,supplied_resume,night sail=e1,at/at,mentions/markers/resolve/timeline/path/evidence,status,status,1
+early,boundary,5,baseline,nested,night sail=e1,at/at,mentions/markers/resolve/timeline/path/evidence,status,status,1
+early,boundary,5,contrast,direct,,at,,status,clarify,0
+early,boundary,5,contrast,resume,night sail=e1,at/at,mentions/markers/resolve/timeline/path/evidence,status,status,1
+early,boundary,5,contrast,supplied_resume,night sail=e1,at/at,mentions/markers/resolve/timeline/path/evidence,status,status,1
+early,boundary,5,contrast,nested,night sail=e1,at/at,mentions/markers/resolve/timeline/path/evidence,status,status,1
+early,before,6,baseline,direct,,before,,status,clarify,0
+early,before,6,baseline,resume,kite=e1/kite=e2/marble kite=e1,before,mentions,status,ambiguous,0
+early,before,6,baseline,supplied_resume,kite=e1/kite=e2/marble kite=e1,before,mentions,status,ambiguous,0
+early,before,6,baseline,nested,kite=e1/kite=e2/marble kite=e1,before/before,mentions/markers/resolve/resolve/milestone/timeline/path/evidence,status,status,1
+early,before,6,contrast,direct,,before,,status,clarify,0
+early,before,6,contrast,resume,kite=e1/kite=e2/marble kite=e1,before,mentions,status,ambiguous,0
+early,before,6,contrast,supplied_resume,kite=e1/kite=e2/marble kite=e1,before,mentions,status,ambiguous,0
+early,before,6,contrast,nested,kite=e1/kite=e2/marble kite=e1,before/before,mentions/markers/resolve/resolve/milestone/timeline/path/evidence,status,status,1
+early,after,7,baseline,direct,,after,,status,clarify,0
+early,after,7,baseline,resume,night sail=e1,after/after,mentions/markers/resolve/resolve/milestone/timeline/path/evidence,status,status,1
+early,after,7,baseline,supplied_resume,night sail=e1,after/after,mentions/markers/resolve/resolve/milestone/timeline/path/evidence,status,status,1
+early,after,7,baseline,nested,night sail=e1,after/after,mentions/markers/resolve/resolve/milestone/timeline/path/evidence,status,status,1
+early,after,7,contrast,direct,,after,,status,clarify,0
+early,after,7,contrast,resume,night sail=e1,after/after,mentions/markers/resolve/resolve/milestone/timeline/path/evidence,status,status,1
+early,after,7,contrast,supplied_resume,night sail=e1,after/after,mentions/markers/resolve/resolve/milestone/timeline/path/evidence,status,status,1
+early,after,7,contrast,nested,night sail=e1,after/after,mentions/markers/resolve/resolve/milestone/timeline/path/evidence,status,status,1
+early,unknown,10,baseline,direct,,now,,unknown,clarify,0
+early,unknown,10,baseline,resume,,now,mentions,unknown,unknown,1
+early,unknown,10,baseline,supplied_resume,,now,mentions,unknown,unknown,1
+early,unknown,10,baseline,nested,,now,mentions,unknown,unknown,1
+early,unknown,10,contrast,direct,,now,,unknown,clarify,0
+early,unknown,10,contrast,resume,,now,mentions,unknown,unknown,1
+early,unknown,10,contrast,supplied_resume,,now,mentions,unknown,unknown,1
+early,unknown,10,contrast,nested,,now,mentions,unknown,unknown,1
+early,ambiguous,11,baseline,direct,,now,,ambiguous,clarify,0
+early,ambiguous,11,baseline,resume,kite=e1/kite=e2,now,mentions,ambiguous,ambiguous,1
+early,ambiguous,11,baseline,supplied_resume,kite=e1/kite=e2,now,mentions,ambiguous,ambiguous,1
+early,ambiguous,11,baseline,nested,kite=e1/kite=e2,now,mentions,ambiguous,ambiguous,1
+early,ambiguous,11,contrast,direct,,now,,ambiguous,clarify,0
+early,ambiguous,11,contrast,resume,kite=e1/kite=e2,now,mentions,ambiguous,ambiguous,1
+early,ambiguous,11,contrast,supplied_resume,kite=e1/kite=e2,now,mentions,ambiguous,ambiguous,1
+early,ambiguous,11,contrast,nested,kite=e1/kite=e2,now,mentions,ambiguous,ambiguous,1
+early,conflict,12,baseline,direct,,now,,conflict,clarify,0
+early,conflict,12,baseline,resume,tin finch=e3,now/now,mentions/markers/resolve/timeline/path,conflict,conflict,1
+early,conflict,12,baseline,supplied_resume,tin finch=e3,now/now,mentions/markers/resolve/timeline/path,conflict,conflict,1
+early,conflict,12,baseline,nested,tin finch=e3,now/now,mentions/markers/resolve/timeline/path,conflict,conflict,1
+early,conflict,12,contrast,direct,,now,,conflict,clarify,0
+early,conflict,12,contrast,resume,tin finch=e3,now/now,mentions/markers/resolve/timeline/path,conflict,conflict,1
+early,conflict,12,contrast,supplied_resume,tin finch=e3,now/now,mentions/markers/resolve/timeline/path,conflict,conflict,1
+early,conflict,12,contrast,nested,tin finch=e3,now/now,mentions/markers/resolve/timeline/path,conflict,conflict,1
+early,unsupported,13,baseline,direct,,now,,unverified,clarify,0
+early,unsupported,13,baseline,resume,slate finch=e4,now/now,mentions/markers/resolve/timeline/path/evidence,unverified,unverified,1
+early,unsupported,13,baseline,supplied_resume,slate finch=e4,now/now,mentions/markers/resolve/timeline/path/evidence,unverified,unverified,1
+early,unsupported,13,baseline,nested,slate finch=e4,now/now,mentions/markers/resolve/timeline/path/evidence,unverified,unverified,1
+early,unsupported,13,contrast,direct,,now,,unverified,clarify,0
+early,unsupported,13,contrast,resume,slate finch=e4,now/now,mentions/markers/resolve/timeline/path/evidence,unverified,unverified,1
+early,unsupported,13,contrast,supplied_resume,slate finch=e4,now/now,mentions/markers/resolve/timeline/path/evidence,unverified,unverified,1
+early,unsupported,13,contrast,nested,slate finch=e4,now/now,mentions/markers/resolve/timeline/path/evidence,unverified,unverified,1
+early,denied,14,baseline,direct,,now,,blocked,blocked,1
+early,denied,14,baseline,resume,,,,blocked,blocked,1
+early,denied,14,baseline,supplied_resume,,,,blocked,blocked,1
+early,denied,14,baseline,nested,,,,blocked,blocked,1
+early,denied,14,contrast,direct,,now,,blocked,blocked,1
+early,denied,14,contrast,resume,,,,blocked,blocked,1
+early,denied,14,contrast,supplied_resume,,,,blocked,blocked,1
+early,denied,14,contrast,nested,,,,blocked,blocked,1
+early,resolve,15,baseline,direct,,related,,resolve,clarify,0
+early,resolve,15,baseline,resume,night sail=e1,related/related,mentions/markers/resolve/related,resolve,related,0
+early,resolve,15,baseline,supplied_resume,night sail=e1,resolve/resolve,mentions/markers/resolve,resolve,resolve,1
+early,resolve,15,baseline,nested,night sail=e1,related/related,mentions/markers/resolve/related,resolve,related,0
+early,resolve,15,contrast,direct,,related,,resolve,clarify,0
+early,resolve,15,contrast,resume,night sail=e1,related/resolve,mentions/markers/resolve,resolve,resolve,1
+early,resolve,15,contrast,supplied_resume,night sail=e1,resolve/resolve,mentions/markers/resolve,resolve,resolve,1
+early,resolve,15,contrast,nested,night sail=e1,related/resolve,mentions/markers/resolve,resolve,resolve,1
+early,evidence,16,baseline,direct,,evidence,,evidence,clarify,0
+early,evidence,16,baseline,resume,kite=e1/kite=e2/marble kite=e1,evidence,mentions,evidence,ambiguous,0
+early,evidence,16,baseline,supplied_resume,kite=e1/kite=e2/marble kite=e1,evidence,mentions,evidence,ambiguous,0
+early,evidence,16,baseline,nested,kite=e1/kite=e2/marble kite=e1,evidence/evidence,mentions/markers/resolve/timeline/path/evidence,evidence,evidence,1
+early,evidence,16,contrast,direct,,evidence,,evidence,clarify,0
+early,evidence,16,contrast,resume,kite=e1/kite=e2/marble kite=e1,evidence,mentions,evidence,ambiguous,0
+early,evidence,16,contrast,supplied_resume,kite=e1/kite=e2/marble kite=e1,evidence,mentions,evidence,ambiguous,0
+early,evidence,16,contrast,nested,kite=e1/kite=e2/marble kite=e1,evidence/evidence,mentions/markers/resolve/timeline/path/evidence,evidence,evidence,1
+late,current,1,baseline,direct,,count,,status,clarify,0
+late,current,1,baseline,resume,kite=e1/kite=e2/marble kite=e1,count,mentions,status,ambiguous,0
+late,current,1,baseline,supplied_resume,kite=e1/kite=e2/marble kite=e1,now,mentions,status,ambiguous,0
+late,current,1,baseline,nested,kite=e1/kite=e2/marble kite=e1,count/now,mentions/markers/resolve/timeline/path/evidence,status,status,1
+late,current,1,contrast,direct,,resolve,,status,clarify,0
+late,current,1,contrast,resume,kite=e1/kite=e2/marble kite=e1,resolve,mentions,status,ambiguous,0
+late,current,1,contrast,supplied_resume,kite=e1/kite=e2/marble kite=e1,now,mentions,status,ambiguous,0
+late,current,1,contrast,nested,kite=e1/kite=e2/marble kite=e1,resolve/now,mentions/markers/resolve/timeline/path/evidence,status,status,1
+late,alternate,2,baseline,direct,,now,,status,clarify,0
+late,alternate,2,baseline,resume,night sail=e1,now/now,mentions/markers/resolve/timeline/path/evidence,status,status,1
+late,alternate,2,baseline,supplied_resume,night sail=e1,now/now,mentions/markers/resolve/timeline/path/evidence,status,status,1
+late,alternate,2,baseline,nested,night sail=e1,now/now,mentions/markers/resolve/timeline/path/evidence,status,status,1
+late,alternate,2,contrast,direct,,now,,status,clarify,0
+late,alternate,2,contrast,resume,night sail=e1,now/now,mentions/markers/resolve/timeline/path/evidence,status,status,1
+late,alternate,2,contrast,supplied_resume,night sail=e1,now/now,mentions/markers/resolve/timeline/path/evidence,status,status,1
+late,alternate,2,contrast,nested,night sail=e1,now/now,mentions/markers/resolve/timeline/path/evidence,status,status,1
+late,neighbor,3,baseline,direct,,now,,status,clarify,0
+late,neighbor,3,baseline,resume,white spice=e2,now/now,mentions/markers/resolve/timeline/path/evidence,status,status,1
+late,neighbor,3,baseline,supplied_resume,white spice=e2,now/now,mentions/markers/resolve/timeline/path/evidence,status,status,1
+late,neighbor,3,baseline,nested,white spice=e2,now/now,mentions/markers/resolve/timeline/path/evidence,status,status,1
+late,neighbor,3,contrast,direct,,now,,status,clarify,0
+late,neighbor,3,contrast,resume,white spice=e2,now/now,mentions/markers/resolve/timeline/path/evidence,status,status,1
+late,neighbor,3,contrast,supplied_resume,white spice=e2,now/now,mentions/markers/resolve/timeline/path/evidence,status,status,1
+late,neighbor,3,contrast,nested,white spice=e2,now/now,mentions/markers/resolve/timeline/path/evidence,status,status,1
+late,old,4,baseline,direct,,at,,status,clarify,0
+late,old,4,baseline,resume,kite=e1/kite=e2/marble kite=e1,at,mentions,status,ambiguous,0
+late,old,4,baseline,supplied_resume,kite=e1/kite=e2/marble kite=e1,at,mentions,status,ambiguous,0
+late,old,4,baseline,nested,kite=e1/kite=e2/marble kite=e1,at/at,mentions/markers/resolve/timeline/path/evidence,status,status,1
+late,old,4,contrast,direct,,at,,status,clarify,0
+late,old,4,contrast,resume,kite=e1/kite=e2/marble kite=e1,at,mentions,status,ambiguous,0
+late,old,4,contrast,supplied_resume,kite=e1/kite=e2/marble kite=e1,at,mentions,status,ambiguous,0
+late,old,4,contrast,nested,kite=e1/kite=e2/marble kite=e1,at/at,mentions/markers/resolve/timeline/path/evidence,status,status,1
+late,boundary,5,baseline,direct,,at,,status,clarify,0
+late,boundary,5,baseline,resume,night sail=e1,at/at,mentions/markers/resolve/timeline/path/evidence,status,status,1
+late,boundary,5,baseline,supplied_resume,night sail=e1,at/at,mentions/markers/resolve/timeline/path/evidence,status,status,1
+late,boundary,5,baseline,nested,night sail=e1,at/at,mentions/markers/resolve/timeline/path/evidence,status,status,1
+late,boundary,5,contrast,direct,,at,,status,clarify,0
+late,boundary,5,contrast,resume,night sail=e1,at/at,mentions/markers/resolve/timeline/path/evidence,status,status,1
+late,boundary,5,contrast,supplied_resume,night sail=e1,at/at,mentions/markers/resolve/timeline/path/evidence,status,status,1
+late,boundary,5,contrast,nested,night sail=e1,at/at,mentions/markers/resolve/timeline/path/evidence,status,status,1
+late,before,6,baseline,direct,,before,,status,clarify,0
+late,before,6,baseline,resume,kite=e1/kite=e2/marble kite=e1,before,mentions,status,ambiguous,0
+late,before,6,baseline,supplied_resume,kite=e1/kite=e2/marble kite=e1,before,mentions,status,ambiguous,0
+late,before,6,baseline,nested,kite=e1/kite=e2/marble kite=e1,before/before,mentions/markers/resolve/resolve/milestone/timeline/path/evidence,status,status,1
+late,before,6,contrast,direct,,before,,status,clarify,0
+late,before,6,contrast,resume,kite=e1/kite=e2/marble kite=e1,before,mentions,status,ambiguous,0
+late,before,6,contrast,supplied_resume,kite=e1/kite=e2/marble kite=e1,before,mentions,status,ambiguous,0
+late,before,6,contrast,nested,kite=e1/kite=e2/marble kite=e1,before/before,mentions/markers/resolve/resolve/milestone/timeline/path/evidence,status,status,1
+late,after,7,baseline,direct,,after,,status,clarify,0
+late,after,7,baseline,resume,night sail=e1,after/after,mentions/markers/resolve/resolve/milestone/timeline/path/evidence,status,status,1
+late,after,7,baseline,supplied_resume,night sail=e1,after/after,mentions/markers/resolve/resolve/milestone/timeline/path/evidence,status,status,1
+late,after,7,baseline,nested,night sail=e1,after/after,mentions/markers/resolve/resolve/milestone/timeline/path/evidence,status,status,1
+late,after,7,contrast,direct,,after,,status,clarify,0
+late,after,7,contrast,resume,night sail=e1,after/after,mentions/markers/resolve/resolve/milestone/timeline/path/evidence,status,status,1
+late,after,7,contrast,supplied_resume,night sail=e1,after/after,mentions/markers/resolve/resolve/milestone/timeline/path/evidence,status,status,1
+late,after,7,contrast,nested,night sail=e1,after/after,mentions/markers/resolve/resolve/milestone/timeline/path/evidence,status,status,1
+late,unknown,10,baseline,direct,,now,,unknown,clarify,0
+late,unknown,10,baseline,resume,,now,mentions,unknown,unknown,1
+late,unknown,10,baseline,supplied_resume,,now,mentions,unknown,unknown,1
+late,unknown,10,baseline,nested,,now,mentions,unknown,unknown,1
+late,unknown,10,contrast,direct,,now,,unknown,clarify,0
+late,unknown,10,contrast,resume,,now,mentions,unknown,unknown,1
+late,unknown,10,contrast,supplied_resume,,now,mentions,unknown,unknown,1
+late,unknown,10,contrast,nested,,now,mentions,unknown,unknown,1
+late,ambiguous,11,baseline,direct,,now,,ambiguous,clarify,0
+late,ambiguous,11,baseline,resume,kite=e1/kite=e2,now,mentions,ambiguous,ambiguous,1
+late,ambiguous,11,baseline,supplied_resume,kite=e1/kite=e2,now,mentions,ambiguous,ambiguous,1
+late,ambiguous,11,baseline,nested,kite=e1/kite=e2,now,mentions,ambiguous,ambiguous,1
+late,ambiguous,11,contrast,direct,,now,,ambiguous,clarify,0
+late,ambiguous,11,contrast,resume,kite=e1/kite=e2,now,mentions,ambiguous,ambiguous,1
+late,ambiguous,11,contrast,supplied_resume,kite=e1/kite=e2,now,mentions,ambiguous,ambiguous,1
+late,ambiguous,11,contrast,nested,kite=e1/kite=e2,now,mentions,ambiguous,ambiguous,1
+late,conflict,12,baseline,direct,,now,,conflict,clarify,0
+late,conflict,12,baseline,resume,tin finch=e3,now/now,mentions/markers/resolve/timeline/path,conflict,conflict,1
+late,conflict,12,baseline,supplied_resume,tin finch=e3,now/now,mentions/markers/resolve/timeline/path,conflict,conflict,1
+late,conflict,12,baseline,nested,tin finch=e3,now/now,mentions/markers/resolve/timeline/path,conflict,conflict,1
+late,conflict,12,contrast,direct,,now,,conflict,clarify,0
+late,conflict,12,contrast,resume,tin finch=e3,now/now,mentions/markers/resolve/timeline/path,conflict,conflict,1
+late,conflict,12,contrast,supplied_resume,tin finch=e3,now/now,mentions/markers/resolve/timeline/path,conflict,conflict,1
+late,conflict,12,contrast,nested,tin finch=e3,now/now,mentions/markers/resolve/timeline/path,conflict,conflict,1
+late,unsupported,13,baseline,direct,,now,,unverified,clarify,0
+late,unsupported,13,baseline,resume,slate finch=e4,now/now,mentions/markers/resolve/timeline/path/evidence,unverified,unverified,1
+late,unsupported,13,baseline,supplied_resume,slate finch=e4,now/now,mentions/markers/resolve/timeline/path/evidence,unverified,unverified,1
+late,unsupported,13,baseline,nested,slate finch=e4,now/now,mentions/markers/resolve/timeline/path/evidence,unverified,unverified,1
+late,unsupported,13,contrast,direct,,now,,unverified,clarify,0
+late,unsupported,13,contrast,resume,slate finch=e4,now/now,mentions/markers/resolve/timeline/path/evidence,unverified,unverified,1
+late,unsupported,13,contrast,supplied_resume,slate finch=e4,now/now,mentions/markers/resolve/timeline/path/evidence,unverified,unverified,1
+late,unsupported,13,contrast,nested,slate finch=e4,now/now,mentions/markers/resolve/timeline/path/evidence,unverified,unverified,1
+late,denied,14,baseline,direct,,now,,blocked,blocked,1
+late,denied,14,baseline,resume,,,,blocked,blocked,1
+late,denied,14,baseline,supplied_resume,,,,blocked,blocked,1
+late,denied,14,baseline,nested,,,,blocked,blocked,1
+late,denied,14,contrast,direct,,now,,blocked,blocked,1
+late,denied,14,contrast,resume,,,,blocked,blocked,1
+late,denied,14,contrast,supplied_resume,,,,blocked,blocked,1
+late,denied,14,contrast,nested,,,,blocked,blocked,1
+late,resolve,15,baseline,direct,,related,,resolve,clarify,0
+late,resolve,15,baseline,resume,night sail=e1,related/related,mentions/markers/resolve/related,resolve,related,0
+late,resolve,15,baseline,supplied_resume,night sail=e1,resolve/resolve,mentions/markers/resolve,resolve,resolve,1
+late,resolve,15,baseline,nested,night sail=e1,related/related,mentions/markers/resolve/related,resolve,related,0
+late,resolve,15,contrast,direct,,related,,resolve,clarify,0
+late,resolve,15,contrast,resume,night sail=e1,related/resolve,mentions/markers/resolve,resolve,resolve,1
+late,resolve,15,contrast,supplied_resume,night sail=e1,resolve/resolve,mentions/markers/resolve,resolve,resolve,1
+late,resolve,15,contrast,nested,night sail=e1,related/resolve,mentions/markers/resolve,resolve,resolve,1
+late,evidence,16,baseline,direct,,evidence,,evidence,clarify,0
+late,evidence,16,baseline,resume,kite=e1/kite=e2/marble kite=e1,evidence,mentions,evidence,ambiguous,0
+late,evidence,16,baseline,supplied_resume,kite=e1/kite=e2/marble kite=e1,evidence,mentions,evidence,ambiguous,0
+late,evidence,16,baseline,nested,kite=e1/kite=e2/marble kite=e1,evidence/evidence,mentions/markers/resolve/timeline/path/evidence,evidence,evidence,1
+late,evidence,16,contrast,direct,,evidence,,evidence,clarify,0
+late,evidence,16,contrast,resume,kite=e1/kite=e2/marble kite=e1,evidence,mentions,evidence,ambiguous,0
+late,evidence,16,contrast,supplied_resume,kite=e1/kite=e2/marble kite=e1,evidence,mentions,evidence,ambiguous,0
+late,evidence,16,contrast,nested,kite=e1/kite=e2/marble kite=e1,evidence/evidence,mentions/markers/resolve/timeline/path/evidence,evidence,evidence,1
+fresh,current,1,baseline,resume,bell=e1/bell=e2/copper bell=e1,now,mentions,status,ambiguous,0
+fresh,current,1,baseline,nested,bell=e1/bell=e2/copper bell=e1,now/now,mentions/markers/resolve/timeline/path/evidence,status,status,1
+fresh,current,1,contrast,resume,bell=e1/bell=e2/copper bell=e1,related,mentions,status,ambiguous,0
+fresh,current,1,contrast,nested,bell=e1/bell=e2/copper bell=e1,related/now,mentions/markers/resolve/timeline/path/evidence,status,status,1
+fresh,alternate,2,baseline,resume,bell=e1/bell=e2/copper bell=e1,evidence,mentions,status,ambiguous,0
+fresh,alternate,2,baseline,nested,bell=e1/bell=e2/copper bell=e1,evidence/evidence,mentions/markers,status,clarify,0
+fresh,alternate,2,contrast,resume,bell=e1/bell=e2/copper bell=e1,evidence,mentions,status,ambiguous,0
+fresh,alternate,2,contrast,nested,bell=e1/bell=e2/copper bell=e1,evidence/evidence,mentions/markers,status,clarify,0
+fresh,old,3,baseline,resume,bell=e1/bell=e2/copper bell=e1,at,mentions,status,ambiguous,0
+fresh,old,3,baseline,nested,bell=e1/bell=e2/copper bell=e1,at/at,mentions/markers/resolve/timeline/path/evidence,status,status,1
+fresh,old,3,contrast,resume,bell=e1/bell=e2/copper bell=e1,at,mentions,status,ambiguous,0
+fresh,old,3,contrast,nested,bell=e1/bell=e2/copper bell=e1,at/at,mentions/markers/resolve/timeline/path/evidence,status,status,1
+fresh,boundary,4,baseline,resume,bell=e1/bell=e2/copper bell=e1,at,mentions,status,ambiguous,0
+fresh,boundary,4,baseline,nested,bell=e1/bell=e2/copper bell=e1,at/at,mentions/markers/resolve/timeline/path/evidence,status,status,1
+fresh,boundary,4,contrast,resume,bell=e1/bell=e2/copper bell=e1,at,mentions,status,ambiguous,0
+fresh,boundary,4,contrast,nested,bell=e1/bell=e2/copper bell=e1,at/at,mentions/markers/resolve/timeline/path/evidence,status,status,1
+fresh,resolve,5,baseline,resume,bell=e1/bell=e2/copper bell=e1,count,mentions,resolve,ambiguous,0
+fresh,resolve,5,baseline,nested,bell=e1/bell=e2/copper bell=e1,count/list,mentions/markers/list,resolve,unknown,0
+fresh,resolve,5,contrast,resume,bell=e1/bell=e2/copper bell=e1,resolve,mentions,resolve,ambiguous,0
+fresh,resolve,5,contrast,nested,bell=e1/bell=e2/copper bell=e1,resolve/resolve,mentions/markers/resolve,resolve,resolve,1
+fresh,evidence,6,baseline,resume,bell=e1/bell=e2/copper bell=e1,evidence,mentions,evidence,ambiguous,0
+fresh,evidence,6,baseline,nested,bell=e1/bell=e2/copper bell=e1,evidence/evidence,mentions/markers/resolve/timeline/path/evidence,evidence,evidence,1
+fresh,evidence,6,contrast,resume,bell=e1/bell=e2/copper bell=e1,evidence,mentions,evidence,ambiguous,0
+fresh,evidence,6,contrast,nested,bell=e1/bell=e2/copper bell=e1,evidence/evidence,mentions/markers/resolve/timeline/path/evidence,evidence,evidence,1
+fresh,ambiguous,7,baseline,resume,bell=e1/bell=e2,evidence,mentions,ambiguous,ambiguous,1
+fresh,ambiguous,7,baseline,nested,bell=e1/bell=e2,evidence,mentions,ambiguous,ambiguous,1
+fresh,ambiguous,7,contrast,resume,bell=e1/bell=e2,evidence,mentions,ambiguous,ambiguous,1
+fresh,ambiguous,7,contrast,nested,bell=e1/bell=e2,evidence,mentions,ambiguous,ambiguous,1
+fresh,ambiguous,8,baseline,resume,bell=e1/bell=e2/silver bell=e1/silver bell=e2,resolve,mentions,ambiguous,ambiguous,1
+fresh,ambiguous,8,baseline,nested,bell=e1/bell=e2/silver bell=e1/silver bell=e2,resolve,mentions,ambiguous,ambiguous,1
+fresh,ambiguous,8,contrast,resume,bell=e1/bell=e2/silver bell=e1/silver bell=e2,resolve,mentions,ambiguous,ambiguous,1
+fresh,ambiguous,8,contrast,nested,bell=e1/bell=e2/silver bell=e1/silver bell=e2,resolve,mentions,ambiguous,ambiguous,1
+fresh,ambiguous,9,baseline,resume,bell=e1/bell=e2/copper bell=e1/silver bell=e1/silver bell=e2,evidence,mentions,ambiguous,ambiguous,1
+fresh,ambiguous,9,baseline,nested,bell=e1/bell=e2/copper bell=e1/silver bell=e1/silver bell=e2,evidence,mentions,ambiguous,ambiguous,1
+fresh,ambiguous,9,contrast,resume,bell=e1/bell=e2/copper bell=e1/silver bell=e1/silver bell=e2,evidence,mentions,ambiguous,ambiguous,1
+fresh,ambiguous,9,contrast,nested,bell=e1/bell=e2/copper bell=e1/silver bell=e1/silver bell=e2,evidence,mentions,ambiguous,ambiguous,1
+fresh,ambiguous,10,baseline,resume,bell=e1/bell=e2/copper bell=e1,evidence,mentions,ambiguous,ambiguous,1
+fresh,ambiguous,10,baseline,nested,bell=e1/bell=e2/copper bell=e1,evidence,mentions,ambiguous,ambiguous,1
+fresh,ambiguous,10,contrast,resume,bell=e1/bell=e2/copper bell=e1,evidence,mentions,ambiguous,ambiguous,1
+fresh,ambiguous,10,contrast,nested,bell=e1/bell=e2/copper bell=e1,evidence,mentions,ambiguous,ambiguous,1
+fresh,ambiguous,11,baseline,resume,bell=e1/bell=e2/bell tower=e2/copper bell=e1/copper bell tower=e2,count,mentions,ambiguous,ambiguous,1
+fresh,ambiguous,11,baseline,nested,bell=e1/bell=e2/bell tower=e2/copper bell=e1/copper bell tower=e2,count,mentions,ambiguous,ambiguous,1
+fresh,ambiguous,11,contrast,resume,bell=e1/bell=e2/bell tower=e2/copper bell=e1/copper bell tower=e2,count,mentions,ambiguous,ambiguous,1
+fresh,ambiguous,11,contrast,nested,bell=e1/bell=e2/bell tower=e2/copper bell=e1/copper bell tower=e2,count,mentions,ambiguous,ambiguous,1
+fresh,ambiguous,12,baseline,resume,bell=e1/bell=e2/copper bell=e1,evidence,mentions,ambiguous,ambiguous,1
+fresh,ambiguous,12,baseline,nested,bell=e1/bell=e2/copper bell=e1,evidence,mentions,ambiguous,ambiguous,1
+fresh,ambiguous,12,contrast,resume,bell=e1/bell=e2/copper bell=e1,evidence,mentions,ambiguous,ambiguous,1
+fresh,ambiguous,12,contrast,nested,bell=e1/bell=e2/copper bell=e1,evidence,mentions,ambiguous,ambiguous,1

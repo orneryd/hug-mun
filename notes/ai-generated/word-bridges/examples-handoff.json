@@ -1,0 +1,202 @@
+{
+  "2033-06-09": {
+    "dawn sail": {
+      "candidates": [],
+      "decision": null,
+      "result": "unknown"
+    },
+    "kite": {
+      "candidates": [
+        {
+          "claims": [
+            {
+              "id": "c1",
+              "sources": [
+                [
+                  "s1",
+                  "Recorded inspected"
+                ]
+              ],
+              "start": "2033-01-01",
+              "stop": "2034-01-01",
+              "value": "inspected"
+            }
+          ],
+          "key": "e1",
+          "result": "status",
+          "title": "Mauve parcel"
+        },
+        {
+          "claims": [
+            {
+              "id": "c2",
+              "sources": [
+                [
+                  "s2",
+                  "Recorded waiting"
+                ]
+              ],
+              "start": "2033-01-01",
+              "stop": "2034-01-01",
+              "value": "waiting"
+            }
+          ],
+          "key": "e2",
+          "result": "status",
+          "title": "Ivory parcel"
+        }
+      ],
+      "decision": null,
+      "result": "ambiguous"
+    },
+    "slate finch": {
+      "candidates": [
+        {
+          "claims": [],
+          "key": "e4",
+          "result": "unverified",
+          "title": "Slate parcel"
+        }
+      ],
+      "decision": null,
+      "result": "unverified"
+    },
+    "tin finch": {
+      "candidates": [
+        {
+          "claims": [
+            {
+              "id": "c3",
+              "sources": [
+                [
+                  "s3",
+                  "Recorded ready"
+                ]
+              ],
+              "start": "2033-01-01",
+              "stop": "2034-01-01",
+              "value": "ready"
+            },
+            {
+              "id": "c4",
+              "sources": [
+                [
+                  "s4",
+                  "Recorded missing"
+                ]
+              ],
+              "start": "2033-01-01",
+              "stop": "2034-01-01",
+              "value": "missing"
+            }
+          ],
+          "key": "e3",
+          "result": "conflict",
+          "title": "Tin parcel"
+        }
+      ],
+      "decision": null,
+      "result": "conflict"
+    }
+  },
+  "2033-06-15": {
+    "dawn sail": {
+      "candidates": [],
+      "decision": null,
+      "result": "unknown"
+    },
+    "kite": {
+      "candidates": [
+        {
+          "claims": [
+            {
+              "id": "c6",
+              "sources": [
+                [
+                  "s6",
+                  "Recorded released"
+                ]
+              ],
+              "start": "2033-05-09",
+              "stop": "2034-01-01",
+              "value": "released"
+            }
+          ],
+          "key": "e1",
+          "result": "status",
+          "title": "Mauve parcel"
+        },
+        {
+          "claims": [
+            {
+              "id": "c2",
+              "sources": [
+                [
+                  "s2",
+                  "Recorded waiting"
+                ]
+              ],
+              "start": "2033-01-01",
+              "stop": "2034-01-01",
+              "value": "waiting"
+            }
+          ],
+          "key": "e2",
+          "result": "status",
+          "title": "Ivory parcel"
+        }
+      ],
+      "decision": null,
+      "result": "ambiguous"
+    },
+    "slate finch": {
+      "candidates": [
+        {
+          "claims": [],
+          "key": "e4",
+          "result": "unverified",
+          "title": "Slate parcel"
+        }
+      ],
+      "decision": null,
+      "result": "unverified"
+    },
+    "tin finch": {
+      "candidates": [
+        {
+          "claims": [
+            {
+              "id": "c3",
+              "sources": [
+                [
+                  "s3",
+                  "Recorded ready"
+                ]
+              ],
+              "start": "2033-01-01",
+              "stop": "2034-01-01",
+              "value": "ready"
+            },
+            {
+              "id": "c4",
+              "sources": [
+                [
+                  "s4",
+                  "Recorded missing"
+                ]
+              ],
+              "start": "2033-01-01",
+              "stop": "2034-01-01",
+              "value": "missing"
+            }
+          ],
+          "key": "e3",
+          "result": "conflict",
+          "title": "Tin parcel"
+        }
+      ],
+      "decision": null,
+      "result": "conflict"
+    }
+  }
+}
