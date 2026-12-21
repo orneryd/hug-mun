@@ -4,6 +4,10 @@
 
 These working notes are separate from [TJ Sweet’s manuscript](../../archive/nornicdb/docs/research/papers/persistence-semantics-nornicdb/paper.md). The [reading list](../../SOURCES.md) identifies the source material.
 
+## Current experiments
+
+[Can the graph flag a disagreement before anyone asks?](evidence-hold/README.md) · 20 December 2026 · Guided retrieval, contradiction handling and the next ingestion test.
+
 ## Does a larger evidence budget help?
 
 On [BEAM 500K](https://huggingface.co/datasets/Mohammadta/BEAM/tree/3205395e897e7318c7b094ef4e6047b9b82dbb03/data), retrieval covered more of the annotated sources for date questions when allowed up to 40 messages. Questions about the order of many events remained difficult.

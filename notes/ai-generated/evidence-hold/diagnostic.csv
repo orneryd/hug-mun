@@ -1,0 +1,11 @@
+category,mapped,multiple_sources,any_extracted,two_extracted,competing_same_key,prefix_complete,guided_complete,only_prefix,only_guided,union_complete
+all,1444,1038,25,2,1,817,833,14,30,956
+contradiction_resolution,196,188,4,0,0,130,132,3,5,153
+event_ordering,191,191,14,1,0,5,7,0,2,19
+information_extraction,139,12,1,0,0,117,119,0,2,128
+instruction_following,198,51,0,0,0,95,96,4,5,114
+knowledge_update,189,181,3,0,0,141,143,0,2,152
+multi_session_reasoning,124,123,2,1,1,72,75,2,5,95
+preference_following,195,99,0,0,0,105,109,2,6,124
+summarization,17,17,0,0,0,2,2,0,0,3
+temporal_reasoning,195,176,1,0,0,150,150,3,3,168
