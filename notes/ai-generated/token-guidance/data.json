@@ -1,0 +1,542 @@
+{
+  "cases": [
+    {
+      "answer": {
+        "result": "status",
+        "rows": [
+          {
+            "claim": "first",
+            "day": "2024-05-31",
+            "entity": "subject",
+            "source": "R315",
+            "value": "V143"
+          }
+        ]
+      },
+      "day": "2024-05-31",
+      "seed": 0
+    },
+    {
+      "answer": {
+        "result": "status",
+        "rows": [
+          {
+            "claim": "second",
+            "day": "2024-06-03",
+            "entity": "subject",
+            "source": "R962",
+            "value": "V522"
+          }
+        ]
+      },
+      "day": "2024-06-03",
+      "seed": 0
+    },
+    {
+      "answer": {
+        "result": "unknown",
+        "rows": null
+      },
+      "day": "2019-12-31",
+      "seed": 0
+    },
+    {
+      "answer": {
+        "claims": [
+          "first",
+          "second"
+        ],
+        "result": "conflict"
+      },
+      "day": "2024-06-01",
+      "seed": 0
+    },
+    {
+      "answer": {
+        "result": "status",
+        "rows": [
+          {
+            "claim": "first",
+            "day": "2024-05-31",
+            "entity": "subject",
+            "source": "R526",
+            "value": "V240"
+          }
+        ]
+      },
+      "day": "2024-05-31",
+      "seed": 1
+    },
+    {
+      "answer": {
+        "result": "status",
+        "rows": [
+          {
+            "claim": "second",
+            "day": "2024-06-03",
+            "entity": "subject",
+            "source": "R173",
+            "value": "V619"
+          }
+        ]
+      },
+      "day": "2024-06-03",
+      "seed": 1
+    },
+    {
+      "answer": {
+        "result": "unknown",
+        "rows": null
+      },
+      "day": "2019-12-31",
+      "seed": 1
+    },
+    {
+      "answer": {
+        "claims": [
+          "first",
+          "second"
+        ],
+        "result": "conflict"
+      },
+      "day": "2024-06-01",
+      "seed": 1
+    },
+    {
+      "answer": {
+        "result": "status",
+        "rows": [
+          {
+            "claim": "first",
+            "day": "2024-05-31",
+            "entity": "subject",
+            "source": "R737",
+            "value": "V337"
+          }
+        ]
+      },
+      "day": "2024-05-31",
+      "seed": 2
+    },
+    {
+      "answer": {
+        "result": "status",
+        "rows": [
+          {
+            "claim": "second",
+            "day": "2024-06-03",
+            "entity": "subject",
+            "source": "R384",
+            "value": "V716"
+          }
+        ]
+      },
+      "day": "2024-06-03",
+      "seed": 2
+    },
+    {
+      "answer": {
+        "result": "unknown",
+        "rows": null
+      },
+      "day": "2019-12-31",
+      "seed": 2
+    },
+    {
+      "answer": {
+        "claims": [
+          "first",
+          "second"
+        ],
+        "result": "conflict"
+      },
+      "day": "2024-06-01",
+      "seed": 2
+    },
+    {
+      "answer": {
+        "result": "status",
+        "rows": [
+          {
+            "claim": "first",
+            "day": "2024-05-31",
+            "entity": "subject",
+            "source": "R948",
+            "value": "V434"
+          }
+        ]
+      },
+      "day": "2024-05-31",
+      "seed": 3
+    },
+    {
+      "answer": {
+        "result": "status",
+        "rows": [
+          {
+            "claim": "second",
+            "day": "2024-06-03",
+            "entity": "subject",
+            "source": "R595",
+            "value": "V813"
+          }
+        ]
+      },
+      "day": "2024-06-03",
+      "seed": 3
+    },
+    {
+      "answer": {
+        "result": "unknown",
+        "rows": null
+      },
+      "day": "2019-12-31",
+      "seed": 3
+    },
+    {
+      "answer": {
+        "claims": [
+          "first",
+          "second"
+        ],
+        "result": "conflict"
+      },
+      "day": "2024-06-01",
+      "seed": 3
+    },
+    {
+      "answer": {
+        "result": "status",
+        "rows": [
+          {
+            "claim": "first",
+            "day": "2024-05-31",
+            "entity": "subject",
+            "source": "R159",
+            "value": "V531"
+          }
+        ]
+      },
+      "day": "2024-05-31",
+      "seed": 4
+    },
+    {
+      "answer": {
+        "result": "status",
+        "rows": [
+          {
+            "claim": "second",
+            "day": "2024-06-03",
+            "entity": "subject",
+            "source": "R806",
+            "value": "V910"
+          }
+        ]
+      },
+      "day": "2024-06-03",
+      "seed": 4
+    },
+    {
+      "answer": {
+        "result": "unknown",
+        "rows": null
+      },
+      "day": "2019-12-31",
+      "seed": 4
+    },
+    {
+      "answer": {
+        "claims": [
+          "first",
+          "second"
+        ],
+        "result": "conflict"
+      },
+      "day": "2024-06-01",
+      "seed": 4
+    },
+    {
+      "answer": {
+        "result": "status",
+        "rows": [
+          {
+            "claim": "first",
+            "day": "2024-05-31",
+            "entity": "subject",
+            "source": "R370",
+            "value": "V628"
+          }
+        ]
+      },
+      "day": "2024-05-31",
+      "seed": 5
+    },
+    {
+      "answer": {
+        "result": "status",
+        "rows": [
+          {
+            "claim": "second",
+            "day": "2024-06-03",
+            "entity": "subject",
+            "source": "R017",
+            "value": "V007"
+          }
+        ]
+      },
+      "day": "2024-06-03",
+      "seed": 5
+    },
+    {
+      "answer": {
+        "result": "unknown",
+        "rows": null
+      },
+      "day": "2019-12-31",
+      "seed": 5
+    },
+    {
+      "answer": {
+        "claims": [
+          "first",
+          "second"
+        ],
+        "result": "conflict"
+      },
+      "day": "2024-06-01",
+      "seed": 5
+    },
+    {
+      "answer": {
+        "result": "status",
+        "rows": [
+          {
+            "claim": "first",
+            "day": "2024-05-31",
+            "entity": "subject",
+            "source": "R581",
+            "value": "V725"
+          }
+        ]
+      },
+      "day": "2024-05-31",
+      "seed": 6
+    },
+    {
+      "answer": {
+        "result": "status",
+        "rows": [
+          {
+            "claim": "second",
+            "day": "2024-06-03",
+            "entity": "subject",
+            "source": "R228",
+            "value": "V104"
+          }
+        ]
+      },
+      "day": "2024-06-03",
+      "seed": 6
+    },
+    {
+      "answer": {
+        "result": "unknown",
+        "rows": null
+      },
+      "day": "2019-12-31",
+      "seed": 6
+    },
+    {
+      "answer": {
+        "claims": [
+          "first",
+          "second"
+        ],
+        "result": "conflict"
+      },
+      "day": "2024-06-01",
+      "seed": 6
+    },
+    {
+      "answer": {
+        "result": "status",
+        "rows": [
+          {
+            "claim": "first",
+            "day": "2024-05-31",
+            "entity": "subject",
+            "source": "R792",
+            "value": "V822"
+          }
+        ]
+      },
+      "day": "2024-05-31",
+      "seed": 7
+    },
+    {
+      "answer": {
+        "result": "status",
+        "rows": [
+          {
+            "claim": "second",
+            "day": "2024-06-03",
+            "entity": "subject",
+            "source": "R439",
+            "value": "V201"
+          }
+        ]
+      },
+      "day": "2024-06-03",
+      "seed": 7
+    },
+    {
+      "answer": {
+        "result": "unknown",
+        "rows": null
+      },
+      "day": "2019-12-31",
+      "seed": 7
+    },
+    {
+      "answer": {
+        "claims": [
+          "first",
+          "second"
+        ],
+        "result": "conflict"
+      },
+      "day": "2024-06-01",
+      "seed": 7
+    }
+  ],
+  "histories": [
+    [
+      {
+        "claim": "first",
+        "hi": "2024-06-03",
+        "lo": "2020-01-01",
+        "source": "R315",
+        "state": "V143"
+      },
+      {
+        "claim": "second",
+        "hi": "2099-01-01",
+        "lo": "2024-06-01",
+        "source": "R962",
+        "state": "V522"
+      }
+    ],
+    [
+      {
+        "claim": "first",
+        "hi": "2024-06-03",
+        "lo": "2020-01-01",
+        "source": "R526",
+        "state": "V240"
+      },
+      {
+        "claim": "second",
+        "hi": "2099-01-01",
+        "lo": "2024-06-01",
+        "source": "R173",
+        "state": "V619"
+      }
+    ],
+    [
+      {
+        "claim": "first",
+        "hi": "2024-06-03",
+        "lo": "2020-01-01",
+        "source": "R737",
+        "state": "V337"
+      },
+      {
+        "claim": "second",
+        "hi": "2099-01-01",
+        "lo": "2024-06-01",
+        "source": "R384",
+        "state": "V716"
+      }
+    ],
+    [
+      {
+        "claim": "first",
+        "hi": "2024-06-03",
+        "lo": "2020-01-01",
+        "source": "R948",
+        "state": "V434"
+      },
+      {
+        "claim": "second",
+        "hi": "2099-01-01",
+        "lo": "2024-06-01",
+        "source": "R595",
+        "state": "V813"
+      }
+    ],
+    [
+      {
+        "claim": "first",
+        "hi": "2024-06-03",
+        "lo": "2020-01-01",
+        "source": "R159",
+        "state": "V531"
+      },
+      {
+        "claim": "second",
+        "hi": "2099-01-01",
+        "lo": "2024-06-01",
+        "source": "R806",
+        "state": "V910"
+      }
+    ],
+    [
+      {
+        "claim": "first",
+        "hi": "2024-06-03",
+        "lo": "2020-01-01",
+        "source": "R370",
+        "state": "V628"
+      },
+      {
+        "claim": "second",
+        "hi": "2099-01-01",
+        "lo": "2024-06-01",
+        "source": "R017",
+        "state": "V007"
+      }
+    ],
+    [
+      {
+        "claim": "first",
+        "hi": "2024-06-03",
+        "lo": "2020-01-01",
+        "source": "R581",
+        "state": "V725"
+      },
+      {
+        "claim": "second",
+        "hi": "2099-01-01",
+        "lo": "2024-06-01",
+        "source": "R228",
+        "state": "V104"
+      }
+    ],
+    [
+      {
+        "claim": "first",
+        "hi": "2024-06-03",
+        "lo": "2020-01-01",
+        "source": "R792",
+        "state": "V822"
+      },
+      {
+        "claim": "second",
+        "hi": "2099-01-01",
+        "lo": "2024-06-01",
+        "source": "R439",
+        "state": "V201"
+      }
+    ]
+  ]
+}
