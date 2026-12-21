@@ -1,0 +1,11 @@
+stage,measure,search,correct,wrong,held,conflict
+arrival,identity,full,11,0,7,0
+final,identity,full,15,0,3,0
+later29,identity,full,15,0,3,0
+later30,identity,full,15,0,3,0
+later31,identity,full,15,0,3,0
+arrival,order,retain,144,0,9,0
+final,order,retain,144,0,9,0
+later29,order,retain,144,0,9,0
+later30,order,retain,144,0,9,0
+later31,order,retain,144,0,9,0
