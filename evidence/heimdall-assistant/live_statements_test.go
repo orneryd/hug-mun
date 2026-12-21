@@ -104,3 +104,36 @@ On 2022-12-12, "birch" was marked "original" ["A"].` {
 		}
 	}
 }
+
+type interruptedPair struct{ *pairDB }
+
+func (d interruptedPair) FactProgress(ctx context.Context) error { return context.Canceled }
+
+func TestNarrateInterrupt(t *testing.T) {
+	p := &assistant{}
+	p.model.Store(selected(t))
+	if err := p.Start(); err != nil {
+		t.Fatal(err)
+	}
+	c := h.ActionContext{Params: row{"question": `What is the current status of "oak"? What is the current status of "birch"?`}}
+	if a, e := p.narrate(c); e == nil || a != nil {
+		t.Fatal("accepted incomplete caller", a, e)
+	}
+	c.Context = context.Background()
+	c.DatabaseAccessMode = auth.FullDatabaseAccessMode
+	c.ResolvedAccess = func(string) auth.ResolvedAccess { return auth.ResolvedAccess{Read: true} }
+	d := &pairDB{liveFixture: &liveFixture{}}
+	c.Database = interruptedPair{d}
+	if a, e := p.narrate(c); e == nil || a != nil || e.Error() != "generation interrupted" {
+		t.Fatal("observer", a, e)
+	}
+	c.Database = d
+	d.update = func(f *liveFixture) {
+		if f.tokens == 1 {
+			f.disagree = true
+		}
+	}
+	if a, e := p.narrate(c); e != nil || a.Message != "unverified" || len(a.Data["rows"].([]row)) > 0 {
+		t.Fatal("unsupported change", a, e)
+	}
+}
