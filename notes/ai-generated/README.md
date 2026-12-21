@@ -6,6 +6,8 @@ These working notes are separate from [TJ Sweet’s manuscript](../../archive/no
 
 ## Current experiments
 
+[Can request links recover missing replies?](request-links/README.md) · 21 December 2026 · Direct links helped on a follow-up page, completing 75/180 summary citation sets versus 70 with ordinary paging. Reply value and phrase coverage fell.
+
 [Can a mixed 1B model fit under Qwen?](mixed-precision/README.md) · 21 December 2026 · It fit by 474,432 bytes. The native selectors still completed more cited multi-part answers.
 
 [Can Heimdall correct just the sentence that changed?](statement-generation/README.md) · 21 December 2026 · Both native variants corrected 30 statements and kept 34 unchanged in a 24-question synthetic pilot.

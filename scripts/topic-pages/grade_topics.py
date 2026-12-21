@@ -53,8 +53,8 @@ def recuts(pages, stored, fees, total, parents):
         yield rate, seen, used
 
 
-def run(s, prior, out, main=None):
-    arms = POLICIES if main else ARMS
+def run(s, prior, out, main=None, *, policies=POLICIES):
+    arms = policies if main else ARMS
     data = {k: (ts, meta) for k, ts, meta in chats(s, True)}
     stats, metrics, access, hist = [defaultdict(Counter) for _ in range(4)]
     with (s / "field-observations-v1/final/fields.jsonl").open() as f:

@@ -140,7 +140,7 @@ def scan(s, native, prior, main, out):
     incidents(native, out)
 
 
-def incidents(native, out):
+def incidents(native, out, *, ranker=None):
     raw = table(NOTES / "reports.csv")
     rows = []
     for case in propose(native):
@@ -154,11 +154,18 @@ def incidents(native, out):
             assert item[1:] == links[k]
             fees[k] = len(wire(item))
         rank = {k: i for i, k in enumerate(fees) if i}
-        groups = {k: tuple(map(bool, links[k])) for k in rank}
-        query = words(raw[src]["text"])
-        orders = priorities(
-            rank, fees, {k: words(raw[k]["text"]) & query for k in rank}, query, groups
-        )
+        if ranker is not None:
+            orders = ranker(raw, case, rank, fees, links)
+        else:
+            groups = {k: tuple(map(bool, links[k])) for k in rank}
+            query = words(raw[src]["text"])
+            orders = priorities(
+                rank,
+                fees,
+                {k: words(raw[k]["text"]) & query for k in rank},
+                query,
+                groups,
+            )
         pages = pack(list(rank), fees, [1024 - fees[src]] + [512] * 4)
         pages[0].insert(0, src)
         assert sum(map(len, pages)) == len(fees)

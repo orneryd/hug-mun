@@ -12,6 +12,8 @@ The [original BibTeX](archive/nornicdb/docs/research/papers/persistence-semantic
 
 ## Experiments and assessment
 
+- [Request and reply links](notes/ai-generated/request-links/README.md), 21 December 2026. Xin Zheng, Tianyu Liu, Haoran Meng, Xu Wang, Yufan Jiang, Mengliang Rao, Binghuai Lin, Zhifang Sui and Yunbo Cao, [DialogQAE: N-to-N Question Answer Pair Extraction from Customer Service Chatlog, v1, p. 2, figure 1](https://arxiv.org/pdf/2212.07112v1#page=2). Rodrigo Nogueira, Wei Yang, Jimmy Lin and Kyunghyun Cho, [Document Expansion by Query Prediction, v1, p. 1, figure 1](https://arxiv.org/pdf/1904.08375v1#page=1). Ananto Nayan Bala, [What Survives Into Context: A Diagnostic for Budget-Constrained Multi-Hop RAG and When Submodular Evidence Packing Improves It, v1, p. 1](https://arxiv.org/pdf/2607.00725v1#page=1).
+
 - [Grouping and reply selection](notes/ai-generated/topic-pages/README.md), 21 December 2026. Darren Edge, Ha Trinh, Newman Cheng, Joshua Bradley, Alex Chao, Apurva Mody, Steven Truitt, Dasha Metropolitansky, Robert Osazuwa Ness and Jonathan Larson, [From Local to Global: A GraphRAG Approach to Query-Focused Summarization, v2, p. 2](https://arxiv.org/pdf/2404.16130v2#page=2).
 
 - [Evidence stopping study](notes/ai-generated/evidence-stop/README.md), 21 December 2026. Daeyoung Roh and Donghee Han, [HALT: Verification-Aware Stopping for Retrieval-Augmented Search Agents, v1, pp. 2, 4](https://arxiv.org/pdf/2608.02009v1#page=4).
