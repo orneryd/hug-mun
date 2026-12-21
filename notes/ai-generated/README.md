@@ -6,6 +6,8 @@ These working notes are separate from [TJ Sweet’s manuscript](../../archive/no
 
 ## Current experiments
 
+[Do automatically recognized names help?](name-register/README.md) · 21 December 2026 · Full citation coverage stayed flat. Place roles distinguished an observation from a direction.
+
 [Can a small selector resume a graph read?](word-bridges/access.md) · [BEAM reply words](word-bridges/README.md) · 21 December 2026 · Exact name boundaries helped synthetic lookups. Reply terms displaced cited evidence.
 
 [Can one report support several items?](mention-units/README.md) · 21 December 2026 · Written order, reported event time and the limits of checking one item per report.

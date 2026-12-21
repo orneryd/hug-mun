@@ -1,0 +1,16 @@
+group,incomplete,addresses,same_name,plus_adjacent,all_reachable,none_reachable,walk_filled,extra_filled,outside_384
+all,535,4050,407,631,52,416,62,56,284
+summarization,142,1232,101,169,14,108,14,15,81
+nonuser,170,1300,97,168,13,136,17,17,91
+none,350,2627,0,0,0,350,37,37,183
+event_ordering,162,2409,252,382,2,124,9,9,119
+valid,365,2750,310,463,39,280,45,39,193
+simple,158,1256,371,559,48,53,20,14,85
+knowledge_update,21,37,4,6,5,16,4,3,8
+information_extraction,27,39,1,2,2,25,3,3,9
+multi_session_reasoning,46,115,18,27,8,33,11,9,16
+instruction_following,34,38,2,5,4,30,7,6,9
+preference_following,50,72,9,12,6,43,9,7,14
+nested,27,167,36,72,4,13,5,5,16
+contradiction_resolution,27,36,8,10,7,19,3,2,10
+temporal_reasoning,26,72,12,18,4,18,2,2,18

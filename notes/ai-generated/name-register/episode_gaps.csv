@@ -1,0 +1,11 @@
+group,n,missing,same_episode,reachable_all,none,absent_episodes
+all,535,4050,1854,190,101,1322
+summarization,142,1232,656,41,14,360
+event_ordering,162,2409,993,28,3,811
+knowledge_update,21,37,17,10,9,13
+information_extraction,27,39,13,10,16,21
+multi_session_reasoning,46,115,61,23,9,46
+instruction_following,34,38,20,18,16,17
+preference_following,50,72,50,37,10,16
+contradiction_resolution,27,36,21,16,11,11
+temporal_reasoning,26,72,23,7,13,27

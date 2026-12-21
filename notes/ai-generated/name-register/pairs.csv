@@ -1,0 +1,7 @@
+stage,arm,n,possible_same,open_identity,open_order,open_either,choices,distinct_relations,contains,matches,wrong_single
+arrival,independent,153,89,70,9,74,534,247,153,153,0
+arrival,joint,153,85,64,9,68,507,241,153,153,0
+final,independent,153,73,40,9,44,401,214,153,153,0
+final,joint,153,73,40,9,44,400,214,153,153,0
+later31,independent,153,73,40,9,44,401,214,153,153,0
+later31,joint,153,73,40,9,44,400,214,153,153,0

@@ -1,0 +1,17 @@
+version,cap,arm,n,complete,found,targets,shown,wins,losses
+original,12,walk,379,330,439,503,4548,0,0
+original,all,walk,379,364,485,503,37192,0,0
+corrected,12,walk,379,330,439,503,4548,0,0
+corrected,all,walk,379,364,485,503,37192,0,0
+original,12,all_names,379,330,439,503,4548,0,0
+original,all,all_names,379,364,485,503,37195,0,0
+corrected,12,all_names,379,330,439,503,4548,0,0
+corrected,all,all_names,379,364,485,503,37195,0,0
+original,12,enclosing,379,330,439,503,4548,0,0
+original,all,enclosing,379,364,485,503,37212,0,0
+corrected,12,enclosing,379,330,439,503,4548,0,0
+corrected,all,enclosing,379,364,485,503,37212,0,0
+original,12,extra,379,330,439,503,4548,0,0
+original,all,extra,379,364,485,503,37192,0,0
+corrected,12,extra,379,330,439,503,4548,0,0
+corrected,all,extra,379,364,485,503,37192,0,0
