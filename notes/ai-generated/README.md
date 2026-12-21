@@ -6,6 +6,8 @@ These working notes are separate from [TJ Sweet’s manuscript](../../archive/no
 
 ## Current experiments
 
+[Can we finish an evidence search without a report count?](scope-end/README.md) · 21 December 2026 · Following the scoped cursor reached 35/40 in three reads. A separate receipt check blocked all 86 single omissions. An omission shared by both projections went undetected.
+
 [Which report should the assistant open next?](evidence-choice/README.md) · 21 December 2026 · With two reads, fixed priorities reached 29/36, learned ranking 27 and shipped Qwen 10. A third read took fixed priorities to 36/36 on the same count-bounded snapshots.
 
 [Which replies should follow a report?](reply-paths/README.md) · 21 December 2026 · The reader already had the parent for 1,447 of 1,567 missing replies. On a fifth page conditional reply search completed 1,465 citation sets versus 1,464 for ordinary first-fit.

@@ -400,3 +400,5 @@ The [size comparison and decision contract](notes/ai-generated/size-study/README
 The [clarification study](notes/ai-generated/claim-policy/README.md#reproduction-and-limits) records the 21 December 2026 training, graph read, frozen router files, Qwen control and independent projection inputs.
 
 The [next evidence study](notes/ai-generated/evidence-choice/README.md#reproduce) records the 21 December 2026 catalog and model inputs, synthetic panel, source attribution control and archived results.
+
+The [scope closure study](notes/ai-generated/scope-end/README.md#reproduction) records the 21 December 2026 ordered graph reader, frozen model inputs, Lean verification and omission controls.
