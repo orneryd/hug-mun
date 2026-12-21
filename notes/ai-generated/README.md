@@ -6,6 +6,8 @@ These working notes are separate from [TJ Sweet’s manuscript](../../archive/no
 
 ## Current experiments
 
+[Can a mixed 1B model fit under Qwen?](mixed-precision/README.md) · 21 December 2026 · It fit by 474,432 bytes. The native selectors still completed more cited multi-part answers.
+
 [Can Heimdall correct just the sentence that changed?](statement-generation/README.md) · 21 December 2026 · Both native variants corrected 30 statements and kept 34 unchanged in a 24-question synthetic pilot.
 
 [Does finding the right conversation recover a whole answer?](topic-pages/README.md) · 21 December 2026 · At half the history bytes, grouping reached all required episodes but completed 65/180 summaries versus 68. For 489 of 505 missing summary replies the reader already had the parent message.

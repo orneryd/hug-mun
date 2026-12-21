@@ -378,3 +378,5 @@ The [token guidance study bibliography](notes/ai-generated/token-guidance/README
 The [multi-statement study](notes/ai-generated/statement-generation/README.md#reproduction) records the fixed model revisions, synthetic questions, scoring code and database controls used on 21 December 2026.
 
 The [live-generation experiment](notes/ai-generated/live-generation/README.md#reproduction) records the published model artifacts, database revision, shipped Qwen and prior controls used on 21 December 2026.
+
+The [mixed-precision study](notes/ai-generated/mixed-precision/README.md#reproduction-and-sources) records the Gemma 3 snapshot, training recipe, Qwen control, graph data and model comparisons on 21 December 2026.
