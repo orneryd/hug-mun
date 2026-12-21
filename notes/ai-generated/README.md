@@ -6,6 +6,8 @@ These working notes are separate from [TJ Sweet’s manuscript](../../archive/no
 
 ## Current experiments
 
+[Does the reply add what the question needs?](reply-contribution/README.md) · 21 December 2026 · Comparing each reply with its parent tied reply-only scoring and lost four complete sets against the speaker-aware reader.
+
 [Does following every reply link help?](reply-frontier/README.md) · 21 December 2026 · Reached 1,365 previously missing replies, selected nine and lost five complete sets. All user reports were preserved.
 
 [Does saving room for whole exchanges help?](exchange-reserve/README.md) · 21 December 2026 · Reserving 8,000 bytes gained two complete sets and lost six. Citation priority improved provenance in the fictional cases.

@@ -1,0 +1,12 @@
+cap,arm,control,delta,low,high
+full,protected,conditional,-5,-10.0,-1.0
+full,increment,protected,1,0.0,3.0
+full,increment,conditional,-4,-8.0,-1.0
+full,terms,conditional,-4,-8.0,-1.0
+full,increment,terms,0,0.0,0.0
+full,surface,conditional,-4,-8.0,-1.0
+full,increment,surface,0,0.0,0.0
+full,ungated,conditional,-4,-8.0,-1.0
+full,increment,ungated,0,0.0,0.0
+full,small_gain,conditional,0,0.0,0.0
+full,increment,small_gain,-4,-8.0,-1.0
