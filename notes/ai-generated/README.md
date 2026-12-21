@@ -6,6 +6,8 @@ These working notes are separate from [TJ Sweet’s manuscript](../../archive/no
 
 ## Current experiments
 
+[Can one entity timeline recover missing evidence?](entity-timelines/README.md) · 21 December 2026 · Complete sets moved from 1,465 to 1,464. Most missing replies had a direct link from an already delivered message.
+
 [Can a native cursor prove we saw enough evidence?](logical-cursor/README.md) · 21 December 2026 · All 86 simulated omissions were caught. In 1,013 of 1,171 scorable cases with the selected episode fully delivered, BEAM cited another episode too or cited sources entirely outside it.
 
 [Can we finish an evidence search without a report count?](scope-end/README.md) · 21 December 2026 · Following the scoped cursor reached 35/40 in three reads. A separate receipt check blocked all 86 single omissions. An omission shared by both projections went undetected.

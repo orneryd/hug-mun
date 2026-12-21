@@ -1,0 +1,4 @@
+arm,scored,bound,delivered,outside,still_missing,won,lost,missing_before,missing_inside,possible_sets,new_hits,lost_hits
+entity,1733,1577,1569,1301,245,0,1,2250,4,0,4,8
+seed_only,1733,1575,1567,1300,245,0,1,2250,4,0,4,8
+no_question,1733,1733,1727,1473,269,1,2,2250,9,1,9,12

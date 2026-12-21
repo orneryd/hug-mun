@@ -404,3 +404,5 @@ The [next evidence study](notes/ai-generated/evidence-choice/README.md#reproduce
 The [scope closure study](notes/ai-generated/scope-end/README.md#reproduction) records the 21 December 2026 ordered graph reader, frozen model inputs, Lean verification and omission controls.
 
 [Native logical cursor](notes/ai-generated/logical-cursor/README.md), 21 December 2026. Fariz Darari, Simon Razniewski, Radityo Eko Prasojo and Werner Nutt, [Enabling Fine-grained RDF Data Completeness Assessment, arXiv 1604.08377v1, p. 5, Definition 1](https://arxiv.org/pdf/1604.08377v1#page=5). The study links the implementation, frozen controls, data terms and proof.
+
+[Entity timelines](notes/ai-generated/entity-timelines/README.md), 21 December 2026. Martin Pavlíček, Martin Kotyrba and Eva Volná, [When Does Structure Earn Its Cost? Graph Paths, Model-Guided Flat Search and the Judge in Multi-Hop Fact-Checking, arXiv 2612.21944v1, p. 1](https://arxiv.org/pdf/2612.21944v1#page=1). This preprint informs the proposed follow-up after the replay. The study links the source fixtures, earlier evidence, software and proof.

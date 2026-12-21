@@ -53,7 +53,9 @@ def follow(root, arm, order, pairs, relay_fees, fees, opts):
     )
 
 
-def run(s, t, out):
+def run(s, t, out, *, native=None, extra_orders=None):
+    """Additional policies may permute only the already eligible final page queue."""
+    native = native or out / "native"
     raw = table(NOTES / "reports.csv")
     first = prior(t / "one", "ordinary")
     controls = {a: prior(t / "c", a) for a in ("ordinary", "expanded")}
@@ -66,7 +68,7 @@ def run(s, t, out):
     for case in propose(s / "evidence-stop-v1/native"):
         src, stage = case["source"], case["stage"]
         filename = f"fiction-{stage}-{src}.json"
-        order = load(out / "native" / filename)
+        order = load(native / filename)
         query = load(t / "one/queries" / filename)
         admitted = {r["id"] for r in query["reports"]}
         assert order == sorted(admitted, key=lambda k: (tick(k), k))
@@ -101,10 +103,18 @@ def run(s, t, out):
             pending = [k for k in order if k in eligible - visible]
             arms = [control.pop(key) for control in controls.values()]
             assert arms[1]["pairs"] == pairs
-            for name, queue in (
-                ("cursor", pending),
-                ("guided_cursor", sorted(pending, key=lambda k: k not in guided)),
-            ):
+            orders = {
+                "cursor": pending,
+                "guided_cursor": sorted(pending, key=lambda k: k not in guided),
+            }
+            if extra_orders:
+                extra = extra_orders(
+                    key, tuple(order), tuple(pending), frozenset(guided)
+                )
+                assert not (extra.keys() & (orders.keys() | controls.keys()))
+                assert all(Counter(q) == Counter(pending) for q in extra.values())
+                orders.update(extra)
+            for name, queue in orders.items():
                 arms.append(follow(root, name, queue, pairs, relay_fees, fees, opts))
             for row in arms:
                 shown = delivered(row)
@@ -128,7 +138,14 @@ def run(s, t, out):
                     paired=sum(set(p) <= shown for p in row["pairs"]),
                     abstain=int(row["decision"] is None),
                 )
-    assert not first and not any(controls.values()) and len(rows) == 432
+    assert not first and not any(controls.values())
+    assert (
+        sum(
+            r["arm"] in {"ordinary", "expanded", "cursor", "guided_cursor"}
+            for r in rows
+        )
+        == 432
+    )
     (out / "incidents.json").write_bytes(wire(rows))
     save(
         out / "incident_coverage.csv",

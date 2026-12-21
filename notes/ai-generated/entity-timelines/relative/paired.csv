@@ -1,0 +1,4 @@
+cap,arm,control,delta,low,high
+full,entity,conditional,-1,-3.0,0.0
+full,seed_only,conditional,-1,-3.0,0.0
+full,no_question,conditional,-1,-4.0,2.0

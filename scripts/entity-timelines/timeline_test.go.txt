@@ -1,0 +1,199 @@
+// Native read over per-key sequences. Only the verified IDs enter ranking.
+package main
+
+import (
+	"context"
+	"encoding/json"
+	"errors"
+	"fmt"
+	"os"
+	"path/filepath"
+	"slices"
+	"strconv"
+	"strings"
+	"testing"
+
+	"github.com/orneryd/nornicdb/pkg/storage"
+	lc "github.com/orneryd/nornicdb/pkg/storage/logicalcursor"
+)
+
+type timeline struct {
+	Role string           `json:"role"`
+	Form string           `json:"form"`
+	IDs  []storage.EdgeID `json:"ids"`
+}
+
+func TestTimelines(t *testing.T) {
+	ctx := t.Context()
+	root, prior := os.Getenv("TIMELINES"), os.Getenv("CURSOR")
+	paths, e := filepath.Glob(filepath.Join(root, "admitted", "*.json"))
+	check(e)
+	if len(paths) != 154 {
+		t.Fatal(len(paths))
+	}
+	db, e := storage.NewBadgerEngine(t.TempDir())
+	check(e)
+	defer db.Close()
+	ticks := map[string]int64{}
+	read(filepath.Join(prior, "ticks.json"), &ticks)
+	total, visits, faults := 0, 0, 0
+	for _, path := range paths {
+		file := filepath.Base(path)
+		name := strings.TrimSuffix(file, ".json")
+		ns := storage.NewNamespacedEngine(db, name)
+		source, cut := receipts(prior, name)
+		ledger := map[storage.EdgeID]lc.Receipt{}
+		for _, r := range source {
+			ledger[r.ID] = r
+		}
+		var groups []timeline
+		read(path, &groups)
+		// Materialize separate immutable membership receipts before writing any chain.
+		seals := make([]*lc.Ledger, len(groups))
+		scopes := make([]lc.Scope, len(groups))
+		wanted := map[storage.EdgeID]bool{}
+		for j, g := range groups {
+			key, e := json.Marshal([2]string{g.Role, g.Form})
+			check(e)
+			s := lc.Scope{Database: name, Stream: string(key), Revision: "entity-v1", Principal: "authorized replay"}
+			scopes[j] = s
+			list := []lc.Receipt{}
+			for _, id := range g.IDs {
+				r, ok := ledger[id]
+				if !ok || r.Recorded > cut {
+					t.Fatal("outside receipt view")
+				}
+				list = append(list, r)
+				wanted[id] = true
+			}
+			seals[j], e = lc.Seal(s, list)
+			check(e)
+		}
+		var in request
+		read(filepath.Join(prior, "queries", file), &in)
+		_, e = ns.CreateNode(ctx, &storage.Node{ID: "root", Labels: []string{"Source"}})
+		check(e)
+		var cards, links []*storage.Edge
+		for _, r := range in.Reports {
+			id := storage.EdgeID(r.ID)
+			if !wanted[id] {
+				continue
+			}
+			tick, ok := ticks[r.ID]
+			if !ok {
+				tick, e = strconv.ParseInt(r.ID[1:], 10, 64)
+				check(e)
+			}
+			row := edge(id, "REPORT")
+			row.Properties = map[string]any{"recorded": tick, "content": r.Text}
+			cards = append(cards, row)
+		}
+		if len(cards) != len(wanted) {
+			t.Fatal("missing source")
+		}
+		for j, g := range groups {
+			s := scopes[j]
+			start, end := lc.Markers(s)
+			cards = append(cards, edge(start, "START"), edge(end, "END"))
+			prev := start
+			for _, id := range g.IDs {
+				links = append(links, lc.Link(s, prev, id))
+				prev = id
+			}
+			links = append(links, lc.Link(s, prev, end))
+		}
+		for batch := range slices.Chunk(cards, 128) {
+			check(ns.BulkCreateEdges(ctx, batch))
+		}
+		for batch := range slices.Chunk(links, 256) {
+			check(ns.BulkCreateEdges(ctx, batch))
+		}
+		checked := []timeline{}
+		for j, g := range groups {
+			s := scopes[j]
+			auth := func(_ context.Context, b lc.Scope, _ *storage.Edge) bool { return s == b }
+			c, e := lc.Open(ctx, ns, s, seals[j], cut, auth)
+			check(e)
+			if j == 0 {
+				// Silently bypass one report in the newly written index.
+				start, _ := lc.Markers(s)
+				check(ns.DeleteEdge(ctx, lc.Link(s, start, g.IDs[0]).ID))
+				check(ns.CreateEdge(ctx, lc.Link(s, start, g.IDs[1])))
+				probe, e := lc.Open(ctx, ns, s, seals[j], cut, auth)
+				check(e)
+				if state, err := probe.Check(ctx); state != lc.Incomplete || !errors.Is(err, lc.ErrIncomplete) {
+					t.Fatal("omission accepted")
+				}
+				faults++
+			}
+			var ids []storage.EdgeID
+			for {
+				row, state, e := c.Next(ctx)
+				check(e)
+				if state == lc.Complete {
+					break
+				}
+				if state != lc.More {
+					t.Fatal("bad status")
+				}
+				ids = append(ids, row.ID)
+			}
+			if !slices.Equal(ids, g.IDs) {
+				t.Fatal("missing members")
+			}
+			checked = append(checked, timeline{g.Role, g.Form, ids})
+			total++
+			visits += len(ids)
+		}
+		b, e := json.Marshal(checked)
+		check(e)
+		check(os.WriteFile(filepath.Join(root, "streams", file), b, 0600))
+		t.Log(name, len(checked))
+	}
+	t.Logf("%d verified timelines, %d visits, %d rejected omissions", total, visits, faults)
+}
+
+// Two authorized conversations, two unrelated subjects and one namesake.
+// Content and IDs retain their local addresses. Identity is an input.
+func TestAcrossConversations(t *testing.T) {
+	db := storage.NewMemoryEngine()
+	defer db.Close()
+	rows := []struct{ session, key, name string }{
+		{"one", "B1", "bike broke"}, {"one", "B2", "bike sold"},
+		{"two", "B1", "bike returned"}, {"two", "B2", "bike listed"},
+	}
+	for _, k := range []string{"B1", "B2", "bike"} {
+		ns := storage.NewNamespacedEngine(db, "owner-"+k)
+		s := lc.Scope{Database: ns.Namespace(), Stream: k, Revision: "1", Principal: "reader"}
+		var cards []*storage.Edge
+		var rs []lc.Receipt
+		for i, r := range rows {
+			if k != "bike" && k != r.key {
+				continue
+			}
+			id := storage.EdgeID(fmt.Sprintf("%s/%d", r.session, i%2))
+			rs = append(rs, lc.Admit(id, int64(i), r.name))
+			x := edge(id, "REPORT")
+			x.Properties = map[string]any{"content": r.name, "recorded": int64(i)}
+			cards = append(cards, x)
+		}
+		l, err := lc.Seal(s, rs)
+		check(err)
+		publish(ns, s, cards)
+		c, err := lc.Open(t.Context(), ns, s, l, 3, func(_ context.Context, b lc.Scope, _ *storage.Edge) bool { return s == b })
+		check(err)
+		var got []string
+		for {
+			row, st, err := c.Next(t.Context())
+			check(err)
+			if st == lc.Complete {
+				break
+			}
+			got = append(got, string(row.ID))
+		}
+		expected := map[string][]string{"B1": {"one/0", "two/0"}, "B2": {"one/1", "two/1"}, "bike": {"one/0", "one/1", "two/0", "two/1"}}
+		if !slices.Equal(got, expected[k]) {
+			t.Fatalf("scope %s: %v", k, got)
+		}
+	}
+}
