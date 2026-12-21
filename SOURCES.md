@@ -297,3 +297,5 @@ The [original BibTeX](archive/nornicdb/docs/research/papers/persistence-semantic
 [Can the reader use the extra evidence?](notes/ai-generated/timeline-space/README.md) · [Methods and sources](notes/ai-generated/timeline-space/methods.md) · 20 December 2026.
 
 [Can we retrieve both ends of a timeline?](notes/ai-generated/literal-evidence/README.md) · [Methods and sources](notes/ai-generated/literal-evidence/methods.md) · 20 December 2026.
+
+[Which memories should fade?](notes/ai-generated/episode-context/README.md) · [Methods and sources](notes/ai-generated/episode-context/methods.md) · 20 December 2026.

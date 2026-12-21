@@ -1,0 +1,15 @@
+method,mode,matched,total,complete,forward,both,reverse,shared,missing
+prior,single,769,1536,8,303,135,40,15,843
+prior,window,802,1536,19,332,146,41,17,800
+independent,single,769,1536,8,301,136,39,15,845
+independent,window,802,1536,19,330,147,40,17,802
+flat,single,768,1536,8,301,135,40,15,845
+flat,window,801,1536,19,330,146,41,17,802
+guided,single,768,1536,8,301,135,40,15,845
+guided,window,801,1536,19,330,146,41,17,802
+Pair,single,770,1536,8,302,135,40,15,844
+Pair,window,803,1536,19,331,146,41,17,801
+globalAge,single,769,1536,8,302,136,39,15,844
+globalAge,window,802,1536,19,331,147,40,17,801
+targeted,single,770,1536,8,302,135,40,15,844
+targeted,window,803,1536,19,331,146,41,17,801
