@@ -315,3 +315,5 @@ The [original BibTeX](archive/nornicdb/docs/research/papers/persistence-semantic
 [Zhu et al., Scalable MatMul-free language modeling on neuromorphic hardware, and Abreu et al., Neuromorphic Principles for Efficient Large Language Models on Intel Loihi 2](notes/ai-generated/claim-anchors/state.md#what-the-underlying-research-says) · [Implementation and transfer test](notes/ai-generated/claim-anchors/state.md#what-we-borrowed) · 21 December 2026.
 
 [Entity histories, index scope and fictional report retrieval](notes/ai-generated/entity-memory/README.md#reproduce) · 21 December 2026.
+
+[Open model conversion, MMfreeLM and retrieval-guided generation](notes/ai-generated/weight-bridge/README.md#primary-sources-and-transfer-limits) · 21 December 2026.

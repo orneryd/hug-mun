@@ -6,6 +6,8 @@ These working notes are separate from [TJ Sweet’s manuscript](../../archive/no
 
 ## Current experiments
 
+[Can a graph steer an open language model while it writes?](weight-bridge/README.md) · 21 December 2026 · Qwen conversion, pretrained MMfreeLM and token steering.
+
 [Should every subject have its own running memory?](entity-memory/README.md) · 21 December 2026 · Source coverage and relationship indexing.
 
 [Which evidence should the graph read next?](claim-anchors/README.md) · 21 December 2026 · Disputes, neighborhood search and decisions under uncertain identity.

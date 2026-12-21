@@ -1,0 +1,7 @@
+model,task,nonempty,legal_first,probe_tokens,probe_nll
+base,beam,359,358,62,3.3395
+base,reports,4,4,62,3.3395
+ternary,beam,359,0,62,14.9539
+ternary,reports,4,0,62,14.9539
+hgrn,beam,359,0,69,3.6822
+hgrn,reports,4,1,69,3.6822

@@ -1,0 +1,13 @@
+version,method,control,gained,lost,low_pp,high_pp
+original,base_index,base_rrf,8,17,-4.43,-0.26
+original,base_index,base_linear,5,13,-4.15,0.0
+original,ternary_index,ternary_rrf,3,8,-2.85,0.26
+original,ternary_index,ternary_linear,2,6,-2.56,0.26
+original,hgrn_index,hgrn_rrf,3,8,-2.58,0.0
+original,hgrn_index,hgrn_linear,1,7,-3.08,-0.26
+corrected,base_index,base_rrf,8,17,-4.43,-0.26
+corrected,base_index,base_linear,5,13,-4.15,0.0
+corrected,ternary_index,ternary_rrf,3,8,-2.85,0.26
+corrected,ternary_index,ternary_linear,2,6,-2.56,0.26
+corrected,hgrn_index,hgrn_rrf,3,8,-2.58,0.0
+corrected,hgrn_index,hgrn_linear,1,7,-3.08,-0.26
