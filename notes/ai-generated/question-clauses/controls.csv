@@ -1,0 +1,25 @@
+text,expected_mode,expected_role,mode,role,false_statement
+Mara completed the repair on May 3.,statement,completed,statement,completed,0
+"Mara completed the repair on May 3, can you check the cost?",statement,completed,statement,completed,0
+Did Mara complete the repair on May 3?,question,completed,question,completed,0
+What did the repair that Mara completed on May 3 cost?,presupposed,completed,presupposed,occurred,0
+Mara did not complete the repair on May 3.,negative_or_cancelled,completed,negative_or_cancelled,completed,0
+"If Mara completed the repair on May 3, when would I pay?",conditional,completed,conditional,completed,0
+Mara said she completed the repair on May 3.,review,completed,review,completed,0
+The repair was scheduled for May 3.,constraint_or_other,scheduled,constraint_or_other,scheduled,0
+Was the repair scheduled for May 3?,question,scheduled,question,scheduled,0
+The repair was due by May 3.,constraint_or_other,deadline,constraint_or_other,deadline,0
+Mara completed the repair before May 3.,constraint_or_other,by_bound,embedded,by_bound,0
+I heard that Mara completed the repair on May 3.,embedded,completed,embedded,completed,0
+"Mara arrived on May 3, what should I do next?",statement,occurred,statement,occurred,0
+Will Mara arrive on May 3?,question,scheduled,question,scheduled,0
+Mara arrived on May 3 and will leave on May 7.,statement,occurred,statement,occurred,0
+Mara completed the repair on May 3 and the pickup was scheduled for May 7.,statement,completed,statement,completed,0
+We may finish on April 1.,conditional,scheduled,conditional,scheduled,0
+"We arrived on April 1, could you confirm the fee?",statement,occurred,statement,occurred,0
+The contract was signed on May 2.,statement,occurred,statement,occurred,0
+The contract may be signed on May 2.,conditional,scheduled,conditional,scheduled,0
+Was the permit approved on June 1?,question,occurred,question,occurred,0
+The pickup is scheduled for August 4.,mention,scheduled,constraint_or_other,scheduled,0
+We did not visit on May 3.,negative_or_cancelled,occurred,negative_or_cancelled,occurred,0
+I paid on March 4. No change was due.,statement,occurred,statement,occurred,0

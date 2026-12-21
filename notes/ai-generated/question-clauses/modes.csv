@@ -1,0 +1,9 @@
+mode,first_compatible
+conditional,1
+embedded,10
+mention,5
+negative_or_cancelled,6
+presupposed,3
+question,8
+review,3
+statement,12

@@ -6,6 +6,8 @@ These working notes are separate from [TJ Sweet’s manuscript](../../archive/no
 
 ## Current experiments
 
+[Can a question contain useful event evidence?](question-clauses/README.md) · 21 December 2026 · Claim scope, compatible time roles and the cost of filtering assumptions.
+
 [Can a query return enough evidence to answer without guessing?](evidence-rows/README.md) · 21 December 2026 · BEAM field coverage, ambiguity, corrections and stale evidence.
 
 [Can NornicDB return source rows offline?](offline-rows/README.md) · 21 December 2026 · [Interactive Metal and Qwen comparison](https://nornicdb-graphrows.corkyfern6.chatgpt.site/).
