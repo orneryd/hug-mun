@@ -1,0 +1,8 @@
+arm,requests,empty_vote,no_unread_vote,changed,eligible,new_guided,no_new_guided,empty_guided,no_start
+reports,2000,2000,2000,0,0,4733,411,173,0
+direct,2000,0,66,1528,12192,4733,411,173,0
+window,2000,0,0,1974,30693,4733,411,173,0
+guided,2000,0,7,1902,16925,4733,411,173,0
+pool,2000,0,1,1979,168552,4733,411,173,0
+combined,2000,0,0,1990,174906,4733,411,173,0
+protected,2000,0,0,996,174906,4733,411,173,0

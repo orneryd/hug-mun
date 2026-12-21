@@ -6,6 +6,8 @@ These working notes are separate from [TJ Sweet’s manuscript](../../archive/no
 
 ## Current experiments
 
+[Which replies should follow a report?](reply-paths/README.md) · 21 December 2026 · The reader already had the parent for 1,447 of 1,567 missing replies. On a fifth page conditional reply search completed 1,465 citation sets versus 1,464 for ordinary first-fit.
+
 [When should a small model ask for clarification?](claim-policy/README.md) · 21 December 2026 · A 40-weight int8 classifier matched the rules on 48/48 bound snapshots. The frozen ternary router selected 15/16 supported operations.
 
 [Does following the speaker find the missing evidence?](speaker-paths/README.md) · 21 December 2026 · Four follow-up pages with user preference completed 1,441/1,733 citation sets versus 1,397. The shared read contract kept 399 unresolved field groups open.
