@@ -21,7 +21,7 @@ def options(r):
     return links
 
 
-def deliver(raw, r, cap, arm):
+def deliver(raw, r, cap, arm, reorder=None):
     src = r["source"]
     links = options(r)
 
@@ -39,21 +39,29 @@ def deliver(raw, r, cap, arm):
         sent += wire(["index", [[k, *links[k]] for k in order]])
         if len(sent) > cap:
             return wire(["seed", report(src)]), True
+
+    def encode(k):
+        return wire([report(k)] if arm == "index" else [report(k), *links[k]])
+
+    if reorder is not None:
+        ranked = reorder(raw, src, arm, order, encode, cap - len(sent))
+        assert sorted(ranked) == sorted(order)
+        order = ranked
     for k in order:
-        row = wire([report(k)] if arm == "index" else [report(k), *links[k]])
+        row = encode(k)
         if len(sent) + len(row) <= cap:
             sent += row
     return sent, False
 
 
-def read(native, out):
+def read(native, out, *, arms=("receipt", "index", "local"), reorder=None):
     reports = table(NOTES / "reports.csv")
     rows = []
     for r in propose(native):
         src = r["source"]
         for cap in (512, 1024):
-            for arm in ("receipt", "index", "local"):
-                sent, overflow = deliver(reports, r, cap, arm)
+            for arm in arms:
+                sent, overflow = deliver(reports, r, cap, arm, reorder)
                 assert len(sent) <= cap
                 data = list(map(json.loads, sent.splitlines()))
                 assert data[0][1][0] == src

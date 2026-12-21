@@ -6,6 +6,8 @@ These working notes are separate from [TJ Sweet’s manuscript](../../archive/no
 
 ## Current experiments
 
+[When should we open a reply?](reply-read/README.md) · 21 December 2026 · Keeping selected user messages and reranking replies gained six complete citation sets at 128,000 bytes. At 32,000 bytes it broke even.
+
 [Can the graph steer the next token?](token-guidance/README.md) · 21 December 2026 · Time-conditioned choices prevented wrong-date returns. A fixed logit preference recovered 11 follow-up answers. Direct reads already solved the task.
 
 [Do separate time and scope objectives help?](assistant-scope/README.md) · 21 December 2026 · The selected model and checks gained 12 fresh answers. Four restricted requests still returned too much.

@@ -12,6 +12,8 @@ The [original BibTeX](archive/nornicdb/docs/research/papers/persistence-semantic
 
 ## Experiments and assessment
 
+- [Selective reply study](notes/ai-generated/reply-read/README.md), 21 December 2026. Vikas Yadav, Steven Bethard and Mihai Surdeanu, [Unsupervised Alignment-based Iterative Evidence Retrieval for Multi-hop Question Answering, v1, p. 5, equation 5](https://arxiv.org/pdf/2005.01218v1#page=5). Sahil Sen, Elias Lumer, Anmol Gulati and Vamse Kumar Subbiah, [Chronos: Temporal-Aware Conversational Agents with Structured Event Retrieval for Long-Term Memory, v1, p. 6](https://arxiv.org/pdf/2603.16862v1#page=6).
+
 - [Selective source reads](notes/ai-generated/source-cursor/README.md), 21 December 2026. Fangyuan Xu, Weijia Shi and Eunsol Choi, [RECOMP: Improving Retrieval-Augmented LMs with Compression and Selective Augmentation, v1, §3.1, p. 3](https://arxiv.org/pdf/2310.04408v1#page=3).
 
 - [Second read study](notes/ai-generated/field-follow/README.md), 21 December 2026. Sean MacAvaney, Nicola Tonellotto and Craig Macdonald, [Adaptive Re-Ranking with a Corpus Graph, v1, pp. 3–4](https://arxiv.org/pdf/2208.08942v1#page=4).

@@ -71,7 +71,14 @@ def bootstrap(hist, out):
     )
 
 
-def score(s, out):
+def score(
+    s,
+    out,
+    *,
+    arms=ARMS,
+    controls=("pair", "prefer", "directory", "local", "size"),
+    audit=None,
+):
     fields = defaultdict(Counter)
     total = defaultdict(Counter)
     route = defaultdict(Counter)
@@ -141,8 +148,10 @@ def score(s, out):
                     priced = sum(prices[x] for x in need)
                     outside = any(grouped[x] not in pool for x in need)
                     picked = {
-                        a: verify(packet["arms"][a], docs, prices, cap, a) for a in ARMS
+                        a: verify(packet["arms"][a], docs, prices, cap, a) for a in arms
                     }
+                    if mapped and audit is not None:
+                        audit(k, cap, status, need, picked, packet, grouped, r)
                     for a, opened in picked.items():
                         row = packet["arms"][a]
                         assert all(grouped[x] in pool for x in opened)
@@ -213,7 +222,7 @@ def score(s, out):
                                 if partial
                                 else 0,
                             )
-                        for b in ("pair", "prefer", "directory", "local", "size"):
+                        for b in controls:
                             hist[k][cap, a, b] += int(hit) - int(need <= picked[b])
                         for ver, target in targets.items():
                             got = (
