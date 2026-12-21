@@ -1,0 +1,13 @@
+{
+ "bytes": 32,
+ "sha256": "6e48c0b2b045d83505aa259a7d53b07fed74d05bc5c92229e98c2f454ea73f3b",
+ "verified": 1024,
+ "panel_patterns": 24,
+ "panel_unseen": 0,
+ "n": 100000,
+ "correct": 100000,
+ "novel": 76,
+ "novel_correct": 76,
+ "false_answer": 0,
+ "failures": []
+}

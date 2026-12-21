@@ -1,0 +1,450 @@
+{
+ "prior_cases": 22,
+ "prior_overrides": [],
+ "current": [
+  {
+   "action": "answer",
+   "basis": [
+    "r",
+    "w"
+   ],
+   "values": [
+    "clear"
+   ],
+   "question": null
+  },
+  {
+   "action": "clarify_missing",
+   "basis": [
+    "w"
+   ],
+   "values": [],
+   "question": "Tern Gate / state at 31. Can you verify the source, qualification and effective interval?"
+  },
+  {
+   "action": "answer",
+   "basis": [
+    "w"
+   ],
+   "values": [
+    "held"
+   ],
+   "question": null
+  },
+  {
+   "action": "clarify_missing",
+   "basis": [],
+   "values": [],
+   "question": "North Slip / state at 14. What evidence establishes the requested relation?"
+  },
+  {
+   "action": "answer",
+   "basis": [
+    "r"
+   ],
+   "values": [
+    "clear"
+   ],
+   "question": null
+  },
+  {
+   "action": "clarify_missing",
+   "basis": [],
+   "values": [],
+   "question": "Kestrel / release at 31. Can you provide the missing records?"
+  },
+  {
+   "action": "answer",
+   "basis": [
+    "w"
+   ],
+   "values": [
+    "held"
+   ],
+   "question": null
+  },
+  {
+   "action": "clarify_missing",
+   "basis": [
+    "w"
+   ],
+   "values": [],
+   "question": "Ferry 92 / condition at 19. Which earlier claim does w correct?"
+  },
+  {
+   "action": "answer",
+   "basis": [
+    "r"
+   ],
+   "values": [
+    "clear"
+   ],
+   "question": null
+  },
+  {
+   "action": "clarify_conflict",
+   "basis": [
+    "r",
+    "w"
+   ],
+   "values": [],
+   "question": "Iron Reed / clearance at 31. Which account applies, or is a correction missing?"
+  },
+  {
+   "action": "answer",
+   "basis": [
+    "r"
+   ],
+   "values": [
+    "clear"
+   ],
+   "question": null
+  },
+  {
+   "action": "clarify_conflict",
+   "basis": [
+    "r",
+    "w"
+   ],
+   "values": [],
+   "question": "Zinc Yard / flag at 16. Which account applies, or is a correction missing?"
+  },
+  {
+   "action": "answer",
+   "basis": [
+    "r",
+    "w"
+   ],
+   "values": [
+    "clear"
+   ],
+   "question": null
+  },
+  {
+   "action": "clarify_conflict",
+   "basis": [
+    "r",
+    "w"
+   ],
+   "values": [],
+   "question": "Relay 63 / ruling at 31. Which account applies, or is a correction missing?"
+  },
+  {
+   "action": "answer",
+   "basis": [
+    "r",
+    "w"
+   ],
+   "values": [
+    "clear",
+    "held"
+   ],
+   "question": null
+  },
+  {
+   "action": "clarify_conflict",
+   "basis": [
+    "r",
+    "w"
+   ],
+   "values": [],
+   "question": "Clove / label at 15. Which account applies, or is a correction missing?"
+  },
+  {
+   "action": "answer",
+   "basis": [
+    "w"
+   ],
+   "values": [
+    "held"
+   ],
+   "question": null
+  },
+  {
+   "action": "clarify_order",
+   "basis": [
+    "w"
+   ],
+   "values": [],
+   "question": "Caldera / phase at 31. Which boundary of w needs correction?"
+  },
+  {
+   "action": "answer",
+   "basis": [
+    "r"
+   ],
+   "values": [
+    "clear"
+   ],
+   "question": null
+  },
+  {
+   "action": "clarify_order",
+   "basis": [
+    "w"
+   ],
+   "values": [],
+   "question": "Delta Kiln / stage at 13. Which boundary of w needs correction?"
+  },
+  {
+   "action": "clarify_missing",
+   "basis": [
+    "w"
+   ],
+   "values": [],
+   "question": "Oxbow / state at 31. Can you verify the source, qualification and effective interval?"
+  },
+  {
+   "action": "clarify_conflict",
+   "basis": [
+    "r",
+    "w"
+   ],
+   "values": [],
+   "question": "Oxbow / state at 31. Which account applies, or is a correction missing?"
+  },
+  {
+   "action": "clarify_missing",
+   "basis": [],
+   "values": [],
+   "question": "Porch 19 / mode at 20. Can you provide the missing records?"
+  },
+  {
+   "action": "clarify_conflict",
+   "basis": [
+    "r",
+    "w"
+   ],
+   "values": [],
+   "question": "Porch 19 / mode at 20. Which account applies, or is a correction missing?"
+  },
+  {
+   "action": "clarify_missing",
+   "basis": [],
+   "values": [],
+   "question": "Frost Arch / state at 31. Can you provide the missing records?"
+  },
+  {
+   "action": "clarify_order",
+   "basis": [
+    "w"
+   ],
+   "values": [],
+   "question": "Frost Arch / state at 31. Which boundary of w needs correction?"
+  },
+  {
+   "action": "clarify_missing",
+   "basis": [],
+   "values": [],
+   "question": "Paper Kite / release at 17. What evidence establishes the requested relation?"
+  },
+  {
+   "action": "clarify_order",
+   "basis": [
+    "w"
+   ],
+   "values": [],
+   "question": "Paper Kite / release at 17. Which boundary of w needs correction?"
+  },
+  {
+   "action": "clarify_conflict",
+   "basis": [
+    "r",
+    "w"
+   ],
+   "values": [],
+   "question": "Stone Basin / flag at 31. Which account applies, or is a correction missing?"
+  },
+  {
+   "action": "clarify_order",
+   "basis": [
+    "j"
+   ],
+   "values": [],
+   "question": "Stone Basin / flag at 31. Which boundary of j needs correction?"
+  },
+  {
+   "action": "clarify_conflict",
+   "basis": [
+    "r",
+    "w"
+   ],
+   "values": [],
+   "question": "Glass Ford / state at 9. Which account applies, or is a correction missing?"
+  },
+  {
+   "action": "clarify_order",
+   "basis": [
+    "j"
+   ],
+   "values": [],
+   "question": "Glass Ford / state at 9. Which boundary of j needs correction?"
+  },
+  {
+   "action": "answer",
+   "basis": [
+    "h",
+    "k",
+    "x"
+   ],
+   "values": [
+    "index"
+   ],
+   "question": null
+  },
+  {
+   "action": "clarify_order",
+   "basis": [
+    "h",
+    "k",
+    "q",
+    "x"
+   ],
+   "values": [],
+   "question": "unseal / earlier at 31. Which ordering link in v \u2192 index \u2192 unseal \u2192 u \u2192 v should be corrected?"
+  },
+  {
+   "action": "answer",
+   "basis": [
+    "h",
+    "k",
+    "x"
+   ],
+   "values": [
+    "weigh"
+   ],
+   "question": null
+  },
+  {
+   "action": "clarify_order",
+   "basis": [
+    "h",
+    "k",
+    "q",
+    "x"
+   ],
+   "values": [],
+   "question": "load / earlier at 31. Which ordering link in v \u2192 weigh \u2192 load \u2192 u \u2192 v should be corrected?"
+  },
+  {
+   "action": "answer",
+   "basis": [
+    "h",
+    "k",
+    "x"
+   ],
+   "values": [
+    "press"
+   ],
+   "question": null
+  },
+  {
+   "action": "clarify_missing",
+   "basis": [
+    "h",
+    "k"
+   ],
+   "values": [],
+   "question": "trim / earlier at 31. What evidence establishes the requested relation?"
+  },
+  {
+   "action": "answer",
+   "basis": [
+    "h",
+    "k",
+    "x"
+   ],
+   "values": [
+    "cast"
+   ],
+   "question": null
+  },
+  {
+   "action": "clarify_conflict",
+   "basis": [
+    "f",
+    "h",
+    "k",
+    "x"
+   ],
+   "values": [],
+   "question": "ring / earlier at 31. Which account of the order of ring and cast should be revised?"
+  },
+  {
+   "action": "clarify_missing",
+   "basis": [
+    "h",
+    "k"
+   ],
+   "values": [],
+   "question": "order / earlier at 31. What evidence establishes the requested relation?"
+  },
+  {
+   "action": "clarify_conflict",
+   "basis": [
+    "f",
+    "h",
+    "k",
+    "x"
+   ],
+   "values": [],
+   "question": "order / earlier at 31. Which account of the order of order and scan should be revised?"
+  },
+  {
+   "action": "clarify_missing",
+   "basis": [],
+   "values": [],
+   "question": "seal / earlier at 31. Can you provide the missing records?"
+  },
+  {
+   "action": "clarify_order",
+   "basis": [
+    "h",
+    "k",
+    "q",
+    "x"
+   ],
+   "values": [],
+   "question": "seal / earlier at 31. Which ordering link in v \u2192 cool \u2192 seal \u2192 u \u2192 v should be corrected?"
+  },
+  {
+   "action": "clarify_conflict",
+   "basis": [
+    "f",
+    "h",
+    "k",
+    "x"
+   ],
+   "values": [],
+   "question": "mark / earlier at 31. Which account of the order of mark and fold should be revised?"
+  },
+  {
+   "action": "clarify_order",
+   "basis": [
+    "h",
+    "k",
+    "q",
+    "x"
+   ],
+   "values": [],
+   "question": "mark / earlier at 31. Which ordering link in v \u2192 fold \u2192 mark \u2192 u \u2192 v should be corrected?"
+  },
+  {
+   "action": "clarify_missing",
+   "basis": [],
+   "values": [],
+   "question": "dock / earlier at 31. Can you provide the missing records?"
+  },
+  {
+   "action": "clarify_order",
+   "basis": [
+    "h",
+    "k",
+    "q",
+    "x"
+   ],
+   "values": [],
+   "question": "dock / earlier at 31. Which ordering link in v \u2192 sort \u2192 dock \u2192 u \u2192 v should be corrected?"
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+{
+ "n": 12288,
+ "correct": 12288,
+ "novel": 667,
+ "novel_ok": 667,
+ "patterns": 272,
+ "novel_patterns": 27,
+ "false_answer": 0,
+ "counterexamples": []
+}
