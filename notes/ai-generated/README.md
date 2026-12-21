@@ -6,6 +6,8 @@ These working notes are separate from [TJ Sweet’s manuscript](../../archive/no
 
 ## Current experiments
 
+[Can a compact event deliver the relevant part of a source?](event-delivery/README.md) · 21 December 2026 · Context excerpts kept 15/47 complete reply value sets versus 30 for whole messages. Requiring indexed fields and protecting replies recovered the lost coverage. Other actions still went missing.
+
 [Can a 1B model keep a fact with the right source?](counter-pairs/README.md) · 21 December 2026 · Paired training reached 23/24 complete answers through Heimdall and 8/32 standalone copies in both record orders. Increasing attention precision hurt graph answers.
 
 [Do new words in a reply help?](reply-delta/README.md) · 21 December 2026 · New words cost six complete summaries. Broad user-first paging reached 191/191 mapped ordering citation sets at high cost. Nine other ordering questions have unresolved references.

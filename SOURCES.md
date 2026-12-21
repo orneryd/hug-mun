@@ -12,6 +12,8 @@ The [original BibTeX](archive/nornicdb/docs/research/papers/persistence-semantic
 
 ## Experiments and assessment
 
+- [Compact events and source visibility](notes/ai-generated/event-delivery/README.md), 21 December 2026. Nadezhda Chirkova, Thibault Formal, Vassilina Nikoulina and Stéphane Clinchant, [Provence, v1, p. 4](https://arxiv.org/pdf/2501.16214v1#page=4). Tong Chen et al., [Dense X Retrieval, v3, abstract](https://arxiv.org/abs/2312.06648v3). Fangyuan Xu, Weijia Shi and Eunsol Choi, [RECOMP, v1, abstract](https://arxiv.org/abs/2310.04408v1).
+
 - [Reply terms and multi-page retrieval](notes/ai-generated/reply-delta/README.md), 21 December 2026. Le Zhao, Min Zhang and Shaoping Ma, [The Nature of Novelty Detection, v1, abstract](https://arxiv.org/abs/cs/0510054v1). Zhiwen Tang and Grace Hui Yang, [A Re-classification of Information Seeking Tasks and Their Computational Solutions, v3, p. 10](https://arxiv.org/pdf/1909.12425v3#page=10).
 
 - [Request and reply links](notes/ai-generated/request-links/README.md), 21 December 2026. Xin Zheng, Tianyu Liu, Haoran Meng, Xu Wang, Yufan Jiang, Mengliang Rao, Binghuai Lin, Zhifang Sui and Yunbo Cao, [DialogQAE: N-to-N Question Answer Pair Extraction from Customer Service Chatlog, v1, p. 2, figure 1](https://arxiv.org/pdf/2212.07112v1#page=2). Rodrigo Nogueira, Wei Yang, Jimmy Lin and Kyunghyun Cho, [Document Expansion by Query Prediction, v1, p. 1, figure 1](https://arxiv.org/pdf/1904.08375v1#page=1). Ananto Nayan Bala, [What Survives Into Context: A Diagnostic for Budget-Constrained Multi-Hop RAG and When Submodular Evidence Packing Improves It, v1, p. 1](https://arxiv.org/pdf/2607.00725v1#page=1).
