@@ -12,6 +12,8 @@ The [original BibTeX](archive/nornicdb/docs/research/papers/persistence-semantic
 
 ## Experiments and assessment
 
+- [Expandable evidence chains](notes/ai-generated/chain-reader/README.md#sources-and-replay), 21 December 2026. Gutiérrez et al., [HippoRAG, v1, p. 2](https://arxiv.org/pdf/2405.14831v1#page=2), Chakraborty et al., [Principled Context Engineering for RAG, v1, p. 4](https://arxiv.org/pdf/2511.17908v1#page=4) and Zhou et al., [DynaKRAG, v4, p. 2](https://arxiv.org/pdf/2607.06507v4#page=2).
+
 - [Field observations and follow-up retrieval](notes/ai-generated/field-observations/README.md#sources-and-replay), 21 December 2026. Almasian et al., [CQE, v1, p. 3](https://arxiv.org/pdf/2305.08853v1#page=3), Harper et al., [MeasEval, task 8, §4.1](https://aclanthology.org/2021.semeval-1.38.pdf#page=4) and Wu and Lin, [Retrieval-Augmented Memory Is Not Enough, v1, p. 8](https://arxiv.org/pdf/2612.28115v1#page=8).
 
 - [Action rows and dispute visibility](notes/ai-generated/action-rows/README.md#methods-and-replay), 21 December 2026. Chen et al., [Dense X Retrieval v3](https://arxiv.org/pdf/2312.06648v3#page=2), p. 2.

@@ -6,6 +6,8 @@ These working notes are separate from [TJ Sweet’s manuscript](../../archive/no
 
 ## Current experiments
 
+[How far should an evidence search follow the conversation?](chain-reader/README.md) · 21 December 2026 · Exchange links, complete citation sets, reading cost and full-history controls.
+
 [Can a query return the evidence without deciding what is true?](field-observations/README.md) · 21 December 2026 · Report addresses, paged observations, field disputes and follow-up retrieval.
 
 [Does indexing actions help when only 24 rows fit?](action-rows/README.md) · 21 December 2026 · Compact source spans, verb-free observations and conflicts outside a result list.

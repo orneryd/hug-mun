@@ -1,0 +1,16 @@
+group,eligible,wins,losses,lo_pp,hi_pp
+all,1733,65,15,1.911,3.866
+contradiction_resolution,196,7,0,1.515,6.122
+100K,354,8,6,-1.401,2.299
+user_only,1444,55,11,1.989,4.117
+event_ordering,191,5,2,-1.047,4.188
+information_extraction,194,4,2,-1.531,3.608
+instruction_following,198,10,2,0.503,8.04
+knowledge_update,189,14,0,4.167,11.111
+multi_session_reasoning,193,6,4,-2.062,4.145
+preference_following,195,8,1,1.015,6.633
+summarization,180,6,3,-1.155,4.972
+temporal_reasoning,197,5,1,0.0,4.569
+500K,626,21,1,1.763,4.633
+1M,578,28,5,2.037,5.946
+10M,175,8,3,-0.565,6.25

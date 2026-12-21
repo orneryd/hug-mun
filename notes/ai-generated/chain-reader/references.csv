@@ -1,0 +1,10 @@
+stage,arm,reports,relay,first,top3,wrong_first,no_hit,unrelated_with_options
+receipt,explicit,20,2,2,2,0,18,0
+receipt,direct,20,2,2,2,0,2,16
+receipt,walk,20,2,2,2,0,2,16
+final,explicit,20,2,2,2,0,18,0
+final,direct,20,2,2,2,0,0,18
+final,walk,20,2,2,2,0,0,18
+later,explicit,20,2,2,2,0,18,0
+later,direct,20,2,2,2,0,0,18
+later,walk,20,2,2,2,0,0,18
