@@ -1,0 +1,7 @@
+cap,mode,early,later_warning,revoked
+32000,type,834,72,0
+32000,anchored,329,42,42
+32000,guided_stop,334,40,40
+128000,type,865,26,0
+128000,anchored,294,21,21
+128000,guided_stop,303,22,22
