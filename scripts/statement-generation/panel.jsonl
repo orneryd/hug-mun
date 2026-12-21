@@ -1,0 +1,24 @@
+{"Text":"How is the jasper ferry doing right now and what is the latest state of willow pier?","targets":[["A","-"],["B","-"]]}
+{"Text":"What was the status of \"willow pier\" on 2024-05-31? What was its status for \"willow pier\" on 2024-06-01?","targets":[["B","2024-05-31"],["B","2024-06-01"]]}
+{"Text":"Check the current state of \"jasper ferry\"; check the current state of \"willow pier\".","targets":[["A","-"],["B","-"]]}
+{"Text":"As of 2023-04-17 how was willow pier doing and where does jasper ferry stand today?","targets":[["B","2023-04-17"],["A","-"]]}
+{"Text":"Give me jasper ferry's present condition and tell me willow pier's present condition.","targets":[["A","-"],["B","-"]]}
+{"Text":"What was the recorded state of \"jasper ferry\" on 2024-02-29 and what is the current state of \"jasper ferry\"?","targets":[["A","2024-02-29"],["A","-"]]}
+{"Text":"On 2020-12-14 which status applied to willow pier? On 2020-12-14 which status applied to jasper ferry?","targets":[["B","2020-12-14"],["A","2020-12-14"]]}
+{"Text":"Can you check how \"willow pier\" is doing now? Can you check how \"jasper ferry\" is doing now?","targets":[["B","-"],["A","-"]]}
+{"Text":"Which state was \"jasper ferry\" in on 2018-11-06 and which state was \"willow pier\" in on 2026-02-14?","targets":[["A","2018-11-06"],["B","2026-02-14"]]}
+{"Text":"Where did jasper ferry stand on 2025-10-12; where did willow pier stand on 2022-07-20?","targets":[["A","2025-10-12"],["B","2022-07-20"]]}
+{"Text":"What is willow pier's status today? What was jasper ferry's status on 2021-05-26?","targets":[["B","-"],["A","2021-05-26"]]}
+{"Text":"How was \"willow pier\" marked on 2020-01-02 and how was \"jasper ferry\" marked on 2020-01-03?","targets":[["B","2020-01-02"],["A","2020-01-03"]]}
+{"Text":"I need the current status of jasper ferry; I need the state of willow pier as of 2016-09-18; I need the current status of willow pier.","targets":[["A","-"],["B","2016-09-18"],["B","-"]]}
+{"Text":"What is the status of \"willow pier\" now? What was the status of \"willow pier\" on 2022-06-11? What is the status of \"jasper ferry\" now?","targets":[["B","-"],["B","2022-06-11"],["A","-"]]}
+{"Text":"How was jasper ferry doing on 2023-12-30 and how was willow pier doing on 2023-12-30 and how is jasper ferry doing now?","targets":[["A","2023-12-30"],["B","2023-12-30"],["A","-"]]}
+{"Text":"Show the state of \"jasper ferry\" on 2017-10-02; show the state of \"jasper ferry\" on 2024-08-08; show the state of \"willow pier\" on 2024-08-08.","targets":[["A","2017-10-02"],["A","2024-08-08"],["B","2024-08-08"]]}
+{"Text":"What was the condition of willow pier on 2024-01-05? Where does jasper ferry stand now? What was the condition of jasper ferry on 2024-01-05?","targets":[["B","2024-01-05"],["A","-"],["A","2024-01-05"]]}
+{"Text":"What is the latest status for \"jasper ferry\" and what is the latest status for \"willow pier\" and what was the status for \"willow pier\" on 2019-05-19?","targets":[["A","-"],["B","-"],["B","2019-05-19"]]}
+{"Text":"Give me the current condition of willow pier; give me the condition of jasper ferry on 2021-03-14; give me the condition of willow pier on 2021-03-14.","targets":[["B","-"],["A","2021-03-14"],["B","2021-03-14"]]}
+{"Text":"On 2026-05-01 what was the state of jasper ferry? On 2023-05-01 what was the state of jasper ferry? On 2023-05-01 what was the state of willow pier?","targets":[["A","2026-05-01"],["A","2023-05-01"],["B","2023-05-01"]]}
+{"Text":"What was the status of \"jasper ferry\" on 2024-05-30? What was the status of \"willow pier\" on 2024-05-30? What is the current status of \"jasper ferry\"? What is the current status of \"willow pier\"?","targets":[["A","2024-05-30"],["B","2024-05-30"],["A","-"],["B","-"]]}
+{"Text":"State the condition of willow pier on 2015-02-18; state the condition of willow pier on 2025-02-18; state the condition of jasper ferry on 2015-02-18; state the condition of jasper ferry on 2025-02-18.","targets":[["B","2015-02-18"],["B","2025-02-18"],["A","2015-02-18"],["A","2025-02-18"]]}
+{"Text":"How is \"willow pier\" doing today and how is \"jasper ferry\" doing today? How was \"willow pier\" doing on 2018-12-03 and how was \"jasper ferry\" doing on 2018-12-03?","targets":[["B","-"],["A","-"],["B","2018-12-03"],["A","2018-12-03"]]}
+{"Text":"What was the state of jasper ferry on 2024-05-31? What was the state of jasper ferry on 2024-06-01? What was the state of willow pier on 2024-05-31? What was the state of willow pier on 2024-06-01?","targets":[["A","2024-05-31"],["A","2024-06-01"],["B","2024-05-31"],["B","2024-06-01"]]}
