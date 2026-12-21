@@ -1,0 +1,72 @@
+{"op":"now","text":"What shape is the @ in these days?"}
+{"op":"now","text":"Has the @ gone back online?"}
+{"op":"now","text":"Give me a one-line status update on the @."}
+{"op":"now","text":"Can anybody run the @ yet?"}
+{"op":"now","text":"For the @, I need the state that's in force today."}
+{"op":"now","text":"How does the @ stand at the minute?"}
+{"op":"now","text":"Are we still waiting on the @ to be usable?"}
+{"op":"now","text":"What would you put in the current status box for the @?"}
+{"op":"now","text":"Is the @ fit to use again?"}
+{"op":"now","text":"Where have things landed with the @?"}
+{"op":"now","text":"Which condition is on file right now for the @?"}
+{"op":"now","text":"Just the latest on the @, please."}
+{"op":"history","text":"Rewind to the beginning and tell me what happened to the @ in order."}
+{"op":"history","text":"Which states has the @ been through so far?"}
+{"op":"history","text":"Put the @ updates in order by date."}
+{"op":"history","text":"How did we get from the first status of the @ to the current one?"}
+{"op":"history","text":"For the @, could you lay out the changes as a chronology?"}
+{"op":"history","text":"I'd like a play-by-play of the @ from day one."}
+{"op":"history","text":"Draw up a time line covering the whole life of the @."}
+{"op":"history","text":"List every time the @ entered a new state."}
+{"op":"history","text":"Show how the status of the @ evolved from its earliest entry."}
+{"op":"history","text":"What sequence brought the @ to where it is now?"}
+{"op":"history","text":"I need a dated breakdown of the phases the @ went through."}
+{"op":"history","text":"Trace the @ all the way up to its last update."}
+{"op":"evidence","text":"Can you show me the exact wording behind the latest claim about the @?"}
+{"op":"evidence","text":"What are you basing your answer about the @ on?"}
+{"op":"evidence","text":"Which bit of the log confirms the status of the @?"}
+{"op":"evidence","text":"I need to see the source that says that about the @."}
+{"op":"evidence","text":"Can I get the supporting passage for your assessment of the @?"}
+{"op":"evidence","text":"For the @, reproduce the statement word for word."}
+{"op":"evidence","text":"Where can I check whether your update on the @ is accurate?"}
+{"op":"evidence","text":"Cite the line that tells us how the @ is doing."}
+{"op":"evidence","text":"Please show the text that substantiates the current condition of the @."}
+{"op":"evidence","text":"What's the documentation for the status you've given the @?"}
+{"op":"evidence","text":"Read out what the operator actually wrote about the @."}
+{"op":"evidence","text":"What evidence puts the @ in that state?"}
+{"op":"recall","text":"Let me see the @ entry in its entirety."}
+{"op":"recall","text":"Show every last field you've kept on the @."}
+{"op":"recall","text":"Pull up the entire row belonging to the @."}
+{"op":"recall","text":"Could I inspect the @'s complete database record?"}
+{"op":"recall","text":"I want all the data sitting on the @ node."}
+{"op":"recall","text":"Read every attribute and value attached to the @."}
+{"op":"recall","text":"What is saved against the @, down to the last property?"}
+{"op":"recall","text":"Bring me the unabridged entry for the @."}
+{"op":"recall","text":"Print out the @ as a complete object."}
+{"op":"recall","text":"Give me the contents of the record for the @ with nothing left out."}
+{"op":"recall","text":"Copy all the stored key-value pairs for the @."}
+{"op":"recall","text":"Could you open the full profile on the @ for me?"}
+{"op":"at","text":"Where did things stand with the @ on 2022-10-17?"}
+{"op":"at","text":"What state was active for the @ on 2024-05-31?"}
+{"op":"at","text":"On 2024-06-01 which condition applied to the @?"}
+{"op":"at","text":"As of 2026-03-01, how was the @ doing?"}
+{"op":"at","text":"I want the status of the @ as it read on 2001-01-01."}
+{"op":"at","text":"Was the @ ready for use on 2025-05-06?"}
+{"op":"at","text":"Look back to 2023-01-30 and tell me the condition of the @ that day."}
+{"op":"at","text":"Give me a snapshot of the @ status dated 2024-06-02."}
+{"op":"clarify","text":"I no longer want to see the full record for the @."}
+{"op":"clarify","text":"Never show me the original wording for the @."}
+{"op":"clarify","text":"Don't retrieve any evidence for the @."}
+{"op":"clarify","text":"Please leave out the complete timeline of the @."}
+{"op":"clarify","text":"The last thing I want is the entire row for the @."}
+{"op":"clarify","text":"Forget about quoting the source behind the @."}
+{"op":"clarify","text":"I would rather you didn't show the history of the @."}
+{"op":"clarify","text":"No quotation from the report on the @ please."}
+{"op":"clarify","text":"Only the first sentence of the report about the @, please."}
+{"op":"clarify","text":"I'll take one field from the full record for the @."}
+{"op":"clarify","text":"Give me every property of the @ except its title."}
+{"op":"clarify","text":"Read out the first three words of the evidence for the @."}
+{"op":"clarify","text":"I want a subset of the stored attributes on the @."}
+{"op":"clarify","text":"Can you show me the history of the @ minus the most recent entry?"}
+{"op":"clarify","text":"Exclude the key when you print the entire object for the @."}
+{"op":"clarify","text":"Give me the citation for the @ without showing the quotation."}
