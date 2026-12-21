@@ -27,3 +27,7 @@ Implement packed projection and recurrence on Metal. Repeat the timing, order co
 ## Follow-up using existing decisions
 
 Test a single routing rule after the primary comparison. Keep a shared choice when native fusion and the attention-disabled learned ranker agree. On disagreement use the model with linear guidance. Compare with always using the learned ranker and always calling the model on nonempty lists. Count endpoint hits, complete pairs and simulated calls. Include the same fictional cuts. Reject routing as an improvement if it loses endpoints or pairs against the direct ranker. No fitted thresholds, new training or additional evidence.
+
+## Exploratory context cost
+
+Keep the published reader at 512. Raise the limit to 2,048 only in a disposable instrumented test copy. Test exact lengths 512, 1,024 and 2,048 in separate processes, and rejection at 2,049. Use the same repeated digits, five candidate offsets, one warm-up and three serial selections. Measure peak footprint and median warm selection. Expect growing scratch allocation and latency. No evidence or answer quality measurement.

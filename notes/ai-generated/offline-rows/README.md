@@ -59,6 +59,10 @@ One warm-up and three measurements per synthetic digit prompt via Select. macOS 
 
 The [checkpoint configuration](https://huggingface.co/ridger/MMfreeLM-370M/blob/4c799d7e1fcc66093a27acf36ab2faffd8bb9626/config.json) lists 2,048 positions. The experimental reader allows **512 total input tokens** including the question, options and formatting, then one output token. Ask separately limits the question to 512 bytes. Heimdall's generic 8K log message does not describe this provider. No result here establishes accuracy at longer context.
 
+### What would a larger input cost?
+
+A [temporary test copy](extended-memory.csv) raised only the prompt limits in the provider, Metal bridge and test. The same synthetic inputs reached 512 tokens in 376 ms, 1,024 in 753 ms and 2,048 in 1,505 ms. Peak process footprints were 505, 543 and 613 MiB respectively. The copy rejected 2,049 tokens. The main cost in this serial probe was latency. No test established whether 2,048 tokens improve evidence selection. The published provider remains capped at 512.
+
 ## Evidence selection
 
 Replay the [previous development panel](../weight-bridge/README.md) with compressed prompts. Use the existing question fields and the first two assertion fields for BEAM. Retain candidate order, frozen ranking scores and historical retrieval windows. No fresh BEAM ingestion or traversal. No answer keys in selection. Score a cited turn with compatible day, allowing an unknown year. The two rubric versions share the question, source IDs and reference dates. Five of 200 questions lack a mapped pair. Of 400 endpoints, 41 have no candidates, including 38 of the 390 scored. Empty sets count as misses. The 363 nonempty prompts comprise 359 BEAM endpoints and four fictional reports.
@@ -88,6 +92,7 @@ bash "$F/build.sh" "$DB" "$OUT" "$MM" "$MLXPY"
 bash "$F/metal.sh" "$DB" "$OUT" "$GPU"
 "$GPU/ask" "Where did Mara repair the blue bike?"
 bash "$F/memory.sh" "$DB" "$MEM" "$OUT/model.hm"
+bash "$F/memory.sh" "$DB" "$EXTENDED" "$OUT/model.hm" 2048
 bash "$F/timing.sh" "$DB" "$OUT"
 ```
 
