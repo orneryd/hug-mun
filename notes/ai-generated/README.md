@@ -6,6 +6,8 @@ These working notes are separate from [TJ Sweet’s manuscript](../../archive/no
 
 ## Current experiments
 
+[Which conversations belong on a timeline?](mention-calendar/README.md) · 21 December 2026 · Native date and discussion indexes, source coverage, and ordering errors from using receipt time.
+
 [Can a question contain useful event evidence?](question-clauses/README.md) · 21 December 2026 · Claim scope, compatible time roles and the cost of filtering assumptions.
 
 [Can a query return enough evidence to answer without guessing?](evidence-rows/README.md) · 21 December 2026 · BEAM field coverage, ambiguity, corrections and stale evidence.

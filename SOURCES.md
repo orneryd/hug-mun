@@ -12,6 +12,8 @@ The [original BibTeX](archive/nornicdb/docs/research/papers/persistence-semantic
 
 ## Experiments and assessment
 
+- [Turn and date indexes](notes/ai-generated/mention-calendar/README.md#sources-and-replay), 21 December 2026. Sen et al., [Chronos v1](https://arxiv.org/pdf/2603.16862v1#page=5), p. 5. Zou et al., [ES-Mem v2](https://arxiv.org/pdf/2601.07582v2#page=4), pp. 4–5.
+
 - [Question clauses and temporal evidence](notes/ai-generated/question-clauses/README.md#research-used), 21 December 2026. Study bibliography, primary passages and experimental limits for Saurí and Pustejovsky, CREPE, Wang et al. and Chronos.
 
 - [Evidence rows and ambiguity](notes/ai-generated/evidence-rows/README.md#implementation-and-replay), 21 December 2026. Hug-Mun [frozen research inputs and scripts](https://github.com/orneryd/hug-mun/tree/caf04c8c454095e617c4af5f99fc0fae519a76bc/scripts/claim-anchors), [NornicDB integration](https://github.com/orneryd/NornicDB/tree/b883a448b5d36704bb82cf041e24e381317e94ce/pkg/search), [BEAM-10M](https://huggingface.co/datasets/Mohammadta/BEAM-10M/tree/9b2096193fe74e2837e4713e483351e19817773c/data) and [fictional fixture](notes/ai-generated/temporal-agreement/routes-plan.md).
