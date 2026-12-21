@@ -1,0 +1,9 @@
+package search
+
+import "context"
+
+// ReplayGuide reuses the query's actual ranked pool for all starts on a frozen,
+// single-reader test graph. The same service owns the pool and the traversal.
+func (s *Service) ReplayGuide(ctx context.Context, opts *SearchOptions, pool *SearchResponse) (*SearchResponse, error) {
+	return s.guide(ctx, opts, nil, pool)
+}

@@ -1,0 +1,125 @@
+package main
+
+import (
+	"encoding/json"
+	"github.com/orneryd/nornicdb/pkg/search"
+	"github.com/orneryd/nornicdb/pkg/storage"
+	"os"
+	"path/filepath"
+	"slices"
+	"testing"
+)
+
+type result struct {
+	Starts         int
+	Linked, Guided []string
+	Checks         int
+}
+
+func idsOf(resp *search.SearchResponse) []string {
+	ids := []string{}
+	for _, h := range resp.Results {
+		ids = append(ids, string(h.Relationship.ID))
+	}
+	return ids
+}
+func walk(in replay, starts [][]string, prior [][]string) []result {
+	db := storage.NewMemoryEngine()
+	defer db.Close()
+	g := graph{g: storage.NewNamespacedEngine(db, "trial")}
+	_, kind, link, _ := loadReplay(g, in)
+	direction := "outgoing"
+	if in.Fiction {
+		direction = "both"
+	}
+	svc := search.NewService(g.g, 2, nil)
+	defer svc.Close()
+	svc.EnableRelationshipSearch(nil)
+	svc.StartRelationshipIndex()
+	reads := []result{}
+	for i, keys := range starts {
+		j := i
+		if in.Fiction {
+			j = 0
+		}
+		text := in.Reads[j].Text
+		opts := search.DefaultSearchOptions()
+		opts.Relationships = true
+		opts.Types = []string{kind}
+		opts.Limit = 100
+		pool, err := svc.Search(ctx, text, nil, opts)
+		check(err)
+		list := idsOf(pool)
+		require(slices.Equal(list, prior[j]))
+		r := result{Starts: len(keys), Linked: []string{}, Guided: []string{}}
+		checked := map[bool]bool{}
+		for _, key := range keys {
+			v, err := search.ParseGuidedTraversal(props{"type": link, "direction": direction, "startId": storage.RelationshipElementID("trial", storage.EdgeID(key)), "maxDepth": 1, "pool": 100}, 100)
+			check(err)
+			opts.Guided = v
+			resp, err := svc.ReplayGuide(ctx, opts, pool)
+			check(err)
+			got := idsOf(resp)
+			rows, err := g.g.ReadAdjacentEdges(ctx, storage.AdjacentEdgeRead{Node: endpoint(key), Direction: storage.AdjacentBoth, Types: []string{link}})
+			check(err)
+			targets := []string{}
+			for _, e := range rows {
+				to := e.EndNode
+				if e.StartNode != endpoint(key) {
+					if !in.Fiction {
+						continue
+					}
+					to = e.StartNode
+				}
+				id, ok := storage.ParseEdgeEndpointID(to)
+				require(ok)
+				targets = append(targets, string(id))
+			}
+			slices.Sort(targets)
+			r.Linked = append(r.Linked, targets...)
+			expected := []string{}
+			for _, id := range list {
+				if slices.Contains(targets, id) {
+					expected = append(expected, id)
+				}
+			}
+			require(slices.Equal(got, expected))
+			r.Guided = append(r.Guided, got...)
+			hit := len(got) > 0
+			if !checked[hit] {
+				full, err := svc.Search(ctx, text, nil, opts)
+				check(err)
+				require(slices.Equal(idsOf(full), got))
+				checked[hit] = true
+				r.Checks++
+			}
+		}
+		reads = append(reads, r)
+	}
+	return reads
+}
+func TestFrontier(t *testing.T) {
+	t.Setenv("NORNICDB_EXPERIMENTAL_GUIDED_TRAVERSAL_ENABLED", "true")
+	root, old := os.Getenv("OUT"), os.Getenv("PRIOR")
+	paths, e := filepath.Glob(filepath.Join(root, "starts", "*.json"))
+	check(e)
+	require(len(paths) == 154)
+	for _, p := range paths {
+		name := filepath.Base(p)
+		read := func(path string, dst any) { b, e := os.ReadFile(path); check(e); check(json.Unmarshal(b, dst)) }
+		var in replay
+		var starts [][]string
+		var walks struct{ Reads []struct{ Pool []string } }
+		read(filepath.Join(old, "queries", name), &in)
+		read(filepath.Join(old, "walks", name), &walks)
+		read(p, &starts)
+		pools := [][]string{}
+		for _, r := range walks.Reads {
+			pools = append(pools, r.Pool)
+		}
+		data, e := json.Marshal(walk(in, starts, pools))
+		check(e)
+		check(os.WriteFile(filepath.Join(root, "routes", name), data, 0600))
+		t.Log(name)
+	}
+}

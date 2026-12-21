@@ -1,0 +1,7 @@
+arm,scored,won,lost,won_with_reply,lost_with_reply,added_replies,lost_replies,added_reports,lost_reports,reserved_gains,orig_missed_replies
+protected,1733,0,5,0,5,9,24,0,0,9,1485
+narrow,1733,0,5,0,5,9,24,0,0,9,1485
+no_guide,1733,0,3,0,3,9,18,0,0,9,1485
+compact,1733,0,0,0,0,2,5,0,0,2,1485
+slack,1733,0,0,0,0,0,0,0,0,0,1485
+unprotected,1733,2,7,2,3,15,21,0,19,14,1485

@@ -1,0 +1,12 @@
+cap,arm,control,delta,low,high
+full,protected,conditional,-5,-10.0,-1.0
+full,narrow,conditional,-5,-10.0,-1.0
+full,protected,narrow,0,0.0,0.0
+full,no_guide,conditional,-3,-7.0,0.0
+full,protected,no_guide,-2,-5.0,0.0
+full,compact,conditional,0,0.0,0.0
+full,protected,compact,-5,-10.0,-1.0
+full,slack,conditional,0,0.0,0.0
+full,protected,slack,-5,-10.0,-1.0
+full,unprotected,conditional,-5,-11.0,0.0
+full,protected,unprotected,0,-5.0,6.0

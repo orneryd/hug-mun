@@ -6,6 +6,8 @@ These working notes are separate from [TJ Sweet’s manuscript](../../archive/no
 
 ## Current experiments
 
+[Does following every reply link help?](reply-frontier/README.md) · 21 December 2026 · Reached 1,365 previously missing replies, selected nine and lost five complete sets. All user reports were preserved.
+
 [Does saving room for whole exchanges help?](exchange-reserve/README.md) · 21 December 2026 · Reserving 8,000 bytes gained two complete sets and lost six. Citation priority improved provenance in the fictional cases.
 
 [Can one entity timeline recover missing evidence?](entity-timelines/README.md) · 21 December 2026 · Complete sets moved from 1,465 to 1,464. Most missing replies had a direct link from an already delivered message.

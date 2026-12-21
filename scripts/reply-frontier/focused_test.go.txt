@@ -1,0 +1,22 @@
+package main
+
+import (
+	"slices"
+	"testing"
+)
+
+// A reply outside the ranked pool survives only through explicit traversal.
+// The reverse direction must not turn a reply into a second request.
+func TestFrontierExample(t *testing.T) {
+	t.Setenv("NORNICDB_EXPERIMENTAL_GUIDED_TRAVERSAL_ENABLED", "true")
+	in := replay{
+		Reports: []report{{ID: "p", Text: "first"}, {ID: "q", Text: "second"}},
+		Replies: []report{{ID: "a", Text: "violet"}, {ID: "b", Text: "amber"}},
+		Pairs:   [][2]string{{"p", "a"}, {"q", "b"}},
+		Reads:   []question{{Text: "amber"}},
+	}
+	got := walk(in, [][]string{{"p", "q", "a"}}, [][]string{{"b"}})[0]
+	if got.Starts != 3 || got.Checks != 2 || !slices.Equal(got.Linked, []string{"a", "b"}) || !slices.Equal(got.Guided, []string{"b"}) {
+		t.Fatal(got)
+	}
+}

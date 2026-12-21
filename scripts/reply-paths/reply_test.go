@@ -36,10 +36,7 @@ func follow(g graph, from, kind string) []string {
 	return out
 }
 
-func paths(in replay) props {
-	db := storage.NewMemoryEngine()
-	defer db.Close()
-	g := graph{g: storage.NewNamespacedEngine(db, "trial")}
+func loadReplay(g graph, in replay) (props, string, string, string) {
 	stats := g.ingest(input{Reports: in.Reports}, func(_, _, _, _ string) string { return "insufficient" })
 	kind, link, chain := "RESPONSE", "HAS_RESPONSE", "NEXT_RESPONSE"
 	if in.Fiction {
@@ -58,6 +55,14 @@ func paths(in replay) props {
 	for _, p := range in.Pairs {
 		g.link(p[0], p[1], link, nil)
 	}
+	return stats, kind, link, chain
+}
+
+func paths(in replay) props {
+	db := storage.NewMemoryEngine()
+	defer db.Close()
+	g := graph{g: storage.NewNamespacedEngine(db, "trial")}
+	stats, kind, link, chain := loadReplay(g, in)
 	pairs := make([][2]string, 0, len(in.Pairs))
 	for _, p := range in.Pairs {
 		require(slices.Contains(follow(g, p[0], link), p[1]))

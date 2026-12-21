@@ -17,14 +17,23 @@ from measure import save
 from selection import ARMS, CONTROLS
 
 
-def run(s, w, out):
-    continue_paths.POLICIES = CONTROLS + ARMS
+def run(
+    s,
+    w,
+    out,
+    *,
+    arms=ARMS,
+    controls=CONTROLS,
+    primary="exchange",
+    compare=("no_vote", "single"),
+):
+    continue_paths.POLICIES = controls + arms
     grade_paths.run(s, out, out)
     for file in ("coverage.csv", "delivery.csv"):
 
         def retained(f):
             return sorted(
-                tuple(v.values()) for v in csv.DictReader(f) if v["arm"] in CONTROLS
+                tuple(v.values()) for v in csv.DictReader(f) if v["arm"] in controls
             )
 
         with (w / file).open() as old, (out / file).open() as new:
@@ -47,15 +56,15 @@ def run(s, w, out):
             need = [pos[ix[x][0]] for x in set(flatten(raw))]
             roles = reply[need]
             ctl = data["conditional"][i, need] <= 5
-            for arm in ARMS:
+            for arm in arms:
                 got = data[arm][i, need] <= 5
                 held = data[arm + "held"][i, need]
                 assert np.all(got[held])
                 gain = int(got.all()) - int(ctl.all())
                 hist[scope]["full", arm, "conditional"] += gain
-                if arm in ("no_vote", "single"):
-                    hist[scope]["full", "exchange", arm] += int(
-                        (data["exchange"][i, need] <= 5).all()
+                if arm in compare:
+                    hist[scope]["full", primary, arm] += int(
+                        (data[primary][i, need] <= 5).all()
                     ) - int(got.all())
                 extra = got & ~ctl
                 lost = ctl & ~got
