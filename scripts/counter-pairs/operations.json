@@ -1,0 +1,20 @@
+{
+"now":["What condition does [term] show today?", "Right now how are things with [term]?"],
+"at":["What state did [term] show back on [date]?","What would the log show for [term] as of [date]?"],
+"before":["What condition was [term] in leading up to [term]?","How did [term] stand just before [term] happened?"],
+"after":["How was [term] doing immediately after [term]?","What state did [term] enter following [term]?"],
+"history":["Give me a timeline showing changes to [term].","How has the condition of [term] evolved from start to finish?"],
+"evidence":["What document backs the present state of [term]?","Quote the lines on which [term]'s status rests."],
+"resolve":["What entity does the label [term] refer to?","Whose alternate name is [term]?"],
+"count":["I want a headcount of [term].","Return just how many [term] are registered."],
+"list":["Name every individual belonging to [term].","Show the membership roster for [term]."],
+"related":["Who is directly connected with [term]?","What can I reach from [term] in a single hop?"],
+"schema":["What are the existing labels for nodes?","Tell me the labels this graph uses."],
+"recall":["I need every property stored against [term].","Return the complete node record for [term]."],
+"discover":["Retrieve passages whose subject resembles [term].","Search the text collection for references to [term]."],
+"store":["Save a fresh entry for [term].","Put [term] in the database as a new item."],
+"link":["Draw a new edge between [term] and [term].","Save a link connecting [term] to [term]."],
+"tasks":["Which tasks are awaiting completion today?","Close out the outstanding task named [term]."],
+"clarify":["Can you tell me about one of those two?","Would you check something I mentioned earlier?"],
+"skip":["Forget my earlier request for the status of [term].","No lookup please, I already found [term]."]
+}

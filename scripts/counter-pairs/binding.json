@@ -1,0 +1,290 @@
+[
+ {
+  "index": 0,
+  "lines": [
+   "jetty: torn [U121]",
+   "drumhead: under construction [U184]"
+  ],
+  "which": "Which entry is about jetty?",
+  "copy": "Only give the status and bracketed source for jetty."
+ },
+ {
+  "index": 1,
+  "lines": [
+   "larch: at the office [U517]",
+   "lattice: torn [W568]"
+  ],
+  "which": "Which entry is about lattice?",
+  "copy": "Only give the status and bracketed source for lattice."
+ },
+ {
+  "index": 0,
+  "lines": [
+   "coal: awaiting collection [U655]",
+   "maple: under inspection [Y305]"
+  ],
+  "which": "Select the record for coal.",
+  "copy": "For coal, copy the value and reference without the name."
+ },
+ {
+  "index": 1,
+  "lines": [
+   "beetle: packed [U161]",
+   "magnet: in the garage [Z286]"
+  ],
+  "which": "Select the record for magnet.",
+  "copy": "For magnet, copy the value and reference without the name."
+ },
+ {
+  "index": 0,
+  "lines": [
+   "flame: in use [X192]",
+   "lodge: in the van [X431]"
+  ],
+  "which": "Find the row describing flame.",
+  "copy": "Give the state of flame and its bracketed ID, nothing else."
+ },
+ {
+  "index": 1,
+  "lines": [
+   "barrel: in service [Y384]",
+   "fountain: boarded [Y895]"
+  ],
+  "which": "Find the row describing fountain.",
+  "copy": "Give the state of fountain and its bracketed ID, nothing else."
+ },
+ {
+  "index": 0,
+  "lines": [
+   "wagon: boarded [Z712]",
+   "buoy: blue [V152]"
+  ],
+  "which": "Where is wagon listed?",
+  "copy": "Return the status and citation for wagon exactly as shown without the label."
+ },
+ {
+  "index": 1,
+  "lines": [
+   "yew: blue [W327]",
+   "terminal: in service [Z666]"
+  ],
+  "which": "Where is terminal listed?",
+  "copy": "Return the status and citation for terminal exactly as shown without the label."
+ },
+ {
+  "index": 0,
+  "lines": [
+   "amber: packed [Z856]",
+   "comet: in escrow [Z400]"
+  ],
+  "which": "Which entry is about amber?",
+  "copy": "Only give the status and bracketed source for amber."
+ },
+ {
+  "index": 1,
+  "lines": [
+   "torch: in the garage [U599]",
+   "textile: released [U554]"
+  ],
+  "which": "Which entry is about textile?",
+  "copy": "Only give the status and bracketed source for textile."
+ },
+ {
+  "index": 0,
+  "lines": [
+   "canal: in the lobby [T892]",
+   "pendant: torn [V681]"
+  ],
+  "which": "Select the record for canal.",
+  "copy": "For canal, copy the value and reference without the name."
+ },
+ {
+  "index": 1,
+  "lines": [
+   "atlas: in escrow [T657]",
+   "saddle: in the lobby [W535]"
+  ],
+  "which": "Select the record for saddle.",
+  "copy": "For saddle, copy the value and reference without the name."
+ },
+ {
+  "index": 0,
+  "lines": [
+   "rotor: sealed [Z273]",
+   "thistle: taken apart [X137]"
+  ],
+  "which": "Find the row describing rotor.",
+  "copy": "Give the state of rotor and its bracketed ID, nothing else."
+ },
+ {
+  "index": 1,
+  "lines": [
+   "moth: sealed [X458]",
+   "drumhead: checked in [X536]"
+  ],
+  "which": "Find the row describing drumhead.",
+  "copy": "Give the state of drumhead and its bracketed ID, nothing else."
+ },
+ {
+  "index": 0,
+  "lines": [
+   "larch: set aside [X893]",
+   "cobalt: sealed [W715]"
+  ],
+  "which": "Where is larch listed?",
+  "copy": "Return the status and citation for larch exactly as shown without the label."
+ },
+ {
+  "index": 1,
+  "lines": [
+   "daisy: under inspection [V644]",
+   "maple: shipped [Z858]"
+  ],
+  "which": "Where is maple listed?",
+  "copy": "Return the status and citation for maple exactly as shown without the label."
+ },
+ {
+  "index": 0,
+  "lines": [
+   "beetle: torn [V411]",
+   "bike: under construction [U288]"
+  ],
+  "which": "Which entry is about beetle?",
+  "copy": "Only give the status and bracketed source for beetle."
+ },
+ {
+  "index": 1,
+  "lines": [
+   "helmet: under construction [U157]",
+   "lodge: in the van [X916]"
+  ],
+  "which": "Which entry is about lodge?",
+  "copy": "Only give the status and bracketed source for lodge."
+ },
+ {
+  "index": 0,
+  "lines": [
+   "barrel: sealed [W807]",
+   "ladder: taken apart [X834]"
+  ],
+  "which": "Select the record for barrel.",
+  "copy": "For barrel, copy the value and reference without the name."
+ },
+ {
+  "index": 1,
+  "lines": [
+   "jetty: at the office [X375]",
+   "buoy: on the shelf [U523]"
+  ],
+  "which": "Select the record for buoy.",
+  "copy": "For buoy, copy the value and reference without the name."
+ },
+ {
+  "index": 0,
+  "lines": [
+   "yew: in the garage [T563]",
+   "lattice: under construction [X892]"
+  ],
+  "which": "Find the row describing yew.",
+  "copy": "Give the state of yew and its bracketed ID, nothing else."
+ },
+ {
+  "index": 1,
+  "lines": [
+   "coal: blue [V105]",
+   "comet: on board [Z897]"
+  ],
+  "which": "Find the row describing comet.",
+  "copy": "Give the state of comet and its bracketed ID, nothing else."
+ },
+ {
+  "index": 0,
+  "lines": [
+   "torch: shipped [T785]",
+   "magnet: on board [U644]"
+  ],
+  "which": "Where is torch listed?",
+  "copy": "Return the status and citation for torch exactly as shown without the label."
+ },
+ {
+  "index": 1,
+  "lines": [
+   "flame: in the garage [V536]",
+   "pendant: in escrow [Z392]"
+  ],
+  "which": "Where is pendant listed?",
+  "copy": "Return the status and citation for pendant exactly as shown without the label."
+ },
+ {
+  "index": 0,
+  "lines": [
+   "atlas: sealed [X911]",
+   "fountain: booked [W872]"
+  ],
+  "which": "Which entry is about atlas?",
+  "copy": "Only give the status and bracketed source for atlas."
+ },
+ {
+  "index": 1,
+  "lines": [
+   "wagon: packed [V663]",
+   "thistle: set aside [U248]"
+  ],
+  "which": "Which entry is about thistle?",
+  "copy": "Only give the status and bracketed source for thistle."
+ },
+ {
+  "index": 0,
+  "lines": [
+   "moth: shipped [X314]",
+   "terminal: in use [X345]"
+  ],
+  "which": "Select the record for moth.",
+  "copy": "For moth, copy the value and reference without the name."
+ },
+ {
+  "index": 1,
+  "lines": [
+   "amber: in service [Y394]",
+   "cobalt: checked in [V963]"
+  ],
+  "which": "Select the record for cobalt.",
+  "copy": "For cobalt, copy the value and reference without the name."
+ },
+ {
+  "index": 0,
+  "lines": [
+   "daisy: on board [X465]",
+   "textile: set aside [Y518]"
+  ],
+  "which": "Find the row describing daisy.",
+  "copy": "Give the state of daisy and its bracketed ID, nothing else."
+ },
+ {
+  "index": 1,
+  "lines": [
+   "canal: on board [Z596]",
+   "bike: on the shelf [Z774]"
+  ],
+  "which": "Find the row describing bike.",
+  "copy": "Give the state of bike and its bracketed ID, nothing else."
+ },
+ {
+  "index": 0,
+  "lines": [
+   "helmet: in escrow [Z307]",
+   "saddle: on board [V994]"
+  ],
+  "which": "Where is helmet listed?",
+  "copy": "Return the status and citation for helmet exactly as shown without the label."
+ },
+ {
+  "index": 1,
+  "lines": [
+   "rotor: booked [Z622]",
+   "ladder: in the garage [W864]"
+  ],
+  "which": "Where is ladder listed?",
+  "copy": "Return the status and citation for ladder exactly as shown without the label."
+ }
+]
