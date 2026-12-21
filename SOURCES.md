@@ -384,3 +384,5 @@ The [multi-statement study](notes/ai-generated/statement-generation/README.md#re
 The [live-generation experiment](notes/ai-generated/live-generation/README.md#reproduction) records the published model artifacts, database revision, shipped Qwen and prior controls used on 21 December 2026.
 
 The [mixed-precision study](notes/ai-generated/mixed-precision/README.md#reproduction-and-sources) records the Gemma 3 snapshot, training recipe, Qwen control, graph data and model comparisons on 21 December 2026.
+
+The [counterfactual pair study](notes/ai-generated/counter-pairs/README.md#reproduction) records the pinned model, router, host and database inputs for the 21 December 2026 training and verification timing tests.

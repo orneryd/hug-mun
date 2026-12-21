@@ -6,6 +6,8 @@ These working notes are separate from [TJ Sweet’s manuscript](../../archive/no
 
 ## Current experiments
 
+[Can a 1B model keep a fact with the right source?](counter-pairs/README.md) · 21 December 2026 · Paired training reached 23/24 complete answers through Heimdall and 8/32 standalone copies in both record orders. Increasing attention precision hurt graph answers.
+
 [Do new words in a reply help?](reply-delta/README.md) · 21 December 2026 · New words cost six complete summaries. Broad user-first paging reached 191/191 mapped ordering citation sets at high cost. Nine other ordering questions have unresolved references.
 
 [Can request links recover missing replies?](request-links/README.md) · 21 December 2026 · Direct links helped on a follow-up page, completing 75/180 summary citation sets versus 70 with ordinary paging. Reply value and phrase coverage fell.
