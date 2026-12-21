@@ -115,4 +115,51 @@ theorem unseenTail (complete : List Nat → Bool) (accept : complete [1] = true)
     ∃ xs : List Entry, ordered xs ∧ complete [1] = true ∧ 2 ∈ required 3 xs ∧ 2 ∉ ([1] : List Nat) :=
   ⟨[(1,1),(2,2)], by simp [ordered], accept, by decide, by decide⟩
 
+-- Optional receipt check. Stop on the first mismatch, including a premature seal.
+-- The ordered admission projection is now the trusted reference.
+def guarded (cut : Nat) (seen : List Nat) (ended : Bool) :
+    List Entry → List Entry → Option (List Nat)
+  | [], [] => if ended then some [] else none
+  | a :: xs, b :: ys =>
+    if a = b then
+      if cut < a.1 then some []
+      else if a.2 ∈ seen then (guarded cut seen ended xs ys).map (a.2 :: ·)
+      else none
+    else none
+  | _, _ => none
+
+theorem receiptAgreement (index : List Entry)
+    (ok : guarded cut seen ended index rs = some ids) :
+    scan cut seen ended rs = some ids := by
+  induction index generalizing rs ids with
+  | nil =>
+    cases rs with
+    | nil => simpa [guarded,scan] using ok
+    | cons => simp [guarded] at ok
+  | cons a xs ih =>
+    cases rs with
+    | nil => simp [guarded] at ok
+    | cons b ys =>
+      by_cases same : a = b
+      · subst b
+        by_cases late : cut < a.1
+        · simpa [guarded,scan,late] using ok
+        by_cases hit : a.2 ∈ seen
+        · cases h : guarded cut seen ended xs ys with
+          | none => simp [guarded,late,hit,h] at ok
+          | some rest =>
+            simp [guarded,late,hit,h] at ok
+            simp [scan,late,hit,ih h,ok]
+        · simp [guarded,late,hit] at ok
+      · simp [guarded,same] at ok
+
+theorem guardedExact {index : List Entry} (ord : ordered rs)
+    (ok : guarded cut seen ended index rs = some ids) : ids = required cut rs :=
+  exactScope ord (receiptAgreement index ok)
+
+theorem prematureEnd (a : Entry) : guarded cut seen ended [] (a :: rs) = none := rfl
+
+theorem mismatch {a b : Entry} (diff : a ≠ b) (xs : List Entry) :
+    guarded cut seen ended (a :: xs) (b :: rs) = none := by simp [guarded,diff]
+
 end ScopeEnd

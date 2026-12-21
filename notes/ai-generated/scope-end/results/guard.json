@@ -1,0 +1,28 @@
+{
+ "clean": 400,
+ "omissions_blocked": 86,
+ "later_controls": 7,
+ "both_missing": {
+  "path": [
+   [
+    "c0",
+    "c0"
+   ]
+  ],
+  "headers": 2,
+  "end": "seal",
+  "decision": [
+   "supported",
+   [
+    "u1"
+   ],
+   [
+    "Lee"
+   ]
+  ],
+  "override": false,
+  "seen": [
+   "u1"
+  ]
+ }
+}

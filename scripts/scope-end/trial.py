@@ -5,7 +5,7 @@ import sys, json, urllib.request
 from fresh import panel
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parent / "evidence-choice"))
+sys.path.insert(1, str(HERE.parent / "evidence-choice"))
 from choose import qwen, options, FIXED, top, FEATURES, checked, models, relevant
 from catalog import engine
 

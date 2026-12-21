@@ -18,8 +18,9 @@ type claimKey struct {
 	Recorded                      int
 }
 type packet struct {
-	Query, Fault string
-	Req          struct {
+	Query, Fault, Drop string
+	Guard, Both        bool
+	Req                struct {
 		Scope, Subject, Predicate, Rule string
 		Known                           int
 	}
@@ -85,6 +86,54 @@ func serve(reader *bufio.Scanner, p packet) {
 			streams[k] = append(streams[k], v)
 		}
 	}
+	// Independent lookup keyed by previous address, built from the source
+	// before constructing the query chain. No ordinal or count in the key.
+	receipt := func(prev string) string { return "accepted/" + key + "/" + prev }
+	if p.Guard {
+		type entry struct {
+			address string
+			tick    int
+		}
+		var accepted []entry
+		for i, c := range p.Archive {
+			id := fmt.Sprintf("c%d", i)
+			if p.Both && id == p.Drop {
+				continue
+			}
+			var r claimKey
+			check(json.Unmarshal(c.Row, &r))
+			if r.Scope != p.Req.Scope || r.Predicate != p.Req.Predicate || (p.Req.Rule != "strict_order" && r.Subject != p.Req.Subject) {
+				continue
+			}
+			accepted = append(accepted, entry{id, r.Recorded})
+		}
+		sort.Slice(accepted, func(i, j int) bool {
+			a, b := accepted[i], accepted[j]
+			if a.tick != b.tick {
+				return a.tick < b.tick
+			}
+			return a.address < b.address
+		})
+		prev := ""
+		for _, a := range accepted {
+			add(receipt(prev), "ACCEPTED", props{"address": a.address, "tick": int64(a.tick), "revision": "A"})
+			prev = a.address
+		}
+		add(receipt(prev), "CLOSED", props{"revision": "A"})
+	}
+	agrees := func(prev, id string, tick int) bool {
+		if !p.Guard {
+			return true
+		}
+		entry, e := g.g.GetEdge(ctx, storage.EdgeID(receipt(prev)))
+		if e != nil || entry == nil || entry.Properties["revision"] != "A" {
+			return false
+		}
+		if id == "" {
+			return entry.Type == "CLOSED"
+		}
+		return entry.Type == "ACCEPTED" && entry.Properties["address"] == id && entry.Properties["tick"] == int64(tick)
+	}
 	begin := ""
 	for k, items := range streams {
 		sort.Slice(items, func(i, j int) bool {
@@ -100,7 +149,7 @@ func serve(reader *bufio.Scanner, p packet) {
 		// Header edges have an independent predecessor field. Failure injection
 		// changes a single path or header, except for the silent omission control.
 		for i, h := range items {
-			if k == key && p.Fault == "omit" && i == 1 {
+			if k == key && (h.ID == p.Drop || (p.Fault == "omit" && i == 1)) {
 				continue
 			}
 			h.Prev = last
@@ -203,7 +252,7 @@ func serve(reader *bufio.Scanner, p packet) {
 				continue
 			}
 			if t.Type == "END" {
-				if t.Properties["prev"] != last || t.Properties["group"] != key || t.Properties["revision"] != "A" {
+				if !agrees(last, "", 0) || t.Properties["prev"] != last || t.Properties["group"] != key || t.Properties["revision"] != "A" {
 					emit("gap")
 				} else {
 					emit("seal")
@@ -213,7 +262,7 @@ func serve(reader *bufio.Scanner, p packet) {
 			require(t.Type == "ENTRY")
 			var h hdr
 			check(json.Unmarshal([]byte(t.Properties["header"].(string)), &h))
-			if h.Prev != last || h.Group != key || h.Revision != "A" || h.Tick < tick || seen[h.ID] {
+			if !agrees(last, h.ID, h.Tick) || h.Prev != last || h.Group != key || h.Revision != "A" || h.Tick < tick || seen[h.ID] {
 				emit("gap")
 				continue
 			}
