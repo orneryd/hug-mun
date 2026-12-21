@@ -1,0 +1,19 @@
+case,status,lookup_rows,lookup_contains_basis,contract_basis,values,exact
+simple,supported,1,1,1,1,1
+opposed,contradiction,2,1,2,0,1
+unaffected,supported,1,1,1,1,1
+independent rule,supported,2,1,2,2,1
+before receipt,supported,1,1,1,1,1
+before effect,supported,2,1,1,1,1
+revised,supported,2,1,1,1,1
+lost predecessor,unknown,1,1,1,0,1
+missing page,unknown,1,0,0,0,1
+unbound,unknown,1,0,0,0,1
+unknown date,unknown,1,1,1,0,1
+forecast,unknown,1,1,1,0,1
+exclude,contradiction,2,1,2,0,1
+indirect,supported,0,0,2,1,1
+cycle,paradox,0,0,3,0,1
+separate fact,supported,1,1,1,1,1
+invalid range,paradox,1,1,1,0,1
+same quote,supported,2,1,2,1,1

@@ -1,0 +1,14 @@
+corpus,kind,requests,raw,answered,unknown,multiple_values,partial_withheld
+beam,metadata,327116,327116,327116,0,0,0
+beam,receipt_prefix,100,0,100,0,0,100
+beam,unbound_fields,399,511,0,399,28,0
+fiction,metadata,20,20,20,0,0,0
+fiction,arrival_open,44,88,0,44,0,0
+fiction,arrival_conditional,20,40,0,20,0,0
+fiction,arrival_no_clock,17,34,0,17,0,0
+fiction,final_conditional,64,128,0,64,0,0
+fiction,final_open,38,76,0,38,0,0
+fiction,final_no_clock,34,68,0,34,0,0
+fiction,later31_conditional,64,128,0,64,0,0
+fiction,later31_open,38,76,0,38,0,0
+fiction,later31_no_clock,34,68,0,34,0,0
