@@ -12,6 +12,8 @@ The [original BibTeX](archive/nornicdb/docs/research/papers/persistence-semantic
 
 ## Experiments and assessment
 
+- [Selective source reads](notes/ai-generated/source-cursor/README.md), 21 December 2026. Fangyuan Xu, Weijia Shi and Eunsol Choi, [RECOMP: Improving Retrieval-Augmented LMs with Compression and Selective Augmentation, v1, §3.1, p. 3](https://arxiv.org/pdf/2310.04408v1#page=3).
+
 - [Second read study](notes/ai-generated/field-follow/README.md), 21 December 2026. Sean MacAvaney, Nicola Tonellotto and Craig Macdonald, [Adaptive Re-Ranking with a Corpus Graph, v1, pp. 3–4](https://arxiv.org/pdf/2208.08942v1#page=4).
 
 - [Value attachment study](notes/ai-generated/value-owner/README.md), 21 December 2026. Wenxuan Zhou, Kevin Huang, Tengyu Ma and Jing Huang, [Document-Level Relation Extraction with Adaptive Thresholding and Localized Context Pooling, v3, p. 4](https://arxiv.org/pdf/2010.11304v3#page=4).
