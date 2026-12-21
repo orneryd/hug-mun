@@ -1,0 +1,32 @@
+{"frame": 0, "op": "now", "text": "For the @, I only want its status right now."}
+{"frame": 0, "op": "evidence", "text": "For the @, I only want the source confirming its status."}
+{"frame": 0, "op": "recall", "text": "For the @, I only want the complete stored entry."}
+{"frame": 0, "op": "history", "text": "For the @, I only want its progression through earlier states."}
+{"frame": 1, "op": "now", "text": "Please send back a current state value for the @."}
+{"frame": 1, "op": "evidence", "text": "Please send back a supporting excerpt for the @."}
+{"frame": 1, "op": "recall", "text": "Please send back every field on file for the @."}
+{"frame": 1, "op": "history", "text": "Please send back a timeline of changes for the @."}
+{"frame": 2, "op": "now", "text": "Where can I see the condition the @ is in now?"}
+{"frame": 2, "op": "evidence", "text": "Where can I see the evidence behind the condition of the @?"}
+{"frame": 2, "op": "recall", "text": "Where can I see all properties stored on the @?"}
+{"frame": 2, "op": "history", "text": "Where can I see the sequence of changes to the @?"}
+{"frame": 3, "op": "now", "text": "My question about the @ concerns its most recent state."}
+{"frame": 3, "op": "evidence", "text": "My question about the @ concerns the report establishing its state."}
+{"frame": 3, "op": "recall", "text": "My question about the @ concerns the record in its entirety."}
+{"frame": 3, "op": "history", "text": "My question about the @ concerns the past and present states in order."}
+{"frame": 4, "op": "now", "text": "I am trying to check how the @ is doing today."}
+{"frame": 4, "op": "evidence", "text": "I am trying to check how we know the status of the @."}
+{"frame": 4, "op": "recall", "text": "I am trying to check the full set of saved attributes for the @."}
+{"frame": 4, "op": "history", "text": "I am trying to check how the @ has evolved over time."}
+{"frame": 5, "op": "now", "text": "For the @, could I have the status as it stands?"}
+{"frame": 5, "op": "evidence", "text": "For the @, could I have a citation documenting the status?"}
+{"frame": 5, "op": "recall", "text": "For the @, could I have the whole database record?"}
+{"frame": 5, "op": "history", "text": "For the @, could I have a chronological list of prior states?"}
+{"frame": 6, "op": "now", "text": "What would I see if I asked for the current condition of the @?"}
+{"frame": 6, "op": "evidence", "text": "What would I see if I asked for the proof behind the condition of the @?"}
+{"frame": 6, "op": "recall", "text": "What would I see if I asked for the entire saved object for the @?"}
+{"frame": 6, "op": "history", "text": "What would I see if I asked for the history of state transitions for the @?"}
+{"frame": 7, "op": "now", "text": "Please pull together the latest state information on the @."}
+{"frame": 7, "op": "evidence", "text": "Please pull together a quote that substantiates the state of the @."}
+{"frame": 7, "op": "recall", "text": "Please pull together all the fields retained for the @."}
+{"frame": 7, "op": "history", "text": "Please pull together a list of status changes over time for the @."}

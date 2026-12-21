@@ -1,0 +1,24 @@
+{"op":"now","text":"Could I get a quick update on how the @ is doing?"}
+{"op":"now","text":"I need to know whether the @ is still out of action."}
+{"op":"now","text":"As things stand today, what is the status of the @?"}
+{"op":"now","text":"For the @, what's the current entry under state?"}
+{"op":"now","text":"Can you tell me where things stand with the @?"}
+{"op":"now","text":"Which condition is listed as current for the @?"}
+{"op":"history","text":"Walk me through what became of the @, step by step."}
+{"op":"history","text":"Could you reconstruct the timeline for the @?"}
+{"op":"history","text":"I'd like the entire sequence of past updates to the @."}
+{"op":"history","text":"Give the changes to the @ from earliest to most recent."}
+{"op":"history","text":"Show each phase the @ went through."}
+{"op":"history","text":"Which states are in the history for the @?"}
+{"op":"evidence","text":"Where is the source of that information on the @?"}
+{"op":"evidence","text":"Which excerpt confirms what you said about the @?"}
+{"op":"evidence","text":"Quote the operator's statement on the @."}
+{"op":"evidence","text":"I'd like to verify the @ status against the original text."}
+{"op":"evidence","text":"What backs up the latest news about the @?"}
+{"op":"evidence","text":"How do we know that's the condition of the @?"}
+{"op":"recall","text":"Open the entire database entry for the @ for inspection."}
+{"op":"recall","text":"Show all key-value pairs on the @ node."}
+{"op":"recall","text":"I need a copy of the complete @ record."}
+{"op":"recall","text":"Which attributes were actually saved on the @?"}
+{"op":"recall","text":"What do you have on file for the @, field by field?"}
+{"op":"recall","text":"Pull every stored property of the @ into one row."}

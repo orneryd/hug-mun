@@ -1,0 +1,50 @@
+model 2
+plugin_heap_delta_bytes 937768
+What is the current status of "opal crane"? {"result":"status","rows":[{"claim":"second","day":"2026-12-21","entity":"subject","source":"receiptsecond","value":"calibrated"}]}
+What is the current status of opal crane? {"result":"status","rows":[{"claim":"second","day":"2026-12-21","entity":"subject","source":"receiptsecond","value":"calibrated"}]}
+What is its current status? {"result":"status","rows":[{"claim":"second","day":"2026-12-21","entity":"subject","source":"receiptsecond","value":"calibrated"}]}
+What was the state of "opal crane" on 2024-05-31? {"result":"status","rows":[{"claim":"first","day":"2024-05-31","entity":"subject","source":"receiptfirst","value":"inspection"}]}
+Cite the current status of "opal crane". {"result":"evidence","rows":[{"claim":"second","day":"2026-12-21","entity":"subject","source":"receiptsecond","value":"Operator entered calibrated"}]}
+Show the timeline of "opal crane". {"result":"history","rows":[{"claim":"first","hi":"2024-06-01","lo":"2001-01-01","state":"inspection"},{"claim":"second","hi":"2099-01-01","lo":"2024-06-01","state":"calibrated"}]}
+What is the current status of "missing object"? {"result":"unknown","rows":null}
+Count "hoists" records. {"result":"count","rows":[{"total":1}]}
+typed panel 128 128 map[evidence->evidence:32 history->history:32 now->status:32 recall->recall:32]
+fresh panel 19 24 map[evidence->evidence:5 evidence->resolve:1 history->clarify:2 history->history:3 history->unknown:1 now->status:5 now->unknown:1 recall->recall:6]
+100 warm current reads p50/p95 ns 154209 183417 queries 400
+What is the current status of "opal crane"? {"result":"status","rows":[{"claim":"second","day":"2026-12-21","entity":"subject","source":"receiptsecond","value":"quarantined"}]}
+What is the current status of opal crane? {"result":"status","rows":[{"claim":"second","day":"2026-12-21","entity":"subject","source":"receiptsecond","value":"quarantined"}]}
+What is its current status? {"result":"status","rows":[{"claim":"second","day":"2026-12-21","entity":"subject","source":"receiptsecond","value":"quarantined"}]}
+What was the state of "opal crane" on 2024-05-31? {"result":"status","rows":[{"claim":"first","day":"2024-05-31","entity":"subject","source":"receiptfirst","value":"inspection"}]}
+Cite the current status of "opal crane". {"result":"evidence","rows":[{"claim":"second","day":"2026-12-21","entity":"subject","source":"receiptsecond","value":"Operator entered quarantined"}]}
+Show the timeline of "opal crane". {"result":"history","rows":[{"claim":"first","hi":"2024-06-01","lo":"2001-01-01","state":"inspection"},{"claim":"second","hi":"2099-01-01","lo":"2024-06-01","state":"quarantined"}]}
+What is the current status of "missing object"? {"result":"unknown","rows":null}
+Count "hoists" records. {"result":"count","rows":[{"total":1}]}
+typed panel 128 128 map[evidence->evidence:32 history->history:32 now->status:32 recall->recall:32]
+fresh panel 19 24 map[evidence->evidence:5 evidence->resolve:1 history->clarify:2 history->history:3 history->unknown:1 now->status:5 now->unknown:1 recall->recall:6]
+100 warm current reads p50/p95 ns 148791 165000 queries 400
+155172864  maximum resident set size
+model 8
+plugin_heap_delta_bytes 932528
+What is the current status of "opal crane"? {"result":"status","rows":[{"claim":"second","day":"2026-12-21","entity":"subject","source":"receiptsecond","value":"calibrated"}]}
+What is the current status of opal crane? {"result":"status","rows":[{"claim":"second","day":"2026-12-21","entity":"subject","source":"receiptsecond","value":"calibrated"}]}
+What is its current status? {"result":"status","rows":[{"claim":"second","day":"2026-12-21","entity":"subject","source":"receiptsecond","value":"calibrated"}]}
+What was the state of "opal crane" on 2024-05-31? {"result":"status","rows":[{"claim":"first","day":"2024-05-31","entity":"subject","source":"receiptfirst","value":"inspection"}]}
+Cite the current status of "opal crane". {"result":"evidence","rows":[{"claim":"second","day":"2026-12-21","entity":"subject","source":"receiptsecond","value":"Operator entered calibrated"}]}
+Show the timeline of "opal crane". {"result":"history","rows":[{"claim":"first","hi":"2024-06-01","lo":"2001-01-01","state":"inspection"},{"claim":"second","hi":"2099-01-01","lo":"2024-06-01","state":"calibrated"}]}
+What is the current status of "missing object"? {"result":"unknown","rows":null}
+Count "hoists" records. {"result":"count","rows":[{"total":1}]}
+typed panel 128 128 map[evidence->evidence:32 history->history:32 now->status:32 recall->recall:32]
+fresh panel 21 24 map[evidence->evidence:5 evidence->unknown:1 history->clarify:1 history->history:5 now->status:5 now->unknown:1 recall->recall:6]
+100 warm current reads p50/p95 ns 150041 197833 queries 400
+What is the current status of "opal crane"? {"result":"status","rows":[{"claim":"second","day":"2026-12-21","entity":"subject","source":"receiptsecond","value":"quarantined"}]}
+What is the current status of opal crane? {"result":"status","rows":[{"claim":"second","day":"2026-12-21","entity":"subject","source":"receiptsecond","value":"quarantined"}]}
+What is its current status? {"result":"status","rows":[{"claim":"second","day":"2026-12-21","entity":"subject","source":"receiptsecond","value":"quarantined"}]}
+What was the state of "opal crane" on 2024-05-31? {"result":"status","rows":[{"claim":"first","day":"2024-05-31","entity":"subject","source":"receiptfirst","value":"inspection"}]}
+Cite the current status of "opal crane". {"result":"evidence","rows":[{"claim":"second","day":"2026-12-21","entity":"subject","source":"receiptsecond","value":"Operator entered quarantined"}]}
+Show the timeline of "opal crane". {"result":"history","rows":[{"claim":"first","hi":"2024-06-01","lo":"2001-01-01","state":"inspection"},{"claim":"second","hi":"2099-01-01","lo":"2024-06-01","state":"quarantined"}]}
+What is the current status of "missing object"? {"result":"unknown","rows":null}
+Count "hoists" records. {"result":"count","rows":[{"total":1}]}
+typed panel 128 128 map[evidence->evidence:32 history->history:32 now->status:32 recall->recall:32]
+fresh panel 21 24 map[evidence->evidence:5 evidence->unknown:1 history->clarify:1 history->history:5 now->status:5 now->unknown:1 recall->recall:6]
+100 warm current reads p50/p95 ns 150083 180750 queries 400
+154419200  maximum resident set size

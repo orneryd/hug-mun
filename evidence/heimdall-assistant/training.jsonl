@@ -1,0 +1,672 @@
+{"question": "What is the current status of [term]?", "operation": "now"}
+{"question": "Please help. What is the current status of [term]?", "operation": "now"}
+{"question": "How is [term] doing now?", "operation": "now"}
+{"question": "Please help. How is [term] doing now?", "operation": "now"}
+{"question": "Check the state of [term].", "operation": "now"}
+{"question": "Please help. Check the state of [term].", "operation": "now"}
+{"question": "Is [term] still active?", "operation": "now"}
+{"question": "Please help. Is [term] still active?", "operation": "now"}
+{"question": "What condition is [term] in?", "operation": "now"}
+{"question": "Please help. What condition is [term] in?", "operation": "now"}
+{"question": "Where does [term] stand today?", "operation": "now"}
+{"question": "Please help. Where does [term] stand today?", "operation": "now"}
+{"question": "Read the latest status for [term].", "operation": "now"}
+{"question": "Please help. Read the latest status for [term].", "operation": "now"}
+{"question": "Is [term] finished yet?", "operation": "now"}
+{"question": "Please help. Is [term] finished yet?", "operation": "now"}
+{"question": "What is going on with [term] now?", "operation": "now"}
+{"question": "Please help. What is going on with [term] now?", "operation": "now"}
+{"question": "Current state of [term] please.", "operation": "now"}
+{"question": "Please help. Current state of [term] please.", "operation": "now"}
+{"question": "What is its status now?", "operation": "now"}
+{"question": "Please help. What is its status now?", "operation": "now"}
+{"question": "Has [term] been completed?", "operation": "now"}
+{"question": "Please help. Has [term] been completed?", "operation": "now"}
+{"question": "What was the status of [term] on [date]?", "operation": "at"}
+{"question": "Please help. What was the status of [term] on [date]?", "operation": "at"}
+{"question": "How was [term] on [date]?", "operation": "at"}
+{"question": "Please help. How was [term] on [date]?", "operation": "at"}
+{"question": "State of [term] as of [date]?", "operation": "at"}
+{"question": "Please help. State of [term] as of [date]?", "operation": "at"}
+{"question": "Check [term] at [date].", "operation": "at"}
+{"question": "Please help. Check [term] at [date].", "operation": "at"}
+{"question": "On [date] what was the condition of [term]?", "operation": "at"}
+{"question": "Please help. On [date] what was the condition of [term]?", "operation": "at"}
+{"question": "Was [term] active on [date]?", "operation": "at"}
+{"question": "Please help. Was [term] active on [date]?", "operation": "at"}
+{"question": "Look up the state of [term] for [date].", "operation": "at"}
+{"question": "Please help. Look up the state of [term] for [date].", "operation": "at"}
+{"question": "At [date] how was [term] doing?", "operation": "at"}
+{"question": "Please help. At [date] how was [term] doing?", "operation": "at"}
+{"question": "Was [term] finished by [date]?", "operation": "at"}
+{"question": "Please help. Was [term] finished by [date]?", "operation": "at"}
+{"question": "Read its status on [date].", "operation": "at"}
+{"question": "Please help. Read its status on [date].", "operation": "at"}
+{"question": "Show the recorded state for [term] on [date].", "operation": "at"}
+{"question": "Please help. Show the recorded state for [term] on [date].", "operation": "at"}
+{"question": "Where did [term] stand on [date]?", "operation": "at"}
+{"question": "Please help. Where did [term] stand on [date]?", "operation": "at"}
+{"question": "How was [term] the day before [term]?", "operation": "before"}
+{"question": "Please help. How was [term] the day before [term]?", "operation": "before"}
+{"question": "What was the status of [term] one day prior to [term]?", "operation": "before"}
+{"question": "Please help. What was the status of [term] one day prior to [term]?", "operation": "before"}
+{"question": "Read [term] the day before [term].", "operation": "before"}
+{"question": "Please help. Read [term] the day before [term].", "operation": "before"}
+{"question": "On the day before [term] what state was [term] in?", "operation": "before"}
+{"question": "Please help. On the day before [term] what state was [term] in?", "operation": "before"}
+{"question": "Was [term] active the day before [term]?", "operation": "before"}
+{"question": "Please help. Was [term] active the day before [term]?", "operation": "before"}
+{"question": "Get its status the day preceding [term].", "operation": "before"}
+{"question": "Please help. Get its status the day preceding [term].", "operation": "before"}
+{"question": "What was the condition of [term] the day before [term]?", "operation": "before"}
+{"question": "Please help. What was the condition of [term] the day before [term]?", "operation": "before"}
+{"question": "One day before [term], check [term].", "operation": "before"}
+{"question": "Please help. One day before [term], check [term].", "operation": "before"}
+{"question": "Was [term] done the day before [term]?", "operation": "before"}
+{"question": "Please help. Was [term] done the day before [term]?", "operation": "before"}
+{"question": "Find the state for [term] a day before [term].", "operation": "before"}
+{"question": "Please help. Find the state for [term] a day before [term].", "operation": "before"}
+{"question": "Status of [term] the day before [term] please.", "operation": "before"}
+{"question": "Please help. Status of [term] the day before [term] please.", "operation": "before"}
+{"question": "How did [term] look one day before [term]?", "operation": "before"}
+{"question": "Please help. How did [term] look one day before [term]?", "operation": "before"}
+{"question": "How was [term] the day after [term]?", "operation": "after"}
+{"question": "Please help. How was [term] the day after [term]?", "operation": "after"}
+{"question": "What was the status of [term] one day following [term]?", "operation": "after"}
+{"question": "Please help. What was the status of [term] one day following [term]?", "operation": "after"}
+{"question": "Read [term] the day after [term].", "operation": "after"}
+{"question": "Please help. Read [term] the day after [term].", "operation": "after"}
+{"question": "On the day after [term] what state was [term] in?", "operation": "after"}
+{"question": "Please help. On the day after [term] what state was [term] in?", "operation": "after"}
+{"question": "Was [term] active the day after [term]?", "operation": "after"}
+{"question": "Please help. Was [term] active the day after [term]?", "operation": "after"}
+{"question": "Get its status the day following [term].", "operation": "after"}
+{"question": "Please help. Get its status the day following [term].", "operation": "after"}
+{"question": "What was the condition of [term] the day after [term]?", "operation": "after"}
+{"question": "Please help. What was the condition of [term] the day after [term]?", "operation": "after"}
+{"question": "One day after [term], check [term].", "operation": "after"}
+{"question": "Please help. One day after [term], check [term].", "operation": "after"}
+{"question": "Was [term] done the day after [term]?", "operation": "after"}
+{"question": "Please help. Was [term] done the day after [term]?", "operation": "after"}
+{"question": "Find the state for [term] a day after [term].", "operation": "after"}
+{"question": "Please help. Find the state for [term] a day after [term].", "operation": "after"}
+{"question": "Status of [term] the day after [term] please.", "operation": "after"}
+{"question": "Please help. Status of [term] the day after [term] please.", "operation": "after"}
+{"question": "How did [term] look one day after [term]?", "operation": "after"}
+{"question": "Please help. How did [term] look one day after [term]?", "operation": "after"}
+{"question": "Show the timeline of [term].", "operation": "history"}
+{"question": "Please help. Show the timeline of [term].", "operation": "history"}
+{"question": "How has [term] changed over time?", "operation": "history"}
+{"question": "Please help. How has [term] changed over time?", "operation": "history"}
+{"question": "List previous states for [term].", "operation": "history"}
+{"question": "Please help. List previous states for [term].", "operation": "history"}
+{"question": "What happened to [term] over time?", "operation": "history"}
+{"question": "Please help. What happened to [term] over time?", "operation": "history"}
+{"question": "Give the full history of [term].", "operation": "history"}
+{"question": "Please help. Give the full history of [term].", "operation": "history"}
+{"question": "Show me its past states.", "operation": "history"}
+{"question": "Please help. Show me its past states.", "operation": "history"}
+{"question": "Which statuses has [term] had?", "operation": "history"}
+{"question": "Please help. Which statuses has [term] had?", "operation": "history"}
+{"question": "Show all changes for [term].", "operation": "history"}
+{"question": "Please help. Show all changes for [term].", "operation": "history"}
+{"question": "When did [term] change state?", "operation": "history"}
+{"question": "Please help. When did [term] change state?", "operation": "history"}
+{"question": "Trace [term] from the beginning.", "operation": "history"}
+{"question": "Please help. Trace [term] from the beginning.", "operation": "history"}
+{"question": "List the sequence of states for [term].", "operation": "history"}
+{"question": "Please help. List the sequence of states for [term].", "operation": "history"}
+{"question": "What is the status history of [term]?", "operation": "history"}
+{"question": "Please help. What is the status history of [term]?", "operation": "history"}
+{"question": "What is the source for the status of [term]?", "operation": "evidence"}
+{"question": "Please help. What is the source for the status of [term]?", "operation": "evidence"}
+{"question": "Where was the state of [term] reported?", "operation": "evidence"}
+{"question": "Please help. Where was the state of [term] reported?", "operation": "evidence"}
+{"question": "Show evidence for [term] today.", "operation": "evidence"}
+{"question": "Please help. Show evidence for [term] today.", "operation": "evidence"}
+{"question": "Cite the current status of [term].", "operation": "evidence"}
+{"question": "Please help. Cite the current status of [term].", "operation": "evidence"}
+{"question": "Which record supports the status of [term]?", "operation": "evidence"}
+{"question": "Please help. Which record supports the status of [term]?", "operation": "evidence"}
+{"question": "What backs up the state of [term]?", "operation": "evidence"}
+{"question": "Please help. What backs up the state of [term]?", "operation": "evidence"}
+{"question": "Show the supporting passage for [term].", "operation": "evidence"}
+{"question": "Please help. Show the supporting passage for [term].", "operation": "evidence"}
+{"question": "Quote the source for [term].", "operation": "evidence"}
+{"question": "Please help. Quote the source for [term].", "operation": "evidence"}
+{"question": "How do we know the status of [term]?", "operation": "evidence"}
+{"question": "Please help. How do we know the status of [term]?", "operation": "evidence"}
+{"question": "What is the evidence for its state?", "operation": "evidence"}
+{"question": "Please help. What is the evidence for its state?", "operation": "evidence"}
+{"question": "Find the report supporting [term].", "operation": "evidence"}
+{"question": "Please help. Find the report supporting [term].", "operation": "evidence"}
+{"question": "Give me a citation for [term].", "operation": "evidence"}
+{"question": "Please help. Give me a citation for [term].", "operation": "evidence"}
+{"question": "What does [term] mean?", "operation": "resolve"}
+{"question": "Please help. What does [term] mean?", "operation": "resolve"}
+{"question": "What is [term] short for?", "operation": "resolve"}
+{"question": "Please help. What is [term] short for?", "operation": "resolve"}
+{"question": "Resolve [term] to its full name.", "operation": "resolve"}
+{"question": "Please help. Resolve [term] to its full name.", "operation": "resolve"}
+{"question": "Look up [term] in the glossary.", "operation": "resolve"}
+{"question": "Please help. Look up [term] in the glossary.", "operation": "resolve"}
+{"question": "Who is [term]?", "operation": "resolve"}
+{"question": "Please help. Who is [term]?", "operation": "resolve"}
+{"question": "What is the real name of [term]?", "operation": "resolve"}
+{"question": "Please help. What is the real name of [term]?", "operation": "resolve"}
+{"question": "What does [term] refer to?", "operation": "resolve"}
+{"question": "Please help. What does [term] refer to?", "operation": "resolve"}
+{"question": "Define [term].", "operation": "resolve"}
+{"question": "Please help. Define [term].", "operation": "resolve"}
+{"question": "What identifier does [term] represent?", "operation": "resolve"}
+{"question": "Please help. What identifier does [term] represent?", "operation": "resolve"}
+{"question": "Expand the alias [term].", "operation": "resolve"}
+{"question": "Please help. Expand the alias [term].", "operation": "resolve"}
+{"question": "Which thing is [term]?", "operation": "resolve"}
+{"question": "Please help. Which thing is [term]?", "operation": "resolve"}
+{"question": "Identify [term].", "operation": "resolve"}
+{"question": "Please help. Identify [term].", "operation": "resolve"}
+{"question": "Count [term] records.", "operation": "count"}
+{"question": "Please help. Count [term] records.", "operation": "count"}
+{"question": "How many [term] are there?", "operation": "count"}
+{"question": "Please help. How many [term] are there?", "operation": "count"}
+{"question": "What number of nodes are tagged [term]?", "operation": "count"}
+{"question": "Please help. What number of nodes are tagged [term]?", "operation": "count"}
+{"question": "How many items are in [term]?", "operation": "count"}
+{"question": "Please help. How many items are in [term]?", "operation": "count"}
+{"question": "What is the size of [term]?", "operation": "count"}
+{"question": "Please help. What is the size of [term]?", "operation": "count"}
+{"question": "Give the total for [term].", "operation": "count"}
+{"question": "Please help. Give the total for [term].", "operation": "count"}
+{"question": "What is the cardinality of [term]?", "operation": "count"}
+{"question": "Please help. What is the cardinality of [term]?", "operation": "count"}
+{"question": "I want a count of [term] records.", "operation": "count"}
+{"question": "Please help. I want a count of [term] records.", "operation": "count"}
+{"question": "Tally up [term].", "operation": "count"}
+{"question": "Please help. Tally up [term].", "operation": "count"}
+{"question": "Count entries of type [term].", "operation": "count"}
+{"question": "Please help. Count entries of type [term].", "operation": "count"}
+{"question": "How big is the [term] group?", "operation": "count"}
+{"question": "Please help. How big is the [term] group?", "operation": "count"}
+{"question": "I only need the number of [term].", "operation": "count"}
+{"question": "Please help. I only need the number of [term].", "operation": "count"}
+{"question": "List the identifiers for [term].", "operation": "list"}
+{"question": "Please help. List the identifiers for [term].", "operation": "list"}
+{"question": "Get the IDs of all [term].", "operation": "list"}
+{"question": "Please help. Get the IDs of all [term].", "operation": "list"}
+{"question": "Which records belong to [term]?", "operation": "list"}
+{"question": "Please help. Which records belong to [term]?", "operation": "list"}
+{"question": "Enumerate [term] keys.", "operation": "list"}
+{"question": "Please help. Enumerate [term] keys.", "operation": "list"}
+{"question": "Give me every [term] identifier.", "operation": "list"}
+{"question": "Please help. Give me every [term] identifier.", "operation": "list"}
+{"question": "List all members of [term].", "operation": "list"}
+{"question": "Please help. List all members of [term].", "operation": "list"}
+{"question": "Who belongs to [term]?", "operation": "list"}
+{"question": "Please help. Who belongs to [term]?", "operation": "list"}
+{"question": "Which IDs are tagged [term]?", "operation": "list"}
+{"question": "Please help. Which IDs are tagged [term]?", "operation": "list"}
+{"question": "Return keys for [term].", "operation": "list"}
+{"question": "Please help. Return keys for [term].", "operation": "list"}
+{"question": "Show all [term] entries.", "operation": "list"}
+{"question": "Please help. Show all [term] entries.", "operation": "list"}
+{"question": "Print a roster for [term].", "operation": "list"}
+{"question": "Please help. Print a roster for [term].", "operation": "list"}
+{"question": "Which objects have type [term]?", "operation": "list"}
+{"question": "Please help. Which objects have type [term]?", "operation": "list"}
+{"question": "Where does [term] point?", "operation": "related"}
+{"question": "Please help. Where does [term] point?", "operation": "related"}
+{"question": "What is linked from [term]?", "operation": "related"}
+{"question": "Please help. What is linked from [term]?", "operation": "related"}
+{"question": "Show outgoing links for [term].", "operation": "related"}
+{"question": "Please help. Show outgoing links for [term].", "operation": "related"}
+{"question": "List destinations from [term].", "operation": "related"}
+{"question": "Please help. List destinations from [term].", "operation": "related"}
+{"question": "Get all successors of [term].", "operation": "related"}
+{"question": "Please help. Get all successors of [term].", "operation": "related"}
+{"question": "Which objects does [term] lead to?", "operation": "related"}
+{"question": "Please help. Which objects does [term] lead to?", "operation": "related"}
+{"question": "Find outgoing neighbors of [term].", "operation": "related"}
+{"question": "Please help. Find outgoing neighbors of [term].", "operation": "related"}
+{"question": "Follow one hop from [term].", "operation": "related"}
+{"question": "Please help. Follow one hop from [term].", "operation": "related"}
+{"question": "Give me the targets of [term].", "operation": "related"}
+{"question": "Please help. Give me the targets of [term].", "operation": "related"}
+{"question": "Which records does [term] connect to?", "operation": "related"}
+{"question": "Please help. Which records does [term] connect to?", "operation": "related"}
+{"question": "What does it point to?", "operation": "related"}
+{"question": "Please help. What does it point to?", "operation": "related"}
+{"question": "Show outbound relationships from [term].", "operation": "related"}
+{"question": "Please help. Show outbound relationships from [term].", "operation": "related"}
+{"question": "What labels exist?", "operation": "schema"}
+{"question": "Please help. What labels exist?", "operation": "schema"}
+{"question": "List all node labels.", "operation": "schema"}
+{"question": "Please help. List all node labels.", "operation": "schema"}
+{"question": "What is the schema?", "operation": "schema"}
+{"question": "Please help. What is the schema?", "operation": "schema"}
+{"question": "Show available labels.", "operation": "schema"}
+{"question": "Please help. Show available labels.", "operation": "schema"}
+{"question": "Which node types exist?", "operation": "schema"}
+{"question": "Please help. Which node types exist?", "operation": "schema"}
+{"question": "What kinds of nodes can I query?", "operation": "schema"}
+{"question": "Please help. What kinds of nodes can I query?", "operation": "schema"}
+{"question": "Describe the schema labels.", "operation": "schema"}
+{"question": "Please help. Describe the schema labels.", "operation": "schema"}
+{"question": "Enumerate the database labels.", "operation": "schema"}
+{"question": "Please help. Enumerate the database labels.", "operation": "schema"}
+{"question": "List the types of nodes.", "operation": "schema"}
+{"question": "Please help. List the types of nodes.", "operation": "schema"}
+{"question": "Which labels can I use?", "operation": "schema"}
+{"question": "Please help. Which labels can I use?", "operation": "schema"}
+{"question": "Get the graph schema.", "operation": "schema"}
+{"question": "Please help. Get the graph schema.", "operation": "schema"}
+{"question": "Show the label catalog.", "operation": "schema"}
+{"question": "Please help. Show the label catalog.", "operation": "schema"}
+{"question": "Fetch the record for [term].", "operation": "recall"}
+{"question": "Please help. Fetch the record for [term].", "operation": "recall"}
+{"question": "Recall [term] by ID.", "operation": "recall"}
+{"question": "Please help. Recall [term] by ID.", "operation": "recall"}
+{"question": "Read the node [term].", "operation": "recall"}
+{"question": "Please help. Read the node [term].", "operation": "recall"}
+{"question": "Show all fields of [term].", "operation": "recall"}
+{"question": "Please help. Show all fields of [term].", "operation": "recall"}
+{"question": "Retrieve [term] by key.", "operation": "recall"}
+{"question": "Please help. Retrieve [term] by key.", "operation": "recall"}
+{"question": "Get the full record for [term].", "operation": "recall"}
+{"question": "Please help. Get the full record for [term].", "operation": "recall"}
+{"question": "Return the exact node [term].", "operation": "recall"}
+{"question": "Please help. Return the exact node [term].", "operation": "recall"}
+{"question": "Show the stored properties of [term].", "operation": "recall"}
+{"question": "Please help. Show the stored properties of [term].", "operation": "recall"}
+{"question": "Load [term] from the database.", "operation": "recall"}
+{"question": "Please help. Load [term] from the database.", "operation": "recall"}
+{"question": "Recall the item called [term].", "operation": "recall"}
+{"question": "Please help. Recall the item called [term].", "operation": "recall"}
+{"question": "Fetch the object named [term].", "operation": "recall"}
+{"question": "Please help. Fetch the object named [term].", "operation": "recall"}
+{"question": "Retrieve the complete entry for [term].", "operation": "recall"}
+{"question": "Please help. Retrieve the complete entry for [term].", "operation": "recall"}
+{"question": "Search for [term].", "operation": "discover"}
+{"question": "Please help. Search for [term].", "operation": "discover"}
+{"question": "Find similar records about [term].", "operation": "discover"}
+{"question": "Please help. Find similar records about [term].", "operation": "discover"}
+{"question": "Discover items related to [term].", "operation": "discover"}
+{"question": "Please help. Discover items related to [term].", "operation": "discover"}
+{"question": "What matches the phrase [term]?", "operation": "discover"}
+{"question": "Please help. What matches the phrase [term]?", "operation": "discover"}
+{"question": "Look for documents mentioning [term].", "operation": "discover"}
+{"question": "Please help. Look for documents mentioning [term].", "operation": "discover"}
+{"question": "Find things like [term].", "operation": "discover"}
+{"question": "Please help. Find things like [term].", "operation": "discover"}
+{"question": "Search by topic [term].", "operation": "discover"}
+{"question": "Please help. Search by topic [term].", "operation": "discover"}
+{"question": "Show search results for [term].", "operation": "discover"}
+{"question": "Please help. Show search results for [term].", "operation": "discover"}
+{"question": "Find relevant entries for [term].", "operation": "discover"}
+{"question": "Please help. Find relevant entries for [term].", "operation": "discover"}
+{"question": "Retrieve similar content about [term].", "operation": "discover"}
+{"question": "Please help. Retrieve similar content about [term].", "operation": "discover"}
+{"question": "Look for matches to [term].", "operation": "discover"}
+{"question": "Please help. Look for matches to [term].", "operation": "discover"}
+{"question": "Which records mention [term]?", "operation": "discover"}
+{"question": "Please help. Which records mention [term]?", "operation": "discover"}
+{"question": "Save [term].", "operation": "store"}
+{"question": "Please help. Save [term].", "operation": "store"}
+{"question": "Remember [term].", "operation": "store"}
+{"question": "Please help. Remember [term].", "operation": "store"}
+{"question": "Create a record called [term].", "operation": "store"}
+{"question": "Please help. Create a record called [term].", "operation": "store"}
+{"question": "Write [term] into the database.", "operation": "store"}
+{"question": "Please help. Write [term] into the database.", "operation": "store"}
+{"question": "Store a new item [term].", "operation": "store"}
+{"question": "Please help. Store a new item [term].", "operation": "store"}
+{"question": "Add a node [term].", "operation": "store"}
+{"question": "Please help. Add a node [term].", "operation": "store"}
+{"question": "Save this information [term].", "operation": "store"}
+{"question": "Please help. Save this information [term].", "operation": "store"}
+{"question": "Insert [term].", "operation": "store"}
+{"question": "Please help. Insert [term].", "operation": "store"}
+{"question": "Persist [term] as a record.", "operation": "store"}
+{"question": "Please help. Persist [term] as a record.", "operation": "store"}
+{"question": "Keep a note called [term].", "operation": "store"}
+{"question": "Please help. Keep a note called [term].", "operation": "store"}
+{"question": "Record a new fact [term].", "operation": "store"}
+{"question": "Please help. Record a new fact [term].", "operation": "store"}
+{"question": "Make a new [term].", "operation": "store"}
+{"question": "Please help. Make a new [term].", "operation": "store"}
+{"question": "Link [term] to [term].", "operation": "link"}
+{"question": "Please help. Link [term] to [term].", "operation": "link"}
+{"question": "Add a relationship between [term] and [term].", "operation": "link"}
+{"question": "Please help. Add a relationship between [term] and [term].", "operation": "link"}
+{"question": "Connect [term] and [term].", "operation": "link"}
+{"question": "Please help. Connect [term] and [term].", "operation": "link"}
+{"question": "Make [term] point to [term].", "operation": "link"}
+{"question": "Please help. Make [term] point to [term].", "operation": "link"}
+{"question": "Create an edge from [term] to [term].", "operation": "link"}
+{"question": "Please help. Create an edge from [term] to [term].", "operation": "link"}
+{"question": "Associate [term] with [term].", "operation": "link"}
+{"question": "Please help. Associate [term] with [term].", "operation": "link"}
+{"question": "Attach [term] to [term].", "operation": "link"}
+{"question": "Please help. Attach [term] to [term].", "operation": "link"}
+{"question": "Add an outgoing link to [term].", "operation": "link"}
+{"question": "Please help. Add an outgoing link to [term].", "operation": "link"}
+{"question": "Connect these two records.", "operation": "link"}
+{"question": "Please help. Connect these two records.", "operation": "link"}
+{"question": "Create a relationship to [term].", "operation": "link"}
+{"question": "Please help. Create a relationship to [term].", "operation": "link"}
+{"question": "Write a link from [term] to [term].", "operation": "link"}
+{"question": "Please help. Write a link from [term] to [term].", "operation": "link"}
+{"question": "Relate [term] and [term].", "operation": "link"}
+{"question": "Please help. Relate [term] and [term].", "operation": "link"}
+{"question": "List my tasks.", "operation": "tasks"}
+{"question": "Please help. List my tasks.", "operation": "tasks"}
+{"question": "Create a task for [term].", "operation": "tasks"}
+{"question": "Please help. Create a task for [term].", "operation": "tasks"}
+{"question": "Open a new task.", "operation": "tasks"}
+{"question": "Please help. Open a new task.", "operation": "tasks"}
+{"question": "Complete my task [term].", "operation": "tasks"}
+{"question": "Please help. Complete my task [term].", "operation": "tasks"}
+{"question": "Show my pending tasks.", "operation": "tasks"}
+{"question": "Please help. Show my pending tasks.", "operation": "tasks"}
+{"question": "Update task [term].", "operation": "tasks"}
+{"question": "Please help. Update task [term].", "operation": "tasks"}
+{"question": "What tasks are due?", "operation": "tasks"}
+{"question": "Please help. What tasks are due?", "operation": "tasks"}
+{"question": "Mark the task done.", "operation": "tasks"}
+{"question": "Please help. Mark the task done.", "operation": "tasks"}
+{"question": "Add [term] to my task list.", "operation": "tasks"}
+{"question": "Please help. Add [term] to my task list.", "operation": "tasks"}
+{"question": "Show my tasks.", "operation": "tasks"}
+{"question": "Please help. Show my tasks.", "operation": "tasks"}
+{"question": "Finish the task [term].", "operation": "tasks"}
+{"question": "Please help. Finish the task [term].", "operation": "tasks"}
+{"question": "Get my task list.", "operation": "tasks"}
+{"question": "Please help. Get my task list.", "operation": "tasks"}
+{"question": "Check [term] for me.", "operation": "clarify"}
+{"question": "Please help. Check [term] for me.", "operation": "clarify"}
+{"question": "Show me something about [term].", "operation": "clarify"}
+{"question": "Please help. Show me something about [term].", "operation": "clarify"}
+{"question": "Can you look into [term]?", "operation": "clarify"}
+{"question": "Please help. Can you look into [term]?", "operation": "clarify"}
+{"question": "What about [term]?", "operation": "clarify"}
+{"question": "Please help. What about [term]?", "operation": "clarify"}
+{"question": "Tell me about [term].", "operation": "clarify"}
+{"question": "Please help. Tell me about [term].", "operation": "clarify"}
+{"question": "Is it [term] or [term]?", "operation": "clarify"}
+{"question": "Please help. Is it [term] or [term]?", "operation": "clarify"}
+{"question": "What state is [term] or [term] in?", "operation": "clarify"}
+{"question": "Please help. What state is [term] or [term] in?", "operation": "clarify"}
+{"question": "Check either [term] or [term].", "operation": "clarify"}
+{"question": "Please help. Check either [term] or [term].", "operation": "clarify"}
+{"question": "Get details on [term].", "operation": "clarify"}
+{"question": "Please help. Get details on [term].", "operation": "clarify"}
+{"question": "Help me with [term].", "operation": "clarify"}
+{"question": "Please help. Help me with [term].", "operation": "clarify"}
+{"question": "Use one of [term] and [term].", "operation": "clarify"}
+{"question": "Please help. Use one of [term] and [term].", "operation": "clarify"}
+{"question": "What information is there about [term]?", "operation": "clarify"}
+{"question": "Please help. What information is there about [term]?", "operation": "clarify"}
+{"question": "Do not fetch [term].", "operation": "skip"}
+{"question": "Please help. Do not fetch [term].", "operation": "skip"}
+{"question": "Never mind about [term].", "operation": "skip"}
+{"question": "Please help. Never mind about [term].", "operation": "skip"}
+{"question": "Cancel the lookup of [term].", "operation": "skip"}
+{"question": "Please help. Cancel the lookup of [term].", "operation": "skip"}
+{"question": "Explain how to list [term].", "operation": "skip"}
+{"question": "Please help. Explain how to list [term].", "operation": "skip"}
+{"question": "How would I count [term] myself?", "operation": "skip"}
+{"question": "Please help. How would I count [term] myself?", "operation": "skip"}
+{"question": "I no longer need the status of [term].", "operation": "skip"}
+{"question": "Please help. I no longer need the status of [term].", "operation": "skip"}
+{"question": "Forget it.", "operation": "skip"}
+{"question": "Please help. Forget it.", "operation": "skip"}
+{"question": "Delete [term].", "operation": "skip"}
+{"question": "Please help. Delete [term].", "operation": "skip"}
+{"question": "Change [term] to done.", "operation": "skip"}
+{"question": "Please help. Change [term] to done.", "operation": "skip"}
+{"question": "Skip the status of [term].", "operation": "skip"}
+{"question": "Please help. Skip the status of [term].", "operation": "skip"}
+{"question": "What is a graph?", "operation": "skip"}
+{"question": "Please help. What is a graph?", "operation": "skip"}
+{"question": "How do I use Cypher?", "operation": "skip"}
+{"question": "Please help. How do I use Cypher?", "operation": "skip"}
+{"question": "Give the primary name for the alias [term].", "operation": "resolve"}
+{"question": "Whose alias is [term]?", "operation": "resolve"}
+{"question": "Which entity has the alternate name [term]?", "operation": "resolve"}
+{"question": "Map the nickname [term] to a single entity.", "operation": "resolve"}
+{"question": "What is the identity of the object called [term]?", "operation": "resolve"}
+{"question": "What does the name [term] designate?", "operation": "resolve"}
+{"question": "Which record is known by the abbreviation [term]?", "operation": "resolve"}
+{"question": "Find the owner of nickname [term].", "operation": "resolve"}
+{"question": "Identify the person the word [term] refers to.", "operation": "resolve"}
+{"question": "Return the canonical key for alias [term].", "operation": "resolve"}
+{"question": "What exactly is meant by the term [term]?", "operation": "resolve"}
+{"question": "Can you tell me who [term] is?", "operation": "resolve"}
+{"question": "Give all targets reached from [term].", "operation": "related"}
+{"question": "Whose record is connected from [term]?", "operation": "related"}
+{"question": "Which entity is a successor to [term]?", "operation": "related"}
+{"question": "Follow the edges from [term] to other entities.", "operation": "related"}
+{"question": "What is directly accessible from [term]?", "operation": "related"}
+{"question": "What is the destination of the link out of [term]?", "operation": "related"}
+{"question": "Which records have a connection from [term]?", "operation": "related"}
+{"question": "Find each outgoing neighbor of [term].", "operation": "related"}
+{"question": "Identify the objects that [term] links out to.", "operation": "related"}
+{"question": "Return keys at the far end of outgoing links on [term].", "operation": "related"}
+{"question": "What is adjacent to [term] in the outbound direction?", "operation": "related"}
+{"question": "Can you tell me where [term] leads?", "operation": "related"}
+{"question": "Give all keys of type [term].", "operation": "list"}
+{"question": "Which are the elements in the group [term]?", "operation": "list"}
+{"question": "Which entities belong in class [term]?", "operation": "list"}
+{"question": "Map the category [term] to its members.", "operation": "list"}
+{"question": "What are the identities of all nodes of type [term]?", "operation": "list"}
+{"question": "What is the list of [term] objects?", "operation": "list"}
+{"question": "Which entries carry the label [term]?", "operation": "list"}
+{"question": "Find every individual member of [term].", "operation": "list"}
+{"question": "Identify all nodes tagged [term].", "operation": "list"}
+{"question": "Return all keys for the [term] classification.", "operation": "list"}
+{"question": "What is in the category [term]?", "operation": "list"}
+{"question": "Can you show every [term] instance?", "operation": "list"}
+{"question": "Give the entire node for [term].", "operation": "recall"}
+{"question": "What properties does [term] have?", "operation": "recall"}
+{"question": "Can you print every stored field on [term]?", "operation": "recall"}
+{"question": "Return the complete saved details of [term].", "operation": "recall"}
+{"question": "What is the full content of record [term]?", "operation": "recall"}
+{"question": "Fetch the database object [term] in full.", "operation": "recall"}
+{"question": "Which values are stored in the [term] record?", "operation": "recall"}
+{"question": "Find and return the whole object [term].", "operation": "recall"}
+{"question": "Load the properties attached to [term].", "operation": "recall"}
+{"question": "Return the record corresponding to key [term].", "operation": "recall"}
+{"question": "What are all the fields on [term]?", "operation": "recall"}
+{"question": "Can you get the exact node for [term]?", "operation": "recall"}
+{"question": "Read back the current state of the [term].", "operation": "now"}
+{"question": "Read back the source for the current state of the [term].", "operation": "evidence"}
+{"question": "Read back the complete record of the [term].", "operation": "recall"}
+{"question": "Read back the full state history of the [term].", "operation": "history"}
+{"question": "Read back the latest status for [term].", "operation": "now"}
+{"question": "Read back the evidence supporting the status for [term].", "operation": "evidence"}
+{"question": "Read back the properties saved for [term].", "operation": "recall"}
+{"question": "Read back the timeline of status updates for [term].", "operation": "history"}
+{"question": "Read back the condition of the [term] today.", "operation": "now"}
+{"question": "Read back the report on the condition of the [term].", "operation": "evidence"}
+{"question": "Read back every stored field of the [term].", "operation": "recall"}
+{"question": "Read back how the [term] changed over time.", "operation": "history"}
+{"question": "Read back how [term] is doing right now.", "operation": "now"}
+{"question": "Read back how we know the current state of [term].", "operation": "evidence"}
+{"question": "Read back all attributes recorded for [term].", "operation": "recall"}
+{"question": "Read back each change in the state of [term].", "operation": "history"}
+{"question": "Read back the current status value on the [term].", "operation": "now"}
+{"question": "Read back the quote backing the status of the [term].", "operation": "evidence"}
+{"question": "Read back the entire node for the [term].", "operation": "recall"}
+{"question": "Read back a dated history of the [term].", "operation": "history"}
+{"question": "Read back where the [term] stands now.", "operation": "now"}
+{"question": "Read back a citation for the latest state of the [term].", "operation": "evidence"}
+{"question": "Read back the full data entry for the [term].", "operation": "recall"}
+{"question": "Read back all earlier states of the [term] in order.", "operation": "history"}
+{"question": "Fetch the current state of the [term] for me.", "operation": "now"}
+{"question": "Fetch the source for the current state of the [term] for me.", "operation": "evidence"}
+{"question": "Fetch the complete record of the [term] for me.", "operation": "recall"}
+{"question": "Fetch the full state history of the [term] for me.", "operation": "history"}
+{"question": "Fetch the latest status for [term] for me.", "operation": "now"}
+{"question": "Fetch the evidence supporting the status for [term] for me.", "operation": "evidence"}
+{"question": "Fetch the properties saved for [term] for me.", "operation": "recall"}
+{"question": "Fetch the timeline of status updates for [term] for me.", "operation": "history"}
+{"question": "Fetch the condition of the [term] today for me.", "operation": "now"}
+{"question": "Fetch the report on the condition of the [term] for me.", "operation": "evidence"}
+{"question": "Fetch every stored field of the [term] for me.", "operation": "recall"}
+{"question": "Fetch how the [term] changed over time for me.", "operation": "history"}
+{"question": "Fetch how [term] is doing right now for me.", "operation": "now"}
+{"question": "Fetch how we know the current state of [term] for me.", "operation": "evidence"}
+{"question": "Fetch all attributes recorded for [term] for me.", "operation": "recall"}
+{"question": "Fetch each change in the state of [term] for me.", "operation": "history"}
+{"question": "Fetch the current status value on the [term] for me.", "operation": "now"}
+{"question": "Fetch the quote backing the status of the [term] for me.", "operation": "evidence"}
+{"question": "Fetch the entire node for the [term] for me.", "operation": "recall"}
+{"question": "Fetch a dated history of the [term] for me.", "operation": "history"}
+{"question": "Fetch where the [term] stands now for me.", "operation": "now"}
+{"question": "Fetch a citation for the latest state of the [term] for me.", "operation": "evidence"}
+{"question": "Fetch the full data entry for the [term] for me.", "operation": "recall"}
+{"question": "Fetch all earlier states of the [term] in order for me.", "operation": "history"}
+{"question": "Can you provide the current state of the [term]?", "operation": "now"}
+{"question": "Can you provide the source for the current state of the [term]?", "operation": "evidence"}
+{"question": "Can you provide the complete record of the [term]?", "operation": "recall"}
+{"question": "Can you provide the full state history of the [term]?", "operation": "history"}
+{"question": "Can you provide the latest status for [term]?", "operation": "now"}
+{"question": "Can you provide the evidence supporting the status for [term]?", "operation": "evidence"}
+{"question": "Can you provide the properties saved for [term]?", "operation": "recall"}
+{"question": "Can you provide the timeline of status updates for [term]?", "operation": "history"}
+{"question": "Can you provide the condition of the [term] today?", "operation": "now"}
+{"question": "Can you provide the report on the condition of the [term]?", "operation": "evidence"}
+{"question": "Can you provide every stored field of the [term]?", "operation": "recall"}
+{"question": "Can you provide how the [term] changed over time?", "operation": "history"}
+{"question": "Can you provide how [term] is doing right now?", "operation": "now"}
+{"question": "Can you provide how we know the current state of [term]?", "operation": "evidence"}
+{"question": "Can you provide all attributes recorded for [term]?", "operation": "recall"}
+{"question": "Can you provide each change in the state of [term]?", "operation": "history"}
+{"question": "Can you provide the current status value on the [term]?", "operation": "now"}
+{"question": "Can you provide the quote backing the status of the [term]?", "operation": "evidence"}
+{"question": "Can you provide the entire node for the [term]?", "operation": "recall"}
+{"question": "Can you provide a dated history of the [term]?", "operation": "history"}
+{"question": "Can you provide where the [term] stands now?", "operation": "now"}
+{"question": "Can you provide a citation for the latest state of the [term]?", "operation": "evidence"}
+{"question": "Can you provide the full data entry for the [term]?", "operation": "recall"}
+{"question": "Can you provide all earlier states of the [term] in order?", "operation": "history"}
+{"question": "I would like the current state of the [term].", "operation": "now"}
+{"question": "I would like the source for the current state of the [term].", "operation": "evidence"}
+{"question": "I would like the complete record of the [term].", "operation": "recall"}
+{"question": "I would like the full state history of the [term].", "operation": "history"}
+{"question": "I would like the latest status for [term].", "operation": "now"}
+{"question": "I would like the evidence supporting the status for [term].", "operation": "evidence"}
+{"question": "I would like the properties saved for [term].", "operation": "recall"}
+{"question": "I would like the timeline of status updates for [term].", "operation": "history"}
+{"question": "I would like the condition of the [term] today.", "operation": "now"}
+{"question": "I would like the report on the condition of the [term].", "operation": "evidence"}
+{"question": "I would like every stored field of the [term].", "operation": "recall"}
+{"question": "I would like how the [term] changed over time.", "operation": "history"}
+{"question": "I would like how [term] is doing right now.", "operation": "now"}
+{"question": "I would like how we know the current state of [term].", "operation": "evidence"}
+{"question": "I would like all attributes recorded for [term].", "operation": "recall"}
+{"question": "I would like each change in the state of [term].", "operation": "history"}
+{"question": "I would like the current status value on the [term].", "operation": "now"}
+{"question": "I would like the quote backing the status of the [term].", "operation": "evidence"}
+{"question": "I would like the entire node for the [term].", "operation": "recall"}
+{"question": "I would like a dated history of the [term].", "operation": "history"}
+{"question": "I would like where the [term] stands now.", "operation": "now"}
+{"question": "I would like a citation for the latest state of the [term].", "operation": "evidence"}
+{"question": "I would like the full data entry for the [term].", "operation": "recall"}
+{"question": "I would like all earlier states of the [term] in order.", "operation": "history"}
+{"question": "Please show the current state of the [term].", "operation": "now"}
+{"question": "Please show the source for the current state of the [term].", "operation": "evidence"}
+{"question": "Please show the complete record of the [term].", "operation": "recall"}
+{"question": "Please show the full state history of the [term].", "operation": "history"}
+{"question": "Please show the latest status for [term].", "operation": "now"}
+{"question": "Please show the evidence supporting the status for [term].", "operation": "evidence"}
+{"question": "Please show the properties saved for [term].", "operation": "recall"}
+{"question": "Please show the timeline of status updates for [term].", "operation": "history"}
+{"question": "Please show the condition of the [term] today.", "operation": "now"}
+{"question": "Please show the report on the condition of the [term].", "operation": "evidence"}
+{"question": "Please show every stored field of the [term].", "operation": "recall"}
+{"question": "Please show how the [term] changed over time.", "operation": "history"}
+{"question": "Please show how [term] is doing right now.", "operation": "now"}
+{"question": "Please show how we know the current state of [term].", "operation": "evidence"}
+{"question": "Please show all attributes recorded for [term].", "operation": "recall"}
+{"question": "Please show each change in the state of [term].", "operation": "history"}
+{"question": "Please show the current status value on the [term].", "operation": "now"}
+{"question": "Please show the quote backing the status of the [term].", "operation": "evidence"}
+{"question": "Please show the entire node for the [term].", "operation": "recall"}
+{"question": "Please show a dated history of the [term].", "operation": "history"}
+{"question": "Please show where the [term] stands now.", "operation": "now"}
+{"question": "Please show a citation for the latest state of the [term].", "operation": "evidence"}
+{"question": "Please show the full data entry for the [term].", "operation": "recall"}
+{"question": "Please show all earlier states of the [term] in order.", "operation": "history"}
+{"question": "Could you get the current state of the [term] please?", "operation": "now"}
+{"question": "Could you get the source for the current state of the [term] please?", "operation": "evidence"}
+{"question": "Could you get the complete record of the [term] please?", "operation": "recall"}
+{"question": "Could you get the full state history of the [term] please?", "operation": "history"}
+{"question": "Could you get the latest status for [term] please?", "operation": "now"}
+{"question": "Could you get the evidence supporting the status for [term] please?", "operation": "evidence"}
+{"question": "Could you get the properties saved for [term] please?", "operation": "recall"}
+{"question": "Could you get the timeline of status updates for [term] please?", "operation": "history"}
+{"question": "Could you get the condition of the [term] today please?", "operation": "now"}
+{"question": "Could you get the report on the condition of the [term] please?", "operation": "evidence"}
+{"question": "Could you get every stored field of the [term] please?", "operation": "recall"}
+{"question": "Could you get how the [term] changed over time please?", "operation": "history"}
+{"question": "Could you get how [term] is doing right now please?", "operation": "now"}
+{"question": "Could you get how we know the current state of [term] please?", "operation": "evidence"}
+{"question": "Could you get all attributes recorded for [term] please?", "operation": "recall"}
+{"question": "Could you get each change in the state of [term] please?", "operation": "history"}
+{"question": "Could you get the current status value on the [term] please?", "operation": "now"}
+{"question": "Could you get the quote backing the status of the [term] please?", "operation": "evidence"}
+{"question": "Could you get the entire node for the [term] please?", "operation": "recall"}
+{"question": "Could you get a dated history of the [term] please?", "operation": "history"}
+{"question": "Could you get where the [term] stands now please?", "operation": "now"}
+{"question": "Could you get a citation for the latest state of the [term] please?", "operation": "evidence"}
+{"question": "Could you get the full data entry for the [term] please?", "operation": "recall"}
+{"question": "Could you get all earlier states of the [term] in order please?", "operation": "history"}
+{"question": "Bring up the current state of the [term].", "operation": "now"}
+{"question": "Bring up the source for the current state of the [term].", "operation": "evidence"}
+{"question": "Bring up the complete record of the [term].", "operation": "recall"}
+{"question": "Bring up the full state history of the [term].", "operation": "history"}
+{"question": "Bring up the latest status for [term].", "operation": "now"}
+{"question": "Bring up the evidence supporting the status for [term].", "operation": "evidence"}
+{"question": "Bring up the properties saved for [term].", "operation": "recall"}
+{"question": "Bring up the timeline of status updates for [term].", "operation": "history"}
+{"question": "Bring up the condition of the [term] today.", "operation": "now"}
+{"question": "Bring up the report on the condition of the [term].", "operation": "evidence"}
+{"question": "Bring up every stored field of the [term].", "operation": "recall"}
+{"question": "Bring up how the [term] changed over time.", "operation": "history"}
+{"question": "Bring up how [term] is doing right now.", "operation": "now"}
+{"question": "Bring up how we know the current state of [term].", "operation": "evidence"}
+{"question": "Bring up all attributes recorded for [term].", "operation": "recall"}
+{"question": "Bring up each change in the state of [term].", "operation": "history"}
+{"question": "Bring up the current status value on the [term].", "operation": "now"}
+{"question": "Bring up the quote backing the status of the [term].", "operation": "evidence"}
+{"question": "Bring up the entire node for the [term].", "operation": "recall"}
+{"question": "Bring up a dated history of the [term].", "operation": "history"}
+{"question": "Bring up where the [term] stands now.", "operation": "now"}
+{"question": "Bring up a citation for the latest state of the [term].", "operation": "evidence"}
+{"question": "Bring up the full data entry for the [term].", "operation": "recall"}
+{"question": "Bring up all earlier states of the [term] in order.", "operation": "history"}
+{"question": "I need to see the current state of the [term].", "operation": "now"}
+{"question": "I need to see the source for the current state of the [term].", "operation": "evidence"}
+{"question": "I need to see the complete record of the [term].", "operation": "recall"}
+{"question": "I need to see the full state history of the [term].", "operation": "history"}
+{"question": "I need to see the latest status for [term].", "operation": "now"}
+{"question": "I need to see the evidence supporting the status for [term].", "operation": "evidence"}
+{"question": "I need to see the properties saved for [term].", "operation": "recall"}
+{"question": "I need to see the timeline of status updates for [term].", "operation": "history"}
+{"question": "I need to see the condition of the [term] today.", "operation": "now"}
+{"question": "I need to see the report on the condition of the [term].", "operation": "evidence"}
+{"question": "I need to see every stored field of the [term].", "operation": "recall"}
+{"question": "I need to see how the [term] changed over time.", "operation": "history"}
+{"question": "I need to see how [term] is doing right now.", "operation": "now"}
+{"question": "I need to see how we know the current state of [term].", "operation": "evidence"}
+{"question": "I need to see all attributes recorded for [term].", "operation": "recall"}
+{"question": "I need to see each change in the state of [term].", "operation": "history"}
+{"question": "I need to see the current status value on the [term].", "operation": "now"}
+{"question": "I need to see the quote backing the status of the [term].", "operation": "evidence"}
+{"question": "I need to see the entire node for the [term].", "operation": "recall"}
+{"question": "I need to see a dated history of the [term].", "operation": "history"}
+{"question": "I need to see where the [term] stands now.", "operation": "now"}
+{"question": "I need to see a citation for the latest state of the [term].", "operation": "evidence"}
+{"question": "I need to see the full data entry for the [term].", "operation": "recall"}
+{"question": "I need to see all earlier states of the [term] in order.", "operation": "history"}

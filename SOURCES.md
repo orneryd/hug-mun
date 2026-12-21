@@ -350,3 +350,7 @@ The [original BibTeX](archive/nornicdb/docs/research/papers/persistence-semantic
 [Open model conversion, MMfreeLM and retrieval-guided generation](notes/ai-generated/weight-bridge/README.md#primary-sources-and-transfer-limits) · 21 December 2026.
 
 [Embedded MMfreeLM, Apple Metal and Qwen controls](notes/ai-generated/offline-rows/README.md#reproduce) · 21 December 2026.
+
+## Local operation models
+
+The [Heimdall assistant study bibliography](notes/ai-generated/heimdall-assistant/README.md#architecture-influences) records the classifier, subword and ternary weight references consulted on 21 December 2026.

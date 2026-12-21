@@ -1,0 +1,7 @@
+bits,round,ns_per_selection,bytes_per_selection,allocations,benchmark_peak_rss_bytes
+2,1,4002,84,1,30539776
+2,2,4133,84,1,30752768
+2,3,4146,84,1,30687232
+8,1,4087,84,1,29638656
+8,2,4119,84,1,31014912
+8,3,4057,84,1,30343168
