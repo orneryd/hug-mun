@@ -1,0 +1,6 @@
+fit vocab 1032 1032
+vocab 458851928
+complete vocab
+fit ffn 1032 1031
+ffn 471607848
+complete ffn

@@ -1,0 +1,56 @@
+// Synthetic report ledger only. No shared service, network or arbitrary queries.
+package main
+
+import (
+	"context"
+	"encoding/json"
+	"fmt"
+	"github.com/orneryd/nornicdb/pkg/nornicdb"
+	"github.com/orneryd/nornicdb/pkg/storage"
+	"os"
+)
+
+type props = map[string]any
+
+func check(e error) {
+	if e != nil {
+		panic(e)
+	}
+}
+func main() {
+	ctx := context.Background()
+	var reports []props
+	check(json.NewDecoder(os.Stdin).Decode(&reports))
+	cfg := nornicdb.DefaultConfig()
+	cfg.DeferSearchWarmup = true
+	db, e := nornicdb.Open("", cfg)
+	check(e)
+	defer db.Close()
+	s := db.GetStorage()
+	for i, r := range reports {
+		id := storage.NodeID(fmt.Sprintf("r-%d", i))
+		src := storage.NodeID(fmt.Sprintf("s-%d", i))
+		_, e := s.CreateNode(ctx, &storage.Node{ID: id, Labels: []string{"Assertion"}, Properties: r})
+		check(e)
+		_, e = s.CreateNode(ctx, &storage.Node{ID: src, Labels: []string{"Occurrence"}, Properties: props{"document": r["document"], "address": r["address"], "quote": r["quote"]}})
+		check(e)
+		check(s.CreateEdge(ctx, &storage.Edge{ID: storage.EdgeID(fmt.Sprintf("e-%d", i)), StartNode: id, EndNode: src, Type: "SUPPORTED_BY", Properties: props{}}))
+	}
+	result, err := db.GetCypherExecutor().Execute(ctx, `MATCH (a:Assertion)-[:SUPPORTED_BY]->(s:Occurrence)
+ RETURN a.scope AS scope, a.id AS id, a.subject AS subject, a.predicate AS predicate,
+ a.object AS object, a.mode AS mode, a.since AS since, a.until AS until,
+ a.recorded AS recorded, a.replaces AS replaces,
+ s.document AS document, s.address AS address, s.quote AS quote ORDER BY scope,id`, nil)
+	check(err)
+	rows := []props{}
+	for _, values := range result.Rows {
+		row := props{}
+		for i, k := range result.Columns {
+			row[k] = values[i]
+		}
+		rows = append(rows, row)
+	}
+	b, e := json.Marshal(rows)
+	check(e)
+	fmt.Println("READBACK", string(b))
+}

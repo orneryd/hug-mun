@@ -1,0 +1,971 @@
+[
+ {
+  "request": {
+   "scope": "overlap",
+   "subject": "e1",
+   "predicate": "state",
+   "target": null,
+   "at": 5,
+   "known": 10,
+   "rule": "one"
+  },
+  "status": "contradiction",
+  "reason": "opposing_claims",
+  "basis": [
+   "a",
+   "b"
+  ],
+  "values": [],
+  "evidence": [
+   {
+    "address": "turn-1",
+    "document": "doc-a",
+    "id": "a",
+    "mode": "assert",
+    "object": "open",
+    "predicate": "state",
+    "quote": "e1 state open",
+    "recorded": 1,
+    "replaces": "",
+    "scope": "overlap",
+    "since": 1,
+    "subject": "e1",
+    "until": 20
+   },
+   {
+    "address": "turn-1",
+    "document": "doc-b",
+    "id": "b",
+    "mode": "assert",
+    "object": "closed",
+    "predicate": "state",
+    "quote": "e1 state closed",
+    "recorded": 1,
+    "replaces": "",
+    "scope": "overlap",
+    "since": 1,
+    "subject": "e1",
+    "until": 20
+   }
+  ],
+  "question": "e1 / state at 5. Which account applies, or is a correction missing?"
+ },
+ {
+  "request": {
+   "scope": "denial",
+   "subject": "e1",
+   "predicate": "state",
+   "target": null,
+   "at": 5,
+   "known": 10,
+   "rule": "one"
+  },
+  "status": "contradiction",
+  "reason": "opposing_claims",
+  "basis": [
+   "a",
+   "b"
+  ],
+  "values": [],
+  "evidence": [
+   {
+    "address": "turn-1",
+    "document": "doc-a",
+    "id": "a",
+    "mode": "assert",
+    "object": "open",
+    "predicate": "state",
+    "quote": "e1 state open",
+    "recorded": 1,
+    "replaces": "",
+    "scope": "denial",
+    "since": 1,
+    "subject": "e1",
+    "until": 20
+   },
+   {
+    "address": "turn-1",
+    "document": "doc-b",
+    "id": "b",
+    "mode": "deny",
+    "object": "open",
+    "predicate": "state",
+    "quote": "e1 is not open",
+    "recorded": 1,
+    "replaces": "",
+    "scope": "denial",
+    "since": 1,
+    "subject": "e1",
+    "until": 20
+   }
+  ],
+  "question": "e1 / state at 5. Which account applies, or is a correction missing?"
+ },
+ {
+  "request": {
+   "scope": "shared",
+   "subject": "e1",
+   "predicate": "state",
+   "target": null,
+   "at": 5,
+   "known": 10,
+   "rule": "one"
+  },
+  "status": "supported",
+  "reason": "direct",
+  "basis": [
+   "a",
+   "b"
+  ],
+  "values": [
+   "open"
+  ],
+  "evidence": [
+   {
+    "address": "turn-1",
+    "document": "doc-a",
+    "id": "a",
+    "mode": "assert",
+    "object": "open",
+    "predicate": "state",
+    "quote": "e1 state open",
+    "recorded": 1,
+    "replaces": "",
+    "scope": "shared",
+    "since": 1,
+    "subject": "e1",
+    "until": 20
+   },
+   {
+    "address": "turn-1",
+    "document": "doc-b",
+    "id": "b",
+    "mode": "assert",
+    "object": "open",
+    "predicate": "state",
+    "quote": "e1 state open",
+    "recorded": 1,
+    "replaces": "",
+    "scope": "shared",
+    "since": 1,
+    "subject": "e1",
+    "until": 20
+   }
+  ],
+  "question": null
+ },
+ {
+  "request": {
+   "scope": "handoff",
+   "subject": "e1",
+   "predicate": "state",
+   "target": null,
+   "at": 5,
+   "known": 10,
+   "rule": "one"
+  },
+  "status": "supported",
+  "reason": "direct",
+  "basis": [
+   "b"
+  ],
+  "values": [
+   "closed"
+  ],
+  "evidence": [
+   {
+    "address": "turn-1",
+    "document": "doc-a",
+    "id": "a",
+    "mode": "assert",
+    "object": "open",
+    "predicate": "state",
+    "quote": "e1 state open",
+    "recorded": 1,
+    "replaces": "",
+    "scope": "handoff",
+    "since": 1,
+    "subject": "e1",
+    "until": 5
+   },
+   {
+    "address": "turn-1",
+    "document": "doc-b",
+    "id": "b",
+    "mode": "assert",
+    "object": "closed",
+    "predicate": "state",
+    "quote": "e1 state closed",
+    "recorded": 1,
+    "replaces": "",
+    "scope": "handoff",
+    "since": 5,
+    "subject": "e1",
+    "until": 20
+   }
+  ],
+  "question": null
+ },
+ {
+  "request": {
+   "scope": "alternative",
+   "subject": "e1",
+   "predicate": "state",
+   "target": null,
+   "at": 5,
+   "known": 10,
+   "rule": "one"
+  },
+  "status": "unknown",
+  "reason": "incomplete_support",
+  "basis": [
+   "b"
+  ],
+  "values": [],
+  "evidence": [
+   {
+    "address": "turn-1",
+    "document": "doc-a",
+    "id": "a",
+    "mode": "assert",
+    "object": "open",
+    "predicate": "state",
+    "quote": "e1 state open",
+    "recorded": 1,
+    "replaces": "",
+    "scope": "alternative",
+    "since": 1,
+    "subject": "e1",
+    "until": 20
+   },
+   {
+    "address": "turn-1",
+    "document": "doc-b",
+    "id": "b",
+    "mode": "possible",
+    "object": "closed",
+    "predicate": "state",
+    "quote": "e1 state closed",
+    "recorded": 1,
+    "replaces": "",
+    "scope": "alternative",
+    "since": 1,
+    "subject": "e1",
+    "until": 20
+   }
+  ],
+  "question": "e1 / state at 5. Can you verify the source, qualification and effective interval?"
+ },
+ {
+  "request": {
+   "scope": "reversed",
+   "subject": "e1",
+   "predicate": "state",
+   "target": null,
+   "at": 5,
+   "known": 10,
+   "rule": "one"
+  },
+  "status": "paradox",
+  "reason": "invalid_interval",
+  "basis": [
+   "a"
+  ],
+  "values": [],
+  "evidence": [
+   {
+    "address": "turn-1",
+    "document": "doc-a",
+    "id": "a",
+    "mode": "assert",
+    "object": "open",
+    "predicate": "state",
+    "quote": "e1 state open",
+    "recorded": 1,
+    "replaces": "",
+    "scope": "reversed",
+    "since": 9,
+    "subject": "e1",
+    "until": 4
+   }
+  ],
+  "question": "e1 / state at 5. Which boundary of a needs correction?"
+ },
+ {
+  "request": {
+   "scope": "missing",
+   "subject": "e1",
+   "predicate": "state",
+   "target": null,
+   "at": 5,
+   "known": 10,
+   "rule": "one"
+  },
+  "status": "unknown",
+  "reason": "incomplete_support",
+  "basis": [
+   "a"
+  ],
+  "values": [],
+  "evidence": [
+   {
+    "address": "turn-1",
+    "document": "doc-a",
+    "id": "a",
+    "mode": "assert",
+    "object": "open",
+    "predicate": "state",
+    "quote": "",
+    "recorded": 1,
+    "replaces": "",
+    "scope": "missing",
+    "since": 1,
+    "subject": "e1",
+    "until": 20
+   }
+  ],
+  "question": "e1 / state at 5. Can you verify the source, qualification and effective interval?"
+ },
+ {
+  "request": {
+   "scope": "unbound",
+   "subject": "e1",
+   "predicate": "state",
+   "target": null,
+   "at": 5,
+   "known": 10,
+   "rule": "one"
+  },
+  "status": "unknown",
+  "reason": "no_positive_support",
+  "basis": [],
+  "values": [],
+  "evidence": [],
+  "question": "e1 / state at 5. What evidence establishes the requested relation?"
+ },
+ {
+  "request": {
+   "scope": "plan",
+   "subject": "e1",
+   "predicate": "state",
+   "target": null,
+   "at": 5,
+   "known": 10,
+   "rule": "one"
+  },
+  "status": "unknown",
+  "reason": "incomplete_support",
+  "basis": [
+   "a"
+  ],
+  "values": [],
+  "evidence": [
+   {
+    "address": "turn-1",
+    "document": "doc-a",
+    "id": "a",
+    "mode": "intent",
+    "object": "open",
+    "predicate": "state",
+    "quote": "e1 state open",
+    "recorded": 1,
+    "replaces": "",
+    "scope": "plan",
+    "since": 1,
+    "subject": "e1",
+    "until": 20
+   }
+  ],
+  "question": "e1 / state at 5. Can you verify the source, qualification and effective interval?"
+ },
+ {
+  "request": {
+   "scope": "partial",
+   "subject": "e1",
+   "predicate": "state",
+   "target": null,
+   "at": 5,
+   "known": 10,
+   "rule": "one"
+  },
+  "status": "unknown",
+  "reason": "incomplete",
+  "basis": [],
+  "values": [],
+  "evidence": [
+   {
+    "address": "turn-1",
+    "document": "doc-a",
+    "id": "a",
+    "mode": "assert",
+    "object": "open",
+    "predicate": "state",
+    "quote": "e1 state open",
+    "recorded": 1,
+    "replaces": "",
+    "scope": "partial",
+    "since": 1,
+    "subject": "e1",
+    "until": 20
+   }
+  ],
+  "question": "e1 / state at 5. Can you provide the missing records?"
+ },
+ {
+  "request": {
+   "scope": "distinct",
+   "subject": "e1",
+   "predicate": "state",
+   "target": null,
+   "at": 5,
+   "known": 10,
+   "rule": "one"
+  },
+  "status": "supported",
+  "reason": "direct",
+  "basis": [
+   "a"
+  ],
+  "values": [
+   "open"
+  ],
+  "evidence": [
+   {
+    "address": "turn-1",
+    "document": "doc-a",
+    "id": "a",
+    "mode": "assert",
+    "object": "open",
+    "predicate": "state",
+    "quote": "e1 state open",
+    "recorded": 1,
+    "replaces": "",
+    "scope": "distinct",
+    "since": 1,
+    "subject": "e1",
+    "until": 20
+   }
+  ],
+  "question": null
+ },
+ {
+  "request": {
+   "scope": "plural",
+   "subject": "e1",
+   "predicate": "member",
+   "target": null,
+   "at": 5,
+   "known": 10,
+   "rule": "many"
+  },
+  "status": "supported",
+  "reason": "direct",
+  "basis": [
+   "a",
+   "b"
+  ],
+  "values": [
+   "ari",
+   "sam"
+  ],
+  "evidence": [
+   {
+    "address": "turn-1",
+    "document": "doc-a",
+    "id": "a",
+    "mode": "assert",
+    "object": "ari",
+    "predicate": "member",
+    "quote": "e1 member ari",
+    "recorded": 1,
+    "replaces": "",
+    "scope": "plural",
+    "since": 1,
+    "subject": "e1",
+    "until": 20
+   },
+   {
+    "address": "turn-1",
+    "document": "doc-b",
+    "id": "b",
+    "mode": "assert",
+    "object": "sam",
+    "predicate": "member",
+    "quote": "e1 member sam",
+    "recorded": 1,
+    "replaces": "",
+    "scope": "plural",
+    "since": 1,
+    "subject": "e1",
+    "until": 20
+   }
+  ],
+  "question": null
+ },
+ {
+  "request": {
+   "scope": "correction",
+   "subject": "e1",
+   "predicate": "state",
+   "target": null,
+   "at": 5,
+   "known": 10,
+   "rule": "one"
+  },
+  "status": "supported",
+  "reason": "direct",
+  "basis": [
+   "b"
+  ],
+  "values": [
+   "closed"
+  ],
+  "evidence": [
+   {
+    "address": "turn-1",
+    "document": "doc-a",
+    "id": "a",
+    "mode": "assert",
+    "object": "open",
+    "predicate": "state",
+    "quote": "e1 state open",
+    "recorded": 1,
+    "replaces": "",
+    "scope": "correction",
+    "since": 1,
+    "subject": "e1",
+    "until": 20
+   },
+   {
+    "address": "turn-1",
+    "document": "doc-b",
+    "id": "b",
+    "mode": "assert",
+    "object": "closed",
+    "predicate": "state",
+    "quote": "e1 state closed",
+    "recorded": 8,
+    "replaces": "a",
+    "scope": "correction",
+    "since": 4,
+    "subject": "e1",
+    "until": 20
+   }
+  ],
+  "question": null
+ },
+ {
+  "request": {
+   "scope": "correction",
+   "subject": "e1",
+   "predicate": "state",
+   "target": null,
+   "at": 5,
+   "known": 7,
+   "rule": "one"
+  },
+  "status": "supported",
+  "reason": "direct",
+  "basis": [
+   "a"
+  ],
+  "values": [
+   "open"
+  ],
+  "evidence": [
+   {
+    "address": "turn-1",
+    "document": "doc-a",
+    "id": "a",
+    "mode": "assert",
+    "object": "open",
+    "predicate": "state",
+    "quote": "e1 state open",
+    "recorded": 1,
+    "replaces": "",
+    "scope": "correction",
+    "since": 1,
+    "subject": "e1",
+    "until": 20
+   }
+  ],
+  "question": null
+ },
+ {
+  "request": {
+   "scope": "correction",
+   "subject": "e1",
+   "predicate": "state",
+   "target": null,
+   "at": 3,
+   "known": 10,
+   "rule": "one"
+  },
+  "status": "supported",
+  "reason": "direct",
+  "basis": [
+   "a"
+  ],
+  "values": [
+   "open"
+  ],
+  "evidence": [
+   {
+    "address": "turn-1",
+    "document": "doc-a",
+    "id": "a",
+    "mode": "assert",
+    "object": "open",
+    "predicate": "state",
+    "quote": "e1 state open",
+    "recorded": 1,
+    "replaces": "",
+    "scope": "correction",
+    "since": 1,
+    "subject": "e1",
+    "until": 20
+   },
+   {
+    "address": "turn-1",
+    "document": "doc-b",
+    "id": "b",
+    "mode": "assert",
+    "object": "closed",
+    "predicate": "state",
+    "quote": "e1 state closed",
+    "recorded": 8,
+    "replaces": "a",
+    "scope": "correction",
+    "since": 4,
+    "subject": "e1",
+    "until": 20
+   }
+  ],
+  "question": null
+ },
+ {
+  "request": {
+   "scope": "invalid-revision",
+   "subject": "e1",
+   "predicate": "state",
+   "target": null,
+   "at": 5,
+   "known": 10,
+   "rule": "one"
+  },
+  "status": "unknown",
+  "reason": "unverified_revision",
+  "basis": [
+   "b"
+  ],
+  "values": [],
+  "evidence": [
+   {
+    "address": "turn-1",
+    "document": "doc-b",
+    "id": "b",
+    "mode": "assert",
+    "object": "closed",
+    "predicate": "state",
+    "quote": "e1 state closed",
+    "recorded": 8,
+    "replaces": "z",
+    "scope": "invalid-revision",
+    "since": 4,
+    "subject": "e1",
+    "until": 20
+   }
+  ],
+  "question": "e1 / state at 5. Which earlier claim does b correct?"
+ },
+ {
+  "request": {
+   "scope": "chain",
+   "subject": "e1",
+   "predicate": "before",
+   "target": "e3",
+   "at": 5,
+   "known": 10,
+   "rule": "strict_order"
+  },
+  "status": "supported",
+  "reason": "path",
+  "basis": [
+   "a",
+   "b"
+  ],
+  "values": [
+   "e3"
+  ],
+  "evidence": [
+   {
+    "address": "turn-1",
+    "document": "doc-a",
+    "id": "a",
+    "mode": "assert",
+    "object": "e2",
+    "predicate": "before",
+    "quote": "e1 before e2",
+    "recorded": 1,
+    "replaces": "",
+    "scope": "chain",
+    "since": 1,
+    "subject": "e1",
+    "until": 20
+   },
+   {
+    "address": "turn-1",
+    "document": "doc-b",
+    "id": "b",
+    "mode": "assert",
+    "object": "e3",
+    "predicate": "before",
+    "quote": "e2 before e3",
+    "recorded": 1,
+    "replaces": "",
+    "scope": "chain",
+    "since": 1,
+    "subject": "e2",
+    "until": 20
+   }
+  ],
+  "question": null
+ },
+ {
+  "request": {
+   "scope": "cycle",
+   "subject": "e1",
+   "predicate": "before",
+   "target": "e3",
+   "at": 5,
+   "known": 10,
+   "rule": "strict_order"
+  },
+  "status": "paradox",
+  "reason": "cycle",
+  "basis": [
+   "a",
+   "b",
+   "c"
+  ],
+  "values": [],
+  "evidence": [
+   {
+    "address": "turn-1",
+    "document": "doc-a",
+    "id": "a",
+    "mode": "assert",
+    "object": "e2",
+    "predicate": "before",
+    "quote": "e1 before e2",
+    "recorded": 1,
+    "replaces": "",
+    "scope": "cycle",
+    "since": 1,
+    "subject": "e1",
+    "until": 20
+   },
+   {
+    "address": "turn-1",
+    "document": "doc-b",
+    "id": "b",
+    "mode": "assert",
+    "object": "e3",
+    "predicate": "before",
+    "quote": "e2 before e3",
+    "recorded": 1,
+    "replaces": "",
+    "scope": "cycle",
+    "since": 1,
+    "subject": "e2",
+    "until": 20
+   },
+   {
+    "address": "turn-1",
+    "document": "doc-c",
+    "id": "c",
+    "mode": "assert",
+    "object": "e1",
+    "predicate": "before",
+    "quote": "e3 before e1",
+    "recorded": 1,
+    "replaces": "",
+    "scope": "cycle",
+    "since": 1,
+    "subject": "e3",
+    "until": 20
+   }
+  ],
+  "question": "e1 / before at 5. Which ordering link in e2 \u2192 e3 \u2192 e1 \u2192 e2 should be corrected?"
+ },
+ {
+  "request": {
+   "scope": "disconnected",
+   "subject": "e1",
+   "predicate": "before",
+   "target": "e3",
+   "at": 5,
+   "known": 10,
+   "rule": "strict_order"
+  },
+  "status": "unknown",
+  "reason": "no_positive_support",
+  "basis": [
+   "a"
+  ],
+  "values": [],
+  "evidence": [
+   {
+    "address": "turn-1",
+    "document": "doc-a",
+    "id": "a",
+    "mode": "assert",
+    "object": "e2",
+    "predicate": "before",
+    "quote": "e1 before e2",
+    "recorded": 1,
+    "replaces": "",
+    "scope": "disconnected",
+    "since": 1,
+    "subject": "e1",
+    "until": 20
+   }
+  ],
+  "question": "e1 / before at 5. What evidence establishes the requested relation?"
+ },
+ {
+  "request": {
+   "scope": "opposed",
+   "subject": "e1",
+   "predicate": "before",
+   "target": "e3",
+   "at": 5,
+   "known": 10,
+   "rule": "strict_order"
+  },
+  "status": "contradiction",
+  "reason": "denied_path",
+  "basis": [
+   "a",
+   "b",
+   "c"
+  ],
+  "values": [],
+  "evidence": [
+   {
+    "address": "turn-1",
+    "document": "doc-a",
+    "id": "a",
+    "mode": "assert",
+    "object": "e2",
+    "predicate": "before",
+    "quote": "e1 before e2",
+    "recorded": 1,
+    "replaces": "",
+    "scope": "opposed",
+    "since": 1,
+    "subject": "e1",
+    "until": 20
+   },
+   {
+    "address": "turn-1",
+    "document": "doc-b",
+    "id": "b",
+    "mode": "assert",
+    "object": "e3",
+    "predicate": "before",
+    "quote": "e2 before e3",
+    "recorded": 1,
+    "replaces": "",
+    "scope": "opposed",
+    "since": 1,
+    "subject": "e2",
+    "until": 20
+   },
+   {
+    "address": "turn-1",
+    "document": "doc-c",
+    "id": "c",
+    "mode": "deny",
+    "object": "e3",
+    "predicate": "before",
+    "quote": "e1 did not precede e3",
+    "recorded": 1,
+    "replaces": "",
+    "scope": "opposed",
+    "since": 1,
+    "subject": "e1",
+    "until": 20
+   }
+  ],
+  "question": "e1 / before at 5. Which account of the order of e1 and e3 should be revised?"
+ },
+ {
+  "request": {
+   "scope": "late",
+   "subject": "e1",
+   "predicate": "state",
+   "target": null,
+   "at": 5,
+   "known": 10,
+   "rule": "one"
+  },
+  "status": "unknown",
+  "reason": "no_positive_support",
+  "basis": [],
+  "values": [],
+  "evidence": [],
+  "question": "e1 / state at 5. What evidence establishes the requested relation?"
+ },
+ {
+  "request": {
+   "scope": "location",
+   "subject": "e1",
+   "predicate": "place",
+   "target": null,
+   "at": 5,
+   "known": 10,
+   "rule": "one"
+  },
+  "status": "contradiction",
+  "reason": "opposing_claims",
+  "basis": [
+   "a",
+   "b"
+  ],
+  "values": [],
+  "evidence": [
+   {
+    "address": "turn-1",
+    "document": "doc-a",
+    "id": "a",
+    "mode": "assert",
+    "object": "bay-1",
+    "predicate": "place",
+    "quote": "e1 place bay-1",
+    "recorded": 1,
+    "replaces": "",
+    "scope": "location",
+    "since": 1,
+    "subject": "e1",
+    "until": 20
+   },
+   {
+    "address": "turn-1",
+    "document": "doc-b",
+    "id": "b",
+    "mode": "assert",
+    "object": "bay-2",
+    "predicate": "place",
+    "quote": "e1 place bay-2",
+    "recorded": 1,
+    "replaces": "",
+    "scope": "location",
+    "since": 1,
+    "subject": "e1",
+    "until": 20
+   }
+  ],
+  "question": "e1 / place at 5. Which account applies, or is a correction missing?"
+ }
+]

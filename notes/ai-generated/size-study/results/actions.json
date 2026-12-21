@@ -1,0 +1,266 @@
+[
+ {
+  "case": 0,
+  "proposal": "clarify_missing",
+  "action": "clarify_conflict",
+  "overridden": true
+ },
+ {
+  "case": 0,
+  "proposal": "clarify_missing",
+  "action": "clarify_conflict",
+  "overridden": true
+ },
+ {
+  "case": 1,
+  "proposal": "clarify_missing",
+  "action": "clarify_conflict",
+  "overridden": true
+ },
+ {
+  "case": 1,
+  "proposal": "clarify_missing",
+  "action": "clarify_conflict",
+  "overridden": true
+ },
+ {
+  "case": 2,
+  "proposal": "clarify_missing",
+  "action": "answer",
+  "overridden": true
+ },
+ {
+  "case": 2,
+  "proposal": "clarify_missing",
+  "action": "answer",
+  "overridden": true
+ },
+ {
+  "case": 3,
+  "proposal": "clarify_missing",
+  "action": "answer",
+  "overridden": true
+ },
+ {
+  "case": 3,
+  "proposal": "clarify_missing",
+  "action": "answer",
+  "overridden": true
+ },
+ {
+  "case": 4,
+  "proposal": "clarify_missing",
+  "action": "clarify_missing",
+  "overridden": false
+ },
+ {
+  "case": 4,
+  "proposal": "clarify_missing",
+  "action": "clarify_missing",
+  "overridden": false
+ },
+ {
+  "case": 5,
+  "proposal": "clarify_missing",
+  "action": "clarify_order",
+  "overridden": true
+ },
+ {
+  "case": 5,
+  "proposal": "clarify_missing",
+  "action": "clarify_order",
+  "overridden": true
+ },
+ {
+  "case": 6,
+  "proposal": "clarify_missing",
+  "action": "clarify_missing",
+  "overridden": false
+ },
+ {
+  "case": 6,
+  "proposal": "clarify_missing",
+  "action": "clarify_missing",
+  "overridden": false
+ },
+ {
+  "case": 7,
+  "proposal": "clarify_missing",
+  "action": "clarify_missing",
+  "overridden": false
+ },
+ {
+  "case": 7,
+  "proposal": "clarify_missing",
+  "action": "clarify_missing",
+  "overridden": false
+ },
+ {
+  "case": 8,
+  "proposal": "clarify_missing",
+  "action": "clarify_missing",
+  "overridden": false
+ },
+ {
+  "case": 8,
+  "proposal": "clarify_missing",
+  "action": "clarify_missing",
+  "overridden": false
+ },
+ {
+  "case": 9,
+  "proposal": "clarify_missing",
+  "action": "clarify_missing",
+  "overridden": false
+ },
+ {
+  "case": 9,
+  "proposal": "clarify_missing",
+  "action": "clarify_missing",
+  "overridden": false
+ },
+ {
+  "case": 10,
+  "proposal": "clarify_missing",
+  "action": "answer",
+  "overridden": true
+ },
+ {
+  "case": 10,
+  "proposal": "clarify_missing",
+  "action": "answer",
+  "overridden": true
+ },
+ {
+  "case": 11,
+  "proposal": "clarify_missing",
+  "action": "answer",
+  "overridden": true
+ },
+ {
+  "case": 11,
+  "proposal": "clarify_missing",
+  "action": "answer",
+  "overridden": true
+ },
+ {
+  "case": 12,
+  "proposal": "clarify_missing",
+  "action": "answer",
+  "overridden": true
+ },
+ {
+  "case": 12,
+  "proposal": "clarify_missing",
+  "action": "answer",
+  "overridden": true
+ },
+ {
+  "case": 13,
+  "proposal": "clarify_missing",
+  "action": "answer",
+  "overridden": true
+ },
+ {
+  "case": 13,
+  "proposal": "clarify_missing",
+  "action": "answer",
+  "overridden": true
+ },
+ {
+  "case": 14,
+  "proposal": "clarify_missing",
+  "action": "answer",
+  "overridden": true
+ },
+ {
+  "case": 14,
+  "proposal": "clarify_missing",
+  "action": "answer",
+  "overridden": true
+ },
+ {
+  "case": 15,
+  "proposal": "clarify_missing",
+  "action": "clarify_missing",
+  "overridden": false
+ },
+ {
+  "case": 15,
+  "proposal": "clarify_missing",
+  "action": "clarify_missing",
+  "overridden": false
+ },
+ {
+  "case": 16,
+  "proposal": "clarify_conflict",
+  "action": "answer",
+  "overridden": true
+ },
+ {
+  "case": 16,
+  "proposal": "clarify_missing",
+  "action": "answer",
+  "overridden": true
+ },
+ {
+  "case": 17,
+  "proposal": "clarify_missing",
+  "action": "clarify_order",
+  "overridden": true
+ },
+ {
+  "case": 17,
+  "proposal": "clarify_conflict",
+  "action": "clarify_order",
+  "overridden": true
+ },
+ {
+  "case": 18,
+  "proposal": "clarify_missing",
+  "action": "clarify_missing",
+  "overridden": false
+ },
+ {
+  "case": 18,
+  "proposal": null,
+  "action": "clarify_missing",
+  "overridden": true
+ },
+ {
+  "case": 19,
+  "proposal": "clarify_missing",
+  "action": "clarify_conflict",
+  "overridden": true
+ },
+ {
+  "case": 19,
+  "proposal": "clarify_missing",
+  "action": "clarify_conflict",
+  "overridden": true
+ },
+ {
+  "case": 20,
+  "proposal": "clarify_missing",
+  "action": "clarify_missing",
+  "overridden": false
+ },
+ {
+  "case": 20,
+  "proposal": "clarify_missing",
+  "action": "clarify_missing",
+  "overridden": false
+ },
+ {
+  "case": 21,
+  "proposal": "clarify_missing",
+  "action": "clarify_conflict",
+  "overridden": true
+ },
+ {
+  "case": 21,
+  "proposal": "clarify_missing",
+  "action": "clarify_conflict",
+  "overridden": true
+ }
+]

@@ -1,0 +1,269 @@
+{
+ "2": {
+  "operations": 30,
+  "stable": {
+   "correct": 19,
+   "median_ms": 5.21,
+   "verified": 58,
+   "written": 0,
+   "stale": 0,
+   "badretry": 0,
+   "abstained": 5
+  },
+  "live": {
+   "correct": 19,
+   "median_ms": 7.25,
+   "verified": 58,
+   "written": 25,
+   "stale": 0,
+   "badretry": 0,
+   "abstained": 5
+  }
+ },
+ "8": {
+  "operations": 30,
+  "stable": {
+   "correct": 15,
+   "median_ms": 4.85,
+   "verified": 45,
+   "written": 0,
+   "stale": 0,
+   "badretry": 0,
+   "abstained": 9
+  },
+  "live": {
+   "correct": 15,
+   "median_ms": 6.5,
+   "verified": 45,
+   "written": 19,
+   "stale": 0,
+   "badretry": 0,
+   "abstained": 9
+  }
+ },
+ "mixed": {
+  "operations": 25,
+  "select": 0,
+  "select_single": 31,
+  "ties": 0,
+  "copy": 0,
+  "copy_single": 0,
+  "mixed": 0,
+  "steps_s": 180.3,
+  "steps": 1975,
+  "size": 393972256,
+  "active": 392963382,
+  "peak": 525597948,
+  "stable": {
+   "correct": 6,
+   "median_ms": 36.25,
+   "verified": 15,
+   "written": 0,
+   "stale": 0,
+   "badretry": 0,
+   "abstained": 18
+  },
+  "live": {
+   "correct": 6,
+   "median_ms": 38.03,
+   "verified": 15,
+   "written": 7,
+   "stale": 0,
+   "badretry": 0,
+   "abstained": 18
+  }
+ },
+ "q4": {
+  "operations": 31,
+  "select": 26,
+  "select_single": 58,
+  "ties": 0,
+  "copy": 0,
+  "copy_single": 0,
+  "mixed": 0,
+  "steps_s": 182.5,
+  "steps": 1137,
+  "size": 536487512,
+  "active": 534365430,
+  "peak": 666962738,
+  "stable": {
+   "correct": 11,
+   "median_ms": 46.31,
+   "verified": 31,
+   "written": 0,
+   "stale": 0,
+   "badretry": 0,
+   "abstained": 13
+  },
+  "live": {
+   "correct": 11,
+   "median_ms": 47.17,
+   "verified": 31,
+   "written": 12,
+   "stale": 0,
+   "badretry": 0,
+   "abstained": 13
+  }
+ },
+ "q6": {
+  "operations": 32,
+  "select": 25,
+  "select_single": 57,
+  "ties": 0,
+  "copy": 0,
+  "copy_single": 0,
+  "mixed": 0,
+  "steps_s": 160.1,
+  "steps": 971,
+  "size": 786425456,
+  "active": 786146894,
+  "peak": 918113773,
+  "stable": {
+   "correct": 18,
+   "median_ms": 52.01,
+   "verified": 54,
+   "written": 0,
+   "stale": 0,
+   "badretry": 0,
+   "abstained": 6
+  },
+  "live": {
+   "correct": 18,
+   "median_ms": 55.63,
+   "verified": 54,
+   "written": 21,
+   "stale": 0,
+   "badretry": 0,
+   "abstained": 6
+  }
+ },
+ "q8": {
+  "operations": 32,
+  "select": 25,
+  "select_single": 57,
+  "ties": 0,
+  "copy": 0,
+  "copy_single": 1,
+  "mixed": 0,
+  "steps_s": 94.3,
+  "steps": 913,
+  "size": 1036364424,
+  "active": 1034251382,
+  "peak": 1169308588,
+  "stable": {
+   "correct": 18,
+   "median_ms": 138.12,
+   "verified": 54,
+   "written": 0,
+   "stale": 0,
+   "badretry": 0,
+   "abstained": 6
+  },
+  "live": {
+   "correct": 18,
+   "median_ms": 143.88,
+   "verified": 54,
+   "written": 21,
+   "stale": 0,
+   "badretry": 0,
+   "abstained": 6
+  }
+ },
+ "base": {
+  "operations": 33,
+  "select": 28,
+  "select_single": 60,
+  "ties": 0,
+  "copy": 0,
+  "copy_single": 1,
+  "mixed": 0,
+  "steps_s": 82.3,
+  "steps": 882,
+  "size": 2004833088,
+  "active": 2000132374,
+  "peak": 2109996232,
+  "stable": {
+   "correct": 18,
+   "median_ms": 99.93,
+   "verified": 54,
+   "written": 0,
+   "stale": 0,
+   "badretry": 0,
+   "abstained": 6
+  },
+  "live": {
+   "correct": 18,
+   "median_ms": 102.63,
+   "verified": 54,
+   "written": 21,
+   "stale": 0,
+   "badretry": 0,
+   "abstained": 6
+  }
+ },
+ "vocab": {
+  "operations": 27,
+  "select": 1,
+  "select_single": 33,
+  "ties": 0,
+  "copy": 0,
+  "copy_single": 0,
+  "mixed": 0,
+  "steps_s": 176.6,
+  "steps": 1964,
+  "size": 458851928,
+  "active": 457715606,
+  "peak": 590317722,
+  "stable": {
+   "correct": 12,
+   "median_ms": 39.93,
+   "verified": 30,
+   "written": 0,
+   "stale": 0,
+   "badretry": 0,
+   "abstained": 12
+  },
+  "live": {
+   "correct": 12,
+   "median_ms": 38.52,
+   "verified": 30,
+   "written": 15,
+   "stale": 0,
+   "badretry": 0,
+   "abstained": 12
+  }
+ },
+ "ffn": {
+  "operations": 31,
+  "select": 26,
+  "select_single": 58,
+  "ties": 0,
+  "copy": 0,
+  "copy_single": 0,
+  "mixed": 0,
+  "steps_s": 165.9,
+  "steps": 1388,
+  "size": 471607848,
+  "active": 469783040,
+  "peak": 602162085,
+  "stable": {
+   "correct": 18,
+   "median_ms": 49.1,
+   "verified": 54,
+   "written": 0,
+   "stale": 0,
+   "badretry": 0,
+   "abstained": 6
+  },
+  "live": {
+   "correct": 18,
+   "median_ms": 55.27,
+   "verified": 54,
+   "written": 21,
+   "stale": 0,
+   "badretry": 0,
+   "abstained": 6
+  }
+ },
+ "exact_lookup": 32
+}

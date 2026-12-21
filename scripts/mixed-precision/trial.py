@@ -28,7 +28,7 @@ def generate(model, tok, question):
     return tok.decode(tokens), len(tokens)
 
 
-def execute(root, arm, choose, panel):
+def execute(root, arm, choose, panel, *, check_preflight=None):
     native = arm in ("2", "8")
     folder = root / arm if native else root / "pipe"
     env = dict(os.environ, NORNICDB_EXPERIMENTAL_GUIDED_TRAVERSAL_ENABLED="true")
@@ -60,7 +60,11 @@ def execute(root, arm, choose, panel):
                 elif line.startswith("OBS "):
                     r = json.loads(line[4:])
                     if not native:
-                        assert calls and memos
+                        if calls == 0 and check_preflight is not None:
+                            assert not memos
+                            check_preflight(r)
+                        else:
+                            assert calls and memos
                         r.update(route_calls=calls, selections=memos)
                     records.append(r)
                     memos = {}

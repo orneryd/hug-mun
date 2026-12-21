@@ -34,6 +34,6 @@ if __name__ == "__main__":
     root = Path(sys.argv[1])
     cases = json.loads((fixtures / "binding.json").read_text())
     print("model,formatted_both,formatted_single,additional_single,opposite,mixed")
-    for arm in ("mixed", "q4", "q6", "q8", "base"):
+    for arm in ("mixed", "q4", "q6", "q8", "base", "vocab", "ffn"):
         d = json.loads((root / f"result-{arm}.json").read_text())
         print(arm, *count(cases, d["cases"]), sep=",")

@@ -40,5 +40,103 @@ class Study(unittest.TestCase):
         )
 
 
+class ContractTests(unittest.TestCase):
+    def test_decisions(self):
+        from contract import decide
+        from exercise import fixtures
+        from deliver import deliver
+
+        rows, cases = fixtures()
+        actions = {
+            "supported": "answer",
+            "contradiction": "clarify_conflict",
+            "unknown": "clarify_missing",
+            "paradox": "clarify_order",
+        }
+        for req, status, basis, values in cases:
+            with self.subTest(request=req):
+                result = decide(rows, **req)
+                self.assertEqual(
+                    (result["status"], result["basis"], result["values"]),
+                    (status, basis, values),
+                )
+                for proposal in [*actions.values(), None, "invent"]:
+                    delivered = deliver(result, proposal, rows)
+                    self.assertEqual(delivered["action"], actions[status])
+                    self.assertEqual(delivered["evidence"], result["evidence"])
+                    self.assertEqual(delivered["values"], values)
+                    self.assertEqual(
+                        delivered["overridden"], proposal != actions[status]
+                    )
+                if result["evidence"]:
+                    with self.assertRaises(ValueError):
+                        deliver(result, "answer", [])
+
+    def test_keep_unaffected_relation_and_reread(self):
+        from contract import decide
+        from exercise import claim
+        from deliver import deliver
+
+        req = dict(
+            scope="case",
+            subject="e1",
+            predicate="condition",
+            rule="one",
+            at=3,
+            known=10,
+            complete=True,
+        )
+        first = claim("a", "ready", predicate="condition", scope="case")
+        other = claim("b", "held", predicate="condition", scope="case")
+        place = claim("c", "dock", predicate="location", scope="case")
+        rows = [first, other, place]
+        before = decide([first], **req)
+        with self.assertRaises(ValueError):
+            deliver(before, "answer", rows)
+        result = deliver(decide(rows, **req), "answer", rows)
+        self.assertEqual(result["action"], "clarify_conflict")
+        self.assertEqual(result["basis"], ["a", "b"])
+        self.assertEqual(result["values"], [])
+        req["predicate"] = "location"
+        resolved = deliver(decide(rows, **req), "answer", rows)
+        self.assertEqual(resolved["values"], ["dock"])
+        self.assertEqual(resolved["basis"], ["c"])
+        req["complete"] = None
+        self.assertEqual(decide(rows, **req)["status"], "unknown")
+        del req["complete"]
+        with self.assertRaises(TypeError):
+            decide(rows, **req)
+
+    def test_changed_source_after_decision(self):
+        from contract import decide
+        from exercise import fixtures
+        from deliver import deliver
+
+        rows, cases = fixtures()
+        req = next(req for req, status, _, _ in cases if status == "supported")
+        before = decide(rows, **req)
+        source = next(r for r in rows if r in before["evidence"])
+        source["address"] = "changed"
+        with self.assertRaisesRegex(ValueError, "reread"):
+            deliver(before, "answer", rows)
+
+    def test_opaque_ids(self):
+        from exercise import fixtures
+        from contract import decide
+
+        rows, cases = fixtures()
+        for req, status, basis, values in cases:
+            request = dict(req, scope="s42", predicate="rel17")
+            mapped = [
+                dict(r, scope="s42", predicate="rel17")
+                for r in rows
+                if r["scope"] == req["scope"]
+            ]
+            d = decide(mapped, **request)
+            self.assertEqual(
+                (d["status"], d["basis"], d["values"]), (status, basis, values)
+            )
+
+
 if __name__ == "__main__":
     unittest.main()

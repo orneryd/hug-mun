@@ -1,0 +1,1058 @@
+[
+ {
+  "case": 0,
+  "offset": 0,
+  "mode": "evidence",
+  "scores": [
+   27.25,
+   34.0,
+   34.5,
+   37.5
+  ],
+  "tokens": 270
+ },
+ {
+  "case": 0,
+  "offset": 0,
+  "mode": "decision",
+  "scores": [
+   23.875,
+   25.625,
+   29.375,
+   39.75
+  ],
+  "tokens": 313
+ },
+ {
+  "case": 0,
+  "offset": 2,
+  "mode": "evidence",
+  "scores": [
+   22.75,
+   40.25,
+   28.0,
+   26.25
+  ],
+  "tokens": 270
+ },
+ {
+  "case": 0,
+  "offset": 2,
+  "mode": "decision",
+  "scores": [
+   21.25,
+   43.25,
+   26.125,
+   25.125
+  ],
+  "tokens": 313
+ },
+ {
+  "case": 1,
+  "offset": 1,
+  "mode": "evidence",
+  "scores": [
+   26.375,
+   30.625,
+   44.75,
+   31.625
+  ],
+  "tokens": 271
+ },
+ {
+  "case": 1,
+  "offset": 1,
+  "mode": "decision",
+  "scores": [
+   21.875,
+   22.875,
+   40.0,
+   25.375
+  ],
+  "tokens": 314
+ },
+ {
+  "case": 1,
+  "offset": 3,
+  "mode": "evidence",
+  "scores": [
+   36.5,
+   26.375,
+   26.875,
+   24.0
+  ],
+  "tokens": 271
+ },
+ {
+  "case": 1,
+  "offset": 3,
+  "mode": "decision",
+  "scores": [
+   40.25,
+   27.5,
+   26.875,
+   23.375
+  ],
+  "tokens": 314
+ },
+ {
+  "case": 2,
+  "offset": 2,
+  "mode": "evidence",
+  "scores": [
+   21.5,
+   39.75,
+   27.25,
+   25.625
+  ],
+  "tokens": 270
+ },
+ {
+  "case": 2,
+  "offset": 2,
+  "mode": "decision",
+  "scores": [
+   22.0,
+   42.75,
+   30.5,
+   27.25
+  ],
+  "tokens": 293
+ },
+ {
+  "case": 2,
+  "offset": 0,
+  "mode": "evidence",
+  "scores": [
+   27.875,
+   34.25,
+   34.75,
+   40.0
+  ],
+  "tokens": 270
+ },
+ {
+  "case": 2,
+  "offset": 0,
+  "mode": "decision",
+  "scores": [
+   23.0,
+   25.625,
+   28.0,
+   34.0
+  ],
+  "tokens": 293
+ },
+ {
+  "case": 3,
+  "offset": 3,
+  "mode": "evidence",
+  "scores": [
+   38.5,
+   27.875,
+   28.0,
+   24.5
+  ],
+  "tokens": 269
+ },
+ {
+  "case": 3,
+  "offset": 3,
+  "mode": "decision",
+  "scores": [
+   39.75,
+   25.0,
+   26.75,
+   22.5
+  ],
+  "tokens": 290
+ },
+ {
+  "case": 3,
+  "offset": 1,
+  "mode": "evidence",
+  "scores": [
+   26.25,
+   32.25,
+   43.25,
+   30.75
+  ],
+  "tokens": 269
+ },
+ {
+  "case": 3,
+  "offset": 1,
+  "mode": "decision",
+  "scores": [
+   24.25,
+   35.25,
+   37.75,
+   28.0
+  ],
+  "tokens": 290
+ },
+ {
+  "case": 4,
+  "offset": 0,
+  "mode": "evidence",
+  "scores": [
+   26.375,
+   32.0,
+   32.75,
+   38.0
+  ],
+  "tokens": 270
+ },
+ {
+  "case": 4,
+  "offset": 0,
+  "mode": "decision",
+  "scores": [
+   24.0,
+   24.875,
+   28.0,
+   38.75
+  ],
+  "tokens": 310
+ },
+ {
+  "case": 4,
+  "offset": 2,
+  "mode": "evidence",
+  "scores": [
+   21.625,
+   40.5,
+   27.25,
+   25.75
+  ],
+  "tokens": 270
+ },
+ {
+  "case": 4,
+  "offset": 2,
+  "mode": "decision",
+  "scores": [
+   21.375,
+   41.5,
+   24.625,
+   24.625
+  ],
+  "tokens": 310
+ },
+ {
+  "case": 5,
+  "offset": 1,
+  "mode": "evidence",
+  "scores": [
+   21.25,
+   21.75,
+   39.0,
+   24.5
+  ],
+  "tokens": 206
+ },
+ {
+  "case": 5,
+  "offset": 1,
+  "mode": "decision",
+  "scores": [
+   25.625,
+   31.625,
+   40.5,
+   30.125
+  ],
+  "tokens": 243
+ },
+ {
+  "case": 5,
+  "offset": 3,
+  "mode": "evidence",
+  "scores": [
+   40.25,
+   25.375,
+   25.25,
+   22.25
+  ],
+  "tokens": 206
+ },
+ {
+  "case": 5,
+  "offset": 3,
+  "mode": "decision",
+  "scores": [
+   45.5,
+   33.0,
+   31.875,
+   27.625
+  ],
+  "tokens": 243
+ },
+ {
+  "case": 6,
+  "offset": 2,
+  "mode": "evidence",
+  "scores": [
+   23.125,
+   47.5,
+   29.875,
+   28.5
+  ],
+  "tokens": 202
+ },
+ {
+  "case": 6,
+  "offset": 2,
+  "mode": "decision",
+  "scores": [
+   23.75,
+   46.0,
+   28.0,
+   27.125
+  ],
+  "tokens": 242
+ },
+ {
+  "case": 6,
+  "offset": 0,
+  "mode": "evidence",
+  "scores": [
+   24.0,
+   27.0,
+   30.0,
+   40.0
+  ],
+  "tokens": 202
+ },
+ {
+  "case": 6,
+  "offset": 0,
+  "mode": "decision",
+  "scores": [
+   25.375,
+   27.375,
+   30.375,
+   39.5
+  ],
+  "tokens": 242
+ },
+ {
+  "case": 7,
+  "offset": 3,
+  "mode": "evidence",
+  "scores": [
+   38.75,
+   25.25,
+   26.5,
+   23.5
+  ],
+  "tokens": 145
+ },
+ {
+  "case": 7,
+  "offset": 3,
+  "mode": "decision",
+  "scores": [
+   39.5,
+   32.0,
+   33.25,
+   29.0
+  ],
+  "tokens": 181
+ },
+ {
+  "case": 7,
+  "offset": 1,
+  "mode": "evidence",
+  "scores": [
+   23.0,
+   22.0,
+   40.5,
+   24.75
+  ],
+  "tokens": 145
+ },
+ {
+  "case": 7,
+  "offset": 1,
+  "mode": "decision",
+  "scores": [
+   22.75,
+   22.125,
+   41.75,
+   25.25
+  ],
+  "tokens": 181
+ },
+ {
+  "case": 8,
+  "offset": 0,
+  "mode": "evidence",
+  "scores": [
+   26.625,
+   29.875,
+   34.0,
+   42.25
+  ],
+  "tokens": 207
+ },
+ {
+  "case": 8,
+  "offset": 0,
+  "mode": "decision",
+  "scores": [
+   26.0,
+   28.25,
+   31.625,
+   40.5
+  ],
+  "tokens": 247
+ },
+ {
+  "case": 8,
+  "offset": 2,
+  "mode": "evidence",
+  "scores": [
+   22.0,
+   45.0,
+   27.875,
+   26.875
+  ],
+  "tokens": 207
+ },
+ {
+  "case": 8,
+  "offset": 2,
+  "mode": "decision",
+  "scores": [
+   24.5,
+   47.5,
+   29.875,
+   28.5
+  ],
+  "tokens": 247
+ },
+ {
+  "case": 9,
+  "offset": 1,
+  "mode": "evidence",
+  "scores": [
+   23.125,
+   23.875,
+   42.5,
+   27.0
+  ],
+  "tokens": 207
+ },
+ {
+  "case": 9,
+  "offset": 1,
+  "mode": "decision",
+  "scores": [
+   21.375,
+   19.375,
+   43.0,
+   22.5
+  ],
+  "tokens": 240
+ },
+ {
+  "case": 9,
+  "offset": 3,
+  "mode": "evidence",
+  "scores": [
+   40.0,
+   24.875,
+   24.0,
+   22.0
+  ],
+  "tokens": 207
+ },
+ {
+  "case": 9,
+  "offset": 3,
+  "mode": "decision",
+  "scores": [
+   43.0,
+   26.625,
+   25.75,
+   23.25
+  ],
+  "tokens": 240
+ },
+ {
+  "case": 10,
+  "offset": 2,
+  "mode": "evidence",
+  "scores": [
+   22.25,
+   44.25,
+   27.75,
+   26.5
+  ],
+  "tokens": 207
+ },
+ {
+  "case": 10,
+  "offset": 2,
+  "mode": "decision",
+  "scores": [
+   22.75,
+   43.0,
+   28.75,
+   26.75
+  ],
+  "tokens": 228
+ },
+ {
+  "case": 10,
+  "offset": 0,
+  "mode": "evidence",
+  "scores": [
+   24.75,
+   27.25,
+   30.5,
+   39.5
+  ],
+  "tokens": 207
+ },
+ {
+  "case": 10,
+  "offset": 0,
+  "mode": "decision",
+  "scores": [
+   24.125,
+   26.375,
+   30.625,
+   39.25
+  ],
+  "tokens": 228
+ },
+ {
+  "case": 11,
+  "offset": 3,
+  "mode": "evidence",
+  "scores": [
+   38.0,
+   27.375,
+   28.5,
+   25.75
+  ],
+  "tokens": 270
+ },
+ {
+  "case": 11,
+  "offset": 3,
+  "mode": "decision",
+  "scores": [
+   34.75,
+   20.875,
+   24.5,
+   22.25
+  ],
+  "tokens": 295
+ },
+ {
+  "case": 11,
+  "offset": 1,
+  "mode": "evidence",
+  "scores": [
+   25.0,
+   30.5,
+   41.25,
+   29.75
+  ],
+  "tokens": 270
+ },
+ {
+  "case": 11,
+  "offset": 1,
+  "mode": "decision",
+  "scores": [
+   26.75,
+   31.75,
+   36.25,
+   30.25
+  ],
+  "tokens": 295
+ },
+ {
+  "case": 12,
+  "offset": 0,
+  "mode": "evidence",
+  "scores": [
+   25.375,
+   28.0,
+   30.875,
+   38.25
+  ],
+  "tokens": 272
+ },
+ {
+  "case": 12,
+  "offset": 0,
+  "mode": "decision",
+  "scores": [
+   25.375,
+   28.5,
+   32.75,
+   39.75
+  ],
+  "tokens": 293
+ },
+ {
+  "case": 12,
+  "offset": 2,
+  "mode": "evidence",
+  "scores": [
+   24.0,
+   44.0,
+   30.375,
+   28.875
+  ],
+  "tokens": 272
+ },
+ {
+  "case": 12,
+  "offset": 2,
+  "mode": "decision",
+  "scores": [
+   20.625,
+   40.75,
+   27.125,
+   25.75
+  ],
+  "tokens": 293
+ },
+ {
+  "case": 13,
+  "offset": 1,
+  "mode": "evidence",
+  "scores": [
+   24.5,
+   25.375,
+   44.75,
+   29.0
+  ],
+  "tokens": 206
+ },
+ {
+  "case": 13,
+  "offset": 1,
+  "mode": "decision",
+  "scores": [
+   26.25,
+   31.625,
+   45.0,
+   33.5
+  ],
+  "tokens": 227
+ },
+ {
+  "case": 13,
+  "offset": 3,
+  "mode": "evidence",
+  "scores": [
+   38.0,
+   23.5,
+   22.875,
+   20.875
+  ],
+  "tokens": 206
+ },
+ {
+  "case": 13,
+  "offset": 3,
+  "mode": "decision",
+  "scores": [
+   41.75,
+   24.5,
+   26.0,
+   23.75
+  ],
+  "tokens": 227
+ },
+ {
+  "case": 14,
+  "offset": 2,
+  "mode": "evidence",
+  "scores": [
+   24.25,
+   45.0,
+   30.75,
+   29.125
+  ],
+  "tokens": 272
+ },
+ {
+  "case": 14,
+  "offset": 2,
+  "mode": "decision",
+  "scores": [
+   21.5,
+   42.5,
+   28.375,
+   26.5
+  ],
+  "tokens": 293
+ },
+ {
+  "case": 14,
+  "offset": 0,
+  "mode": "evidence",
+  "scores": [
+   26.5,
+   29.375,
+   32.5,
+   40.25
+  ],
+  "tokens": 272
+ },
+ {
+  "case": 14,
+  "offset": 0,
+  "mode": "decision",
+  "scores": [
+   24.875,
+   28.25,
+   32.0,
+   40.0
+  ],
+  "tokens": 293
+ },
+ {
+  "case": 15,
+  "offset": 3,
+  "mode": "evidence",
+  "scores": [
+   38.75,
+   24.125,
+   23.875,
+   22.0
+  ],
+  "tokens": 209
+ },
+ {
+  "case": 15,
+  "offset": 3,
+  "mode": "decision",
+  "scores": [
+   38.75,
+   27.375,
+   27.75,
+   23.875
+  ],
+  "tokens": 246
+ },
+ {
+  "case": 15,
+  "offset": 1,
+  "mode": "evidence",
+  "scores": [
+   24.5,
+   27.125,
+   42.75,
+   29.625
+  ],
+  "tokens": 209
+ },
+ {
+  "case": 15,
+  "offset": 1,
+  "mode": "decision",
+  "scores": [
+   24.375,
+   23.875,
+   38.5,
+   29.375
+  ],
+  "tokens": 246
+ },
+ {
+  "case": 16,
+  "offset": 0,
+  "mode": "evidence",
+  "scores": [
+   28.875,
+   36.5,
+   34.5,
+   34.75
+  ],
+  "tokens": 277
+ },
+ {
+  "case": 16,
+  "offset": 0,
+  "mode": "decision",
+  "scores": [
+   28.75,
+   40.5,
+   36.0,
+   31.75
+  ],
+  "tokens": 301
+ },
+ {
+  "case": 16,
+  "offset": 2,
+  "mode": "evidence",
+  "scores": [
+   23.75,
+   42.25,
+   28.625,
+   27.0
+  ],
+  "tokens": 277
+ },
+ {
+  "case": 16,
+  "offset": 2,
+  "mode": "decision",
+  "scores": [
+   29.625,
+   45.75,
+   40.0,
+   29.0
+  ],
+  "tokens": 301
+ },
+ {
+  "case": 17,
+  "offset": 1,
+  "mode": "evidence",
+  "scores": [
+   28.625,
+   38.5,
+   35.5,
+   29.875
+  ],
+  "tokens": 342
+ },
+ {
+  "case": 17,
+  "offset": 1,
+  "mode": "decision",
+  "scores": [
+   26.625,
+   31.0,
+   40.25,
+   28.0
+  ],
+  "tokens": 408
+ },
+ {
+  "case": 17,
+  "offset": 3,
+  "mode": "evidence",
+  "scores": [
+   37.25,
+   24.5,
+   24.125,
+   22.0
+  ],
+  "tokens": 342
+ },
+ {
+  "case": 17,
+  "offset": 3,
+  "mode": "decision",
+  "scores": [
+   32.5,
+   35.5,
+   38.5,
+   37.25
+  ],
+  "tokens": 408
+ },
+ {
+  "case": 18,
+  "offset": 2,
+  "mode": "evidence",
+  "scores": [
+   22.75,
+   44.25,
+   27.75,
+   26.5
+  ],
+  "tokens": 212
+ },
+ {
+  "case": 18,
+  "offset": 2,
+  "mode": "decision",
+  "scores": [
+   24.25,
+   44.25,
+   29.125,
+   27.0
+  ],
+  "tokens": 250
+ },
+ {
+  "case": 18,
+  "offset": 0,
+  "mode": "evidence",
+  "scores": [
+   27.625,
+   32.25,
+   34.75,
+   41.0
+  ],
+  "tokens": 212
+ },
+ {
+  "case": 18,
+  "offset": 0,
+  "mode": "decision",
+  "scores": [
+   35.0,
+   39.25,
+   39.25,
+   38.0
+  ],
+  "tokens": 250
+ },
+ {
+  "case": 19,
+  "offset": 3,
+  "mode": "evidence",
+  "scores": [
+   38.5,
+   26.125,
+   25.125,
+   22.75
+  ],
+  "tokens": 344
+ },
+ {
+  "case": 19,
+  "offset": 3,
+  "mode": "decision",
+  "scores": [
+   43.75,
+   31.5,
+   31.25,
+   26.375
+  ],
+  "tokens": 394
+ },
+ {
+  "case": 19,
+  "offset": 1,
+  "mode": "evidence",
+  "scores": [
+   29.375,
+   41.0,
+   36.75,
+   30.875
+  ],
+  "tokens": 344
+ },
+ {
+  "case": 19,
+  "offset": 1,
+  "mode": "decision",
+  "scores": [
+   27.375,
+   32.5,
+   42.5,
+   28.25
+  ],
+  "tokens": 394
+ },
+ {
+  "case": 20,
+  "offset": 0,
+  "mode": "evidence",
+  "scores": [
+   21.375,
+   22.875,
+   25.125,
+   38.0
+  ],
+  "tokens": 145
+ },
+ {
+  "case": 20,
+  "offset": 0,
+  "mode": "decision",
+  "scores": [
+   22.5,
+   23.25,
+   27.5,
+   39.25
+  ],
+  "tokens": 181
+ },
+ {
+  "case": 20,
+  "offset": 2,
+  "mode": "evidence",
+  "scores": [
+   25.875,
+   46.75,
+   29.75,
+   27.75
+  ],
+  "tokens": 145
+ },
+ {
+  "case": 20,
+  "offset": 2,
+  "mode": "decision",
+  "scores": [
+   23.25,
+   43.25,
+   28.0,
+   26.125
+  ],
+  "tokens": 181
+ },
+ {
+  "case": 21,
+  "offset": 1,
+  "mode": "evidence",
+  "scores": [
+   26.125,
+   32.0,
+   41.5,
+   28.75
+  ],
+  "tokens": 278
+ },
+ {
+  "case": 21,
+  "offset": 1,
+  "mode": "decision",
+  "scores": [
+   19.5,
+   19.875,
+   37.0,
+   23.125
+  ],
+  "tokens": 321
+ },
+ {
+  "case": 21,
+  "offset": 3,
+  "mode": "evidence",
+  "scores": [
+   36.75,
+   25.875,
+   26.5,
+   23.625
+  ],
+  "tokens": 278
+ },
+ {
+  "case": 21,
+  "offset": 3,
+  "mode": "decision",
+  "scores": [
+   39.0,
+   23.375,
+   22.875,
+   21.5
+  ],
+  "tokens": 321
+ }
+]

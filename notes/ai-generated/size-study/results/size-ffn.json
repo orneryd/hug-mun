@@ -1,0 +1,18 @@
+{
+ "model.safetensors": [
+  466585968,
+  "5126fc0eb326c4e81f87336b97c06c7c86b9bc40eedac2af07048c68b0f2d622"
+ ],
+ "tokenizer.model": [
+  4689074,
+  "1299c11d7cf632ef3b4e11937501358ada021bbdf7c47638d13c0ee982f2e79c"
+ ],
+ "config.json": [
+  902,
+  "c5b2136c452797c0c52cba5793ced59d95453dfdc3444433b03e27699ff1c2cd"
+ ],
+ "head.npy": [
+  331904,
+  "8db78a37e18e11f857b004b2dbc479992c9c31b896593b96e7e3dbb2379f5d0e"
+ ]
+}

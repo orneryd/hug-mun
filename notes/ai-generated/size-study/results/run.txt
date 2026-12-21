@@ -1,0 +1,17 @@
+complete 2
+fit mixed 1032 1032
+mixed 393972256
+complete mixed
+fit q4 1032 1032
+q4 536487512
+complete q4
+fit q6 1032 1032
+q6 786425456
+complete q6
+fit q8 1032 1032
+q8 1036364424
+complete q8
+fit base 1032 1032
+base 2004833088
+complete base
+complete 8

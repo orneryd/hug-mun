@@ -8,7 +8,33 @@ sys.path.insert(0, str(here.parent / "citation-pairs"))
 import run
 from study import model, mx, nn
 
-arms = ["mixed", "q4", "q6", "q8", "base"]
+swaps = ["vocab", "ffn"]
+arms = ["mixed", "q4", "q6", "q8", "base", *swaps]
+
+
+def allocate(folder, arm, create):
+    # Start with the appropriate shapes for strict reload, then restore the
+    # saved composite tensor file. Construction checks the shared attention.
+    mixed = model.model(folder.parent / "mixed", "reload")
+    q4 = uniform(folder.parent / "q4", 4)
+    for a, b in zip(mixed.layers, q4.layers, strict=True):
+        for proj in ["q_proj", "k_proj", "v_proj", "o_proj"]:
+            for part in ("weight", "scales", "biases"):
+                u = getattr(getattr(a.self_attn, proj), part)
+                v = getattr(getattr(b.self_attn, proj), part)
+                assert mx.array_equal(u, v).item()
+    if arm == "vocab":
+        mixed.model.embed_tokens = q4.model.embed_tokens
+    elif arm == "ffn":
+        for a, b in zip(mixed.layers, q4.layers, strict=True):
+            a.mlp = b.mlp
+    else:
+        raise ValueError(arm)
+    if not create:
+        mixed.load_weights(str(folder / "model.safetensors"), strict=True)
+    mx.eval(mixed.parameters())
+    mixed.eval()
+    return mixed
 
 
 def uniform(folder, bits, source=None):
@@ -54,18 +80,21 @@ def uniform(folder, bits, source=None):
 def size(root, arm):
     dest = root / arm
     source = root / "base"
-    if arm.startswith("q"):
-        bits = int(arm[1:])
+    if arm.startswith("q") or arm in swaps:
         dest.mkdir()
         for name in ["tokenizer.model", "config.json"]:
             shutil.copyfile(source / name, dest / name)
-        m = uniform(dest, bits, source)
+        m = (
+            allocate(dest, arm, True)
+            if arm in swaps
+            else uniform(dest, int(arm[1:]), source)
+        )
         ids = mx.array([[2, 105, 236743, 262143, 106]])
         expected = m(ids)
         mx.eval(expected)
         m.save_weights(str(dest / "model.safetensors"))
         del m
-        m = uniform(dest, bits)
+        m = allocate(dest, arm, False) if arm in swaps else uniform(dest, int(arm[1:]))
         assert mx.array_equal(expected, m(ids)).item()
     else:
         m = model.model(dest, "reload" if arm == "mixed" else "bf16")
@@ -79,7 +108,9 @@ def size(root, arm):
 
 def open_arm(root, arm):
     path = root / arm
-    if arm.startswith("q"):
+    if arm in swaps:
+        m = allocate(path, arm, False)
+    elif arm.startswith("q"):
         m = uniform(path, int(arm[1:]))
     else:
         m = model.model(path, "reload" if arm == "mixed" else "bf16")

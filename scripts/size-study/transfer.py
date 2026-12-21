@@ -24,7 +24,17 @@ def trial(root, arm):
             x = model.features(m, mx.array([ids]), mx.array([len(ids)]))
             return model.OPS[(x @ w).argmax().item()]
 
-    data = run.execute(root, arm, choose, here / "transfer.jsonl")
+    def preflight(r):
+        # Two dates and explicit vetoes can terminate before the selector.
+        assert r["reads"] == r["steps"] == 0 and not r["writes"]
+        assert r["data"]["result"] == r["text"] and not r["data"]["rows"]
+        assert (r["id"] == 14 and r["text"] == "clarify") or (
+            18 <= r["id"] <= 21 and r["text"] == "blocked"
+        )
+
+    data = run.execute(
+        root, arm, choose, here / "transfer.jsonl", check_preflight=preflight
+    )
     assert len(data) == 48
     (root / f"transfer-{arm}.json").write_text(
         json.dumps(data, separators=(",", ":")) + "\n"

@@ -60,7 +60,7 @@ def report(root):
     ]
     assert len(cases) == 32 and len(panel) == 24
     results = {}
-    for arm in ("2", "8", "mixed", "q4", "q6", "q8", "base"):
+    for arm in ("2", "8", "mixed", "q4", "q6", "q8", "base", "vocab", "ffn"):
         path = root / f"result-{arm}.json"
         if not path.exists():
             continue
@@ -108,5 +108,5 @@ def report(root):
 if __name__ == "__main__":
     r = report(Path(sys.argv[1]))
     print(json.dumps(r, indent=1))
-    if len(r) != 8:
+    if len(r) != 10:
         sys.exit("incomplete")

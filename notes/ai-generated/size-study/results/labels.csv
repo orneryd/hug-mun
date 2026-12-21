@@ -1,0 +1,8 @@
+model,formatted_both,formatted_single,additional_single,opposite,mixed
+mixed,0,0,0,0,0
+q4,5,21,21,1,0
+q6,4,16,16,2,0
+q8,7,22,21,0,0
+base,6,22,21,0,0
+vocab,0,0,0,0,0
+ffn,1,10,10,0,0
