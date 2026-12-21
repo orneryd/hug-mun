@@ -392,3 +392,5 @@ The [mixed-precision study](notes/ai-generated/mixed-precision/README.md#reprodu
 The [counterfactual pair study](notes/ai-generated/counter-pairs/README.md#reproduction) records the pinned model, router, host and database inputs for the 21 December 2026 training and verification timing tests.
 
 The [citation pairing and fusion study](notes/ai-generated/citation-pairs/README.md#scope-and-reproduction) records the 21 December 2026 model, Metal implementation, host, read protocol and comparison inputs.
+
+The [size comparison and decision contract](notes/ai-generated/size-study/README.md#method-and-reproduction) records the 21 December 2026 checkpoint variants, database fixture, model controls and replay commands.

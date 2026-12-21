@@ -6,6 +6,8 @@ These working notes are separate from [TJ Sweet’s manuscript](../../archive/no
 
 ## Current experiments
 
+[How small can the model be if the database supplies the facts?](size-study/README.md) · 21 December 2026 · The 472 MB model and BF16 each answered 18/24 graph questions. The [read contract](size-study/contract.md) preserved 34 reports and distinguished contradictory claims from impossible timelines.
+
 [Which event links bring back missing evidence?](event-routes/README.md) · 21 December 2026 · Size-aware selection reached 1,320/1,733 complete citation sets at the larger cut. Delivering linked disputes together kept that count with zero partial disputes.
 
 [Can a model reject a mismatched citation?](citation-pairs/README.md) · 21 December 2026 · Plausible distractors increased mixed-field answers from 5 to 10 in 64 trials. Metal fusion preserved all generated sequences. Four-bit merging changed 14.
