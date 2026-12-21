@@ -1,0 +1,48 @@
+{"op":"now","text":"Can we use the @ today?"}
+{"op":"now","text":"What does the latest update say about how the @ is doing?"}
+{"op":"now","text":"Do we know if the @ is back in service?"}
+{"op":"now","text":"What's the position with the @ as of this morning?"}
+{"op":"now","text":"Which state applies to the @ at the moment?"}
+{"op":"now","text":"I'm checking on the @. Is it ready for use?"}
+{"op":"now","text":"Give me the most up-to-date condition of the @."}
+{"op":"now","text":"Would you say the @ remains unavailable?"}
+{"op":"now","text":"For the @, what's the last status you have?"}
+{"op":"now","text":"Is the @ up and running yet?"}
+{"op":"now","text":"What is currently true about the state of the @?"}
+{"op":"now","text":"Where are we at with the @ right now?"}
+{"op":"history","text":"Take me from the first recorded state of the @ to the latest."}
+{"op":"history","text":"What's the backstory of the @, in order?"}
+{"op":"history","text":"When did the @ switch from one condition to another?"}
+{"op":"history","text":"Give the dated history of the @, oldest first."}
+{"op":"history","text":"How did the @ end up in its present condition?"}
+{"op":"history","text":"Can I get a rundown of the stages the @ passed through?"}
+{"op":"history","text":"I'd like a chronology of the @ up to today."}
+{"op":"history","text":"What statuses has the @ gone through so far?"}
+{"op":"history","text":"For the @, put the updates in the order they took effect."}
+{"op":"history","text":"List the successive conditions logged for the @."}
+{"op":"history","text":"Starting at the beginning, how has the @ been doing over time?"}
+{"op":"history","text":"Rebuild the timeline of events for the @."}
+{"op":"evidence","text":"Can I read the report behind the latest update to the @?"}
+{"op":"evidence","text":"What documentation backs your answer about the @?"}
+{"op":"evidence","text":"For the @, show the original wording of the status update."}
+{"op":"evidence","text":"How can I verify what you just told me about the @?"}
+{"op":"evidence","text":"Give me the source passage for the @, please."}
+{"op":"evidence","text":"Which quote justifies that description of the @?"}
+{"op":"evidence","text":"I'd like a citation for how the @ is doing."}
+{"op":"evidence","text":"Where did you get that information about the @?"}
+{"op":"evidence","text":"Point me to the evidence that the @ is in that condition."}
+{"op":"evidence","text":"Read me the supporting lines from the log about the @."}
+{"op":"evidence","text":"What did the source actually say about the @?"}
+{"op":"evidence","text":"What proof have we got for the last update on the @?"}
+{"op":"recall","text":"Give me a dump of all fields associated with the @."}
+{"op":"recall","text":"Bring up the @ record in full, please."}
+{"op":"recall","text":"I'd like to inspect every attribute of the @."}
+{"op":"recall","text":"Show me exactly what's stored for the @, including every property."}
+{"op":"recall","text":"Which keys and values are saved on the @?"}
+{"op":"recall","text":"Could you copy out the entire row for the @?"}
+{"op":"recall","text":"Print the complete set of properties for the @."}
+{"op":"recall","text":"What is in the @ entry from top to bottom?"}
+{"op":"recall","text":"Open the full card for the @ with all its fields."}
+{"op":"recall","text":"Read back all of the @ node's data."}
+{"op":"recall","text":"I need the database entry for the @ without omissions."}
+{"op":"recall","text":"Put every saved field for the @ on screen."}
