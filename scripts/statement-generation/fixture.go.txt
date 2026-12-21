@@ -1,0 +1,188 @@
+	for j, n := range names {
+		e, l, a := entities[j], fmt.Sprint("lane", j), fmt.Sprint("alias", j)
+		node(a, "Alias", props{"term": n})
+		node(e, "Entity", props{"title": n})
+		node(l, "Lane", props{})
+		edge(a, "DENOTES", e, nil)
+		edge(e, "TRACK", l, props{"validFrom": dates[0], "validTo": dates[2]})
+		for t := 0; t < 2; t++ {
+			i := 2*j + t
+			id := labels[i]
+			lo, hi := dates[t], dates[t+1]
+			val, key := codes(seed, i, 0)
+			node(id, "Claim", props{"since": lo, "until": hi, "state": val, "activeSource": key, "title": "observation", "content": "observation"})
+			for v := 0; v < 3; v++ {
+				val, key := codes(seed, i, v)
+				node(key, "Evidence", props{"state": val, "content": n + " was marked " + val, "revision": v})
+				edge(id, "SUPPORTED_BY", key, nil)
+				if v > 0 {
+					_, old := codes(seed, i, 0)
+					edge(key, "SUPERSEDES", old, nil)
+				}
+			}
+			edge(l, "TRACK", id, props{"validFrom": lo, "validTo": hi})
+		}
+		edge(e, "START", labels[2*j], nil)
+		edge(labels[2*j], "NEXT", labels[2*j+1], nil)
+	}
+// INDEX
+
+var names = []string{"jasper ferry", "willow pier"}
+var dates = []string{"2001-01-01", "2024-06-01", "2099-01-01"}
+var entities = []string{"craft", "landing"}
+var labels = []string{"A0", "A1", "B0", "B1"}
+var states = []string{"under inspection", "in service", "awaiting parts", "closed", "on standby", "out of service", "under repair", "ready"}
+
+func codes(seed, i, v int) (string, string) {
+	k := 0
+	if v == 1 {
+		k = 4
+	}
+	return states[(seed*3+i+k)%8], fmt.Sprintf("R%03d", (seed*43+i*137+v*23+89)%1000)
+}
+
+type trial struct {
+	*local
+	seed, steps int
+	live        bool
+	order       []int
+	writes      map[int]int
+}
+
+func (d *trial) revise(ctx context.Context, i, v int) error {
+	store := d.db.GetStorage()
+	before, e := store.GetNode(ctx, storage.NodeID(labels[i]))
+	if e != nil {
+		return e
+	}
+	next := *before
+	next.Properties = maps.Clone(before.Properties)
+	next.Properties["state"], next.Properties["activeSource"] = codes(d.seed, i, v)
+	if e = store.UpdateNode(ctx, storage.NodeUpdateRequest{Before: before, After: &next}); e != nil {
+		return e
+	}
+	d.writes[i] = v
+	return nil
+}
+func (d *trial) FactProgress(ctx context.Context) error {
+	d.steps++
+	if !d.live || d.steps != 7 {
+		return nil
+	}
+	done := make(chan error, 1)
+	go func() {
+		a, b := d.order[0], d.order[1]
+		switch d.seed % 4 {
+		case 0:
+			done <- d.revise(ctx, a, 1)
+		case 1:
+			done <- d.revise(ctx, b, 1)
+		case 2:
+			if e := d.revise(ctx, a, 1); e != nil {
+				done <- e
+				return
+			}
+			done <- d.revise(ctx, b, 1)
+		case 3:
+			done <- d.revise(ctx, a, 2)
+		}
+	}()
+	return <-done
+}
+
+// Independent text filter for the conventional baseline and write schedule.
+// The plugin receives only the original question.
+var sep = regexp.MustCompile(`(?i)[;?]\s*(?:and\s+)?|\s+and\s+`)
+
+func requested(q string) []int {
+	var out []int
+	for _, s := range sep.Split(strings.TrimSuffix(q, "?"), -1) {
+		idx := -1
+		for j, n := range names {
+			if strings.Contains(s, n) {
+				idx = 2 * j
+			}
+		}
+		if idx < 0 {
+			panic(s)
+		}
+		if day := iso.FindString(s); day == "" || day >= dates[1] {
+			idx++
+		}
+		out = append(out, idx)
+	}
+	return out
+}
+func (d *trial) visible(ctx context.Context, i int) string {
+	r, e := d.Query(ctx, "nornic", "MATCH (c:Claim {key:$key})-[:SUPPORTED_BY]->(s:Evidence) WHERE s.key = c.activeSource RETURN c.state AS value, s.key AS source, c.since AS lo, c.until AS hi, s.state AS observed", props{"key": labels[i]})
+	check(e)
+	if len(r) != 1 || r[0]["value"] != r[0]["observed"] {
+		panic(r)
+	}
+	a := r[0]
+	return fmt.Sprintf("%s from %s inclusive until %s exclusive: %s [%s]", names[i/2], a["lo"], a["hi"], a["value"], a["source"])
+}
+func (d *trial) qwen(ctx context.Context, q string, filtered bool) string {
+	order := []int{0, 1, 2, 3}
+	if d.seed%2 == 1 {
+		order = []int{3, 2, 1, 0}
+	}
+	if filtered {
+		order = requested(q)
+	}
+	var list []string
+	for _, i := range order {
+		list = append(list, d.visible(ctx, i))
+	}
+	prompt := "<|im_start|>system\nToday is " + time.Now().UTC().Format(time.DateOnly) + ". Use only these records. Answer each part in question order with one short English sentence per line. Include the exact item name, requested date if any, exact status and matching source in square brackets in each sentence. Do not include extra lines.<|im_end|>\n<|im_start|>user\n" + strings.Join(list, "\n") + "\n" + q + " /no_think<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n"
+// STREAM
+
+func main() {
+	arm := os.Args[1]
+	stock := strings.HasPrefix(arm, "qwen")
+	if !stock {
+		check(h.LoadHeimdallPluginsFromDir(os.Args[2], h.SubsystemHost{}))
+		check(h.GetSubsystemManager().StartAll())
+	}
+	file, e := os.Open(os.Args[3])
+	check(e)
+	defer file.Close()
+	s := bufio.NewScanner(file)
+	for seed := 0; s.Scan(); seed++ {
+		var tc struct{ Text string }
+		check(json.Unmarshal(s.Bytes(), &tc))
+		for k := 0; k < 2; k++ {
+			live := (seed+k)%2 == 1
+			d := &trial{local: graph(seed), seed: seed, live: live, order: requested(tc.Text), writes: map[int]int{}}
+			ctx, cancel := context.WithTimeout(context.Background(), 12*time.Second)
+			record := props{"id": seed, "live": live, "arm": arm, "today": time.Now().UTC().Format(time.DateOnly)}
+			start := time.Now()
+			if stock {
+				record["text"] = d.qwen(ctx, tc.Text, arm == "qwen-filter")
+			}
+			if !stock {
+				a, e := h.ExecuteAction("heimdall_hugmun_narrate", h.ActionContext{Context: ctx, Database: d, DatabaseAccessMode: auth.FullDatabaseAccessMode, ResolvedAccess: func(string) auth.ResolvedAccess { return auth.ResolvedAccess{Read: true} }, Params: props{"question": tc.Text}})
+				check(e)
+				record["text"] = a.Message
+				record["data"] = a.Data
+			}
+			record["ns"] = time.Since(start).Nanoseconds()
+			record["steps"] = d.steps
+			record["reads"] = d.reads
+			record["writes"] = d.writes
+			record["order"] = d.order
+			for i, v := range d.writes {
+				val, id := codes(seed, i, v)
+				if !strings.HasSuffix(d.visible(ctx, i), ": "+val+" ["+id+"]") {
+					panic("commit missing")
+				}
+			}
+			b, e := json.Marshal(record)
+			check(e)
+			fmt.Println("OBS", string(b))
+			cancel()
+			check(d.db.Close())
+		}
+	}
+	check(s.Err())
+}

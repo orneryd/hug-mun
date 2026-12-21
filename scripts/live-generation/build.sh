@@ -8,7 +8,7 @@ cd "$c/../../evidence/heimdall-assistant"
 export GOWORK=off GOFLAGS="-modfile=$u/graph/run.mod" TAGS=noui,nolocalllm,hugmunlive
 # Only the isolated, never-installed comparison copy omits the reread.
 mkdir -p "$u/control-src"
-cp artifact.go plugin.go model.go read.go live.go live_tokens.go build.sh "$u/control-src/"
+cp artifact.go plugin.go model.go read.go live.go live_tokens.go live_statements.go build.sh "$u/control-src/"
 cp "$u/graph/run.mod" "$u/control-src/go.mod"
 python3 - "$u/control-src/live.go" <<'PY'
 from pathlib import Path

@@ -17,6 +17,7 @@ import (
 
 func init() {
 	registerGeneration = func(p *assistant, actions map[string]h.ActionFunc) {
+		actions["narrate"] = h.ActionFunc{Description: "Answer two to four status questions separated by semicolons, question marks or and. Quote names containing separators. Use ISO dates.", Category: "query", Handler: p.narrate, InputSchema: []byte(`{"type":"object","properties":{"question":{"type":"string","maxLength":1024}},"required":["question"],"additionalProperties":false}`)}
 		actions["generate"] = h.ActionFunc{Description: "Return cited status facts for up to four questions. Quote the entity and supply ISO dates for historical status.", Category: "query", Handler: p.generate, InputSchema: []byte(`{"type":"object","properties":{"questions":{"type":"array","minItems":1,"maxItems":4,"items":{"type":"string","maxLength":1024}}},"required":["questions"],"additionalProperties":false}`)}
 	}
 }
@@ -25,12 +26,12 @@ func init() {
 // claims are accepted only if the evidence also attests the projected state.
 const liveSupport = "MATCH (c:Claim {key:$claim})-[:SUPPORTED_BY]->(s:Evidence) WHERE c.activeSource IS NULL OR s.key = c.activeSource RETURN s.key AS source, s.content AS quote, s.state AS observed LIMIT 2"
 
-type fact struct{ database, entity, day, claim, source, value, quote string }
+type fact struct{ database, entity, day, claim, source, value, quote, alias string }
 type liveRead struct {
 	h.DatabaseRouter
-	caller                h.ActionContext
-	name, observed, quote string
-	unsupported           bool
+	caller                       h.ActionContext
+	name, observed, quote, alias string
+	unsupported                  bool
 }
 
 func (d *liveRead) permission(ctx context.Context) error {
@@ -52,7 +53,9 @@ func (d *liveRead) Query(ctx context.Context, name, query string, args row) ([]r
 		return nil, err
 	}
 	switch query {
-	case lookup, timeline, guided:
+	case lookup:
+		d.alias, _ = args["term"].(string)
+	case timeline, guided:
 	case mentions:
 		// Keep the complete registered spelling in the same bounded lookup. A
 		// second match remains ambiguous even when a possessive seems likely.
@@ -130,7 +133,7 @@ func (p *assistant) snapshot(c h.ActionContext, name string, qs []string) ([]fac
 		}
 		r := rows[0]
 		get := func(k string) string { s, _ := r[k].(string); return s }
-		f := fact{name, get("entity"), get("day"), get("claim"), get("source"), get("value"), d.quote}
+		f := fact{name, get("entity"), get("day"), get("claim"), get("source"), get("value"), d.quote, d.alias}
 		if f.entity == "" || f.claim == "" || f.source == "" || f.quote == "" || f.value == "" || f.value != d.observed || !utf8.ValidString(f.value) || !utf8.ValidString(f.source) || len(f.value)+len(f.source) > 2048 {
 			return nil, "unverified", nil
 		}
