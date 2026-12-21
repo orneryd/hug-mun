@@ -159,7 +159,7 @@ def panel():
         "state",
         0,
         k([plan], "B", "w"),
-        k([a, deny, plan], "C", "rw"),
+        k([a, deny, ("u", *plan[1:])], "C", "rw"),
     )
     pair(
         "Report the mode @ was in on #.",
@@ -190,7 +190,7 @@ def panel():
         "Stone Basin",
         "flag",
         0,
-        k([a, b, plan], "C", "rw"),
+        k([a, b, ("u", *plan[1:])], "C", "rw"),
         k([a, b, ("j", "parked", bad[2])], "D", "j"),
     )
     pair(
