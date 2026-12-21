@@ -12,6 +12,8 @@ The [original BibTeX](archive/nornicdb/docs/research/papers/persistence-semantic
 
 ## Experiments and assessment
 
+- [Query reduction and evidence retention](notes/ai-generated/topic-query/README.md#evidence-and-replay), 21 December 2026. Kim et al., [ConQueR v1](https://arxiv.org/pdf/2305.12662v1#page=1), p. 1.
+
 - [Turn and date indexes](notes/ai-generated/mention-calendar/README.md#sources-and-replay), 21 December 2026. Sen et al., [Chronos v1](https://arxiv.org/pdf/2603.16862v1#page=5), p. 5. Zou et al., [ES-Mem v2](https://arxiv.org/pdf/2601.07582v2#page=4), pp. 4–5.
 
 - [Question clauses and temporal evidence](notes/ai-generated/question-clauses/README.md#research-used), 21 December 2026. Study bibliography, primary passages and experimental limits for Saurí and Pustejovsky, CREPE, Wang et al. and Chronos.

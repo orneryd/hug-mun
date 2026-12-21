@@ -1,0 +1,13 @@
+stage,field,n,conditional,wrong,missing,open,conflict,invalid_cross_products
+arrival,actor,18,11,0,0,7,0,
+arrival,minute,18,15,0,0,3,0,
+arrival,joint,18,10,0,0,8,0,7
+arrival,order,153,144,0,0,9,0,
+final,actor,18,15,0,0,3,0,
+final,minute,18,15,0,0,3,0,
+final,joint,18,13,0,0,5,0,7
+final,order,153,144,0,0,9,0,
+later31,actor,18,15,0,0,3,0,
+later31,minute,18,15,0,0,3,0,
+later31,joint,18,13,0,0,5,0,7
+later31,order,153,144,0,0,9,0,

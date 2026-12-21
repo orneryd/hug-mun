@@ -6,6 +6,8 @@ These working notes are separate from [TJ Sweet’s manuscript](../../archive/no
 
 ## Current experiments
 
+[Does a shorter topic search help recover missing reports?](topic-query/README.md) · 21 December 2026 · Equal-budget search, follow-up cost and preserving ambiguous alternatives.
+
 [Which conversations belong on a timeline?](mention-calendar/README.md) · 21 December 2026 · Native date and discussion indexes, source coverage, and ordering errors from using receipt time.
 
 [Can a question contain useful event evidence?](question-clauses/README.md) · 21 December 2026 · Claim scope, compatible time roles and the cost of filtering assumptions.
