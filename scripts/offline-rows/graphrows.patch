@@ -1,0 +1,1462 @@
+diff --git a/experiments/evidence/graphrows/README.md b/experiments/evidence/graphrows/README.md
+new file mode 100644
+index 000000000..142cd1ae5
+--- /dev/null
++++ b/experiments/evidence/graphrows/README.md
+@@ -0,0 +1,47 @@
++# Offline Heimdall row selection
++
++Experimental embedded API on the temporal research branch. Importing this package registers a provider with Heimdall. No server flags, listeners, query grammar changes or global model overrides. Existing local providers in pkg/heimdall/local delegate to pkg/localllm and load GGUF. This provider uses the same Manager, cancellation, prompt redaction and shutdown path. It implements one greedy reference token per call.
++
++The caller supplies a frozen, fully authorized View, with Query and SearchEvents bound to the same principal, namespace and snapshot. Query runs one constant Cypher read on up to 128 EVENT relationships. All EVENT fields in that scope must be readable by this caller. SearchEvents returns ranked record keys. Unknown keys are discarded. Never pass an unrestricted engine for an untrusted caller. The demo owns a private in-memory graph with one caller. No multi-user authorization or concurrent mutation qualification.
++
++```go
++reader, err := graphrows.Open(checkpoint)
++if err != nil { return nil, err }
++defer reader.Close()
++return reader.Ask(ctx, view, "Where did Mara repair the blue bike?",
++    graphrows.Guidance{Retrieval: true})
++```
++
++Use a unique record key and a stable object key. Supply actor name, base action verb, optional past form, object name, day in YYYY-MM-DD, place, admission status and source. Supported questions start with “Where did”, “When did”, “Who” or “What happened to”. The remaining words must match stored phrases after whitespace and case normalization. A timeline is sorted by day with a record-key tie break for display. The order of same-day events remains unknown.
++
++One of up to five rows or X is decoded. The reference may veto a deterministic match. It cannot override uncertainty or supply field values. Check Metadata.decision before displaying empty rows. Guidance.Attention accepts fitted coefficients from a scope-specific Hug-Mun import. Leave it empty for the default experiment. ReversePresentation is for order sensitivity checks.
++
++## Arithmetic
++
++Use the pinned [MMfreeLM-370M](https://huggingface.co/ridger/MMfreeLM-370M/tree/4c799d7e1fcc66093a27acf36ab2faffd8bb9626) checkpoint with the research packer. [Zhu et al.](https://doi.org/10.1038/s43588-026-01089-4) and the authors’ [quantizers](https://github.com/ridgerchu/matmulfreellm/blob/8222c153636c04bc322f1c99d927ff4499c40a06/mmfreelm/ops/bitnet.py#L10-L42) define the model family. Two masks per byte encode positive and negative subsets of four activations. The projection sums use integer additions and subtractions. Scaling, normalization, recurrence and gates still use floating point. No energy or throughput claim. The loader pins a single image checksum, including tokenizer and all weights.
++
++Run the package with the model available. Without HGRN_IMAGE the two live checkpoint tests skip.
++
++```sh
++HGRN_IMAGE=/absolute/path/model.hm go test -race -count=1 -tags noui,nolocalllm ./experiments/evidence/graphrows
++```
++
++## Apple Metal
++
++On Apple silicon with cgo, add the opt-in `graphmetal` build tag. This selects the in-process Metal implementation when this experimental package is imported. Missing device support or pipeline creation failure returns an error. The GPU version uses the system runtime shader compiler and needs no precompiled shader. The standard server does not import this package.
++
++```sh
++HGRN_IMAGE=/absolute/path/model.hm go test -v -count=1 -tags graphmetal,noui,nolocalllm ./experiments/evidence/graphrows
++```
++
++### Data flow
++
++1. `Reader.Ask` checks question form, reads the bounded view and checks matching EVENT records. The embedding application supplies ordered event IDs from its search and guided traversal. At most five verified options enter the prompt. Raw untrusted text cannot choose a graph query.
++2. Heimdall calls `GenerateStream` with one decision allowed. Go tokenizes the input and prepares letter scores. The CPU implementation advances the recurrent state one token at a time. Metal submits all positions of a prompt together. Runtime weights and pipelines are shared. Each call has separate buffers and zero initial history. A submitted command finishes before cancellation is returned.
++3. In each of 24 blocks of width 1,024, RMS normalization precedes the input, forget and gate projections. Metal quantizes activations per token, expands two four-bit masks per byte and reduces signed sums in groups of 32 lanes. Each state channel advances in token order. A gated output projection adds a residual, followed by a normalized gated feed-forward block with 2,816 hidden channels and a second residual.
++4. A normalized final vector predicts the next token. Metal computes 32,000 logits and Go reads only the allowed letters. The CPU computes only the requested rows. Search or attention guidance changes those letter scores temporarily. Metal reductions use float32 and can change close decisions relative to CPU arithmetic. The checkpoint is immutable.
++5. The winning reference appears in `Metadata["reference"]` when inference ran. The deterministic check can still reject it. For an object timeline the reference confirms one anchor. The database supplies every matching verified row. An unsupported, ambiguous or unconfirmed question returns no rows before inference.
++
++The GPU holds a separate copy of the packed payload. The host keeps the validated image. Each request adds scratch memory proportional to prompt length up to 512 tokens. Restrict concurrency in the embedding host. No persistence, power, multi-tenant isolation or throughput guarantee is established by the single-reader test.
++
++[Research packer, fixture and timing scripts](https://github.com/orneryd/hug-mun/tree/main/scripts/offline-rows) · [Experiment and limitations](https://github.com/orneryd/hug-mun/tree/main/notes/ai-generated/offline-rows)
+diff --git a/experiments/evidence/graphrows/ask.go b/experiments/evidence/graphrows/ask.go
+new file mode 100644
+index 000000000..50420526a
+--- /dev/null
++++ b/experiments/evidence/graphrows/ask.go
+@@ -0,0 +1,228 @@
++package graphrows
++
++import (
++	"context"
++	"errors"
++	"fmt"
++	"math"
++	"slices"
++	"strings"
++	"time"
++
++	"github.com/orneryd/nornicdb/pkg/cypher"
++)
++
++// View is a single authorized, frozen graph. Both methods must use the same
++// caller and snapshot. Search returns ordered EVENT record keys, never row data.
++type View interface {
++	Query(context.Context, string, map[string]any) ([]map[string]any, error)
++	SearchEvents(context.Context, string) ([]string, error)
++}
++
++// Only this literal read runs. Check the full small view before truncating
++// candidates, so hidden duplicates in the search tail cannot break ties.
++const readEvents = `MATCH (a:Actor)-[e:EVENT]->(b:Item)
++RETURN e.record AS record, a.name AS actor, e.action AS action, e.past AS past, b.name AS object,
++ b.key AS entity, e.place AS place, e.day AS day, e.status AS status, e.source AS source LIMIT 129`
++
++// Guidance is an opt-in score term from a trusted, scope-specific ingestion fit.
++// Its inputs are action, object and actor matches. It cannot supply rows.
++type Guidance struct {
++	Retrieval bool
++	Attention []float64
++	// ReversePresentation tests position bias without changing retrieval scores.
++	ReversePresentation bool
++}
++
++func (g Guidance) bias(features [3]float64, rank int) (float64, error) {
++	v := 0.0
++	if g.Retrieval {
++		v = features[0] + features[1] + features[2] + 1/float64(rank+1)
++	}
++	w := g.Attention
++	if len(w) == 0 {
++		return v, nil
++	}
++	if len(w) != 19 {
++		return 0, errors.New("expected 19 coefficients")
++	}
++	for _, x := range w {
++		if math.IsNaN(x) || math.Abs(x) > 100 {
++			return 0, errors.New("invalid attention fit")
++		}
++	}
++	var mix, mass float64
++	for i, x := range features {
++		a := math.Exp(w[12+i] + w[15+i]*x)
++		mix += a * x
++		mass += a
++	}
++	return v + w[18]*mix/mass, nil
++}
++
++type event struct{ record, actor, action, past, object, entity, place, day, status, source string }
++
++func read(row map[string]any) (event, error) {
++	var e event
++	e.past, _ = row["past"].(string)
++	for k, v := range map[string]*string{"record": &e.record, "actor": &e.actor, "action": &e.action, "object": &e.object, "entity": &e.entity, "place": &e.place, "day": &e.day, "status": &e.status, "source": &e.source} {
++		*v, _ = row[k].(string)
++		if strings.TrimSpace(*v) == "" {
++			return event{}, fmt.Errorf("missing %s in event view", k)
++		}
++	}
++	if _, err := time.Parse(time.DateOnly, e.day); err != nil {
++		return event{}, errors.New("invalid event day")
++	}
++	return e, nil
++}
++
++func clean(s string) string { return strings.ToLower(strings.Join(strings.Fields(s), " ")) }
++func question(q string) (string, string) {
++	q = strings.TrimSuffix(clean(q), "?")
++	for start, col := range map[string]string{"where did ": "place", "when did ": "day", "who ": "actor", "what happened to ": "timeline"} {
++		if strings.HasPrefix(q, start) {
++			return col, strings.TrimSpace(strings.TrimPrefix(q, start))
++		}
++	}
++	return "", ""
++}
++func (e event) match(col, phrase string) bool {
++	key := e.object
++	if col == "actor" && e.past != "" && phrase == clean(e.past+" "+key) {
++		return true
++	}
++	if col != "timeline" {
++		key = e.action + " " + key
++	}
++	if col == "place" || col == "day" {
++		key = e.actor + " " + key
++	}
++	return phrase == clean(key)
++}
++func (e event) features(q string) [3]float64 {
++	var f [3]float64
++	for j, field := range []string{e.action, e.object, e.actor} {
++		if strings.Contains(" "+q+" ", " "+clean(field)+" ") {
++			f[j] = 1
++		}
++	}
++	if e.past != "" && strings.Contains(" "+q+" ", " "+clean(e.past)+" ") {
++		f[0] = 1
++	}
++	return f
++}
++
++// Ask recognizes bounded who, where, when and object-history questions.
++// The result is a Cypher row projection. Zero rows carry an explicit reason.
++// Inference can veto a result but can never approve an ambiguous or held claim.
++func (r *Reader) Ask(ctx context.Context, view View, q string, g Guidance) (*cypher.ExecuteResult, error) {
++	if err := ctx.Err(); err != nil {
++		return nil, err
++	}
++	res := &cypher.ExecuteResult{Columns: []string{"actor", "action", "object", "day", "place", "source"}, Rows: [][]any{}, Metadata: map[string]any{}}
++	hold := func(reason string) (*cypher.ExecuteResult, error) { res.Metadata["decision"] = reason; return res, nil }
++	col, phrase := question(q)
++	if col == "" || phrase == "" || len(q) > 512 {
++		return hold("unsupported")
++	}
++	res.Metadata["requested"] = col
++	rows, err := view.Query(ctx, readEvents, nil)
++	if err != nil {
++		return nil, err
++	}
++	if len(rows) > 128 {
++		return hold("scope too large")
++	}
++	index := map[string]event{}
++	var matches []event
++	for _, row := range rows {
++		e, err := read(row)
++		if err != nil {
++			return nil, err
++		}
++		if _, ok := index[e.record]; ok {
++			return nil, errors.New("duplicate record key")
++		}
++		index[e.record] = e
++		if e.match(col, phrase) {
++			matches = append(matches, e)
++		}
++	}
++	if len(matches) == 0 {
++		return hold("unresolved")
++	}
++	if len(matches) > 1 && col != "timeline" {
++		return hold("ambiguous")
++	}
++	for _, e := range matches {
++		if e.entity != matches[0].entity {
++			return hold("ambiguous")
++		}
++		if e.status != "verified" {
++			return hold("unconfirmed")
++		}
++	}
++	ids, err := view.SearchEvents(ctx, phrase)
++	if err != nil {
++		return nil, err
++	}
++	var prompt strings.Builder
++	prompt.WriteString(q)
++	offsets := []float64{}
++	choices := []event{}
++	seen := map[string]bool{}
++	for _, id := range ids {
++		e, ok := index[id]
++		if !ok || seen[id] || e.status != "verified" {
++			continue
++		}
++		seen[id] = true
++		bias, err := g.bias(e.features(phrase), len(choices))
++		if err != nil {
++			return nil, err
++		}
++		choices = append(choices, e)
++		offsets = append(offsets, bias)
++		if len(choices) == len(alphabet) {
++			break
++		}
++	}
++	if len(choices) == 0 {
++		return hold("no candidates")
++	}
++	if g.ReversePresentation {
++		slices.Reverse(choices)
++		slices.Reverse(offsets)
++	}
++	for i, e := range choices {
++		fmt.Fprintf(&prompt, " %c %s %s %s", alphabet[i], e.actor, e.action, e.object)
++	}
++	pick, _, err := r.Select(ctx, prompt.String()+" Answer:", offsets)
++	if err != nil {
++		return nil, err
++	}
++	res.Metadata["candidates"] = len(choices)
++	res.Metadata["reference"] = "X"
++	if pick >= 0 {
++		res.Metadata["reference"] = alphabet[pick : pick+1]
++	}
++	if pick < 0 || !choices[pick].match(col, phrase) {
++		return hold("model disagreement")
++	}
++	if err := ctx.Err(); err != nil {
++		return nil, err
++	}
++	slices.SortFunc(matches, func(a, b event) int {
++		if a.day != b.day {
++			return strings.Compare(a.day, b.day)
++		}
++		return strings.Compare(a.record, b.record)
++	})
++	for _, e := range matches {
++		res.Rows = append(res.Rows, []any{e.actor, e.action, e.object, e.day, e.place, e.source})
++	}
++	res.Metadata["decision"] = "returned"
++	res.Metadata["selected"] = choices[pick].record
++	return res, nil
++}
+diff --git a/experiments/evidence/graphrows/ask_test.go b/experiments/evidence/graphrows/ask_test.go
+new file mode 100644
+index 000000000..b0a269765
+--- /dev/null
++++ b/experiments/evidence/graphrows/ask_test.go
+@@ -0,0 +1,148 @@
++package graphrows
++
++import (
++	"context"
++	"errors"
++	"math"
++	"os"
++	"testing"
++
++	"github.com/orneryd/nornicdb/pkg/heimdall"
++	"github.com/stretchr/testify/require"
++)
++
++type fixture struct {
++	rows    []map[string]any
++	ids     []string
++	failure error
++}
++
++func (v fixture) Query(ctx context.Context, q string, p map[string]any) ([]map[string]any, error) {
++	if ctx.Value(scope{}) != "allowed" || q != readEvents || p != nil {
++		return nil, errors.New("denied")
++	}
++	return v.rows, nil
++}
++func (v fixture) SearchEvents(ctx context.Context, _ string) ([]string, error) {
++	if ctx.Value(scope{}) != "allowed" {
++		return nil, errors.New("denied")
++	}
++	return v.ids, v.failure
++}
++
++type scope struct{}
++
++func sample(id string) map[string]any {
++	return map[string]any{"record": id, "actor": "Mara", "object": "the bike", "entity": "b", "action": "repair", "past": "repaired", "place": "Cedar", "day": "2026-02-06", "status": "verified", "source": "s" + id}
++}
++
++func TestPreconditions(t *testing.T) {
++	ctx := context.WithValue(t.Context(), scope{}, "allowed")
++	r := &Reader{} // No inference is allowed on these paths.
++	v := fixture{rows: []map[string]any{sample("1")}}
++	ask := func(q, want string) {
++		out, err := r.Ask(ctx, v, q, Guidance{})
++		require.NoError(t, err)
++		require.Empty(t, out.Rows)
++		require.Equal(t, want, out.Metadata["decision"])
++	}
++	const q = "Where did Mara repair the bike?"
++	ask("DROP DATABASE", "unsupported")
++	ask("Who fixed it?", "unresolved")
++	ask("Who repaired the bike?", "no candidates")
++	ask(q, "no candidates")
++	_, err := r.Ask(t.Context(), v, q, Guidance{})
++	require.ErrorContains(t, err, "denied")
++	canceled, cancel := context.WithCancel(ctx)
++	cancel()
++	_, err = r.Ask(canceled, v, q, Guidance{})
++	require.ErrorIs(t, err, context.Canceled)
++	v.failure = errors.New("search failed")
++	_, err = r.Ask(ctx, v, q, Guidance{})
++	require.ErrorIs(t, err, v.failure)
++	v.failure = nil
++	v.rows[0]["status"] = "planned"
++	ask(q, "unconfirmed")
++	v.rows[0]["status"] = "verified"
++	v.rows = append(v.rows, sample("2"))
++	ask(q, "ambiguous")
++	v.rows[1]["entity"] = "second"
++	ask("What happened to the bike?", "ambiguous")
++	v.rows[1] = sample("1")
++	_, err = r.Ask(ctx, v, q, Guidance{})
++	require.ErrorContains(t, err, "duplicate")
++	v.rows[1]["day"] = "unknown"
++	_, err = r.Ask(ctx, v, q, Guidance{})
++	require.ErrorContains(t, err, "day")
++	delete(v.rows[1], "source")
++	_, err = r.Ask(ctx, v, q, Guidance{})
++	require.ErrorContains(t, err, "source")
++	v.rows = make([]map[string]any, 129)
++	ask(q, "scope too large")
++}
++func TestGuidance(t *testing.T) {
++	f := [3]float64{1, 0, 0}
++	p := make([]float64, 19)
++	p[18] = 3
++	g := Guidance{Retrieval: true, Attention: p}
++	b, err := g.bias(f, 0)
++	require.NoError(t, err)
++	require.Equal(t, 3.0, b)
++	p[13] = math.NaN()
++	_, err = g.bias(f, 1)
++	require.Error(t, err)
++	g.Attention = p[:1]
++	_, err = g.bias(f, 1)
++	require.Error(t, err)
++	r := &Reader{}
++	for _, offsets := range [][]float64{nil, make([]float64, 6), {math.NaN()}, {math.Inf(1)}} {
++		_, _, err := r.Select(t.Context(), "test", offsets)
++		require.Error(t, err)
++	}
++}
++func TestLifecycle(t *testing.T) {
++	g := &local{}
++	g.current.Store(&model{})
++	p := heimdall.GenerateParams{MaxTokens: 1}
++	canceled, cancel := context.WithCancel(t.Context())
++	cancel()
++	_, err := g.Generate(canceled, "test", p)
++	require.ErrorIs(t, err, context.Canceled)
++	_, err = g.Generate(t.Context(), "test", p)
++	require.ErrorContains(t, err, "bounded")
++	_, err = g.Generate(t.Context(), "test", heimdall.GenerateParams{})
++	require.ErrorContains(t, err, "greedy")
++	require.NoError(t, g.Close())
++	_, err = g.Generate(t.Context(), "test", p)
++	require.ErrorContains(t, err, "closed")
++}
++func TestHeimdallRows(t *testing.T) {
++	path := os.Getenv("HGRN_IMAGE")
++	if path == "" {
++		t.Skip("set HGRN_IMAGE for checkpoint test")
++	}
++	r, err := Open(path)
++	require.NoError(t, err)
++	defer r.Close()
++	ctx := context.WithValue(t.Context(), scope{}, "allowed")
++	v := fixture{rows: []map[string]any{sample("2"), sample("1")}, ids: []string{"hidden", "1", "1", "2"}}
++	v.rows[1]["day"] = "2026-02-01"
++	v.rows[1]["action"] = "buy"
++	v.rows[1]["past"] = "bought"
++	p := make([]float64, 19)
++	p[18] = 12
++	res, err := r.Ask(ctx, v, "What happened to the bike?", Guidance{Retrieval: true, Attention: p})
++	require.NoError(t, err)
++	require.Equal(t, [][]any{{"Mara", "buy", "the bike", "2026-02-01", "Cedar", "s1"}, {"Mara", "repair", "the bike", "2026-02-06", "Cedar", "s2"}}, res.Rows)
++	require.Equal(t, 2, res.Metadata["candidates"])
++	v.ids = []string{"1"}
++	res, err = r.Ask(ctx, v, "Who repaired the bike?", Guidance{})
++	require.NoError(t, err)
++	require.Empty(t, res.Rows)
++	require.Equal(t, "model disagreement", res.Metadata["decision"])
++	_, _, err = r.Select(ctx, "", []float64{0})
++	require.Error(t, err)
++	require.NoError(t, r.Close())
++	_, _, err = r.Select(ctx, "test", []float64{0})
++	require.Error(t, err)
++}
+diff --git a/experiments/evidence/graphrows/graphrows.metal b/experiments/evidence/graphrows/graphrows.metal
+new file mode 100644
+index 000000000..902b6e3da
+--- /dev/null
++++ b/experiments/evidence/graphrows/graphrows.metal
+@@ -0,0 +1,67 @@
++#include <metal_stdlib>
++using namespace metal;
++
++// One SIMD group normalizes one token. Optional residual add precedes RMS.
++kernel void rms(device float *x, device const float *w, device float *y,
++                device const float *res, constant uint &add,
++                uint t [[threadgroup_position_in_grid]], uint k [[thread_index_in_threadgroup]]) {
++    x+=t*1024; y+=t*1024;
++    float sum=0;
++    for(uint j=k;j<1024;j+=32){
++        float v=x[j]; if(add){v+=res[t*1024+j];x[j]=v;} sum+=v*v;
++    }
++    float scale=rsqrt(simd_sum(sum)/1024.f+1e-6f);
++    for(uint j=k;j<1024;j+=32)y[j]=x[j]*scale*w[j];
++}
++
++kernel void quant(device const float *x, device const float *w, device char *q,
++                  device float *scales, constant uint &n,
++                  uint t [[threadgroup_position_in_grid]], uint k [[thread_index_in_threadgroup]]) {
++    x+=t*n; q+=t*n;
++    float sum=0;
++    for(uint j=k;j<n;j+=32) sum+=x[j]*x[j];
++    float inv=rsqrt(simd_sum(sum)/float(n)+1e-6f);
++    float peak=1e-5f;
++    for(uint j=k;j<n;j+=32)peak=max(peak,abs(x[j]*inv*w[j]));
++    float scale=simd_max(peak)/127.f;
++    if(k==0)scales[t]=scale;
++    for(uint j=k;j<n;j+=32)q[j]=char(rint(x[j]*inv*w[j]/scale));
++}
++
++// Packed low and high nibbles denote additions and subtractions.
++kernel void ternary(device const char4 *q, device const uchar *weights,
++                    device float *y, device const float *scales, device const float *factor,
++                    constant uint2 &shape, uint2 r [[threadgroup_position_in_grid]],
++                    uint k [[thread_index_in_threadgroup]]) {
++    int sum=0;
++    for(uint j=k;j<shape.x;j+=32){
++        uchar v=weights[r.x*shape.x+j];
++        int4 a=int4(q[r.y*shape.x+j]);
++        const uchar4 mask=uchar4(1,2,4,8);
++        int4 b=select(int4(0),a,(uchar4(v)&mask)!=uchar4(0))
++             - select(int4(0),a,(uchar4(v>>4)&mask)!=uchar4(0));
++        sum+=b.x+b.y+b.z+b.w;
++    }
++    int total=simd_sum(sum);
++    if(k==0)y[r.y*shape.y+r.x]=float(total)*scales[r.y]*factor[0];
++}
++inline float sig(float x){return 1.f/(1.f+exp(-x));}
++kernel void recur(device const float *i,device const float *f,device float *g,
++                  device const float *lower,device float *state,constant uint2 &args,
++                  uint k [[thread_position_in_grid]]){
++    float h=state[k];
++    for(uint j=k;j<args.x*1024;j+=1024){
++        float keep=sig(f[j]);
++        if(args.y)keep=lower[k]+(1.f-lower[k])*keep;
++        h=h*keep+i[j]*sig(i[j])*(1.f-keep);
++        g[j]*=h*sig(h);
++    }
++    state[k]=h;
++}
++kernel void swiglu(device const float *up,device float *out,uint j [[thread_position_in_grid]]){
++    uint a=j+(j/2816)*2816;
++    out[j]=up[a]*sig(up[a])*up[a+2816];
++}
++kernel void plusResidual(device float *x,device const float *z,uint j [[thread_position_in_grid]]){
++    x[j]+=z[j];
++}
+diff --git a/experiments/evidence/graphrows/graphrows_darwin.m b/experiments/evidence/graphrows/graphrows_darwin.m
+new file mode 100644
+index 000000000..a1cf8ccfc
+--- /dev/null
++++ b/experiments/evidence/graphrows/graphrows_darwin.m
+@@ -0,0 +1,155 @@
++//go:build graphmetal && cgo
++
++#import <Metal/Metal.h>
++#import <Foundation/Foundation.h>
++
++// Immutable pipelines and weights. Each command owns its scratch buffers.
++typedef struct GRBackend {
++    id<MTLDevice> device;
++    id<MTLCommandQueue> queue;
++    id<MTLBuffer> model;
++    id<MTLComputePipelineState> kernels[6];
++} GRBackend;
++
++void grClose(GRBackend *b){
++    for(int j=0;j<6;j++) [b->kernels[j] release];
++    [b->model release]; [b->queue release]; [b->device release]; free(b);
++}
++
++GRBackend *grOpen(const char *source,const void *weights,size_t size,char *error){
++    @autoreleasepool {
++        GRBackend *b=calloc(1,sizeof(*b));
++        if(!b)return NULL;
++        b->device=MTLCreateSystemDefaultDevice();
++        b->queue=[b->device newCommandQueue];
++        b->model=[b->device newBufferWithBytes:weights length:size options:MTLResourceStorageModeShared];
++        NSError *err=nil;
++        MTLCompileOptions *opts=[[[MTLCompileOptions alloc] init] autorelease];
++        #if __MAC_OS_X_VERSION_MAX_ALLOWED >= 150000
++        if (@available(macOS 15.0,*)) {
++            opts.mathMode=MTLMathModeSafe;
++            opts.mathFloatingPointFunctions=MTLMathFloatingPointFunctionsPrecise;
++        }
++        else
++#endif
++        {
++#pragma clang diagnostic push
++#pragma clang diagnostic ignored "-Wdeprecated-declarations"
++            opts.fastMathEnabled=NO;
++#pragma clang diagnostic pop
++        }
++        id<MTLLibrary> library=[b->device newLibraryWithSource:[NSString stringWithUTF8String:source] options:opts error:&err];
++        NSArray *names=@[@"rms",@"quant",@"ternary",@"recur",@"swiglu",@"plusResidual"];
++        BOOL ok=b->queue && b->model && library;
++        for(int j=0;ok && j<6;j++){
++            id<MTLFunction> f=[library newFunctionWithName:names[j]];
++            if(f)b->kernels[j]=[b->device newComputePipelineStateWithFunction:f error:&err];
++            [f release];
++            ok=b->kernels[j] && b->kernels[j].threadExecutionWidth==32;
++        }
++        [library release];
++        if(!ok){
++            snprintf(error,2048,"%s",err?err.localizedDescription.UTF8String:"missing device, memory or 32-lane support");
++            grClose(b);return NULL;
++        }
++        return b;
++    }
++}
++const char *grName(GRBackend *b){@autoreleasepool {return strdup(b->device.name.UTF8String);}}
++
++typedef id<MTLBuffer> Buf;
++typedef id<MTLComputeCommandEncoder> Encoder;
++static void dispatchGR(GRBackend *b,Encoder e,int kernel,uint x,uint y){
++    [e setComputePipelineState:b->kernels[kernel]];
++    [e dispatchThreadgroups:MTLSizeMake(x,y,1) threadsPerThreadgroup:MTLSizeMake(32,1,1)];
++}
++static void rmsGR(GRBackend *b,Encoder e,Buf x,Buf dst,Buf add,uint off,uint n){
++    uint residual=add!=nil;
++    [e setBuffer:x offset:0 atIndex:0];
++    [e setBuffer:b->model offset:off atIndex:1];
++    [e setBuffer:dst offset:0 atIndex:2];
++    [e setBuffer:add?:x offset:0 atIndex:3];
++    [e setBytes:&residual length:4 atIndex:4];
++    dispatchGR(b,e,0,n,1);
++}
++
++// Consume a projection in the pinned order norm, scale, packed ternary rows.
++static uint projGR(GRBackend *b,Encoder e,Buf x,Buf dst,Buf q,Buf scales,uint off,uint n,uint in,uint out,uint first){
++    [e setBuffer:x offset:first*in*4 atIndex:0];
++    [e setBuffer:b->model offset:off atIndex:1];
++    [e setBuffer:q offset:0 atIndex:2];
++    [e setBuffer:scales offset:0 atIndex:3];
++    [e setBytes:&in length:4 atIndex:4];
++    dispatchGR(b,e,1,n,1);
++    off+=4*in;
++    uint shape[]={in/4,out};
++    [e setBuffer:q offset:0 atIndex:0];
++    [e setBuffer:b->model offset:off+4 atIndex:1];
++    [e setBuffer:dst offset:0 atIndex:2];
++    [e setBuffer:b->model offset:off atIndex:4];
++    [e setBytes:shape length:8 atIndex:5];
++    dispatchGR(b,e,2,out,n);
++    return off+4+out*in/4;
++}
++
++int grRun(GRBackend *b,uint *ids,uint n,float *state,float *scores,char *error){
++    @autoreleasepool {
++        const uint d=1024, h=2816, vocab=32000;
++        if(!n || n>512)return 0;
++        uint sizes[]={n*d,n*d,n*d,n*d,n*d,n*d,n*2*h,n*h,n*h/4,n,24*d,vocab};
++        Buf buf[12];
++        for(int j=0;j<12;j++){
++            buf[j]=[[b->device newBufferWithLength:sizes[j]*4 options:MTLResourceStorageModeShared] autorelease];
++            if(!buf[j])return 0;
++        }
++        Buf x=buf[0], z=buf[1], i=buf[2], f=buf[3], g=buf[4], tmp=buf[5], up=buf[6],
++            mid=buf[7], q=buf[8], scales=buf[9], history=buf[10], head=buf[11];
++        for(uint j=0;j<n;j++){
++            if(ids[j]>=vocab)return 0;
++            memcpy((float*)x.contents+j*d,(float*)b->model.contents+ids[j]*d,4*d);
++        }
++        if(state)memcpy(history.contents,state,24*d*4);
++        else memset(history.contents,0,24*d*4);
++        id<MTLCommandBuffer> cmd=[b->queue commandBuffer];
++        Encoder e=[cmd computeCommandEncoder];
++        if(!e)return 0;
++        uint off=vocab*d*4;
++        for(uint j=0;j<24;j++){
++            uint lower=off;
++            rmsGR(b,e,x,z,nil,off+d*4,n);off+=d*8;
++            off=projGR(b,e,z,i,q,scales,off,n,d,d,0);
++            off=projGR(b,e,z,f,q,scales,off,n,d,d,0);
++            off=projGR(b,e,z,tmp,q,scales,off,n,d,d,0);
++            rmsGR(b,e,tmp,g,nil,off,n);off+=d*4;
++            uint args[]={n,j};
++            [e setBuffer:i offset:0 atIndex:0];
++            [e setBuffer:f offset:0 atIndex:1];
++            [e setBuffer:g offset:0 atIndex:2];
++            [e setBuffer:b->model offset:lower atIndex:3];
++            [e setBuffer:history offset:j*d*4 atIndex:4];
++            [e setBytes:args length:8 atIndex:5];
++            dispatchGR(b,e,3,d/32,1);
++            off=projGR(b,e,g,tmp,q,scales,off,n,d,d,0);
++            rmsGR(b,e,x,z,tmp,off,n);off+=d*4;
++            off=projGR(b,e,z,up,q,scales,off,n,d,2*h,0);
++            [e setBuffer:up offset:0 atIndex:0];
++            [e setBuffer:mid offset:0 atIndex:1];
++            dispatchGR(b,e,4,n*h/32,1);
++            off=projGR(b,e,mid,tmp,q,scales,off,n,h,d,0);
++            [e setBuffer:x offset:0 atIndex:0];
++            [e setBuffer:tmp offset:0 atIndex:1];
++            dispatchGR(b,e,5,n*d/32,1);
++        }
++        rmsGR(b,e,x,z,nil,off,n);off+=d*4;
++        off=projGR(b,e,z,head,q,scales,off,1,d,vocab,n-1);
++        [e endEncoding];
++        if(off!=b->model.length)return 0;
++        [cmd commit];[cmd waitUntilCompleted];
++        if(cmd.status!=MTLCommandBufferStatusCompleted){
++            snprintf(error,2048,"%s",cmd.error.localizedDescription.UTF8String);return 0;
++        }
++        memcpy(scores,head.contents,vocab*4);
++        if(state)memcpy(state,history.contents,24*d*4);
++        return 1;
++    }
++}
+diff --git a/experiments/evidence/graphrows/metal_darwin.go b/experiments/evidence/graphrows/metal_darwin.go
+new file mode 100644
+index 000000000..2cba0e8ae
+--- /dev/null
++++ b/experiments/evidence/graphrows/metal_darwin.go
+@@ -0,0 +1,93 @@
++//go:build graphmetal && cgo
++
++package graphrows
++
++/*
++#cgo LDFLAGS: -framework Metal -framework Foundation
++#include <stdlib.h>
++typedef struct GRBackend GRBackend;
++GRBackend *grOpen(const char*,const void*,size_t,char*);
++void grClose(GRBackend*);
++const char *grName(GRBackend*);
++int grRun(GRBackend*,unsigned*,unsigned,float*,float*,char*);
++*/
++import "C"
++
++import (
++	"context"
++	_ "embed"
++	"fmt"
++	"sync"
++	"unsafe"
++)
++
++//go:embed graphrows.metal
++var source string
++
++type metalBackend struct {
++	mu     sync.RWMutex
++	device *C.GRBackend
++}
++
++func init() {
++	openAccelerator = func(m *model) (accelerator, error) { return newMetal(m) }
++}
++
++func newMetal(m *model) (*metalBackend, error) {
++	code := C.CString(source)
++	defer C.free(unsafe.Pointer(code))
++	var reason [2048]C.char
++	p := C.grOpen(code, unsafe.Pointer(&m.packed[0]), C.size_t(len(m.packed)), &reason[0])
++	if p == nil {
++		return nil, fmt.Errorf("open Metal: %s", C.GoString(&reason[0]))
++	}
++	return &metalBackend{device: p}, nil
++}
++func (b *metalBackend) name() string {
++	b.mu.RLock()
++	defer b.mu.RUnlock()
++	if b.device == nil {
++		return ""
++	}
++	n := C.grName(b.device)
++	defer C.free(unsafe.Pointer(n))
++	return C.GoString(n)
++}
++func (b *metalBackend) close() {
++	b.mu.Lock()
++	defer b.mu.Unlock()
++	if b.device != nil {
++		C.grClose(b.device)
++		b.device = nil
++	}
++}
++func (b *metalBackend) run(ctx context.Context, ids []int, history *state) ([]float32, error) {
++	b.mu.RLock()
++	defer b.mu.RUnlock()
++	if err := ctx.Err(); err != nil {
++		return nil, err
++	}
++	if b.device == nil || len(ids) == 0 || len(ids) > 512 {
++		return nil, fmt.Errorf("closed device or invalid Metal prompt")
++	}
++	tokens := make([]C.uint, len(ids))
++	for j, id := range ids {
++		if id < 0 || id >= classes {
++			return nil, fmt.Errorf("invalid token")
++		}
++		tokens[j] = C.uint(id)
++	}
++	var h *C.float
++	if history != nil {
++		h = (*C.float)(unsafe.Pointer(&history[0][0]))
++	}
++	var reason [2048]C.char
++	scores := make([]float32, classes)
++	if C.grRun(b.device, &tokens[0], C.uint(len(tokens)), h, (*C.float)(unsafe.Pointer(&scores[0])), &reason[0]) == 0 {
++		return nil, fmt.Errorf("Metal execution failed: %s", C.GoString(&reason[0]))
++	}
++	if err := ctx.Err(); err != nil {
++		return nil, err
++	}
++	return scores, nil
++}
+diff --git a/experiments/evidence/graphrows/metal_darwin_test.go b/experiments/evidence/graphrows/metal_darwin_test.go
+new file mode 100644
+index 000000000..997cd71c6
+--- /dev/null
++++ b/experiments/evidence/graphrows/metal_darwin_test.go
+@@ -0,0 +1,93 @@
++//go:build graphmetal && cgo
++
++package graphrows
++
++import (
++	"context"
++	"fmt"
++	"os"
++	"slices"
++	"testing"
++	"time"
++)
++
++func TestMetal(t *testing.T) {
++	path := os.Getenv("HGRN_IMAGE")
++	if path == "" {
++		t.Skip("set HGRN_IMAGE for Metal comparison")
++	}
++	m, err := load(path)
++	if err != nil {
++		t.Fatal(err)
++	}
++	gpu, err := newMetal(m)
++	if err != nil {
++		t.Fatal(err)
++	}
++	defer gpu.close()
++	t.Log(gpu.name())
++	ids, err := m.encode("The day after Monday is")
++	if err != nil {
++		t.Fatal(err)
++	}
++	var s state
++	for j, id := range ids {
++		v, e := m.step(t.Context(), &s, id)
++		if e != nil {
++			t.Fatal(e)
++		}
++		cpu := make([]float32, classes)
++		project(v, m.head, cpu, nil)
++		scores, e := gpu.run(t.Context(), ids[:j+1], nil)
++		if e != nil {
++			t.Fatal(e)
++		}
++		if a, b := slices.Index(scores, slices.Max(scores)), slices.Index(cpu, slices.Max(cpu)); a != b {
++			t.Fatalf("token %d got %d, want %d", j, a, b)
++		}
++	}
++	ctx, cancel := context.WithCancel(t.Context())
++	cancel()
++	if _, e := gpu.run(ctx, ids, nil); e == nil {
++		t.Fatal("canceled inference")
++	}
++	for _, bad := range [][]int{nil, {-1}, {classes}, make([]int, 513)} {
++		if _, err := gpu.run(t.Context(), bad, nil); err == nil {
++			t.Fatal("accepted invalid tokens")
++		}
++	}
++	var want []int
++	for r := -1; r < 3; r++ {
++		var h state
++		if _, err = gpu.run(t.Context(), ids[:len(ids)-1], &h); err != nil {
++			t.Fatal(err)
++		}
++		id := ids[len(ids)-1]
++		var tokens []int
++		start := time.Now()
++		for range 32 {
++			logits, e := gpu.run(t.Context(), []int{id}, &h)
++			if e != nil {
++				t.Fatal(e)
++			}
++			id = slices.Index(logits, slices.Max(logits))
++			tokens = append(tokens, id)
++		}
++		fmt.Println("DECODE", r, len(tokens), time.Since(start).Microseconds())
++		if r < 0 {
++			want = tokens
++			t.Log(tokens)
++		}
++		if tokens[0] != 272 || !slices.Equal(want, tokens) {
++			t.Fatal(tokens)
++		}
++	}
++
++	gpu.close()
++	if gpu.name() != "" {
++		t.Fatal("closed device")
++	}
++	if _, err := gpu.run(t.Context(), ids, nil); err == nil {
++		t.Fatal("used closed device")
++	}
++}
+diff --git a/experiments/evidence/graphrows/model.go b/experiments/evidence/graphrows/model.go
+new file mode 100644
+index 000000000..4e1c6b062
+--- /dev/null
++++ b/experiments/evidence/graphrows/model.go
+@@ -0,0 +1,250 @@
++// Package graphrows is an opt-in embedded Heimdall experiment for the
++// MMfreeLM-370M checkpoint. It is not imported by server builds.
++package graphrows
++
++import (
++	"bytes"
++	"context"
++	"crypto/sha256"
++	"encoding/binary"
++	"encoding/json"
++	"errors"
++	"fmt"
++	"io"
++	"math"
++	"os"
++	"strings"
++)
++
++const (
++	width      = 1024
++	hidden     = 2816
++	classes    = 32000
++	imageBytes = 219293523
++	digest     = "80d35a1718775c1f51b89acfccc435be480e05ff3a88014f3d3c12f9ee0a6b95"
++)
++
++type projection struct {
++	norm    []float32
++	weights []byte
++	scale   float32
++}
++type layer struct {
++	lower, input, gate, mlp []float32
++	i, f, g, o, up, down    projection
++}
++type model struct {
++	vocab             map[string]int
++	merge             map[[2]string]int
++	packed, embedding []byte
++	norm              []float32
++	blocks            [24]layer
++	head              projection
++}
++
++func load(path string) (*model, error) {
++	f, err := os.Open(path)
++	if err != nil {
++		return nil, err
++	}
++	defer f.Close()
++	info, err := f.Stat()
++	if err != nil {
++		return nil, err
++	}
++	if !info.Mode().IsRegular() || info.Size() != imageBytes {
++		return nil, errors.New("expected regular HGRN370A image")
++	}
++	buf := make([]byte, imageBytes)
++	_, err = io.ReadFull(f, buf)
++	if err != nil {
++		return nil, err
++	}
++	// Fixed, trusted layout. Never interpret caller-supplied dimensions or offsets.
++	if fmt.Sprintf("%x", sha256.Sum256(buf)) != digest {
++		return nil, errors.New("expected pinned HGRN370A image")
++	}
++	b := bytes.NewBuffer(buf[8:])
++	var tok struct {
++		Model struct {
++			Vocab  map[string]int
++			Merges []string
++		}
++	}
++	length := binary.LittleEndian.Uint32(b.Next(4))
++	if err = json.Unmarshal(b.Next(int(length)), &tok); err != nil {
++		return nil, err
++	}
++	m := &model{vocab: tok.Model.Vocab, merge: map[[2]string]int{}}
++	for rank, pair := range tok.Model.Merges {
++		a, z, _ := strings.Cut(pair, " ")
++		m.merge[[2]string{a, z}] = rank
++	}
++	floats := func(n int) []float32 {
++		v := make([]float32, n)
++		raw := b.Next(n * 4)
++		for i := range v {
++			v[i] = math.Float32frombits(binary.LittleEndian.Uint32(raw[4*i:]))
++		}
++		return v
++	}
++	proj := func(n, out int) projection {
++		norm := floats(n)
++		scale := floats(1)[0]
++		return projection{norm, b.Next(n * out / 4), scale}
++	}
++	m.packed = b.Bytes()
++	m.embedding = b.Next(4 * width * classes)
++	for j := range m.blocks {
++		l := &m.blocks[j]
++		l.lower, l.input = floats(width), floats(width)
++		l.i, l.f, l.g = proj(width, width), proj(width, width), proj(width, width)
++		l.gate = floats(width)
++		l.o = proj(width, width)
++		l.mlp = floats(width)
++		l.up, l.down = proj(width, 2*hidden), proj(hidden, width)
++	}
++	m.norm = floats(width)
++	m.head = proj(width, classes)
++	if b.Len() != 0 || len(m.head.weights) != width*classes/4 {
++		return nil, errors.New("unexpected model layout")
++	}
++	return m, nil
++}
++
++// Pinned tokenizer uses a leading space marker, byte fallback and ordered BPE.
++func (m *model) encode(prompt string) ([]int, error) {
++	if len(prompt) == 0 || len(prompt) > 4096 {
++		return nil, errors.New("expected 1 to 4096 prompt bytes")
++	}
++	pieces := []string{"▁"}
++	for _, r := range strings.ReplaceAll(prompt, " ", "▁") {
++		if _, ok := m.vocab[string(r)]; ok {
++			pieces = append(pieces, string(r))
++			continue
++		}
++		for _, b := range []byte(string(r)) {
++			pieces = append(pieces, fmt.Sprintf("<0x%02X>", b))
++		}
++	}
++	for {
++		best, at := math.MaxInt, -1
++		for j := 1; j < len(pieces); j++ {
++			rank, ok := m.merge[[2]string{pieces[j-1], pieces[j]}]
++			if ok && rank < best {
++				best, at = rank, j
++			}
++		}
++		if at < 0 {
++			break
++		}
++		pieces[at-1] += pieces[at]
++		pieces = append(pieces[:at], pieces[at+1:]...)
++	}
++	ids := []int{1}
++	for _, w := range pieces {
++		v, ok := m.vocab[w]
++		if !ok {
++			return nil, errors.New("invalid token")
++		}
++		ids = append(ids, v)
++	}
++	return ids, nil
++}
++
++func normalize(x, w []float32) {
++	var sum float64
++	for _, v := range x {
++		sum += float64(v) * float64(v)
++	}
++	inv := float32(1 / math.Sqrt(sum/float64(len(x))+1e-6))
++	for i := range x {
++		x[i] = x[i] * inv * w[i]
++	}
++}
++
++// Each byte holds a positive and a negative four-element subset mask.
++// The inner product is integer addition/subtraction. Scaling, normalization,
++// nonlinearities and recurrent gates still use floating point.
++func project(x []float32, p projection, dst []float32, choices []int) {
++	var scratch [hidden]float32
++	z := scratch[:len(x)]
++	copy(z, x)
++	normalize(z, p.norm)
++	peak := float32(1e-5)
++	for _, v := range z {
++		peak = max(peak, v, -v)
++	}
++	scale := peak / 127
++	var lut [hidden / 4][16]int16
++	n := len(x) / 4
++	for j := 0; j < n; j++ {
++		for k := 0; k < 4; k++ {
++			q := int16(math.RoundToEven(float64(z[4*j+k] / scale)))
++			for a := 0; a < 1<<k; a++ {
++				lut[j][a+1<<k] = lut[j][a] + q
++			}
++		}
++	}
++	for r := range dst {
++		i := r
++		if choices != nil {
++			i = choices[r]
++		}
++		var sum int32
++		for j, v := range p.weights[i*n : (i+1)*n] {
++			sum += int32(lut[j][v&15] - lut[j][v>>4])
++		}
++		dst[r] = float32(sum) * scale * p.scale
++	}
++}
++
++func sigmoid(x float32) float32 { return 1 / (1 + float32(math.Exp(-float64(x)))) }
++func swish(x float32) float32   { return x * sigmoid(x) }
++
++type state [24][width]float32
++
++func (m *model) step(ctx context.Context, s *state, id int) ([]float32, error) {
++	var x, z, i, f, g [width]float32
++	var up [2 * hidden]float32
++	raw := m.embedding[4*id*width : 4*(id+1)*width]
++	for j := range x {
++		x[j] = math.Float32frombits(binary.LittleEndian.Uint32(raw[4*j:]))
++	}
++	for j := range m.blocks {
++		if err := ctx.Err(); err != nil {
++			return nil, err
++		}
++		l := &m.blocks[j]
++		z = x
++		normalize(z[:], l.input)
++		project(z[:], l.i, i[:], nil)
++		project(z[:], l.f, f[:], nil)
++		project(z[:], l.g, g[:], nil)
++		normalize(g[:], l.gate)
++		for k := range x {
++			keep := sigmoid(f[k])
++			if j > 0 {
++				keep = l.lower[k] + (1-l.lower[k])*keep
++			}
++			s[j][k] = s[j][k]*keep + swish(i[k])*(1-keep)
++			g[k] *= swish(s[j][k])
++		}
++		project(g[:], l.o, z[:], nil)
++		for k := range x {
++			x[k] += z[k]
++		}
++		z = x
++		normalize(z[:], l.mlp)
++		project(z[:], l.up, up[:], nil)
++		for k := range hidden {
++			up[k] = swish(up[k]) * up[k+hidden]
++		}
++		project(up[:hidden], l.down, z[:], nil)
++		for k := range x {
++			x[k] += z[k]
++		}
++	}
++	normalize(x[:], m.norm)
++	return x[:], nil
++}
+diff --git a/experiments/evidence/graphrows/model_test.go b/experiments/evidence/graphrows/model_test.go
+new file mode 100644
+index 000000000..33dd51855
+--- /dev/null
++++ b/experiments/evidence/graphrows/model_test.go
+@@ -0,0 +1,80 @@
++package graphrows
++
++import (
++	"context"
++	"os"
++	"slices"
++	"testing"
++)
++
++func TestModel(t *testing.T) {
++	path := os.Getenv("HGRN_IMAGE")
++	if path == "" {
++		t.Skip("set HGRN_IMAGE for checkpoint test")
++	}
++	m, err := load(path)
++	if err != nil {
++		t.Fatal(err)
++	}
++	expected := [][]int{{28705, 28705, 1024, 272, 28742, 272}, {28705, 28705, 1812, 659, 264, 324, 304, 272, 28725, 13, 1073, 582, 582, 304, 272, 4143, 304, 272, 304, 13}, {28705, 272, 368, 309, 576, 272, 1253, 2061, 28804, 13}, {28705, 272, 368, 625, 582, 582, 28804, 1684}, {28705, 403, 28723, 28725, 272, 28797, 12328, 28725, 13, 28740, 162, 143, 171, 13}}
++	for j, q := range []string{"The day after Monday is", "The bicycle was repaired on Tuesday. I picked it up from the shop on Wednesday.", "Where did Mara repair the blue bike?", "When did I pick it up?", "She’s in Québec. 🚲"} {
++		ids, err := m.encode(q)
++		if err != nil {
++			t.Fatal(err)
++		}
++		var s state
++		var got []int
++		for _, id := range ids {
++			v, err := m.step(context.Background(), &s, id)
++			if err != nil {
++				t.Fatal(err)
++			}
++			scores := make([]float32, classes)
++			project(v, m.head, scores, nil)
++			got = append(got, slices.Index(scores, slices.Max(scores)))
++		}
++		if !slices.Equal(got, expected[j]) {
++			t.Fatalf("reference %d: got %v, want %v", j, got, expected[j])
++		}
++	}
++}
++
++func TestSubsets(t *testing.T) {
++	// Include every valid pattern of four signed coefficients.
++	for n := 0; n < 81; n++ {
++		packed := byte(0)
++		var sum int
++		for j, k := 0, n; j < 4; j, k = j+1, k/3 {
++			sign := k%3 - 1
++			sum += sign * []int{127, -127, 0, 127}[j]
++			if sign > 0 {
++				packed |= 1 << j
++			}
++			if sign < 0 {
++				packed |= 16 << j
++			}
++		}
++		x := []float32{1, -1, 0, 1}
++		y := make([]float32, 1)
++		project(x, projection{[]float32{1, 1, 1, 1}, []byte{0, packed}, 1}, y, []int{1})
++		normalize(x, []float32{1, 1, 1, 1})
++		if want := float32(sum) * (x[0] / 127); y[0] != want {
++			t.Fatalf("mask %02x: got %f want %f", packed, y[0], want)
++		}
++	}
++}
++func TestImageErrors(t *testing.T) {
++	if _, err := Open(""); err == nil {
++		t.Fatal("empty model")
++	}
++	path := t.TempDir() + "/model.hm"
++	if _, err := Open(path); err == nil {
++		t.Fatal("missing image")
++	}
++	if err := os.WriteFile(path, []byte("other"), 0600); err != nil {
++		t.Fatal(err)
++	}
++	if _, err := Open(path); err == nil {
++		t.Fatal("truncated image")
++	}
++}
+diff --git a/experiments/evidence/graphrows/provider.go b/experiments/evidence/graphrows/provider.go
+new file mode 100644
+index 000000000..03a9d1de9
+--- /dev/null
++++ b/experiments/evidence/graphrows/provider.go
+@@ -0,0 +1,196 @@
++package graphrows
++
++import (
++	"context"
++	"errors"
++	"fmt"
++	"math"
++	"path/filepath"
++	"slices"
++	"strings"
++	"sync/atomic"
++
++	"github.com/orneryd/nornicdb/pkg/heimdall"
++)
++
++const provider = "experimental-hgrn370"
++const alphabet = "ABCDE"
++
++type accelerator interface {
++	run(context.Context, []int, *state) ([]float32, error)
++	close()
++}
++
++var openAccelerator func(*model) (accelerator, error)
++
++type local struct {
++	gpu     accelerator
++	path    string
++	current atomic.Pointer[model]
++}
++
++func init() {
++	heimdall.RegisterHeimdallProvider(provider, func(c heimdall.Config) (heimdall.Generator, error) {
++		path := filepath.Join(c.ModelsDir, c.Model)
++		m, err := load(path)
++		if err != nil {
++			return nil, err
++		}
++		g := &local{path: path}
++		if openAccelerator != nil {
++			g.gpu, err = openAccelerator(m)
++			if err != nil {
++				return nil, err
++			}
++		}
++		g.current.Store(m)
++		return g, nil
++	})
++}
++
++// Open constructs a private Heimdall manager for the pinned image. There is no
++// provider selection from user text or fallback to a server or GGUF loader.
++func Open(path string) (*Reader, error) {
++	if path == "" {
++		return nil, errors.New("missing local image")
++	}
++	dir, name := filepath.Split(path)
++	m, err := heimdall.NewManager(heimdall.Config{Enabled: true, Provider: provider, ModelsDir: dir, Model: name})
++	if err != nil {
++		return nil, err
++	}
++	return &Reader{manager: m}, nil
++}
++
++// Reader owns a local Heimdall manager. It retains no query results.
++type Reader struct{ manager *heimdall.Manager }
++
++// Close waits for admitted generations before releasing the image.
++func (r *Reader) Close() error { return r.manager.Close() }
++
++type choiceKey struct{}
++type decision struct {
++	offsets []float64
++	logits  []float64
++}
++
++// Select returns the generated zero-based candidate reference and raw token
++// logits (X last). An explicit X is -1. Offsets are transient logit biases.
++func (r *Reader) Select(ctx context.Context, prompt string, offsets []float64) (int, []float64, error) {
++	if len(offsets) < 1 || len(offsets) > len(alphabet) {
++		return -1, nil, errors.New("expected one to five candidates")
++	}
++	for _, b := range offsets {
++		if math.IsNaN(b) || math.Abs(b) > 16 {
++			return -1, nil, errors.New("invalid logit offset")
++		}
++	}
++	d := &decision{offsets: slices.Clone(offsets)}
++	token, err := r.manager.Generate(context.WithValue(ctx, choiceKey{}, d), prompt, heimdall.GenerateParams{MaxTokens: 1})
++	if err != nil {
++		return -1, nil, err
++	}
++	if token == "X" {
++		return -1, d.logits, nil
++	}
++	i := strings.Index(alphabet[:len(offsets)], token)
++	if len(token) != 1 || i < 0 || len(d.logits) != len(offsets)+1 {
++		return -1, nil, errors.New("invalid generated reference")
++	}
++	return i, d.logits, nil
++}
++
++func (g *local) ModelPath() string { return g.path }
++func (g *local) Close() error {
++	g.current.Store(nil)
++	if g.gpu != nil {
++		g.gpu.close()
++	}
++	return nil
++}
++func (g *local) Generate(ctx context.Context, prompt string, p heimdall.GenerateParams) (string, error) {
++	var text strings.Builder
++	err := g.GenerateStream(ctx, prompt, p, func(t string) error { text.WriteString(t); return nil })
++	if err != nil {
++		return "", err
++	}
++	return text.String(), nil
++}
++
++func (g *local) GenerateStream(ctx context.Context, prompt string, p heimdall.GenerateParams, emit func(string) error) error {
++	if err := ctx.Err(); err != nil {
++		return err
++	}
++	m := g.current.Load()
++	if m == nil {
++		return errors.New("local model closed")
++	}
++	if p.MaxTokens != 1 || p.Temperature != 0 || p.TopK != 0 || p.TopP != 0 || len(p.StopTokens) > 0 || emit == nil {
++		return errors.New("research provider requires one greedy decision")
++	}
++	d, ok := ctx.Value(choiceKey{}).(*decision)
++	if !ok {
++		return errors.New("use graphrows.Select to provide a bounded vocabulary")
++	}
++	ids, err := m.encode(prompt)
++	if err != nil {
++		return err
++	}
++	if len(ids) > 512 {
++		return fmt.Errorf("question exceeds 512 tokens")
++	}
++	letters := alphabet[:len(d.offsets)] + "X"
++	var choices []int
++	for _, l := range letters {
++		choices = append(choices, m.vocab["▁"+string(l)])
++	}
++	out := make([]float32, len(choices))
++	if g.gpu != nil {
++		scores, err := g.gpu.run(ctx, ids, nil)
++		if err != nil {
++			return err
++		}
++		for j, id := range choices {
++			out[j] = scores[id]
++		}
++	} else {
++		var v []float32
++		var s state
++		for _, id := range ids {
++			v, err = m.step(ctx, &s, id)
++			if err != nil {
++				return err
++			}
++		}
++		project(v, m.head, out, choices)
++	}
++	best, score := -1, math.Inf(-1)
++	for i, f := range out {
++		x := float64(f)
++		d.logits = append(d.logits, x)
++		if i < len(d.offsets) {
++			x += d.offsets[i]
++		}
++		if x > score {
++			best, score = i, x
++		}
++	}
++	if best < 0 {
++		return errors.New("invalid model scores")
++	}
++	if err := ctx.Err(); err != nil {
++		return err
++	}
++	return emit(letters[best : best+1])
++}
++
++// UsingGPU reports the active backend to the Heimdall manager.
++func (g *local) UsingGPU() bool { return g.gpu != nil && g.current.Load() != nil }
++
++// GPULayers counts the recurrent layers submitted to Metal.
++func (g *local) GPULayers() int {
++	if m := g.current.Load(); m != nil && g.gpu != nil {
++		return len(m.blocks)
++	}
++	return 0
++}
+diff --git a/experiments/evidence/graphrows/unsupported.go b/experiments/evidence/graphrows/unsupported.go
+new file mode 100644
+index 000000000..0e84717fa
+--- /dev/null
++++ b/experiments/evidence/graphrows/unsupported.go
+@@ -0,0 +1,11 @@
++//go:build graphmetal && (!darwin || !cgo)
++
++package graphrows
++
++import "errors"
++
++func init() {
++	openAccelerator = func(*model) (accelerator, error) {
++		return nil, errors.New("graphmetal requires macOS with cgo and a Metal device")
++	}
++}
+diff --git a/openspec/changes/heimdall-offline-rows/proposal.md b/openspec/changes/heimdall-offline-rows/proposal.md
+new file mode 100644
+index 000000000..673ed20dc
+--- /dev/null
++++ b/openspec/changes/heimdall-offline-rows/proposal.md
+@@ -0,0 +1,7 @@
++# Test an offline query interface
++
++Research scope only. No product issue, release target or Cypher convergence change. Can constrained generation select existing rows without a GGUF runtime? Retain the current read path and given permissions. Reject unsupported forms, multiple identities, conflicting records, unverified claims and out-of-view references. Test reversal of presentation separately from retrieval ranking. Keep the model and evidence local.
++
++Reviewed on b883a448b. The existing Heimdall manager handles generator lifetime and protocol choice. Both local loaders rely on localllm, which has no HGRNBit packed projection support. Use a registered provider and retain existing Cypher execution, relationship search and graph admission in the embedding host. The external research harness reuses Hug-Mun's ingestion trainer. No parallel storage engine, Cypher parser or generic generation endpoint. Local duplicate analysis failed at ingestion and remains unqualified.
++
++Metal review at cd439ce69. The existing pkg/gpu/metal Device has cosine, vector normalization, HNSW and MPS dense float multiplication. These accept float buffers with different layouts and cannot execute the packed mask reductions, per-token normalization or recurrent state scan. Converting to float matrices would discard the packed arithmetic under test. Keep the custom kernels in the research package. CPU and Metal share the validated image, tokenizer, manager, allowed decisions, scoring and row projection. Tests require an actual Metal device and reject unsupported configurations. Compare final choices as well as token speed because the two arithmetic paths differ.
+diff --git a/openspec/changes/heimdall-offline-rows/tasks.md b/openspec/changes/heimdall-offline-rows/tasks.md
+new file mode 100644
+index 000000000..392ab479b
+--- /dev/null
++++ b/openspec/changes/heimdall-offline-rows/tasks.md
+@@ -0,0 +1,9 @@
++# Research only · Offline row selection
++
++- [x] Trace local generator, provider and authorization boundaries on b883a448b.
++- [x] Convert the open 370M HGRNBit checkpoint and check token parity.
++- [x] Connect a local provider to Heimdall and return an authorized row projection.
++- [x] Test evidence abstention, learned offsets, model output and failure cases.
++- [x] Record reproducibility, limitations and duplicate review.
++- [x] Add an opt-in packed Metal backend and compare CPU and GPU choices.
++- [x] Measure prompt-to-row and full decoder timing separately. Report evidence and publish.

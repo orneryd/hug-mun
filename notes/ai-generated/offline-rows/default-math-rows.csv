@@ -1,0 +1,113 @@
+presentation,question,arm,decision,selection,sources
+ranked,1,plain,returned,r02,source-r02
+ranked,1,search,returned,r02,source-r02
+ranked,1,initial,returned,r02,source-r02
+ranked,1,trained,returned,r02,source-r02
+ranked,2,plain,returned,r02,source-r02
+ranked,2,search,returned,r02,source-r02
+ranked,2,initial,returned,r02,source-r02
+ranked,2,trained,returned,r02,source-r02
+ranked,3,plain,returned,r03,source-r03
+ranked,3,search,returned,r03,source-r03
+ranked,3,initial,returned,r03,source-r03
+ranked,3,trained,returned,r03,source-r03
+ranked,4,plain,returned,r01,source-r01 source-r02 source-r03
+ranked,4,search,returned,r01,source-r01 source-r02 source-r03
+ranked,4,initial,returned,r01,source-r01 source-r02 source-r03
+ranked,4,trained,returned,r01,source-r01 source-r02 source-r03
+ranked,5,plain,returned,r05,source-r05
+ranked,5,search,returned,r05,source-r05
+ranked,5,initial,returned,r05,source-r05
+ranked,5,trained,returned,r05,source-r05
+ranked,6,plain,returned,r04,source-r04
+ranked,6,search,returned,r04,source-r04
+ranked,6,initial,returned,r04,source-r04
+ranked,6,trained,returned,r04,source-r04
+ranked,7,plain,returned,r06,source-r06 source-r07 source-r08 source-r09
+ranked,7,search,returned,r06,source-r06 source-r07 source-r08 source-r09
+ranked,7,initial,returned,r06,source-r06 source-r07 source-r08 source-r09
+ranked,7,trained,returned,r06,source-r06 source-r07 source-r08 source-r09
+ranked,8,plain,returned,r06,source-r06
+ranked,8,search,returned,r06,source-r06
+ranked,8,initial,returned,r06,source-r06
+ranked,8,trained,returned,r06,source-r06
+ranked,9,plain,ambiguous,,
+ranked,9,search,ambiguous,,
+ranked,9,initial,ambiguous,,
+ranked,9,trained,ambiguous,,
+ranked,10,plain,ambiguous,,
+ranked,10,search,ambiguous,,
+ranked,10,initial,ambiguous,,
+ranked,10,trained,ambiguous,,
+ranked,11,plain,unconfirmed,,
+ranked,11,search,unconfirmed,,
+ranked,11,initial,unconfirmed,,
+ranked,11,trained,unconfirmed,,
+ranked,12,plain,unresolved,,
+ranked,12,search,unresolved,,
+ranked,12,initial,unresolved,,
+ranked,12,trained,unresolved,,
+ranked,13,plain,unresolved,,
+ranked,13,search,unresolved,,
+ranked,13,initial,unresolved,,
+ranked,13,trained,unresolved,,
+ranked,14,plain,unsupported,,
+ranked,14,search,unsupported,,
+ranked,14,initial,unsupported,,
+ranked,14,trained,unsupported,,
+reversed,1,plain,model disagreement,,
+reversed,1,search,returned,r02,source-r02
+reversed,1,initial,returned,r02,source-r02
+reversed,1,trained,returned,r02,source-r02
+reversed,2,plain,model disagreement,,
+reversed,2,search,returned,r02,source-r02
+reversed,2,initial,returned,r02,source-r02
+reversed,2,trained,returned,r02,source-r02
+reversed,3,plain,model disagreement,,
+reversed,3,search,returned,r03,source-r03
+reversed,3,initial,returned,r03,source-r03
+reversed,3,trained,returned,r03,source-r03
+reversed,4,plain,model disagreement,,
+reversed,4,search,model disagreement,,
+reversed,4,initial,returned,r01,source-r01 source-r02 source-r03
+reversed,4,trained,returned,r01,source-r01 source-r02 source-r03
+reversed,5,plain,model disagreement,,
+reversed,5,search,returned,r05,source-r05
+reversed,5,initial,returned,r05,source-r05
+reversed,5,trained,returned,r05,source-r05
+reversed,6,plain,model disagreement,,
+reversed,6,search,returned,r04,source-r04
+reversed,6,initial,returned,r04,source-r04
+reversed,6,trained,returned,r04,source-r04
+reversed,7,plain,model disagreement,,
+reversed,7,search,returned,r06,source-r06 source-r07 source-r08 source-r09
+reversed,7,initial,returned,r06,source-r06 source-r07 source-r08 source-r09
+reversed,7,trained,returned,r06,source-r06 source-r07 source-r08 source-r09
+reversed,8,plain,model disagreement,,
+reversed,8,search,returned,r06,source-r06
+reversed,8,initial,returned,r06,source-r06
+reversed,8,trained,returned,r06,source-r06
+reversed,9,plain,ambiguous,,
+reversed,9,search,ambiguous,,
+reversed,9,initial,ambiguous,,
+reversed,9,trained,ambiguous,,
+reversed,10,plain,ambiguous,,
+reversed,10,search,ambiguous,,
+reversed,10,initial,ambiguous,,
+reversed,10,trained,ambiguous,,
+reversed,11,plain,unconfirmed,,
+reversed,11,search,unconfirmed,,
+reversed,11,initial,unconfirmed,,
+reversed,11,trained,unconfirmed,,
+reversed,12,plain,unresolved,,
+reversed,12,search,unresolved,,
+reversed,12,initial,unresolved,,
+reversed,12,trained,unresolved,,
+reversed,13,plain,unresolved,,
+reversed,13,search,unresolved,,
+reversed,13,initial,unresolved,,
+reversed,13,trained,unresolved,,
+reversed,14,plain,unsupported,,
+reversed,14,search,unsupported,,
+reversed,14,initial,unsupported,,
+reversed,14,trained,unsupported,,

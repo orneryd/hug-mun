@@ -317,3 +317,5 @@ The [original BibTeX](archive/nornicdb/docs/research/papers/persistence-semantic
 [Entity histories, index scope and fictional report retrieval](notes/ai-generated/entity-memory/README.md#reproduce) · 21 December 2026.
 
 [Open model conversion, MMfreeLM and retrieval-guided generation](notes/ai-generated/weight-bridge/README.md#primary-sources-and-transfer-limits) · 21 December 2026.
+
+[Embedded MMfreeLM, Apple Metal and Qwen controls](notes/ai-generated/offline-rows/README.md#reproduce) · 21 December 2026.

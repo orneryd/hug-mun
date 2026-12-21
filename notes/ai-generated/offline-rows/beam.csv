@@ -1,0 +1,5 @@
+arm,mapped,attempts,hits,pairs,gain,loss,low_pp,high_pp
+plain,390,352,43,0,0,0,0.0,0.0
+rrf,390,352,78,9,42,7,5.41,12.56
+linear,390,352,80,9,47,10,5.87,13.21
+trained,390,352,67,5,33,9,3.03,9.59

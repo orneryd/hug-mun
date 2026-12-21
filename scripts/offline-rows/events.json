@@ -1,0 +1,14 @@
+[
+ {"actor":"Mara","action":"buy","past":"bought","object":"the blue bike","day":"2026-02-02","place":"Market","status":"verified","entity":"bike-1"},
+ {"actor":"Mara","action":"repair","past":"repaired","object":"the blue bike","day":"2026-02-06","place":"Cedar Cycles","status":"verified","entity":"bike-1"},
+ {"actor":"Ada","action":"collect","past":"collected","object":"the blue bike","day":"2026-02-08","place":"Cedar Cycles","status":"verified","entity":"bike-1"},
+ {"actor":"Ada","action":"repair","past":"repaired","object":"the green bike","day":"2026-02-12","place":"North Shop","status":"verified","entity":"bike-2"},
+ {"actor":"Leo","action":"return","past":"returned","object":"the green bike","day":"2026-02-15","place":"Market","status":"verified","entity":"bike-2"},
+ {"actor":"Mara","action":"buy","past":"bought","object":"the laptop","day":"2026-03-11","place":"Central","status":"verified","entity":"pc"},
+ {"actor":"Leo","action":"repair","past":"repaired","object":"the laptop","day":"2026-03-12","place":"Workshop","status":"verified","entity":"pc"},
+ {"actor":"Leo","action":"repair","past":"repaired","object":"the laptop","day":"2026-03-14","place":"Lab","status":"verified","entity":"pc"},
+ {"actor":"Mara","action":"collect","past":"collected","object":"the laptop","day":"2026-03-15","place":"Lab","status":"verified","entity":"pc"},
+ {"actor":"Ada","action":"return","past":"returned","object":"the tablet","day":"2026-04-01","place":"Library","status":"verified","entity":"t1"},
+ {"actor":"Leo","action":"return","past":"returned","object":"the tablet","day":"2026-04-03","place":"Library","status":"verified","entity":"t2"},
+ {"actor":"Mara","action":"sell","past":"sold","object":"the camera","day":"2026-05-02","place":"Depot","status":"planned","entity":"camera"}
+]

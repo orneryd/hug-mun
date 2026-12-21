@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GraphRows · Inside NornicDB</title>
+<meta name="description" content="Inspect a recorded question, the letter a 370M model chose, and the rows NornicDB returned. Compare Apple Metal, CPU and Qwen results.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><nav class="wrap"><a class="brand" href="#top"><svg viewBox="0 0 38 32" width="37" height="32" aria-hidden="true"><path d="M6 25V7L32 25V7M6 25L32 7" stroke="currentColor" stroke-width="2" fill="none"/><g fill="#095848"><circle cx="6" cy="7" r="4"/><circle cx="32" cy="7" r="4"/><circle cx="6" cy="25" r="4"/><circle cx="32" cy="25" r="4"/></g></svg>Hug-Mun <span>/ Research</span></a><div><a href="#trace">Examples</a><a href="#inside">Architecture</a><a href="#results">Results</a></div></nav></header>
+<main id="top">
+<section class="hero wrap">
+<div><div class="label"><b></b>NornicDB &nbsp; / &nbsp; Experimental build</div>
+<h1>GraphRows</h1>
+<p class="intro">A small model picks a letter.<br>The graph returns the facts.</p>
+<p>Can a question return database rows without calling an external AI service? We put a 370-million-parameter model inside NornicDB and tested where it helps.</p>
+<a class="cta" href="#trace">Follow a question <span>↓</span></a></div>
+<figure><svg viewBox="0 0 540 410" role="img" aria-label="A query enters a stack of Metal compute layers. The model selects A, which points to a stored event in the graph.">
+<defs><pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" fill="#9dbbab" r=".8"/></pattern>
+<pattern id="tile" width="16" height="16" patternUnits="userSpaceOnUse"><rect width="13" height="13" fill="#a6e8be"/><path d="M2 6.5h9M6.5 2v9" stroke="#286f57" stroke-width="1.5"/></pattern>
+<g id="chip"><path d="M102 92 267 15 433 92 433 102 267 181 102 102Z" fill="#084039" stroke="#124438"/><path d="M102 92 267 15 433 92 267 171Z" fill="#218168" stroke="#165d4e"/><path d="M120 92 267 23 415 92 267 161Z" fill="none" stroke="#b6edca"/></g>
+<g id="dot"><circle cy="4" r="18" fill="#063e35"/><circle r="18" fill="#f4f4e9" stroke="#075443" stroke-width="2"/><circle r="5" fill="#147962"/></g></defs>
+<rect width="540" height="410" fill="url(#dots)"/>
+<g fill="none" stroke="#166a54" stroke-width="2"><path d="M70 322 198 269 270 343 439 271 482 351M70 322 154 380 270 343M439 271 270 251 198 269M270 343 482 351"/><path class="flow" d="M270 129V343L439 271" stroke="#dc5c2f" stroke-width="4"/></g>
+<use href="#dot" x="70" y="322"/><use href="#dot" x="198" y="269"/><use href="#dot" x="154" y="380"/><use href="#dot" x="439" y="271"/><use href="#dot" x="482" y="351"/>
+<use href="#chip" y="56"/><use href="#chip" y="28"/><use href="#chip"/>
+<g transform="matrix(.94 .44 -.94 .44 267 29)"><rect width="144" height="144" fill="url(#tile)"/><path d="M16 16h48v32H16zM80 80h64v32H80zM32 96h16v32H32zM96 0h16v32H96z" fill="#124e43"/></g>
+<g transform="translate(270 343)"><circle cy="6" r="31" fill="#903719"/><circle r="31" fill="#ff7847" stroke="#87351e"/><text x="0" y="10" font-size="30" font-weight="700" text-anchor="middle">A</text></g>
+<g font-size="13" font-family="monospace" fill="#094337"><path d="M146 65 94 32H14M375 179 425 208H526M303 348 350 389H470" stroke="currentColor" fill="none"/>
+<text x="14" y="25">01 / INPUT</text><text x="413" y="201">02 / METAL</text><text x="357" y="382">03 / RECORD</text></g>
+</svg><figcaption>FIG. 01 &nbsp; / &nbsp; One local inference, one reference</figcaption></figure>
+</section>
+<section class="dark" id="trace"><div class="wrap">
+<div class="label">01 &nbsp; / &nbsp; Recorded experiment</div><h2>What did the model actually say?</h2>
+<p>Pick one of 14 recorded questions. Change the order of the options or switch off search guidance. These are saved runs on fictional records. This page has no connection to a live database.</p>
+<div class="controls"><label>Question<select id="question"></select></label><label>Candidate order<select id="order"><option value="ranked">Ranked</option><option value="reversed">Reversed</option></select></label><label>Guidance<select id="arm"><option value="1">Search</option><option value="0">None</option><option value="2">Initial weights</option><option value="3">Fitted weights</option></select></label></div>
+<div id="output" aria-live="polite"><div class="choice"><strong id="token"></strong><div><span id="decision"></span><p id="why"></p></div></div><div class="scroll"><table id="rows"></table></div></div>
+<details><summary>Inspect the recorded JSON</summary><pre id="raw"></pre></details>
+<p class="tip">Try reversing the options for the repair question, then choose “None”. The model picks A again. The graph withholds the answer because A now points to a different event.</p>
+</div></section>
+<section id="inside" class="wrap section">
+<div class="label">02 &nbsp; / &nbsp; Architecture</div><h2>From question to evidence</h2>
+<div class="steps">
+<article><small>01 / INGEST</small><h3>Store the event</h3><p>An actor connects to an item through an event. Each event carries its own date, place, source and verification status. Links between events preserve the sequence.</p><code>Mara → REPAIR → blue bike</code></article>
+<article><small>02 / CHECK</small><h3>Resolve the request</h3><p>Four question forms map to a fixed Cypher read. A missing identity, competing matches or an unconfirmed sale stops the request before inference.</p><code>Where did … → place</code></article>
+<article><small>03 / SEARCH</small><h3>Follow the chain</h3><p>Text search finds an event. Guided traversal follows PRECEDES links up to three hops in either direction. Up to five verified choices reach Heimdall.</p><code>purchase → repair → pickup</code></article>
+<article><small>04 / INFER</small><h3>Score the letters</h3><p>Metal runs all 24 recurrent layers. Each packed weight adds, skips or subtracts. The model can choose one candidate or decline with X. Optional ranking scores influence that choice.</p><code>A &nbsp; B &nbsp; C &nbsp; D &nbsp; E &nbsp; X</code></article>
+<article><small>05 / RETURN</small><h3>Read the record</h3><p>The chosen event must match the request. A timeline uses it as an anchor. Dates, places and source IDs come directly from verified rows.</p><code>A → r02 → Cedar Cycles</code></article>
+<article class="accent"><small>TRAINING / SCOPE</small><h3>What changes on write?</h3><p>In this demo, 11 admitted events train seven ranking coefficients at the end of import. The 370M model remains frozen. The CLI uses search guidance by default.</p><a href="https://github.com/orneryd/NornicDB/tree/research/heimdall-offline-rows/experiments/evidence/graphrows">Read the implementation ↗</a></article>
+</div></section>
+<section id="results"><div class="wrap section"><div class="label">03 &nbsp; / &nbsp; Measurements &nbsp; · &nbsp; Apple M2 Max</div>
+<h2>Fast at picking. Often wrong.</h2>
+<div class="split"><div><h3>Warm question to rows</h3><p>Median time for 24 correct replies across eight distinct questions. Graph ranking alone returned the same rows on this small, exact-match fixture.</p>
+<div class="nums"><div>Metal <strong>41.08 ms</strong></div><div>CPU <strong>3,183.60 ms</strong></div><div>Without decoding <strong>0.163 ms</strong></div></div>
+</div><div><h3>Raw generation</h3><p>Tokens per second over three 32-token runs. Different tokenizers, software and model sizes limit this comparison. The row interface only needs one letter.</p>
+<div class="nums"><div>370M on Metal <strong>131.4</strong></div><div>Qwen 1.5B on MLX <strong>91.3</strong></div><div>370M on CPU <strong>11.1</strong></div></div></div></div>
+<h3>Who picked the right evidence?</h3><p>195 BEAM questions each need two events. A match requires a compatible day and a cited source. Switch between individual events and questions where both events were found.</p>
+<div class="buttons"><button id="ends" aria-pressed="true">Events</button><button id="pairs" aria-pressed="false">Complete pairs</button></div>
+<div id="bars" aria-live="polite"></div>
+<p class="tip">All three methods used the same candidates and the learned ranking scores with attention disabled. Only 211 of 390 events were even available among the choices. The original and corrected rubrics agreed. This is a development sample of evidence selection, outside the full BEAM answer evaluation.</p>
+<details open><summary>How much memory and context?</summary><p>The packed file is 209 MiB. The isolated Metal process peaked at 457 MiB after opening it and 506 MiB at the input limit. The current provider accepts 512 tokens including candidate text and emits one reference. The <a href="https://huggingface.co/ridger/MMfreeLM-370M/blob/4c799d7e1fcc66093a27acf36ab2faffd8bb9626/config.json">checkpoint configuration</a> lists 2,048 positions. A generic 8K Heimdall log line does not apply to this provider.</p><p>One fresh process per length, one caller, synthetic prompts. These numbers exclude a populated database. Apple unified memory includes graphics allocations in the footprint.</p></details>
+<details><summary>What happened with open-ended text?</summary><p>Given “The day after Monday is” the 370M model continued “the day after the 1st of September.” Qwen started with a blank and described the days of the week. Neither produced Tuesday in the first 32 tokens in this raw completion test. A single prompt cannot measure general reasoning.</p></details>
+<details><summary>What happened with the fictional reports?</summary><p>Four of 20 reports offered movement choices. Graph ranking and Qwen chose all four correctly. The 370M Metal model chose two correctly and two incorrectly. The remaining 16 had no candidates. The receipt and final cuts reused the same inputs.</p></details>
+</div></section>
+</main>
+<footer class="wrap"><div><strong>Hug-Mun / GraphRows</strong><p>21 December 2026 · Experimental · Independent review pending</p></div><div><a href="https://github.com/orneryd/hug-mun/tree/main/notes/ai-generated/offline-rows">Study &amp; data ↗</a> <a href="https://doi.org/10.1038/s43588-026-01089-4">Zhu et al. ↗</a> <a href="https://huggingface.co/ridger/MMfreeLM-370M/tree/4c799d7e1fcc66093a27acf36ab2faffd8bb9626">Model ↗</a></div></footer>
+<script src="traces.js"></script><script src="page.js"></script></body></html>

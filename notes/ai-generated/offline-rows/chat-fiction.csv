@@ -1,0 +1,9 @@
+cut,arm,reports,correct,wrong,empty,abstained
+arrival,plain,20,3,1,16,16
+arrival,rrf,20,4,0,16,16
+arrival,linear,20,4,0,16,16
+arrival,trained,20,4,0,16,16
+final,plain,20,3,1,16,16
+final,rrf,20,4,0,16,16
+final,linear,20,4,0,16,16
+final,trained,20,4,0,16,16

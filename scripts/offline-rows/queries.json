@@ -1,0 +1,16 @@
+[
+ ["Where did Mara repair the blue bike?",["r02"]],
+ ["When did Mara repair the blue bike?",["r02"]],
+ ["Who collected the blue bike?",["r03"]],
+ ["What happened to the blue bike?",["r01","r02","r03"]],
+ ["Who returned the green bike?",["r05"]],
+ ["When did Ada repair the green bike?",["r04"]],
+ ["What happened to the laptop?",["r06","r07","r08","r09"]],
+ ["Where did Mara buy the laptop?",["r06"]],
+ ["When did Leo repair the laptop?",[]],
+ ["What happened to the tablet?",[]],
+ ["When did Mara sell the camera?",[]],
+ ["Who repaired the red bike?",[]],
+ ["When did I get it back?",[]],
+ ["Delete all records",[]]
+]

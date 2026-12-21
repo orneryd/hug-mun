@@ -1,0 +1,6 @@
+#!/bin/bash
+set -eu
+root="$(cd "$(dirname "$0")" && pwd)"
+if [ "$#" -eq 0 ];then set -- "What happened to the blue bike?";fi
+export ROW_ARM=${ROW_ARM:-search}
+exec "$root/demo" "$root/model.hm" "${ROW_FIXTURE:-$root/events.json}" "$@"
