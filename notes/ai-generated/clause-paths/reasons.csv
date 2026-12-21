@@ -1,0 +1,9 @@
+mode,reason,n,items,possible,matching,ordered,all_cited
+oracle,complete,82,592,592,592,592,82
+oracle,no_lexical_match,81,669,510,503,479,81
+oracle,receipt_order,19,150,150,150,128,19
+oracle,shared_source_required,9,57,57,43,43,9
+walk,complete,20,107,107,107,107,17
+walk,no_lexical_match,160,1299,551,473,443,6
+walk,receipt_order,2,15,15,15,12,0
+walk,shared_source_required,9,47,47,32,32,6
