@@ -87,31 +87,38 @@ def stock(question, need, flags):
     return None if value == "Z" else keys[letters.index(value)]
 
 
-def run_arm(c, menu, arm, reverse, weights, head, fetch, ask=stock):
+def run_arm(
+    c, menu, arm, reverse, weights, head, fetch, ask=stock, budget=2, coverage=True
+):
     req = c["req"]
     rows = c["initial"].copy()
     opened = []
     trace = []
     while True:
-        left = c["total"] - sum(relevant(req, r) for r in rows)
-        assert left >= 0
+        left = c["total"] - sum(relevant(req, r) for r in rows) if coverage else None
+        assert left is None or left >= 0
         d = checked(head, dict(req, complete=left == 0), rows, lambda: rows)
         state = {k: d[k] for k in ("status", "basis", "values", "overridden")}
         state["left"] = left
         trace.append(state)
-        if left == 0 or len(opened) >= 2 or arm == "ask":
+        if left == 0 or len(opened) >= budget or arm == "ask":
             break
         assert not state["values"] and state["status"] == "unknown"
         flags = options(req, rows, menu, opened)
         if reverse:
             flags = dict(reversed(list(flags.items())))
-        if arm == "guided":
+        strategy = arm
+        if arm == "learned_first":
+            strategy = "fixed" if opened else "learned"
+        if arm == "fixed_first":
+            strategy = "learned" if opened else "fixed"
+        if strategy == "guided":
             k = min(flags)
-        elif arm == "fixed":
+        elif strategy == "fixed":
             k = top(flags, FIXED)
-        elif arm == "learned":
+        elif strategy == "learned":
             k = top(flags, weights)
-        elif arm == "qwen":
+        elif strategy == "qwen":
             k = ask(c["question"], left, flags)
         else:
             raise ValueError(arm)
@@ -130,7 +137,7 @@ def get(path, sha):
     return raw
 
 
-def run(root, prior, gguf):
+def models(root, prior, gguf):
     weights = list(
         memoryview(
             get(
@@ -146,6 +153,11 @@ def run(root, prior, gguf):
         )
     )
     get(gguf, "ac2d97712095a558e31573f62f466a3f9d93990898b0ec79d7c974c1780d524a")
+    return weights, head
+
+
+def run(root, prior, gguf):
+    weights, head = models(root, prior, gguf)
     assert cases() == list(
         map(json.loads, (HERE / "panel.jsonl").read_text().splitlines())
     )
