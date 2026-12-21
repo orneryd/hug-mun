@@ -307,3 +307,5 @@ The [original BibTeX](archive/nornicdb/docs/research/papers/persistence-semantic
 [What happens when a topic comes back?](notes/ai-generated/topic-return/README.md) · [Methods and sources](notes/ai-generated/topic-return/methods.md) · 20 December 2026.
 
 [Which replies answer the request?](notes/ai-generated/answer-clauses/README.md) · [Methods and sources](notes/ai-generated/answer-clauses/methods.md) · 20 December 2026.
+
+[How much of a conversation should a summary retrieve?](notes/ai-generated/source-balance/README.md) · [Methods and sources](notes/ai-generated/source-balance/methods.md) · 20 December 2026.

@@ -1,0 +1,17 @@
+case,method,max_displays,cases,displays,sources,right,wrong,conflict,open,excluded
+clean,copies_vote,15,180,2700,900,180,0,0,0,0
+clean,distinct,15,180,2700,900,0,0,0,180,0
+clean,twice,10,180,1800,1800,180,0,0,0,0
+clean,three,15,180,2700,2700,180,0,0,0,0
+clean,adaptive,13,180,2340,2340,180,0,0,0,0
+clean,disputed,10,180,1788,1788,180,0,0,0,0
+one,copies_vote,15,2160,32400,10800,120,1944,96,0,1944
+one,distinct,15,2160,32400,10800,0,0,0,2160,0
+one,twice,10,2160,21600,21600,216,0,0,1944,0
+one,three,15,2160,32400,32400,2160,0,0,0,0
+one,adaptive,14,2160,18468,18468,2160,0,0,0,0
+one,disputed,11,2160,21000,21000,2160,0,0,0,0
+two_same,twice,10,2160,21600,21600,120,1944,96,0,1944
+two_same,three,15,2160,32400,32400,120,1944,96,0,1944
+two_same,adaptive,13,2160,26364,26364,132,2028,0,0,2028
+two_same,disputed,10,2160,21180,21180,120,1944,96,0,1944

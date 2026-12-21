@@ -15,11 +15,10 @@ from pathlib import Path
 import httpx
 from clauses import csv_rows
 from identity_slots_dates import verify
+from lookup import dates
 from measure import save, sha
 from packet import bank_for, checks
 from reader import load
-
-from lookup import dates
 
 DAY = "Return the absolute number of elapsed days requested, as an integer. Convert weeks to days. Use U if the evidence is insufficient."
 PICK = "Return two different letters in the order the requested events appear in the question. Each passage must support the corresponding event date. Use U if unsure."
@@ -33,7 +32,7 @@ def digest(t):
 
 
 @contextmanager
-def local(model, out):
+def local(model, out, *, context=4096):
     assert (
         sha(model) == "ac2d97712095a558e31573f62f466a3f9d93990898b0ec79d7c974c1780d524a"
     )
@@ -51,7 +50,7 @@ def local(model, out):
                 "--port",
                 str(port),
                 "-c",
-                "4096",
+                str(context),
                 "-np",
                 "1",
                 "-ngl",
