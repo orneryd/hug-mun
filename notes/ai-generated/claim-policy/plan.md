@@ -11,3 +11,5 @@ Run stock Qwen locally with identical raw requests and reports, greedy decoding,
 Preflight before fitting caught duplicate assertion IDs on two of the manual graphs. Assigned the intention its own ID in those graphs. No label, question, or other evidence changed.
 
 The development selection is int8 (4,000/4,000). Before measuring the panel, add a separate exploratory storage check. Shift the four coefficients in each input row by a common constant and count the bits required for lossless storage of each range. Check every one of the 1,024 possible binary feature vectors including ties. No refitting.
+
+After the initial stock Qwen run showed repeated B prefixes and extra words, keep that result (leading standalone letter and strict format separately). Add a diagnostic with a shorter classification prompt, an enforced one-letter output and four balanced label rotations on the same cases. Test both report orders and score all four rotations. Also stress the selected head on independently generated graphs with a different generator seed, checking feature combinations absent from training. No refits.
