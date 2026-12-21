@@ -1,0 +1,14 @@
+cap,arm,control,delta,low,high
+full,peak,conditional,-4,-8.0,-1.0
+full,cover,peak,4,1.0,8.0
+full,tight,conditional,1,0.0,3.0
+full,cover,tight,-1,-3.0,0.0
+full,cover,conditional,0,0.0,0.0
+full,unguarded,conditional,-2,-5.0,0.0
+full,cover,unguarded,2,0.0,5.0
+full,compact_cover,conditional,0,0.0,0.0
+full,cover,compact_cover,0,0.0,0.0
+full,guard_rank,conditional,-3,-7.0,0.0
+full,cover,guard_rank,3,0.0,7.0
+full,no_guide,conditional,-1,-3.0,0.0
+full,cover,no_guide,1,0.0,3.0

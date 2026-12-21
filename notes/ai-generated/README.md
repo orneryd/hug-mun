@@ -6,6 +6,8 @@ These working notes are separate from [TJ Sweet’s manuscript](../../archive/no
 
 ## Current experiments
 
+[Protecting the last support for a field](field-cover/README.md) · 21 December 2026 · Preserved 1,465 complete sets. Sixteen cited replies still disappeared because other passages covered their detected signals.
+
 [Can one strong assertion pick the right full reply?](reply-assertions/README.md) · 21 December 2026 · Changed 1,004 deliveries but tied whole-reply scoring. Limiting swaps to 2,000 bytes matched a previous high of 1,466 complete sets.
 
 [Does the reply add what the question needs?](reply-contribution/README.md) · 21 December 2026 · Comparing each reply with its parent tied reply-only scoring and lost four complete sets against the speaker-aware reader.

@@ -1,0 +1,8 @@
+arm,n,won_vs_peak,lost_vs_peak,added_vs_peak,missing_vs_peak,feasible,required,taken,completed
+peak,1733,0,0,0,0,43,59,4,0
+tight,1733,5,0,21,11,43,59,1,1
+cover,1733,4,0,16,18,43,59,1,0
+unguarded,1733,3,1,10,20,43,59,1,0
+compact_cover,1733,4,0,20,13,43,59,0,0
+guard_rank,1733,1,0,8,4,43,59,4,0
+no_guide,1733,4,1,16,18,43,59,1,0
