@@ -52,7 +52,24 @@ func (d *liveRead) Query(ctx context.Context, name, query string, args row) ([]r
 		return nil, err
 	}
 	switch query {
-	case lookup, mentions, timeline, guided:
+	case lookup, timeline, guided:
+	case mentions:
+		// Keep the complete registered spelling in the same bounded lookup. A
+		// second match remains ambiguous even when a possessive seems likely.
+		terms, _ := args["terms"].([]any)
+		seen := make(map[string]bool, len(terms))
+		for _, item := range terms {
+			term, _ := item.(string)
+			seen[term] = true
+		}
+		for _, item := range terms {
+			term, _ := item.(string)
+			if base, ok := strings.CutSuffix(term, "'s"); ok && base != "" && !seen[base] {
+				terms = append(terms, base)
+				seen[base] = true
+			}
+		}
+		args = row{"terms": terms}
 	case supporting:
 		query = liveSupport
 	default:

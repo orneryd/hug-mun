@@ -147,3 +147,40 @@ func TestLiveBoundary(t *testing.T) {
 		t.Fatal(got, err)
 	}
 }
+
+type aliasFixture struct {
+	*liveFixture
+	exact bool
+}
+
+func (d *aliasFixture) Query(ctx context.Context, db, stmt string, args row) ([]row, error) {
+	if stmt != mentions {
+		return d.liveFixture.Query(ctx, db, stmt, args)
+	}
+	var rows []row
+	for _, term := range args["terms"].([]any) {
+		if term == "red cart" || d.exact && term == "red cart's" {
+			rows = append(rows, row{"entity": term, "term": term})
+		}
+	}
+	return rows, nil
+}
+func TestLivePossessive(t *testing.T) {
+	p := &assistant{}
+	p.model.Store(selected(t))
+	if err := p.Start(); err != nil {
+		t.Fatal(err)
+	}
+	d := &aliasFixture{liveFixture: &liveFixture{}}
+	c := h.ActionContext{Context: context.Background(), Database: d, DatabaseAccessMode: auth.FullDatabaseAccessMode, ResolvedAccess: func(string) auth.ResolvedAccess { return auth.ResolvedAccess{Read: true} }, Params: row{"questions": []any{"What is red cart's current status?"}}}
+	got, e := p.generate(c)
+	if e != nil || got.Message == "unknown" || got.Data["result"] != "facts" {
+		t.Fatal(got, e)
+	}
+	d.exact = true
+	d.reads = 0
+	got, e = p.generate(c)
+	if e != nil || got.Message != "ambiguous" || d.reads != 0 {
+		t.Fatal(got, e, d.reads)
+	}
+}

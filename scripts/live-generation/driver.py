@@ -8,6 +8,13 @@ d = root / "evidence/heimdall-assistant"
 u = Path(sys.argv[1]).resolve()
 src = (d / "demo/main.go").read_text()
 src = src[: src.index("func heap()")]
+# Own the one synchronous index build in the disposable fixture. Otherwise
+# automatic startup can begin a second build during a measured query.
+src = src.replace(
+    'db, e := nornicdb.Open("", nil)',
+    'cfg:=nornicdb.DefaultConfig();cfg.DeferSearchWarmup=true;db,e:=nornicdb.Open("",cfg)',
+)
+assert "DeferSearchWarmup" in src
 for imp in ("reflect", "runtime", "sort"):
     src = src.replace('"' + imp + '"', "")
 src = src.replace("import (", 'import (\n"bytes"\n"net/http"\n"maps"\n"regexp"')
