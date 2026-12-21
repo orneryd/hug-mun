@@ -12,6 +12,7 @@ The [original BibTeX](archive/nornicdb/docs/research/papers/persistence-semantic
 
 ## Experiments and assessment
 
+- [Parent paths and joint alternatives](notes/ai-generated/parent-paths/README.md#sources-and-replay), 21 December 2026. Sarthi et al., [RAPTOR v1, p. 3](https://arxiv.org/pdf/2401.18059v1#page=3). Günther et al., [Late Chunking v1, p. 1](https://arxiv.org/pdf/2409.04701v1#page=1). Chen et al., [Dense X Retrieval v3, pp. 4–5](https://arxiv.org/pdf/2312.06648v3#page=4).
 - [Binding observations to questions](notes/ai-generated/bound-reader/README.md#sources-and-replay), 21 December 2026. FitzGerald et al., [Large-Scale QA-SRL Parsing, v1, pp. 1–2](https://arxiv.org/pdf/1805.05377v1#page=2).
 
 - [Expandable evidence chains](notes/ai-generated/chain-reader/README.md#sources-and-replay), 21 December 2026. Gutiérrez et al., [HippoRAG, v1, p. 2](https://arxiv.org/pdf/2405.14831v1#page=2), Chakraborty et al., [Principled Context Engineering for RAG, v1, p. 4](https://arxiv.org/pdf/2511.17908v1#page=4) and Zhou et al., [DynaKRAG, v4, p. 2](https://arxiv.org/pdf/2607.06507v4#page=2).

@@ -6,6 +6,8 @@ These working notes are separate from [TJ Sweet’s manuscript](../../archive/no
 
 ## Current experiments
 
+[Which reports can belong together?](parent-paths/README.md) · 21 December 2026 · Topic links lost evidence at 96 exchanges. Joint histories narrowed six fictional report pairs at arrival.
+
 [Which observation belongs to the question?](bound-reader/README.md) · 21 December 2026 · Role and time clues, compact pages and partial identifiers.
 
 [How far should an evidence search follow the conversation?](chain-reader/README.md) · 21 December 2026 · Exchange links, complete citation sets, reading cost and full-history controls.

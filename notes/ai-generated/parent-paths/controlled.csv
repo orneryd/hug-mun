@@ -1,0 +1,13 @@
+stage,field,request_pairs,unchanged,open,conditional,retained_options,reverse_checked
+receipt,minute,18,18,3,15,28,0
+final,minute,18,18,3,15,25,0
+later,minute,18,18,3,15,25,0
+receipt,actor,18,18,7,11,26,0
+final,actor,18,18,3,15,22,0
+later,actor,18,18,3,15,22,0
+receipt,joint,18,18,8,10,39,0
+final,joint,18,18,5,13,30,0
+later,joint,18,18,5,13,30,0
+receipt,order,153,153,9,144,170,153
+final,order,153,153,9,144,167,153
+later,order,153,153,9,144,167,153
