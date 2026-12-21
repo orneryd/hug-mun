@@ -6,6 +6,8 @@ These working notes are separate from [TJ Sweet’s manuscript](../../archive/no
 
 ## Current experiments
 
+[Binding fields to events and sources](event-witness/README.md) · 21 December 2026 · Saved 16 cited replies and gave up five additions. Matched keeping every relevant-looking reply on all 2,000 deliveries.
+
 [Protecting the last support for a field](field-cover/README.md) · 21 December 2026 · Preserved 1,465 complete sets. Sixteen cited replies still disappeared because other passages covered their detected signals.
 
 [Can one strong assertion pick the right full reply?](reply-assertions/README.md) · 21 December 2026 · Changed 1,004 deliveries but tied whole-reply scoring. Limiting swaps to 2,000 bytes matched a previous high of 1,466 complete sets.

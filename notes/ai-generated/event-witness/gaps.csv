@@ -1,0 +1,10 @@
+arm,n,saved_from_union,newly_displaced,kept_additions,extra_additions,exact_pin_diff,won_vs_union,lost_vs_union,added_vs_union,missing_vs_union,feasible,required,taken,completed
+peak,1733,8,13,2,10,30,0,4,18,16,43,59,4,0
+tight,1733,14,0,0,3,5,1,0,17,5,43,59,1,1
+cover,1733,0,0,5,0,18,0,0,0,0,43,59,1,0
+single,1733,5,6,2,1,16,0,1,6,9,43,59,0,0
+event,1733,16,0,0,0,0,0,0,16,5,43,59,0,0
+bound,1733,16,0,0,0,0,0,0,16,5,43,59,0,0
+pinned,1733,16,0,0,0,0,0,0,16,5,43,59,0,0
+small_bound,1733,16,0,0,0,0,0,0,16,5,43,59,0,0
+no_vote,1733,16,0,0,0,0,0,0,16,5,43,59,0,0
