@@ -1,0 +1,38 @@
+{
+  "features": [
+    "bias",
+    "incomplete",
+    "missing",
+    "bad_bounds",
+    "orphan",
+    "multiple",
+    "exclusive",
+    "intersects",
+    "cycle",
+    "positive"
+  ],
+  "unique": 250,
+  "patterns_seen_on_dev": 205,
+  "dev_patterns": 212,
+  "arms": {
+    "1": {
+      "train": 8004,
+      "dev": 2069,
+      "bytes": 5,
+      "sha256": "a161eb27f7393dfcae34d3bac5e74fceb3b133d1012a066564a4c481294e5d0d"
+    },
+    "2": {
+      "train": 10209,
+      "dev": 2621,
+      "bytes": 10,
+      "sha256": "a9c8cd67436895c5d07e1d34c7d64fc0ec7691458027457660a7e2fc4486f0ac"
+    },
+    "8": {
+      "train": 16000,
+      "dev": 4000,
+      "bytes": 40,
+      "sha256": "fcda1eef3acdfce525cce4a781f6a5496e53b7bd02a1299c06980b199b61cc5b"
+    }
+  },
+  "selected": 8
+}
