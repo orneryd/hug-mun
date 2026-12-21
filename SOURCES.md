@@ -375,4 +375,6 @@ The [time and scope follow-up](notes/ai-generated/assistant-scope/README.md#meas
 
 The [token guidance study bibliography](notes/ai-generated/token-guidance/README.md#literature-reviewed) lists the primary abstracts consulted on 21 December 2026 for graph decoding, policy constraints and incomplete evidence.
 
+The [multi-statement study](notes/ai-generated/statement-generation/README.md#reproduction) records the fixed model revisions, synthetic questions, scoring code and database controls used on 21 December 2026.
+
 The [live-generation experiment](notes/ai-generated/live-generation/README.md#reproduction) records the published model artifacts, database revision, shipped Qwen and prior controls used on 21 December 2026.
