@@ -1,0 +1,10 @@
+stage,arm,requests,needed,hits,extras,complete,exact,exact_nonempty,empty_target,empty_front,undated,slots
+arrival,alternate,18,42,26,7,10,9,5,4,8,17,33
+arrival,continue,18,42,26,7,10,9,5,4,8,17,33
+arrival,graph,18,42,26,7,10,9,5,4,8,17,33
+final,alternate,18,84,53,6,6,6,5,1,1,34,59
+final,continue,18,84,54,5,6,6,5,1,1,34,59
+final,graph,18,84,56,3,9,9,8,1,1,34,59
+later31,alternate,18,84,53,6,6,6,5,1,1,34,59
+later31,continue,18,84,54,5,6,6,5,1,1,34,59
+later31,graph,18,84,56,3,9,9,8,1,1,34,59

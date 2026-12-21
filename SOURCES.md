@@ -12,6 +12,8 @@ The [original BibTeX](archive/nornicdb/docs/research/papers/persistence-semantic
 
 ## Experiments and assessment
 
+- [Second read study](notes/ai-generated/field-follow/README.md), 21 December 2026. Sean MacAvaney, Nicola Tonellotto and Craig Macdonald, [Adaptive Re-Ranking with a Corpus Graph, v1, pp. 3–4](https://arxiv.org/pdf/2208.08942v1#page=4).
+
 - [Value attachment study](notes/ai-generated/value-owner/README.md), 21 December 2026. Wenxuan Zhou, Kevin Huang, Tengyu Ma and Jing Huang, [Document-Level Relation Extraction with Adaptive Thresholding and Localized Context Pooling, v3, p. 4](https://arxiv.org/pdf/2010.11304v3#page=4).
 
 - [Requested detail study](notes/ai-generated/requested-slot/README.md), 21 December 2026. Tavakoli et al., [BEAM v2, p. 60](https://arxiv.org/pdf/2510.27246v2#page=60). Joren et al., [Sufficient Context: A New Lens on Retrieval Augmented Generation Systems v3, §3.1](https://arxiv.org/pdf/2411.06037v3#page=4).

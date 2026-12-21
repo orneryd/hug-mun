@@ -1,0 +1,10 @@
+task,n,capacity,one,all_absent
+event_ordering,161,132,14,11
+summarization,138,125,21,10
+multi_session_reasoning,47,47,28,2
+information_extraction,24,24,17,17
+instruction_following,33,33,28,30
+knowledge_update,22,22,13,0
+preference_following,45,45,31,15
+contradiction_resolution,27,27,18,1
+temporal_reasoning,25,25,9,5

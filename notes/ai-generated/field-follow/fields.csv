@@ -1,0 +1,11 @@
+version,arm,n,target,initial,complete,matches,rows,wins,losses,available,extended,stopped,stopped_loss,changed
+original,continue,379,503,330,353,465,9084,0,0,367,368,0,0,0
+original,same,379,503,330,354,466,9084,2,1,367,367,0,0,310
+original,graph,379,503,330,346,457,9084,4,11,367,369,0,0,376
+original,alternate,379,503,330,354,467,9084,4,3,367,368,0,0,376
+original,conditional,379,503,330,354,467,8892,4,3,367,368,16,0,376
+corrected,continue,379,503,330,353,465,9084,0,0,367,368,0,0,0
+corrected,same,379,503,330,354,466,9084,2,1,367,367,0,0,310
+corrected,graph,379,503,330,346,457,9084,4,11,367,369,0,0,376
+corrected,alternate,379,503,330,354,467,9084,4,3,367,368,0,0,376
+corrected,conditional,379,503,330,354,467,8892,4,3,367,368,16,0,376
