@@ -12,6 +12,8 @@ The [original BibTeX](archive/nornicdb/docs/research/papers/persistence-semantic
 
 ## Experiments and assessment
 
+- [Grouping and reply selection](notes/ai-generated/topic-pages/README.md), 21 December 2026. Darren Edge, Ha Trinh, Newman Cheng, Joshua Bradley, Alex Chao, Apurva Mody, Steven Truitt, Dasha Metropolitansky, Robert Osazuwa Ness and Jonathan Larson, [From Local to Global: A GraphRAG Approach to Query-Focused Summarization, v2, p. 2](https://arxiv.org/pdf/2404.16130v2#page=2).
+
 - [Evidence stopping study](notes/ai-generated/evidence-stop/README.md), 21 December 2026. Daeyoung Roh and Donghee Han, [HALT: Verification-Aware Stopping for Retrieval-Augmented Search Agents, v1, pp. 2, 4](https://arxiv.org/pdf/2608.02009v1#page=4).
 
 - [Reply passage study](notes/ai-generated/reply-spans/README.md), 21 December 2026. Shih-Ting Lin and Greg Durrett, [Tradeoffs in Sentence Selection Techniques for Open-Domain Question Answering, v1, p. 1](https://arxiv.org/pdf/2009.09120v1#page=1). Junli Liang, Pengfei Zhou, Wangqiu Zhou, Wenjie Qing, Qi Zhao, Ziwen Wang, Qi Song and Xiangyang Li, [SentGraph: Hierarchical Sentence Graph for Multi-hop Retrieval-Augmented Question Answering, v1, p. 2](https://arxiv.org/pdf/2601.03014v1#page=2). Chen et al., [Dense X Retrieval v3, p. 2](https://arxiv.org/pdf/2312.06648v3#page=2).

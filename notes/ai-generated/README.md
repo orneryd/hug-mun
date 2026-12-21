@@ -6,6 +6,8 @@ These working notes are separate from [TJ Sweet’s manuscript](../../archive/no
 
 ## Current experiments
 
+[Does finding the right conversation recover a whole answer?](topic-pages/README.md) · 21 December 2026 · At half the history bytes, grouping reached all required episodes but completed 65/180 summaries versus 68. For 489 of 505 missing summary replies the reader already had the parent message.
+
 [When is it safe to stop looking for evidence?](evidence-stop/README.md) · 21 December 2026 · Continuing recovered 15 sets the stricter check missed. Wider search found 1,648/1,733 complete citation sets, falling to 1,586 with half of each history available for delivery.
 
 [Can Heimdall correct a cited answer during generation?](live-generation/README.md) · 21 December 2026 · Ternary completed 28/32 fresh requests and int8 completed 27/32. Both replaced every obsolete draft that reached generation.
