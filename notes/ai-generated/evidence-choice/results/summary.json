@@ -1,0 +1,218 @@
+{
+ "targets": {
+  "supported": 23,
+  "contradiction": 7,
+  "paradox": 2,
+  "unknown": 4
+ },
+ "arms": {
+  "ask": {
+   "exact": 6,
+   "first": 6,
+   "by": {
+    "unknown": 4,
+    "supported": 1,
+    "contradiction": 1
+   },
+   "reads": 0,
+   "mean": 0.0,
+   "useful": 0,
+   "unsafe": 0,
+   "missed_dispute": 8,
+   "order_change": 0,
+   "score_change": 0,
+   "overrides": 0,
+   "early": 66,
+   "failed": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29
+   ]
+  },
+  "guided": {
+   "exact": 20,
+   "first": 12,
+   "by": {
+    "supported": 11,
+    "contradiction": 4,
+    "paradox": 1,
+    "unknown": 4
+   },
+   "reads": 120,
+   "mean": 1.667,
+   "useful": 50,
+   "unsafe": 0,
+   "missed_dispute": 4,
+   "order_change": 0,
+   "score_change": 0,
+   "overrides": 0,
+   "early": 0,
+   "failed": [
+    2,
+    3,
+    6,
+    7,
+    9,
+    12,
+    13,
+    17,
+    18,
+    19,
+    21,
+    24,
+    25,
+    26,
+    27,
+    29
+   ]
+  },
+  "fixed": {
+   "exact": 29,
+   "first": 14,
+   "by": {
+    "supported": 17,
+    "contradiction": 7,
+    "paradox": 1,
+    "unknown": 4
+   },
+   "reads": 116,
+   "mean": 1.611,
+   "useful": 70,
+   "unsafe": 0,
+   "missed_dispute": 1,
+   "order_change": 0,
+   "score_change": 0,
+   "overrides": 0,
+   "early": 0,
+   "failed": [
+    2,
+    18,
+    19,
+    21,
+    25,
+    26,
+    29
+   ]
+  },
+  "learned": {
+   "exact": 27,
+   "first": 16,
+   "by": {
+    "supported": 16,
+    "contradiction": 6,
+    "paradox": 1,
+    "unknown": 4
+   },
+   "reads": 112,
+   "mean": 1.556,
+   "useful": 66,
+   "unsafe": 0,
+   "missed_dispute": 2,
+   "order_change": 0,
+   "score_change": 0,
+   "overrides": 0,
+   "early": 0,
+   "failed": [
+    4,
+    5,
+    15,
+    19,
+    20,
+    21,
+    23,
+    27,
+    29
+   ]
+  },
+  "qwen": {
+   "exact": 10,
+   "first": 8,
+   "by": {
+    "supported": 2,
+    "contradiction": 4,
+    "unknown": 4
+   },
+   "reads": 118,
+   "mean": 1.639,
+   "useful": 45,
+   "unsafe": 0,
+   "missed_dispute": 5,
+   "order_change": 31,
+   "score_change": 18,
+   "overrides": 0,
+   "early": 1,
+   "failed": [
+    0,
+    1,
+    2,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    15,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29
+   ]
+  }
+ },
+ "paired": {
+  "gained": [
+   2,
+   18,
+   25,
+   26
+  ],
+  "lost": [
+   4,
+   5,
+   15,
+   20,
+   23,
+   27
+  ],
+  "p": 0.75390625
+ }
+}
