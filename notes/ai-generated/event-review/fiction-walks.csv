@@ -1,0 +1,7 @@
+stage,cap,seeds,empty,no_candidate,changed_set
+arrival,512,18,1,10,4
+arrival,1024,18,1,14,1
+final,512,18,0,9,3
+final,1024,18,0,15,1
+later31,512,18,0,9,3
+later31,1024,18,0,15,1

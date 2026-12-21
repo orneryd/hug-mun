@@ -1,0 +1,13 @@
+stage,cap,arm,n,extra_bytes,extra_pages,exposed,both,extra_relays
+arrival,512,ordinary,18,0,0,15,0,0
+arrival,512,trace,18,2393,11,15,15,15
+arrival,1024,ordinary,18,0,0,16,0,0
+arrival,1024,trace,18,2521,11,16,16,16
+final,512,ordinary,18,0,0,19,0,0
+final,512,trace,18,2862,10,19,19,19
+final,1024,ordinary,18,0,0,20,0,0
+final,1024,trace,18,2990,10,20,20,20
+later31,512,ordinary,18,0,0,19,0,0
+later31,512,trace,18,2862,10,19,19,19
+later31,1024,ordinary,18,0,0,20,0,0
+later31,1024,trace,18,2990,10,20,20,20

@@ -1,0 +1,7 @@
+stage,cap,arm,n,required,firm_hits,firm_extras,open_hits,open_extras,exact,exact_nonempty,undated,overflow,payload
+arrival,512,free_neighbors,18,42,20,0,22,22,10,6,9,0,0
+arrival,1024,free_neighbors,18,42,20,0,22,22,10,6,14,0,0
+final,512,free_neighbors,18,84,62,0,19,14,10,9,19,0,0
+final,1024,free_neighbors,18,84,64,0,20,18,7,6,31,0,0
+later31,512,free_neighbors,18,84,62,0,19,14,10,9,19,0,0
+later31,1024,free_neighbors,18,84,64,0,20,18,7,6,31,0,0

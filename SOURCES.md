@@ -12,6 +12,7 @@ The [original BibTeX](archive/nornicdb/docs/research/papers/persistence-semantic
 
 ## Experiments and assessment
 
+- [Disputed sources and second guided traversal](notes/ai-generated/event-review/README.md), 21 December 2026. Hejia Zhang et al., [Multi-Agent Memory Inconsistency, v3, p. 1](https://arxiv.org/pdf/2611.22245v3#page=1). Han Wang, Archiki Prasad, Elias Stengel-Eskin and Mohit Bansal, [Retrieval-Augmented Generation with Conflicting Evidence, v2, p. 1](https://arxiv.org/pdf/2504.13079v2#page=1), COLM 2025.
 - [Compact events and source visibility](notes/ai-generated/event-delivery/README.md), 21 December 2026. Nadezhda Chirkova, Thibault Formal, Vassilina Nikoulina and Stéphane Clinchant, [Provence, v1, p. 4](https://arxiv.org/pdf/2501.16214v1#page=4). Tong Chen et al., [Dense X Retrieval, v3, abstract](https://arxiv.org/abs/2312.06648v3). Fangyuan Xu, Weijia Shi and Eunsol Choi, [RECOMP, v1, abstract](https://arxiv.org/abs/2310.04408v1).
 
 - [Reply terms and multi-page retrieval](notes/ai-generated/reply-delta/README.md), 21 December 2026. Le Zhao, Min Zhang and Shaoping Ma, [The Nature of Novelty Detection, v1, abstract](https://arxiv.org/abs/cs/0510054v1). Zhiwen Tang and Grace Hui Yang, [A Re-classification of Information Seeking Tasks and Their Computational Solutions, v3, p. 10](https://arxiv.org/pdf/1909.12425v3#page=10).
