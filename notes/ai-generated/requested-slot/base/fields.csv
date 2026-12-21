@@ -1,0 +1,11 @@
+version,arm,n,targets,baseline,lost,unparsed,retained,lost_values,lead_all,lead_values
+original,word,379,503,330,186,0,144,271,0,0
+corrected,word,379,503,330,186,0,144,271,0,0
+original,subject,379,503,330,1,38,329,2,0,0
+corrected,subject,379,503,330,1,38,329,2,0,0
+original,exchange,379,503,330,14,38,316,17,55,69
+corrected,exchange,379,503,330,14,38,316,17,55,69
+original,user,379,503,330,145,38,185,197,48,61
+corrected,user,379,503,330,145,38,185,197,48,61
+original,local,379,503,330,67,38,263,99,48,61
+corrected,local,379,503,330,67,38,263,99,48,61

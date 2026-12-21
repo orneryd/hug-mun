@@ -1,0 +1,20 @@
+[
+ ["What is the purchase price of Mara's bicycle?","money"],
+ ["What is the color of Mara's bicycle?","attribute"],
+ ["What is the color of Mara's budget bicycle?","attribute"],
+ ["What criteria mattered when choosing the bicycle?","attribute"],
+ ["When did Mara collect the bicycle?","when"],
+ ["Which mechanic replaced the bicycle chain?","attribute"],
+ ["What was the reason for delaying the payment?","reason"],
+ ["Can you summarize the changes to the budget tracker?","unknown"],
+ ["Can you list the order in which the budget decisions happened?","unknown"],
+ ["How many bicycles did Mara take to the shop?","count"],
+ ["How many days did it take to fix the bicycle?","duration"],
+ ["How much did Mara pay for the bicycle?","money"],
+ ["What was the deadline for the budget review?","when"],
+ ["Which dates were scheduled for the bicycle trips?","when"],
+ ["Please describe the finish on the bicycle.","attribute"],
+ ["Why did Mara cancel the bike repair?","reason"],
+ ["What was the serial number of the bicycle?","identifier"],
+ ["Which features improved after the response time decreased?","attribute"]
+]

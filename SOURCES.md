@@ -12,6 +12,8 @@ The [original BibTeX](archive/nornicdb/docs/research/papers/persistence-semantic
 
 ## Experiments and assessment
 
+- [Requested detail study](notes/ai-generated/requested-slot/README.md), 21 December 2026. Tavakoli et al., [BEAM v2, p. 60](https://arxiv.org/pdf/2510.27246v2#page=60). Joren et al., [Sufficient Context: A New Lens on Retrieval Augmented Generation Systems v3, §3.1](https://arxiv.org/pdf/2411.06037v3#page=4).
+
 - Guillaume Brouillette, Faustin Kagabo, Usef Faghihi and Nadia Ghazzali, [Finding the Right Balance: Relevance and Diversity in LLM Retrieval](https://arxiv.org/abs/2610.09412v1), §4.2, p. 8. [Distinct evidence study](notes/ai-generated/distinct-evidence/README.md).
 
 - Bhuwan Dhingra, Manzil Zaheer, Vidhisha Balachandran, Graham Neubig, Ruslan Salakhutdinov and William W. Cohen, [Differentiable Reasoning over a Virtual Knowledge Base](https://arxiv.org/abs/2002.10640v1), p. 2. [Shared mention study](notes/ai-generated/entity-hops/README.md).

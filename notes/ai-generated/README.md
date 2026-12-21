@@ -6,6 +6,8 @@ These working notes are separate from [TJ Sweet’s manuscript](../../archive/no
 
 ## Current experiments
 
+[Does the evidence contain the requested detail?](requested-slot/README.md) · 21 December 2026 · A field warning can guide a follow-up. Using it to hide rows would lose 61 of 330 previously complete literal results in the exploratory test.
+
 [When two messages say the same thing](distinct-evidence/README.md) · 21 December 2026 · Keeping every source and reusing exact text fitted more evidence into fixed-size responses. The audit separates the 200 abstention tests from 67 incomplete or ambiguous source mappings.
 
 [Can a shared participant recover missing evidence?](entity-hops/README.md) · 21 December 2026 · Preserving the first page and appending linked reports helped at one budget. The advantage disappeared at 120 exchanges.
