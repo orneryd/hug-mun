@@ -1,0 +1,5 @@
+cap,mode,n,with_link,links,pair_supported,same_order,other_order,with_date,dates
+96,candidate,191,13,17,0,0,0,3,5
+96,stated,191,1,1,0,0,0,3,4
+oracle,candidate,191,23,33,0,0,0,15,18
+oracle,stated,191,1,1,0,0,0,4,5

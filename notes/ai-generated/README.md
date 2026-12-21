@@ -6,6 +6,8 @@ These working notes are separate from [TJ Sweet’s manuscript](../../archive/no
 
 ## Current experiments
 
+[Can one report support several items?](mention-units/README.md) · 21 December 2026 · Written order, reported event time and the limits of checking one item per report.
+
 [What survives when a report is shortened?](clause-paths/README.md) · 21 December 2026 · Independent fields preserved selected values. Diversifying action matches lost complete source sets.
 
 [Which reports can belong together?](parent-paths/README.md) · 21 December 2026 · Topic links lost evidence at 96 exchanges. Joint histories narrowed six fictional report pairs at arrival.

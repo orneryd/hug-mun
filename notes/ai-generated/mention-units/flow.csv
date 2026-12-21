@@ -1,0 +1,12 @@
+group,questions,reports,multiple,any_relative,stated,reverse,any_day,distinct_days_same_role,challenged
+all,2000,191960,182231,860,27,27,215,62,167
+abstention,200,19196,18259,91,2,2,26,7,13
+contradiction_resolution,200,19196,18146,94,4,4,18,4,16
+event_ordering,200,19196,18341,99,4,4,22,8,9
+information_extraction,200,19196,18135,80,1,1,21,9,27
+instruction_following,200,19196,18048,87,3,3,17,5,16
+knowledge_update,200,19196,18160,74,2,2,18,3,14
+multi_session_reasoning,200,19196,18236,75,3,3,15,4,26
+preference_following,200,19196,18128,77,2,2,14,3,14
+summarization,200,19196,18371,94,4,4,29,6,18
+temporal_reasoning,200,19196,18407,89,2,2,35,13,14
