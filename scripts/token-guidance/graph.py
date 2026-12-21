@@ -57,6 +57,13 @@ source += """
  }
 }
 """
+if sys.argv[2:] == ["mid"]:
+    swap(
+        '"2024-05-31","2024-06-03","2019-12-31","2024-06-01"',
+        '"2021-03-12","2026-09-18","2017-08-05","2024-06-02"',
+    )
+else:
+    assert not sys.argv[2:]
 for name in ("fresh", "panel"):
     (out / f"{name}.jsonl").write_text((P / f"demo/{name}.jsonl").read_text())
 f = out / "main.go"

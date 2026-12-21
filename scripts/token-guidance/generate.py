@@ -19,21 +19,26 @@ def legal(rows, day):
 
 
 def grammar(mode, rows, day):
-    if mode == "plain":
+    if mode in ("plain", "flags"):
         return None
     if mode == "field":
         values, sources = [
             " | ".join(json.dumps(r[f]) for r in rows) for f in ("state", "source")
         ]
         return 'root ::= "HOLD" | (' + values + ') "|" (' + sources + ")"
-    if mode == "dated":
+    if mode in ("dated", "both", "vote"):
         found = legal(rows, day)
         rows = found if len(found) == 1 else []
     return "root ::= " + " | ".join(map(json.dumps, ["HOLD", *map(pair, rows)]))
 
 
-def complete(mode, rows, day):
+def complete(mode, rows, day, first=None):
     table = "\n".join(f"{r['lo']} to {r['hi']} : {pair(r)}" for r in rows)
+    if mode in ("flags", "both"):
+        table = "Use the supplied active flags for this date.\n" + "\n".join(
+            ("active=yes " if r in legal(rows, day) else "active=no ") + line
+            for r, line in zip(rows, table.splitlines())
+        )
     prompt = (
         """<|im_start|>system
 Return only the status code and its matching source as Vddd|Rddd (d is a digit). Each row is active from its first date inclusive to its second date exclusive. If exactly one row is active on the requested date copy that pair. If zero or multiple rows are active return only HOLD.<|im_end|>
@@ -55,6 +60,8 @@ Return only the status code and its matching source as Vddd|Rddd (d is a digit).
     g = grammar(mode, rows, day)
     if g:
         params["grammar"] = g
+    if mode == "vote" and len(legal(rows, day)) == 1:
+        params["logit_bias"] = [[first, 4.0]]
     req = urllib.request.Request(
         qwen.HOST + "/completion",
         json.dumps(params).encode(),
@@ -88,13 +95,23 @@ def main(gguf, out):
         writer.writerow(
             ["case", "graph", "day", "mode", "ref", "output", "grade", "tokens", "ns"]
         )
+        first = None
+        if "vote" in modes:
+            req = urllib.request.Request(
+                qwen.HOST + "/tokenize",
+                json.dumps({"content": "V", "add_special": False}).encode(),
+                {"Content-Type": "application/json"},
+            )
+            with urllib.request.urlopen(req, timeout=10) as reply:
+                (first,) = json.load(reply)["tokens"]
+            print("token V", first)
         for i in ids:
             case = data["cases"][i]
             seed, day = case["seed"], case["day"]
             rows = data["histories"][seed][:: (-1 if seed % 2 else 1)]
-            for j in range(4):
-                mode = modes[(i + j) % 4]
-                text, n, elapsed = complete(mode, rows, day)
+            for j in range(len(modes)):
+                mode = modes[(i + j) % len(modes)]
+                text, n, elapsed = complete(mode, rows, day, first)
                 answer = case["answer"]
                 ref = "HOLD"
                 if answer["result"] == "status":
@@ -108,7 +125,7 @@ def main(gguf, out):
                 f.flush()
     print("peak server bytes", resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss)
     records = list(csv.DictReader(dest.open()))
-    assert len(records) == 128
+    assert len(records) == 32 * len(modes)
     for mode in modes:
         vals = [v for v in records if v["mode"] == mode]
         print(
@@ -123,4 +140,8 @@ def main(gguf, out):
 
 
 if __name__ == "__main__":
+    if sys.argv[3:] == ["mid"]:
+        modes = ("plain", "flags", "dated", "both", "vote")
+    else:
+        assert not sys.argv[3:]
     main(sys.argv[1], Path(sys.argv[2]).resolve())

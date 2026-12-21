@@ -6,6 +6,8 @@ These working notes are separate from [TJ Sweet’s manuscript](../../archive/no
 
 ## Current experiments
 
+[Can the graph steer the next token?](token-guidance/README.md) · 21 December 2026 · Time-conditioned choices prevented wrong-date returns. A fixed logit preference recovered 11 follow-up answers. Direct reads already solved the task.
+
 [Do separate time and scope objectives help?](assistant-scope/README.md) · 21 December 2026 · The selected model and checks gained 12 fresh answers. Four restricted requests still returned too much.
 
 [Which messages should the graph return first?](source-cursor/README.md) · 21 December 2026 · Weighting search rank by message size recovered 330 more complete citation sets at 128,000 bytes. All 14 losses required replies.

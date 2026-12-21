@@ -364,3 +364,5 @@ The [Heimdall assistant study bibliography](notes/ai-generated/heimdall-assistan
 The [operation transfer experiment](notes/ai-generated/assistant-transfer/README.md#method-and-cost) links the frozen Qwen configuration, Hugging Face release, training code and earlier classifier study, checked 21 December 2026.
 
 The [time and scope follow-up](notes/ai-generated/assistant-scope/README.md#measurement) identifies the retained architecture, lookup controls and prior pinned software, checked 21 December 2026.
+
+The [token guidance study bibliography](notes/ai-generated/token-guidance/README.md#literature-reviewed) lists the primary abstracts consulted on 21 December 2026 for graph decoding, policy constraints and incomplete evidence.
