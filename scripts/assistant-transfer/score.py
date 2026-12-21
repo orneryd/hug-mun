@@ -60,3 +60,15 @@ with (root / "paired.csv").open("w", newline="") as f:
                 if panel == n and rows[arm, n, i] != rows["published", n, i]:
                     diff["won" if rows[arm, n, i] else "lost"].append(i)
             print(panel, dict(diff))
+
+# Include timings for the two real inference passes, never Go lookup timings.
+with (root / "decisions.csv").open("w", newline="") as f:
+    w = csv.writer(f, lineterminator="\n")
+    w.writerow(["position", "stock", "stock_ns", "adapter", "adapter_ns"])
+    stock, adapter = [
+        json.loads((root / f"{name}.json").read_text()) for name in ("stock", "adapter")
+    ]
+    order = json.loads((root / "inputs.json").read_text())
+    assert list(stock) == list(adapter) == order
+    for i, prompt in enumerate(order, 1):
+        w.writerow([i, *stock[prompt], *adapter[prompt]])

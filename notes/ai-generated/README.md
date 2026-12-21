@@ -6,6 +6,8 @@ These working notes are separate from [TJ Sweet’s manuscript](../../archive/no
 
 ## Current experiments
 
+[Did three routing fixes transfer?](assistant-transfer/README.md) · 21 December 2026 · The blend recovered three prior misses and lost one net on new questions. Even perfect routing left nine requests unanswered.
+
 [How much evidence should a second read bring back?](field-follow/README.md) · 21 December 2026 · Alternating leads gained one complete literal set. Sharing a batch budget by question breadth gained 21 complete citation sets at one depth, with 15 losses.
 
 [Which object does a value describe?](value-owner/README.md) · 21 December 2026 · Splitting coordinated descriptions helped controlled cases. On BEAM, 37 of 49 incomplete literal results had all the evidence deeper in the same page.

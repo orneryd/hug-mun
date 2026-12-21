@@ -358,3 +358,5 @@ The [original BibTeX](archive/nornicdb/docs/research/papers/persistence-semantic
 ## Local operation models
 
 The [Heimdall assistant study bibliography](notes/ai-generated/heimdall-assistant/README.md#architecture-influences) records the classifier, subword and ternary weight references consulted on 21 December 2026.
+
+The [operation transfer experiment](notes/ai-generated/assistant-transfer/README.md#method-and-cost) links the frozen Qwen configuration, Hugging Face release, training code and earlier classifier study, checked 21 December 2026.
