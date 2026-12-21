@@ -21,6 +21,7 @@ def report(root):
     panel = [json.loads(x) for x in (here / "questions.jsonl").read_text().splitlines()]
     cases = json.loads((here / "binding.json").read_text())
     assert len(panel) == 24 and len(cases) == 32
+    passed = {False: {}, True: {}}
     for arm in ["unpaired", "paired", "restored", "2", "8"]:
         d = json.loads((root / f"result-{arm}.json").read_text())
         assert arm == d["arm"] and len(d["ops"]) == 36
@@ -55,6 +56,10 @@ def report(root):
                 if s["exact"] and s["total"] == s["verified"] == s["dated"]
             ]
             good = [rows[i] for i in wins]
+            passed[live][arm] = {i: rows[i] for i in wins}
+            assert len(good) + sum(s["abstained"] for s in outcome) == len(rows)
+            assert not any(s["stale"] or s["badretry"] for s in outcome)
+            assert all(sum(r["db_ns"]) + r["inference"] <= r["ns"] for r in rows)
             print(
                 "live",
                 live,
@@ -78,6 +83,27 @@ def report(root):
                     for x in zip(*(r["db_ns"] for r in good))
                 ],
             )
+
+    for live, arms in passed.items():
+        common = set.intersection(*(set(results) for results in arms.values()))
+        print("common live", live, "questions", len(common))
+        for arm, results in arms.items():
+            rows = [results[i] for i in common]
+            elapsed = sorted(r["ns"] for r in rows)
+            print(
+                arm,
+                "median / min / max / DB / external inference ms",
+                med(elapsed),
+                med(elapsed[:1]),
+                med(elapsed[-1:]),
+                med([sum(r["db_ns"]) for r in rows]),
+                med([r["inference"] for r in rows]),
+                "reads",
+                sum(r["reads"] for r in rows),
+            )
+        assert all(
+            len({results[i]["text"] for results in arms.values()}) == 1 for i in common
+        )
 
 
 if __name__ == "__main__":

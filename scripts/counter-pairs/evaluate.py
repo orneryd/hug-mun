@@ -2,7 +2,8 @@
 
 import sys, json, time
 from pathlib import Path
-from pairs import HERE, ARMS, model, mx, np, OPS, load
+from pairs import HERE, model, mx, load
+from model import np, OPS
 from trial import generate, execute
 from train import classify
 

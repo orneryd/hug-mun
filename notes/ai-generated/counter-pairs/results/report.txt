@@ -1,0 +1,50 @@
+unpaired operations 22
+choice/copy both, singles, wrong other [0, 6, 27, 16, 19]
+live False pass 16 misses [7, 8, 10, 11, 13, 17, 20, 22] {'exact': 16, 'hit': 44, 'total': 72, 'dated': 44, 'written': 0, 'changed': 0, 'stale': 0, 'verified': 44, 'retries': 0, 'badretry': 0, 'abstained': 8}
+median overall / successful / DB successful / model successful 47.704 56.33 4.999 46.013
+db time share [0.199, 0.232, 0.206, 0.362, 0.0]
+live True pass 16 misses [7, 8, 10, 11, 13, 17, 20, 22] {'exact': 16, 'hit': 44, 'total': 72, 'dated': 44, 'written': 20, 'changed': 16, 'stale': 0, 'verified': 44, 'retries': 20, 'badretry': 0, 'abstained': 8}
+median overall / successful / DB successful / model successful 46.542 52.316 6.304 45.08
+db time share [0.193, 0.284, 0.222, 0.301, 0.0]
+paired operations 24
+choice/copy both, singles, wrong other [2, 8, 25, 22, 24]
+live False pass 23 misses [7] {'exact': 23, 'hit': 69, 'total': 72, 'dated': 69, 'written': 0, 'changed': 0, 'stale': 0, 'verified': 69, 'retries': 0, 'badretry': 0, 'abstained': 1}
+median overall / successful / DB successful / model successful 58.919 59.039 5.421 52.622
+db time share [0.205, 0.242, 0.209, 0.344, 0.0]
+live True pass 23 misses [7] {'exact': 23, 'hit': 69, 'total': 72, 'dated': 69, 'written': 29, 'changed': 23, 'stale': 0, 'verified': 69, 'retries': 29, 'badretry': 0, 'abstained': 1}
+median overall / successful / DB successful / model successful 60.732 61.916 7.503 52.907
+db time share [0.198, 0.277, 0.219, 0.306, 0.0]
+restored operations 24
+choice/copy both, singles, wrong other [1, 7, 31, 21, 32]
+live False pass 14 misses [0, 4, 7, 9, 10, 12, 14, 16, 17, 20] {'exact': 14, 'hit': 42, 'total': 72, 'dated': 42, 'written': 0, 'changed': 0, 'stale': 0, 'verified': 42, 'retries': 0, 'badretry': 0, 'abstained': 10}
+median overall / successful / DB successful / model successful 56.386 57.143 5.319 51.117
+db time share [0.214, 0.254, 0.217, 0.315, 0.0]
+live True pass 14 misses [0, 4, 7, 9, 10, 12, 14, 16, 17, 20] {'exact': 14, 'hit': 42, 'total': 72, 'dated': 42, 'written': 18, 'changed': 14, 'stale': 0, 'verified': 42, 'retries': 18, 'badretry': 0, 'abstained': 10}
+median overall / successful / DB successful / model successful 57.383 59.267 7.003 51.165
+db time share [0.199, 0.273, 0.222, 0.306, 0.0]
+2 operations 28
+live False pass 24 misses [] {'exact': 24, 'hit': 72, 'total': 72, 'dated': 72, 'written': 0, 'changed': 0, 'stale': 0, 'verified': 72, 'retries': 0, 'badretry': 0, 'abstained': 0}
+median overall / successful / DB successful / model successful 4.808 4.808 4.436 0.0
+db time share [0.184, 0.242, 0.195, 0.378, 0.0]
+live True pass 24 misses [] {'exact': 24, 'hit': 72, 'total': 72, 'dated': 72, 'written': 30, 'changed': 24, 'stale': 0, 'verified': 72, 'retries': 30, 'badretry': 0, 'abstained': 0}
+median overall / successful / DB successful / model successful 6.773 6.773 6.161 0.0
+db time share [0.209, 0.296, 0.232, 0.264, 0.0]
+8 operations 31
+live False pass 24 misses [] {'exact': 24, 'hit': 72, 'total': 72, 'dated': 72, 'written': 0, 'changed': 0, 'stale': 0, 'verified': 72, 'retries': 0, 'badretry': 0, 'abstained': 0}
+median overall / successful / DB successful / model successful 4.731 4.731 4.284 0.0
+db time share [0.204, 0.259, 0.221, 0.315, 0.0]
+live True pass 24 misses [] {'exact': 24, 'hit': 72, 'total': 72, 'dated': 72, 'written': 30, 'changed': 24, 'stale': 0, 'verified': 72, 'retries': 30, 'badretry': 0, 'abstained': 0}
+median overall / successful / DB successful / model successful 6.446 6.446 5.879 0.0
+db time share [0.197, 0.303, 0.236, 0.264, 0.0]
+common live False questions 10
+unpaired median / min / max / DB / external inference ms 49.844 41.741 84.052 4.497 44.739 reads 500
+paired median / min / max / DB / external inference ms 49.986 42.348 83.912 4.502 44.944 reads 500
+restored median / min / max / DB / external inference ms 49.787 42.349 82.542 4.589 44.509 reads 500
+2 median / min / max / DB / external inference ms 3.973 3.457 5.782 3.723 0.0 reads 500
+8 median / min / max / DB / external inference ms 3.928 3.423 6.496 3.669 0.0 reads 500
+common live True questions 10
+unpaired median / min / max / DB / external inference ms 51.857 44.197 87.429 6.186 44.867 reads 674
+paired median / min / max / DB / external inference ms 51.387 44.479 86.181 6.047 44.88 reads 674
+restored median / min / max / DB / external inference ms 51.798 43.894 87.083 6.335 44.425 reads 674
+2 median / min / max / DB / external inference ms 5.67 4.523 8.398 5.241 0.0 reads 674
+8 median / min / max / DB / external inference ms 5.76 4.671 8.837 5.308 0.0 reads 674

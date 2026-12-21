@@ -6,7 +6,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "mixed-precision"))
 import model
-from model import mx, nn, sp, OPS, np
+from model import mx, nn, sp
 from adapt import batch, loss, optim, LoRALinear, tree_flatten
 
 PROJ = ("q_proj", "k_proj", "v_proj", "o_proj")
