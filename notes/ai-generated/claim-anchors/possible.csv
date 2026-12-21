@@ -1,0 +1,6 @@
+stage,reports,conflict,identity_fixed,place_given,minute_fixed,identity_open,open_fixed_minute,open_fixed_minute_group,open_one_possible_group,open_no_named_presence,identity_wrong,minute_wrong,place_wrong,false_presence,excluded_actual
+arrival,18,0,11,18,15,7,5,1,1,6,0,0,0,0,0
+final,18,0,15,18,15,3,2,2,2,1,0,0,0,0,0
+later29,18,0,15,18,15,3,2,2,2,1,0,0,0,0,0
+later30,18,0,15,18,15,3,2,2,2,1,0,0,0,0,0
+later31,18,0,15,18,15,3,2,2,2,1,0,0,0,0,0

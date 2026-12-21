@@ -1,0 +1,13 @@
+case,expected,exact,nli,both
+denial,1,1,1,1
+owner,0,0,1,0
+actor,0,0,1,0
+object,0,0,0,0
+plan,0,0,1,0
+condition,0,0,1,0
+question,0,0,0,0
+reported,0,0,1,0
+polarity,0,0,0,0
+episode,0,1,0,0
+partial,0,0,1,0
+never,1,1,1,1

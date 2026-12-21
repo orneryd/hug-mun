@@ -309,3 +309,7 @@ The [original BibTeX](archive/nornicdb/docs/research/papers/persistence-semantic
 [Which replies answer the request?](notes/ai-generated/answer-clauses/README.md) · [Methods and sources](notes/ai-generated/answer-clauses/methods.md) · 20 December 2026.
 
 [How much of a conversation should a summary retrieve?](notes/ai-generated/source-balance/README.md) · [Methods and sources](notes/ai-generated/source-balance/methods.md) · 20 December 2026.
+
+[Follow-up retrieval, signed claims and fictional report histories](notes/ai-generated/claim-anchors/README.md) · [Sources and procedure](notes/ai-generated/claim-anchors/README.md#reproduce) · 21 December 2026.
+
+[Zhu et al., Scalable MatMul-free language modeling on neuromorphic hardware, and Abreu et al., Neuromorphic Principles for Efficient Large Language Models on Intel Loihi 2](notes/ai-generated/claim-anchors/state.md#what-the-underlying-research-says) · [Implementation and transfer test](notes/ai-generated/claim-anchors/state.md#what-we-borrowed) · 21 December 2026.
