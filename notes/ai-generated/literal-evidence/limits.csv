@@ -1,0 +1,9 @@
+layout,ordered,any_order,complete,complete_any
+prior,769,858,8,14
+prior_expanded,925,1022,16,28
+Pair,757,852,7,15
+Pair_expanded,929,1029,16,28
+all_segments,1177,1251,45,63
+adjacent_2,1254,1328,71,96
+adjacent_3,1273,1348,76,104
+merged_turns,1284,1360,82,111

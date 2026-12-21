@@ -295,3 +295,5 @@ The [original BibTeX](archive/nornicdb/docs/research/papers/persistence-semantic
 [Where does the second search lose evidence?](notes/ai-generated/evidence-gaps/README.md) · [Methods and sources](notes/ai-generated/evidence-gaps/methods.md) · 20 December 2026.
 
 [Can the reader use the extra evidence?](notes/ai-generated/timeline-space/README.md) · [Methods and sources](notes/ai-generated/timeline-space/methods.md) · 20 December 2026.
+
+[Can we retrieve both ends of a timeline?](notes/ai-generated/literal-evidence/README.md) · [Methods and sources](notes/ai-generated/literal-evidence/methods.md) · 20 December 2026.

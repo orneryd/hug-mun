@@ -1,0 +1,11 @@
+version,method,n,routed,mapped,both_shown,picked,both_picked,in_label_order,explicit_selected,both_explicit,both_strict_correct,both_conditional_correct
+original,single,121,114,118,45,114,20,13,47,11,9,17
+original,split,121,114,118,48,114,34,33,45,13,11,31
+original,flat,121,114,118,52,114,22,22,44,11,9,19
+original,Pair,121,114,118,51,114,21,21,43,10,8,18
+original,source,121,114,118,51,10,0,0,8,0,0,0
+corrected,single,121,114,118,45,114,20,13,47,11,11,19
+corrected,split,121,114,118,48,114,34,33,45,13,13,33
+corrected,flat,121,114,118,52,114,22,22,44,11,11,21
+corrected,Pair,121,114,118,51,114,21,21,43,10,10,20
+corrected,source,121,114,118,51,10,0,0,8,0,0,0
