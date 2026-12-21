@@ -1,0 +1,16 @@
+side,metric,n,first,second,wins,ties,losses
+parent,verb,59,10,5,9,46,4
+parent,compatible,59,5,2,5,52,2
+parent,unique,59,2,1,2,56,1
+parent,words,59,64,26,27,22,10
+parent,piece,59,64,26,27,22,10
+reply,verb,59,31,28,11,40,8
+reply,compatible,59,13,6,8,50,1
+reply,unique,59,7,2,6,52,1
+reply,words,59,219,131,38,11,10
+reply,piece,59,117,67,36,20,3
+reply_vs_parent,verb,59,31,10,23,34,2
+reply_vs_parent,compatible,59,13,5,9,49,1
+reply_vs_parent,unique,59,7,2,6,52,1
+reply_vs_parent,words,59,219,64,47,9,3
+reply_vs_parent,piece,59,117,64,39,15,5

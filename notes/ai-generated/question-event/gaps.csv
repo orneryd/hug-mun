@@ -1,0 +1,8 @@
+arm,scored,missing,proposed,cited_proposals,received,useful,useful_zero,useful_fresh,lost,feasible,required,eligible_target,accepted_target,zero_target,completed,changed_vs_focused
+words_all,1733,2250,147,0,0,0,0,0,0,43,59,0,0,0,0,81
+words_scope,1733,2250,147,0,7,0,0,0,1,43,59,0,0,0,0,74
+event_all,1733,2250,147,0,7,0,0,0,0,43,59,0,0,0,0,76
+focused,1733,2250,147,0,81,0,0,0,2,43,59,0,0,0,0,0
+direct,1733,2250,147,0,81,0,0,0,1,43,59,0,0,0,0,16
+guided_only,1733,2250,147,0,22,0,0,0,1,43,59,0,0,0,0,59
+small_focus,1733,2250,147,0,1,0,0,0,0,43,59,0,0,0,0,80

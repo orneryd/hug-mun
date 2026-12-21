@@ -6,6 +6,8 @@ These working notes are separate from [TJ Sweet’s manuscript](../../archive/no
 
 ## Current experiments
 
+[Following a question to an action and its reply](question-event/README.md) · 21 December 2026 · BEAM cited none of 147 proposed missing replies. Two citations were displaced and complete sets stayed at 1,465.
+
 [Binding fields to events and sources](event-witness/README.md) · 21 December 2026 · Saved 16 cited replies and gave up five additions. Matched keeping every relevant-looking reply on all 2,000 deliveries.
 
 [Protecting the last support for a field](field-cover/README.md) · 21 December 2026 · Preserved 1,465 complete sets. Sixteen cited replies still disappeared because other passages covered their detected signals.

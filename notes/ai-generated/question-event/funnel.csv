@@ -1,0 +1,11 @@
+category,affordable,already_complete,any_missing_link,cited_parent,has_action,locally_unique,missing_reply,needed,nominated_in_gap_questions,one_missing,parent_cited,proposed,question_has_action,same_family,same_verb,selected,selected_in_gap_questions,selected_parent_cited,selected_reply_cited,user_only
+contradiction_resolution,0,10,0,0,0,0,0,0,0,0,0,10,0,0,0,62,0,22,0,10
+event_ordering,0,6,0,0,0,0,0,0,0,0,0,8,0,0,0,18,0,1,0,8
+information_extraction,13,10,6,6,15,0,6,15,3,11,0,16,14,0,2,54,3,22,0,9
+instruction_following,0,16,0,0,0,0,0,0,0,0,0,16,0,0,0,40,0,0,0,16
+knowledge_update,0,6,0,0,0,0,0,0,0,0,0,6,0,0,0,47,0,26,0,6
+multi_session_reasoning,8,19,4,5,10,0,4,10,0,6,1,24,10,0,1,66,3,16,3,15
+preference_following,0,30,0,0,0,0,0,0,0,0,1,33,0,0,0,68,0,4,0,33
+summarization,21,4,13,3,31,2,14,32,0,12,0,18,32,5,7,32,4,0,1,2
+temporal_reasoning,1,12,0,0,2,0,0,2,0,0,1,16,2,0,0,91,0,54,0,16
+total,43,113,23,14,58,2,24,59,3,29,3,147,58,5,10,478,10,145,4,115
