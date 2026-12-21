@@ -14,6 +14,20 @@ for old, new, n in [
 ]:
     assert code.count(old) == n
     code = code.replace(old, new)
+if "--original" not in sys.argv:
+    marker = "check(svc.BuildIndexes(ctx))"
+    assert code.count(marker) == 1
+    code = code.replace(
+        marker,
+        marker
+        + """
+    deadline := time.Now().Add(10*time.Second)
+    for !svc.IsReady() || svc.BuildInProgress() {
+        if time.Now().After(deadline) {panic("fixture index did not become ready")}
+        time.Sleep(time.Millisecond)
+    }
+""",
+    )
 target = root / "citation.go"
 target.write_text(code)
 os.environ.update(GOWORK="off", GOFLAGS="-modfile=" + str(root / "graph/run.mod"))

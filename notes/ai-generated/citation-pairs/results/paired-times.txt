@@ -1,0 +1,24 @@
+live False matched 12
+hard initial ms 66.69 replay ms (total, db, MLX) 89.56 8.1 67.76 replay steps/s 173
+kernel initial ms 54.44 replay ms (total, db, MLX) 105.55 8.15 80.67 replay steps/s 135
+packed initial ms 47.17 replay ms (total, db, MLX) 60.54 7.85 52.95 replay steps/s 217
+live True matched 12
+hard initial ms 70.92 replay ms (total, db, MLX) 87.54 9.54 65.07 replay steps/s 225
+kernel initial ms 65.5 replay ms (total, db, MLX) 91.06 11.52 60.17 replay steps/s 193
+packed initial ms 49.02 replay ms (total, db, MLX) 65.16 10.81 51.47 replay steps/s 275
+live False matched 15
+2 initial ms 5.1 replay ms (total, db, MLX) 5.09 4.65 0.0 replay steps/s 2367
+8 initial ms 5.12 replay ms (total, db, MLX) 4.94 4.51 0.0 replay steps/s 2858
+live True matched 15
+2 initial ms 7.71 replay ms (total, db, MLX) 7.06 6.47 0.0 replay steps/s 2912
+8 initial ms 8.43 replay ms (total, db, MLX) 6.62 6.1 0.0 replay steps/s 3111
+live False matched 11
+hard initial ms 69.27 replay ms (total, db, MLX) 95.79 8.61 67.76 replay steps/s 175
+kernel initial ms 56.43 replay ms (total, db, MLX) 112.91 7.67 83.04 replay steps/s 134
+2 initial ms 5.04 replay ms (total, db, MLX) 5.03 4.65 0.0 replay steps/s 2134
+8 initial ms 5.12 replay ms (total, db, MLX) 4.58 4.23 0.0 replay steps/s 2633
+live True matched 11
+hard initial ms 72.2 replay ms (total, db, MLX) 89.99 9.68 65.39 replay steps/s 221
+kernel initial ms 74.63 replay ms (total, db, MLX) 91.16 11.59 61.48 replay steps/s 189
+2 initial ms 6.79 replay ms (total, db, MLX) 6.67 6.07 0.0 replay steps/s 2857
+8 initial ms 8.08 replay ms (total, db, MLX) 6.38 5.87 0.0 replay steps/s 3324

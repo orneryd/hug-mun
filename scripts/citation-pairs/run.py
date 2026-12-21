@@ -62,7 +62,7 @@ def bindings(net, t):
         yield group
 
 
-def run(root, routers, arm):
+def run(root, routers, arm, replay=False):
     mx.set_cache_limit(256 << 20)
     native = arm in ("2", "8")
     result = {"arm": arm}
@@ -108,6 +108,33 @@ def run(root, routers, arm):
         pos += n
         assert row["reads"] == sum(row["db_counts"])
     assert pos == len(times) and len(result["graph"]) == 48
+    if replay:
+        first = json.loads((root / f"result-{arm}.json").read_text())
+        assert result["ops"] == first["ops"]
+        for x, y in zip(first["graph"], result["graph"], strict=True):
+            assert all(
+                x.get(k) == y.get(k)
+                for k in (
+                    "id",
+                    "live",
+                    "text",
+                    "data",
+                    "steps",
+                    "writes",
+                    "selections",
+                    "reads",
+                )
+            ), x["id"]
+        (root / f"replay-{arm}.json").write_text(
+            json.dumps(
+                [
+                    [r["id"], r["live"], r["ns"], sum(r["db_ns"]), r["inference"]]
+                    for r in result["graph"]
+                ]
+            )
+            + "\n"
+        )
+        return
     if not native:
         generate(m, t, "Test.")
         result["cases"] = list(bindings(m, t))
@@ -118,4 +145,4 @@ def run(root, routers, arm):
 
 
 if __name__ == "__main__":
-    run(Path(sys.argv[1]), Path(sys.argv[2]), sys.argv[3])
+    run(Path(sys.argv[1]), Path(sys.argv[2]), sys.argv[3], "--replay" in sys.argv)

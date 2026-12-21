@@ -1,11 +1,22 @@
 """Matched continuation of the frozen paired adapter, with one training intervention."""
 
-import sys, json, random, time, shutil
+import sys, json as json, random, time, shutil
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "counter-pairs"))
-from pairs import records, load, mx, model, nn, batch, loss, tree_flatten, optim, PROJ
+from pairs import (
+    records,
+    load,
+    mx,
+    model,
+    nn,
+    batch,
+    loss,
+    tree_flatten,
+    optim,
+    PROJ as PROJ,
+)
 
 
 def option(lines, subject, correct, foil, index):
