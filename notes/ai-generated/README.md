@@ -6,6 +6,8 @@ These working notes are separate from [TJ Sweet’s manuscript](../../archive/no
 
 ## Current experiments
 
+[Does saving room for whole exchanges help?](exchange-reserve/README.md) · 21 December 2026 · Reserving 8,000 bytes gained two complete sets and lost six. Citation priority improved provenance in the fictional cases.
+
 [Can one entity timeline recover missing evidence?](entity-timelines/README.md) · 21 December 2026 · Complete sets moved from 1,465 to 1,464. Most missing replies had a direct link from an already delivered message.
 
 [Can a native cursor prove we saw enough evidence?](logical-cursor/README.md) · 21 December 2026 · All 86 simulated omissions were caught. In 1,013 of 1,171 scorable cases with the selected episode fully delivered, BEAM cited another episode too or cited sources entirely outside it.

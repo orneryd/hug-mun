@@ -1,0 +1,8 @@
+arm,scored,won,lost,won_with_reply,lost_with_reply,added_replies,lost_replies,added_reports,lost_reports,reserved_gains,orig_missed_replies
+exchange,1733,2,6,1,2,10,8,1,18,10,1485
+single,1733,2,6,1,2,10,8,1,18,10,1485
+no_vote,1733,2,4,1,1,10,8,1,18,10,1485
+visible,1733,2,6,1,2,10,8,1,18,10,1485
+cue,1733,0,0,0,0,0,0,0,0,0,1485
+small,1733,2,1,1,1,2,2,1,0,2,1485
+large,1733,2,12,2,5,20,23,0,31,18,1485

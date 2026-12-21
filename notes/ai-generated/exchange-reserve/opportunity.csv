@@ -1,0 +1,7 @@
+channel,incomplete,linked,nominated,held,opportunity,sets,fits_reserve
+guided,268,1381,10,4,159,0,0
+direct,268,1381,39,1,159,3,3
+pool,268,1381,306,10,159,32,23
+combined,268,1381,331,10,159,33,24
+all_parents_before,268,1381,1365,10,159,154,55
+all_parents_after,268,1381,1381,10,159,159,57

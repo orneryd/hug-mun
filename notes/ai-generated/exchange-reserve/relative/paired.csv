@@ -1,0 +1,10 @@
+cap,arm,control,delta,low,high
+full,exchange,conditional,-4,-10.0,1.0
+full,single,conditional,-4,-10.0,1.0
+full,exchange,single,0,0.0,0.0
+full,no_vote,conditional,-2,-7.0,3.0
+full,exchange,no_vote,-2,-6.0,2.0
+full,visible,conditional,-4,-10.0,1.0
+full,cue,conditional,0,0.0,0.0
+full,small,conditional,1,-2.0,5.0
+full,large,conditional,-10,-17.0,-3.0
