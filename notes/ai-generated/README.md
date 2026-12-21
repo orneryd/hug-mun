@@ -6,6 +6,8 @@ These working notes are separate from [TJ Sweet’s manuscript](../../archive/no
 
 ## Current experiments
 
+[Can Heimdall correct a cited answer during generation?](live-generation/README.md) · 21 December 2026 · Ternary completed 28/32 fresh requests and int8 completed 27/32. Both replaced every obsolete draft that reached generation.
+
 [Does a preview contain the evidence we came for?](reply-spans/README.md) · 21 December 2026 · Previewing more messages cost six complete sets. A separate 32,000-byte follow-up raised coverage from 1,278 to 1,305. The fictional timeline surfaced 84 expected directions plus 18 open alternatives.
 
 [When should we open a reply?](reply-read/README.md) · 21 December 2026 · Keeping selected user messages and reranking replies gained six complete citation sets at 128,000 bytes. At 32,000 bytes it broke even.
