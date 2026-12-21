@@ -1,0 +1,7 @@
+comparison,path,questions,eligible,changed,changed_sets,before,after,complete_before,complete_after,gain,loss
+default,guided,2000,1444,316,290,56870,56824,833,834,1,0
+default,wide,2000,1444,2000,1739,211828,212190,956,953,3,6
+restrict,guided,2000,1444,1013,954,56870,56952,833,835,3,1
+restrict,wide,2000,1444,2000,1911,211828,210766,956,964,12,4
+scoped,guided,2000,1444,0,0,56952,56952,835,835,0,0
+scoped,wide,2000,1444,0,0,210766,210766,964,964,0,0

@@ -6,6 +6,8 @@ These working notes are separate from [TJ Sweet’s manuscript](../../archive/no
 
 ## Current experiments
 
+[Should every subject have its own running memory?](entity-memory/README.md) · 21 December 2026 · Source coverage and relationship indexing.
+
 [Which evidence should the graph read next?](claim-anchors/README.md) · 21 December 2026 · Disputes, neighborhood search and decisions under uncertain identity.
 
 [Can the graph flag a disagreement before anyone asks?](evidence-hold/README.md) · 20 December 2026 · Guided retrieval, contradiction handling and the next ingestion test.

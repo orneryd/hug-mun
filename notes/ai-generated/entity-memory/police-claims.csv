@@ -1,0 +1,6 @@
+stage,reports,identity_correct,identity_wrong,identity_open,identity_conflict,pairs,order_correct,order_wrong,order_open,order_conflict
+arrival,18,11,0,7,0,153,144,0,9,0
+final,18,15,0,3,0,153,144,0,9,0
+later29,18,15,0,3,0,153,144,0,9,0
+later30,18,15,0,3,0,153,144,0,9,0
+later31,18,15,0,3,0,153,144,0,9,0

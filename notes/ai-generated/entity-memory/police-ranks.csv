@@ -1,0 +1,109 @@
+stage,arm,position,candidates,grouped,ranked
+arrival,raw,1,0,0,
+arrival,global,1,0,0,
+arrival,entity,1,0,0,
+arrival,raw,2,1,0,1
+arrival,global,2,1,1,1
+arrival,entity,2,1,1,1
+arrival,raw,3,2,0,1 2
+arrival,global,3,2,2,2 1
+arrival,entity,3,2,2,1 2
+arrival,raw,4,3,0,1 2 3
+arrival,global,4,3,3,2 1 3
+arrival,entity,4,3,3,1 2 3
+arrival,raw,5,4,0,4 1 2 3
+arrival,global,5,4,4,4 2 3 1
+arrival,entity,5,4,4,4 1 2 3
+arrival,raw,6,5,0,4 1 2 5 3
+arrival,global,6,5,5,4 2 5 3 1
+arrival,entity,6,5,4,4 1 2 5 3
+arrival,raw,7,6,0,5 6 1 2 3 4
+arrival,global,7,6,6,6 5 2 3 4 1
+arrival,entity,7,6,5,6 5 1 4 2 3
+arrival,raw,8,7,0,7 3 5 1 4 6 2
+arrival,global,8,7,7,7 3 5 6 4 1 2
+arrival,entity,8,7,6,7 4 3 5 6 1 2
+arrival,raw,9,8,0,3 7 5 2 1 6 4 8
+arrival,global,9,8,8,3 7 2 5 4 6 8 1
+arrival,entity,9,8,7,7 3 6 4 8 5 2 1
+arrival,raw,10,9,0,2 4 6 9 1 3 5 7 8
+arrival,global,10,9,9,2 4 6 3 5 9 7 1 8
+arrival,entity,10,9,7,6 2 4 9 7 1 3 5 8
+arrival,raw,11,10,0,8 3 1 4 5 9 7 2 6 10
+arrival,global,11,10,10,8 3 4 5 1 9 2 6 7 10
+arrival,entity,11,10,7,8 4 3 1 7 5 6 9 2 10
+arrival,raw,12,11,0,1 4 10 2 5 6 7 9 3 8 11
+arrival,global,12,11,11,2 4 10 5 6 1 7 3 8 9 11
+arrival,entity,12,11,8,4 7 6 1 10 2 5 8 11 9 3
+arrival,raw,13,12,0,9 5 12 1 10 2 7 4 3 6 11 8
+arrival,global,13,12,12,5 9 12 10 2 7 4 3 6 1 11 8
+arrival,entity,13,12,9,12 9 5 7 4 1 6 10 2 11 3 8
+arrival,raw,14,13,0,4 10 12 2 5 1 6 7 13 9 3 8 11
+arrival,global,14,13,13,4 5 10 2 12 6 7 13 3 9 11 1 8
+arrival,entity,14,13,9,4 12 7 6 10 2 5 1 8 11 13 9 3
+arrival,raw,15,14,0,12 1 5 14 7 13 8 9 6 4 10 3 2 11
+arrival,global,15,14,14,14 12 7 5 13 9 6 8 10 1 4 3 2 11
+arrival,entity,15,14,9,12 7 4 1 8 5 6 14 13 9 10 11 3 2
+arrival,raw,16,15,0,3 9 11 8 14 7 5 15 1 13 10 4 12 6 2
+arrival,global,16,15,15,9 3 11 8 10 5 14 4 15 12 7 13 6 1 2
+arrival,entity,16,15,14,8 9 11 3 12 7 15 13 14 10 4 5 1 6 2
+arrival,raw,17,16,0,5 12 14 7 2 6 4 8 10 13 1 15 3 9 11 16
+arrival,global,17,16,16,5 14 7 6 12 2 8 13 4 15 10 3 9 11 1 16
+arrival,entity,17,16,15,12 14 7 6 13 5 10 15 4 8 9 2 1 11 16 3
+arrival,raw,18,17,0,9 16 5 3 15 13 1 17 10 7 12 14 8 11 2 4 6
+arrival,global,18,17,17,16 9 5 17 3 15 10 13 14 12 7 11 6 8 4 2 1
+arrival,entity,18,17,15,9 16 5 15 12 13 3 8 7 10 14 11 1 17 4 6 2
+final,raw,1,0,0,
+final,global,1,0,0,
+final,entity,1,0,0,
+final,raw,2,1,0,1
+final,global,2,1,1,1
+final,entity,2,1,1,1
+final,raw,3,2,0,1 2
+final,global,3,2,2,2 1
+final,entity,3,2,2,1 2
+final,raw,4,3,0,1 2 3
+final,global,4,3,3,2 1 3
+final,entity,4,3,3,1 2 3
+final,raw,5,4,0,4 1 2 3
+final,global,5,4,4,4 2 3 1
+final,entity,5,4,4,4 1 2 3
+final,raw,6,5,0,4 1 2 5 3
+final,global,6,5,5,4 2 5 3 1
+final,entity,6,5,4,4 1 2 5 3
+final,raw,7,6,0,5 6 1 2 3 4
+final,global,7,6,6,6 5 2 3 4 1
+final,entity,7,6,5,6 5 1 4 2 3
+final,raw,8,7,0,7 3 5 1 4 6 2
+final,global,8,7,7,7 3 5 6 4 1 2
+final,entity,8,7,6,7 4 3 5 6 1 2
+final,raw,9,8,0,3 7 5 2 1 6 4 8
+final,global,9,8,8,3 7 2 5 4 6 8 1
+final,entity,9,8,7,7 3 6 4 8 5 2 1
+final,raw,10,9,0,2 4 6 9 1 3 5 7 8
+final,global,10,9,9,2 4 6 3 5 9 7 1 8
+final,entity,10,9,8,6 2 4 9 7 1 3 5 8
+final,raw,11,10,0,8 3 1 4 5 9 7 2 6 10
+final,global,11,10,10,8 3 4 5 1 9 2 6 7 10
+final,entity,11,10,9,8 4 3 1 7 9 5 6 10 2
+final,raw,12,11,0,1 4 10 2 5 6 7 9 3 8 11
+final,global,12,11,11,2 4 10 5 6 1 7 3 8 9 11
+final,entity,12,11,10,4 10 7 6 1 2 9 5 8 11 3
+final,raw,13,12,0,9 5 12 1 10 2 7 4 3 6 11 8
+final,global,13,12,12,5 9 12 10 2 7 4 3 6 1 11 8
+final,entity,13,12,11,12 9 5 7 10 4 1 6 2 11 3 8
+final,raw,14,13,0,4 10 12 2 5 1 6 7 13 9 3 8 11
+final,global,14,13,13,4 5 10 2 12 6 7 13 3 9 11 1 8
+final,entity,14,13,12,4 10 12 7 6 13 9 2 5 1 8 11 3
+final,raw,15,14,0,12 1 5 14 7 13 8 9 6 4 10 3 2 11
+final,global,15,14,14,14 12 7 5 13 9 6 8 10 1 4 3 2 11
+final,entity,15,14,9,12 7 4 1 8 5 6 14 13 9 10 11 3 2
+final,raw,16,15,0,3 9 11 8 14 7 5 15 1 13 10 4 12 6 2
+final,global,16,15,15,9 3 11 8 10 5 14 4 15 12 7 13 6 1 2
+final,entity,16,15,14,8 9 11 3 12 7 15 13 14 10 4 5 1 6 2
+final,raw,17,16,0,5 12 14 7 2 6 4 8 10 13 1 15 3 9 11 16
+final,global,17,16,16,5 14 7 6 12 2 8 13 4 15 10 3 9 11 1 16
+final,entity,17,16,15,12 14 7 6 13 5 10 15 4 8 9 2 1 11 16 3
+final,raw,18,17,0,9 16 5 3 15 13 1 17 10 7 12 14 8 11 2 4 6
+final,global,18,17,17,16 9 5 17 3 15 10 13 14 12 7 11 6 8 4 2 1
+final,entity,18,17,15,9 16 5 15 12 13 3 8 7 10 14 11 1 17 4 6 2
