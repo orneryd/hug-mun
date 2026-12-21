@@ -6,6 +6,8 @@ These working notes are separate from [TJ Sweet’s manuscript](../../archive/no
 
 ## Current experiments
 
+[What should the second query look for?](next-read/README.md) · [Choosing the right record](next-read/selector.md) · 21 December 2026 · Most missing evidence used different wording. A scope check reduced unwanted histories on a synthetic panel.
+
 [Do automatically recognized names help?](name-register/README.md) · 21 December 2026 · Full citation coverage stayed flat. Place roles distinguished an observation from a direction.
 
 [Can a small selector resume a graph read?](word-bridges/access.md) · [BEAM reply words](word-bridges/README.md) · 21 December 2026 · Exact name boundaries helped synthetic lookups. Reply terms displaced cited evidence.

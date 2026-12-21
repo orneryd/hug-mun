@@ -1,6 +1,6 @@
 # Research sources
 
-The [original BibTeX](archive/nornicdb/docs/research/papers/persistence-semantics-nornicdb/references.bib) and [expanded notes](archive/nornicdb/docs/research/papers/persistence-semantics-nornicdb/related-work.md) belong to the manuscript. This supplementary reading list records works consulted for later research through 17 December 2026. Inclusion does not imply that a work cites or evaluates NornicDB.
+The [original BibTeX](archive/nornicdb/docs/research/papers/persistence-semantics-nornicdb/references.bib) and [expanded notes](archive/nornicdb/docs/research/papers/persistence-semantics-nornicdb/related-work.md) belong to the manuscript. This supplementary reading list records works consulted for later research through 21 December 2026. Inclusion does not imply that a work cites or evaluates NornicDB.
 
 ## Primary record
 
@@ -11,6 +11,8 @@ The [original BibTeX](archive/nornicdb/docs/research/papers/persistence-semantic
 - [NornicDB policy bootstrap](https://github.com/orneryd/NornicDB/blob/dcabe2225b0a253e80e8c3489b4e96dc40a1c7ba/docs/user-guides/ebbinghaus-roynard-bootstrap.md), [session changes](https://github.com/orneryd/NornicDB/pull/2215), [typed results](https://github.com/orneryd/NornicDB/pull/2220) and [memory comparison](https://github.com/orneryd/NornicDB/pull/2221).
 
 ## Experiments and assessment
+
+- Harsh Trivedi, Niranjan Balasubramanian, Tushar Khot and Ashish Sabharwal, [Interleaving Retrieval with Chain-of-Thought Reasoning for Knowledge-Intensive Multi-Step Questions](https://arxiv.org/abs/2212.10509v2), p. 2. [Follow-up query study](notes/ai-generated/next-read/README.md).
 
 - [Name registers, place roles and discussion coverage](notes/ai-generated/name-register/README.md#sources-and-replay), 21 December 2026. HippoRAG, End-to-End Neural Entity Linking, Joint Passage Ranking for Diverse Multi-Answer Retrieval and the English spaCy model.
 

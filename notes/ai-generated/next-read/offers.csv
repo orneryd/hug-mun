@@ -1,0 +1,13 @@
+stage,mode,direct,missing,absent,conflict,correct_single,wrong_single,includes,filled,relay,candidates,other_entity,disagreements,ambiguous_links
+arrival,site,18,58,42,3,7,6,10,0,2,16,12,6,9
+arrival,overlap,18,58,46,2,9,1,11,0,2,10,5,0,5
+arrival,possible,18,58,20,10,26,2,36,2,2,52,21,1,36
+arrival,necessary,18,58,40,1,17,0,18,2,2,16,0,1,0
+final,site,18,58,34,6,10,8,16,0,2,26,18,10,13
+final,overlap,18,58,30,7,18,3,25,1,2,19,9,0,4
+final,possible,18,58,12,17,29,0,46,0,2,73,19,3,33
+final,necessary,18,58,23,9,26,0,35,0,2,40,0,3,0
+later31,site,18,58,34,6,10,8,16,0,2,26,18,10,13
+later31,overlap,18,58,30,7,18,3,25,1,2,19,9,0,4
+later31,possible,18,58,12,17,29,0,46,0,2,73,19,3,33
+later31,necessary,18,58,23,9,26,0,35,0,2,40,0,3,0

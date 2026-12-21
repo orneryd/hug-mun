@@ -1,0 +1,13 @@
+arm,stage,reports,relay,units,relative,characters,needed,preserved,incorrect,exact,open,conflict
+whole,arrival,20,2,51,0,1623,34,34,0,20,19,0
+whole,final,20,2,51,0,1623,34,34,0,20,19,0
+whole,later,20,2,51,0,1623,34,34,0,20,19,0
+action,arrival,20,2,51,0,371,34,25,0,15,19,0
+action,final,20,2,51,0,371,34,25,0,15,19,0
+action,later,20,2,51,0,371,34,25,0,15,19,0
+passage,arrival,20,2,51,0,549,34,34,0,20,19,0
+passage,final,20,2,51,0,549,34,34,0,20,19,0
+passage,later,20,2,51,0,549,34,34,0,20,19,0
+clause,arrival,20,2,51,0,527,34,34,0,20,19,0
+clause,final,20,2,51,0,527,34,34,0,20,19,0
+clause,later,20,2,51,0,527,34,34,0,20,19,0

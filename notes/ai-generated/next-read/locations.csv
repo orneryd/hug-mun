@@ -1,0 +1,10 @@
+stage,mode,n,exact,wrong_single,empty,ambiguous,included,literal_pairs,location_pairs,different_entity,different_location,code_pairs,different_entity_code,relays
+arrival,recognized,18,15,0,2,1,16,14,23,16,3,21,12,2
+arrival,directory,18,17,0,0,1,18,14,24,17,3,21,12,2
+arrival,roles,18,18,0,0,0,18,11,21,15,0,21,12,2
+final,recognized,18,15,0,2,1,16,14,23,16,3,21,12,2
+final,directory,18,17,0,0,1,18,14,24,17,3,21,12,2
+final,roles,18,18,0,0,0,18,11,21,15,0,21,12,2
+later31,recognized,18,15,0,2,1,16,14,23,16,3,21,12,2
+later31,directory,18,17,0,0,1,18,14,24,17,3,21,12,2
+later31,roles,18,18,0,0,0,18,11,21,15,0,21,12,2
