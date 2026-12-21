@@ -1,0 +1,11 @@
+stage,method,cases,absent,same,different,fixed_same,fixed_different,mixed_same,mixed_different,impossible_same,impossible_different
+arrival,flat,18,1,10,7,7,0,3,3,0,4
+arrival,guided,18,1,10,7,6,0,4,3,0,4
+final,flat,18,1,10,7,9,0,1,2,0,5
+final,guided,18,1,10,7,8,0,2,1,0,6
+later29,flat,18,1,10,7,9,0,1,2,0,5
+later29,guided,18,1,10,7,8,0,2,1,0,6
+later30,flat,18,1,10,7,9,0,1,2,0,5
+later30,guided,18,1,10,7,8,0,2,1,0,6
+later31,flat,18,1,10,7,9,0,1,2,0,5
+later31,guided,18,1,10,7,8,0,2,1,0,6
