@@ -78,6 +78,14 @@ func (*assistant) ConfigSchema() map[string]any {
 }
 func (p *assistant) Summary() string                   { return p.Description() }
 func (*assistant) RecentEvents(int) []h.SubsystemEvent { return nil }
+
+// Set during package initialization only by the opt-in generation build.
+var registerGeneration func(*assistant, map[string]h.ActionFunc)
+
 func (p *assistant) Actions() map[string]h.ActionFunc {
-	return map[string]h.ActionFunc{"ask": {Description: "Read a named graph entity. Quote names in the question. Optional subject supplies a previous alias for a follow-up.", Category: "query", Handler: p.ask, InputSchema: []byte(`{"type":"object","required":["question"],"properties":{"question":{"type":"string","maxLength":1024},"subject":{"type":"string","maxLength":256}},"additionalProperties":false}`)}}
+	actions := map[string]h.ActionFunc{"ask": {Description: "Read a named graph entity. Quote names in the question. Optional subject supplies a previous alias for a follow-up.", Category: "query", Handler: p.ask, InputSchema: []byte(`{"type":"object","required":["question"],"properties":{"question":{"type":"string","maxLength":1024},"subject":{"type":"string","maxLength":256}},"additionalProperties":false}`)}}
+	if registerGeneration != nil {
+		registerGeneration(p, actions)
+	}
+	return actions
 }

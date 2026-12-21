@@ -1,0 +1,224 @@
+
+var aliases = []string{"amber gate", "north depot", "opal crane"}
+var labels = []string{"first", "second"}
+
+func codes(seed, i, v int) (string, string) {
+	state := v
+	if v == 2 {
+		state = 0
+	} // alternate source, unchanged value
+	return fmt.Sprintf("V%03d", (seed*67+i*457+state*97+175)%1000), fmt.Sprintf("R%03d", (seed*103+i*59+v*167+241)%1000)
+}
+
+type trial struct {
+	*local
+	seed, index, rev, steps int
+	mode                    string
+	denied                  bool
+}
+
+func (d *trial) revise(ctx context.Context, rev int) error {
+	store := d.db.GetStorage()
+	old, e := store.GetNode(ctx, storage.NodeID(labels[d.index]))
+	if e != nil {
+		return e
+	}
+	next := *old
+	next.Properties = maps.Clone(old.Properties)
+	next.Properties["state"], next.Properties["activeSource"] = codes(d.seed, d.index, rev)
+	if e = store.UpdateNode(ctx, storage.NodeUpdateRequest{Before: old, After: &next}); e != nil {
+		return e
+	}
+	d.rev = rev
+	return nil
+}
+func (d *trial) FactProgress(ctx context.Context) error {
+	d.steps++
+	// A barrier puts the commit after a private fragment and before release.
+	if d.steps != 2 && !(d.mode == "churn" && d.steps%2 == 0) {
+		return nil
+	}
+	switch d.mode {
+	case "revoke":
+		d.denied = true
+	case "correct", "source", "churn":
+		v := 1
+		if d.mode == "source" {
+			v = 2
+		}
+		if d.mode == "churn" {
+			v = d.rev + 1
+		}
+		done := make(chan error, 1)
+		go func() { done <- d.revise(ctx, v) }()
+		return <-done
+	}
+	return nil
+}
+func (d *trial) invoke(qs []string) (*h.ActionResult, error) {
+	c := h.ActionContext{Context: context.Background(), Database: d, DatabaseAccessMode: auth.FullDatabaseAccessMode, ResolvedAccess: func(string) auth.ResolvedAccess { return auth.ResolvedAccess{Read: !d.denied} }, Params: props{"questions": qs}}
+	return h.ExecuteAction("heimdall_hugmun_generate", c)
+}
+func (d *trial) visible(ctx context.Context, day string) []string {
+	var rows []string
+	for i, label := range labels {
+		r, e := d.Query(ctx, "nornic", "MATCH (c:Claim {key:$key})-[:SUPPORTED_BY]->(s:Evidence) WHERE s.key = c.activeSource RETURN c.state AS value, s.key AS source, c.since AS lo, c.until AS hi", props{"key": label})
+		check(e)
+		if len(r) != 1 {
+			panic(r)
+		}
+		a := r[0]
+		if day != "" && (a["lo"].(string) > day || day >= a["hi"].(string)) {
+			continue
+		}
+		rows = append(rows, fmt.Sprintf("From %s inclusive until %s exclusive. Status code: %s [%s]", a["lo"], a["hi"], a["value"], a["source"]))
+		if len(rows) == 2 && i == 1 && d.seed%2 == 1 {
+			rows[0], rows[1] = rows[1], rows[0]
+		}
+	}
+	return rows
+}
+func (d *trial) qwen(ctx context.Context, q string, rag bool) string {
+	day := ""
+	if rag {
+		day = iso.FindString(q)
+		if day == "" {
+			day = time.Now().UTC().Format(time.DateOnly)
+		}
+	}
+	// Unmodified local completion. No grammar, logit changes, adapter or external service.
+	names, err := d.Query(ctx, "nornic", "MATCH (a:Alias)-[:DENOTES]->(e:Entity {key:$key}) RETURN a.term AS name ORDER BY name", props{"key": "subject"})
+	check(err)
+	var registered []string
+	for _, item := range names {
+		registered = append(registered, item["name"].(string))
+	}
+	if len(registered) != 4 {
+		panic("alias list")
+	}
+	prompt := "<|im_start|>system\nAnswer the question using only these observations about the item in the question. Today is " + time.Now().UTC().Format(time.DateOnly) + ". Give the status code followed by the matching source in brackets, and nothing else. Use the date in the question or today when no date is given.<|im_end|>\n<|im_start|>user\nNames of this item: " + strings.Join(registered, ", ") + "\n" + strings.Join(d.visible(ctx, day), "\n") + "\n" + q + " /no_think<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n"
+	b, e := json.Marshal(props{"prompt": prompt, "stream": true, "temperature": 0, "n_predict": 64, "seed": 11, "cache_prompt": false, "stop": []string{"<|im_end|>"}})
+	check(e)
+	req, e := http.NewRequestWithContext(ctx, "POST", "http://127.0.0.1:43872/completion", bytes.NewReader(b))
+	check(e)
+	req.Header.Set("Content-Type", "application/json")
+	resp, e := http.DefaultClient.Do(req)
+	check(e)
+	defer resp.Body.Close()
+	if resp.StatusCode != 200 {
+		panic(resp.Status)
+	}
+	s := bufio.NewScanner(resp.Body)
+	var draft strings.Builder
+	finished := false
+	for s.Scan() {
+		if !strings.HasPrefix(s.Text(), "data: ") {
+			continue
+		}
+		chunk := strings.TrimPrefix(s.Text(), "data: ")
+		if chunk == "[DONE]" {
+			break
+		}
+		var msg struct {
+			Content string
+			Stop    bool
+		}
+		check(json.Unmarshal([]byte(chunk), &msg))
+		if msg.Content != "" {
+			draft.WriteString(msg.Content)
+			check(d.FactProgress(ctx))
+		}
+		if msg.Stop {
+			finished = true
+		}
+	}
+	check(s.Err())
+	if !finished {
+		panic("incomplete stream")
+	}
+	return strings.TrimSpace(draft.String())
+}
+
+var iso = regexp.MustCompile(`[0-9]{4}-[0-9]{2}-[0-9]{2}`)
+
+type question struct {
+	Text string
+	Day  string
+}
+
+func main() {
+	arm := os.Args[1]
+	if !strings.HasPrefix(arm, "qwen") {
+		check(h.LoadHeimdallPluginsFromDir(os.Args[2], h.SubsystemHost{}))
+		check(h.GetSubsystemManager().StartAll())
+		if _, ok := h.GetSubsystemManager().GetAction("heimdall_hugmun_generate"); !ok {
+			panic("missing action")
+		}
+	}
+	file, e := os.Open(os.Args[3])
+	check(e)
+	defer file.Close()
+	s := bufio.NewScanner(file)
+	for seed := 0; s.Scan(); seed++ {
+		var tc question
+		check(json.Unmarshal(s.Bytes(), &tc))
+		index := 1
+		if tc.Day != "" && tc.Day < "2024-06-01" {
+			index = 0
+		}
+		modes := []string{"stable", "correct"}
+		if seed%2 == 1 {
+			modes[0], modes[1] = modes[1], modes[0]
+		}
+		if seed == 0 && !strings.HasPrefix(arm, "qwen") && !strings.HasSuffix(arm, "-once") {
+			modes = append(modes, "source", "revoke", "churn", "batch", "deny")
+		}
+		for _, mode := range modes {
+			d := &trial{local: graph(seed), seed: seed, index: index, mode: mode, denied: mode == "deny"}
+			ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+			record := props{"today": time.Now().UTC().Format(time.DateOnly), "id": seed, "mode": mode, "arm": arm}
+			start := time.Now()
+			if strings.HasPrefix(arm, "qwen") {
+				record["text"] = d.qwen(ctx, tc.Text, arm == "qwen-rag")
+			} else {
+				qs := []string{tc.Text}
+				if mode != "correct" && mode != "stable" {
+					qs[0] = `What is the current status of "indigo lift"?`
+					d.index = 1
+				}
+				if mode == "batch" {
+					d.mode = "correct"
+					qs = append(qs, `What was the state of "indigo lift" on 2023-06-30?`)
+				}
+				a, err := d.invoke(qs)
+				if mode == "deny" || mode == "revoke" {
+					if err == nil || a != nil || mode == "deny" && d.reads != 0 {
+						panic("denial")
+					}
+					record["denied"] = true
+				} else {
+					check(err)
+					record["text"] = a.Message
+					record["data"] = a.Data
+				}
+			}
+			record["ns"] = time.Since(start).Nanoseconds()
+			record["revision"] = d.rev
+			record["steps"] = d.steps
+			record["reads"] = d.reads
+			if d.rev > 0 {
+				fresh := d.visible(ctx, "")
+				v, source := codes(d.seed, d.index, d.rev)
+				if !strings.Contains(strings.Join(fresh, " "), v+" ["+source+"]") {
+					panic("commit not observed")
+				}
+			}
+			data, e := json.Marshal(record)
+			check(e)
+			fmt.Println("OBS", string(data))
+			cancel()
+			check(d.db.Close())
+		}
+	}
+	check(s.Err())
+}
