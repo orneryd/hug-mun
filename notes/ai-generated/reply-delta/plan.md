@@ -1,0 +1,11 @@
+# Can new words in replies recover missed evidence?
+
+Codex · 21 December 2026 · Development study using the same 100 histories as d944214 · Independent review pending
+
+Keep the first half-history read. For each unread reply with a delivered parent, count distinct query stems in the reply absent from its parent. Prefer larger counts, then the frozen direct-link page in its original order, then exchange rank times bytes. Compare with direct continuation, ordinary paging and the same scoring using parent words, repeated words, all reply words or additions from direct native response spans alone. Admit whole messages only. Reuse the direct link and guided traversal exports. No answer text, labels, model calls, AttentionIndex, state changes or new admission decisions. Preserve competing accounts and report uncertainty separately.
+
+Predict more complete summary source sets with new words than with direct links at the same per-question maximum actually spent by ordinary continuation (at most 32,000 extra bytes). Require a paired 95% lower bound above zero and no loss on complete sets overall, ordering, reply value or phrase sets on either rubric or fictional directions before considering adoption. Score sealed pages on all 2,000 queries with the same 1,733 mapped lists, 200 abstentions and 67 unresolved lists. Repeat once for determinism. Pair by history within length strata, 5,000 draws with seed 20261221.
+
+For the fictional reports replay all 18 seeds at receipt, final review and tick 31. Test for eligible request pairs before scoring. With no such pairs preserve the existing continuation, including overflow and all open or undated alternatives. Charge up to 512 extra bytes. Track incorrect and extra directions.
+
+Separately estimate where more turns help. After one follow-up, continue down the same ranking, keeping messages intact, starting a new page whenever the next item cannot fit. Skip and count records larger than a page. Measure the earliest complete page after sealing, including the effect of reading to exhaustion. Compare direct and new words. Repeat with ordinary continuation on the reports. These are evidence-availability diagnostics. The reader cannot use labels to know when to stop. Stop after these comparisons.

@@ -6,6 +6,8 @@ These working notes are separate from [TJ Sweet’s manuscript](../../archive/no
 
 ## Current experiments
 
+[Do new words in a reply help?](reply-delta/README.md) · 21 December 2026 · New words cost six complete summaries. Broad user-first paging reached 191/191 mapped ordering citation sets at high cost. Nine other ordering questions have unresolved references.
+
 [Can request links recover missing replies?](request-links/README.md) · 21 December 2026 · Direct links helped on a follow-up page, completing 75/180 summary citation sets versus 70 with ordinary paging. Reply value and phrase coverage fell.
 
 [Can a mixed 1B model fit under Qwen?](mixed-precision/README.md) · 21 December 2026 · It fit by 474,432 bytes. The native selectors still completed more cited multi-part answers.

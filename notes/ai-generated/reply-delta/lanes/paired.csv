@@ -1,0 +1,10 @@
+cap,arm,control,delta,low,high
+16,balance_all,direct,-1,-3.0,0.0
+16,balance_summarization,direct,-1,-3.0,0.0
+16,balance_event_ordering,direct,0,0.0,0.0
+16,first_all,direct,2,0.0,5.0
+16,first_summarization,direct,2,0.0,5.0
+16,first_event_ordering,direct,0,0.0,0.0
+16,rank_all,direct,-2,-10.0,5.0
+16,rank_summarization,direct,0,-6.0,6.0
+16,rank_event_ordering,direct,-1,-3.0,0.0

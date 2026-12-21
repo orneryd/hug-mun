@@ -19,7 +19,12 @@ from page import Reader
 from topics import PAGE
 
 
-def score(s, out):
+def score(s, out, *, comparisons=None):
+    pairs = comparisons
+    if pairs is None:
+        arms = ("votes", "size", "simple", "direct", "links", "matched")
+        pairs = [(a, "ordinary") for a in arms]
+        pairs.extend(("matched", a) for a in ("size", "simple", "direct", "links"))
     stats, details, hist, events = [defaultdict(Counter) for _ in range(4)]
     dataset = {scope: (turns, meta) for scope, turns, meta in chats(s, True)}
     with (s / "field-observations-v1/final/fields.jsonl").open() as f:
@@ -127,27 +132,16 @@ def score(s, out):
                             )
                 if need:
                     for group in ("all", "summarization", "event_ordering"):
-                        for arm in (
-                            "votes",
-                            "size",
-                            "simple",
-                            "direct",
-                            "links",
-                            "matched",
-                        ):
-                            hist[scope][PAGE, arm + "_" + group, "ordinary"] += (
-                                outcomes[arm] - outcomes["ordinary"]
-                            ) * int(group in ("all", cat))
-                        for control in ("size", "simple", "direct", "links"):
-                            hist[scope][PAGE, "matched_" + group, control] += (
-                                outcomes["matched"] - outcomes[control]
+                        for arm, control in pairs:
+                            hist[scope][PAGE, arm + "_" + group, control] += (
+                                outcomes[arm] - outcomes[control]
                             ) * int(group in ("all", cat))
     assert not dataset
     assert (
         stats["baseline", "all"]["complete"] == 1586
         and stats["baseline", "all"]["n"] == 1733
     )
-    assert events["votes"]["n"] == 2000
+    assert events["votes" if comparisons is None else "direct"]["n"] == 2000
     bootstrap(hist, out)
     save(
         out / "sources.csv", [dict(arm=a, group=g, **r) for (a, g), r in stats.items()]

@@ -1,0 +1,17 @@
+arm,version,metric,n,complete,found,required
+direct,original,literal,47,43,79,83
+direct,original,phrase,188,162,971,1038
+direct,corrected,literal,47,43,79,83
+direct,corrected,phrase,188,162,971,1038
+first,original,literal,47,43,79,83
+first,original,phrase,188,162,971,1038
+first,corrected,literal,47,43,79,83
+first,corrected,phrase,188,162,971,1038
+balance,original,literal,47,43,79,83
+balance,original,phrase,188,162,971,1038
+balance,corrected,literal,47,43,79,83
+balance,corrected,phrase,188,162,971,1038
+rank,original,literal,47,42,76,83
+rank,original,phrase,188,161,955,1038
+rank,corrected,literal,47,42,76,83
+rank,corrected,phrase,188,161,955,1038

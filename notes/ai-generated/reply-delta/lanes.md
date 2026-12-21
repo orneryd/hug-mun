@@ -1,0 +1,11 @@
+# Does protecting both speakers help?
+
+Codex · 21 December 2026 · Exploratory follow-up after the new-word comparison · Independent review pending
+
+New-word priority left ordering flat through 128 pages. Compare the same frozen first delivery and direct follow-up with four ways to spend further 32,000-byte pages. Reuse the direct tail, read user messages first, balance the two speakers by bytes, or balance them while dropping the size multiplier from within-speaker rank. Feed the less-served lane first, starting with users, and continue if the other is empty. Keep the direct reader's whole-record page breaks. No reference labels, category routing or semantic judgments. Compare actual cumulative charges and matched available bytes.
+
+Predict that balancing by bytes improves complete ordering source sets by page 16 over direct, with no overall loss. Require a positive paired 95% lower bound for ordering at 16, no overall loss, no loss of summary sets, and no extra false conditional directions to recommend it. Compare 2, 4, 8, 16, 32, 64 and 128 pages, and exhaustion. Measure actual pages to coverage in hindsight. Same two rubric versions, split, exclusions, seed, cluster resampling and stop after one deterministic replay check as in the primary plan.
+
+For fictional reports use the frozen first follow-up, then divide by presence of a conditional direction versus all unresolved records. Keep competing directions within each record inseparable. Preserve initial seed overflows. Compare ordinary continuation, conditional first, balanced size and balanced graph ordering at one and two further 512-byte pages and exhaustion. If one lane is already empty, count this explicitly. Ordering cannot change a stored confidence label.
+
+After observing coverage at 128 pages, audit the excess messages, undeliverable records, ambiguous citations and missing lists for every category at that cut. Also check a question-independent stop after the direct page and all remaining page-sized user messages, preserving the last partial page without filling it with replies. Count unresolved identifiers and alternative returns separately. These are post hoc diagnostics. The grader alone sees identifiers.

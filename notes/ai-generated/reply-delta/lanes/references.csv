@@ -1,0 +1,13 @@
+group,status,n,identifiers,missing,nonunique,distinct_text,different_speaker,different_anchor,any_distinct_text
+all,ambiguous,41,525,0,198,198,0,3,41
+event_ordering,ambiguous,8,236,0,72,72,0,1,8
+information_extraction,ambiguous,6,10,0,10,10,0,0,6
+multi_session_reasoning,ambiguous,7,54,0,22,22,0,0,7
+summarization,ambiguous,8,183,0,58,58,0,0,8
+temporal_reasoning,ambiguous,3,6,0,3,3,0,0,3
+contradiction_resolution,ambiguous,3,17,0,14,14,0,0,3
+instruction_following,ambiguous,2,4,0,4,4,0,0,2
+preference_following,ambiguous,3,11,0,11,11,0,1,3
+knowledge_update,ambiguous,1,4,0,4,4,0,1,1
+all,missing,1,19,1,0,0,0,0,0
+event_ordering,missing,1,19,1,0,0,0,0,0
