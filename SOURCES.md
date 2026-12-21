@@ -12,6 +12,8 @@ The [original BibTeX](archive/nornicdb/docs/research/papers/persistence-semantic
 
 ## Experiments and assessment
 
+- Bhuwan Dhingra, Manzil Zaheer, Vidhisha Balachandran, Graham Neubig, Ruslan Salakhutdinov and William W. Cohen, [Differentiable Reasoning over a Virtual Knowledge Base](https://arxiv.org/abs/2002.10640v1), p. 2. [Shared mention study](notes/ai-generated/entity-hops/README.md).
+
 - Harsh Trivedi, Niranjan Balasubramanian, Tushar Khot and Ashish Sabharwal, [Interleaving Retrieval with Chain-of-Thought Reasoning for Knowledge-Intensive Multi-Step Questions](https://arxiv.org/abs/2212.10509v2), p. 2. [Follow-up query study](notes/ai-generated/next-read/README.md).
 
 - [Name registers, place roles and discussion coverage](notes/ai-generated/name-register/README.md#sources-and-replay), 21 December 2026. HippoRAG, End-to-End Neural Entity Linking, Joint Passage Ranking for Diverse Multi-Answer Retrieval and the English spaCy model.

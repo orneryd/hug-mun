@@ -6,6 +6,8 @@ These working notes are separate from [TJ Sweet’s manuscript](../../archive/no
 
 ## Current experiments
 
+[Can a shared participant recover missing evidence?](entity-hops/README.md) · 21 December 2026 · Preserving the first page and appending linked reports helped at one budget. The advantage disappeared at 120 exchanges.
+
 [What should the second query look for?](next-read/README.md) · [Choosing the right record](next-read/selector.md) · 21 December 2026 · Most missing evidence used different wording. A scope check reduced unwanted histories on a synthetic panel.
 
 [Do automatically recognized names help?](name-register/README.md) · 21 December 2026 · Full citation coverage stayed flat. Place roles distinguished an observation from a direction.

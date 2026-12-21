@@ -1,0 +1,11 @@
+category,questions,missing,linked,could_enter,all_linked,all_could_enter
+all,535,4050,1704,236,121,46
+summarization,142,1232,566,79,24,11
+event_ordering,162,2409,989,123,28,11
+knowledge_update,21,37,11,2,7,2
+information_extraction,27,39,19,5,12,4
+multi_session_reasoning,46,115,53,7,15,5
+instruction_following,34,38,4,3,2,1
+preference_following,50,72,32,13,20,8
+contradiction_resolution,27,36,13,1,6,1
+temporal_reasoning,26,72,17,3,7,3

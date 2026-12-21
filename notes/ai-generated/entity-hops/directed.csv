@@ -1,0 +1,16 @@
+stage,mode,requests,partial_scope,with_target,needed,hits,wrong,abstain,exact_nonempty,empty_correct,pairs,unrelated,simultaneous,reversed,ambiguous,undated,undated_offers
+arrival,place,18,1,14,42,2,9,11,0,4,136,8,0,1,1,17,5
+arrival,letters,18,1,14,42,18,21,8,1,4,136,19,0,1,2,17,0
+arrival,possible,18,1,14,42,42,22,4,6,4,136,21,0,1,1,17,17
+arrival,necessary,18,1,14,42,20,0,9,5,4,136,0,0,0,0,17,0
+arrival,receipt,18,1,14,42,18,3,8,6,4,136,0,0,3,0,17,0
+final,place,18,18,17,84,4,16,4,0,1,272,16,0,0,0,34,10
+final,letters,18,18,17,84,36,38,3,0,1,272,38,0,0,0,34,0
+final,possible,18,18,17,84,84,18,1,6,1,272,18,0,0,0,34,34
+final,necessary,18,18,17,84,64,0,3,6,1,272,0,0,0,0,34,0
+final,receipt,18,18,17,84,58,8,3,5,1,272,0,0,8,0,34,0
+later31,place,18,18,17,84,4,16,4,0,1,272,16,0,0,0,34,10
+later31,letters,18,18,17,84,36,38,3,0,1,272,38,0,0,0,34,0
+later31,possible,18,18,17,84,84,18,1,6,1,272,18,0,0,0,34,34
+later31,necessary,18,18,17,84,64,0,3,6,1,272,0,0,0,0,34,0
+later31,receipt,18,18,17,84,58,8,3,5,1,272,0,0,8,0,34,0
