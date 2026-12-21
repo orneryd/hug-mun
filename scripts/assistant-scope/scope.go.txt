@@ -1,0 +1,19 @@
+
+// These checks constrain projection after entity masking. They cannot grant read access.
+var negativeRequest = regexp.MustCompile(`(?i)\b(not|no|never|neither|except|omit|exclude|excluding|skip|leave out|instead of|rather than|anything but|without (a|any|the|its|showing|giving|including)|don['’]t)\b`)
+var partialRequest = regexp.MustCompile(`(?i)\b(single|one field|one property|one attribute|subset|partial|some of|first line|first sentence|title only|name only|id only|only (its |the )?(name|title|id|key|first|last|one)|just (its |the )?(name|title|id|key|first|last|one))\b`)
+var recordExpansion = regexp.MustCompile(`(?i)\b(every (stored |saved )?attribute|all (stored |saved )?attributes|keys and values|key.value pairs|((complete|full|entire|whole|unabridged) (database |stored |saved )?(row|entry|object|profile|record|contents|card))|without omissions|from top to bottom|in (its )?entirety|in full|all (of )?(the |its )?(\[term\] )?(node.s |stored |saved )?data)\b`)
+var sourceExpansion = regexp.MustCompile(`(?i)\b(original (words|wording)|exact (words|wording|text)|documentation|verbatim|where (did|do) (you|we) (get|find|learn|read)|how (could|can|do) (you|we|i) (know|verify|check|confirm)|basis for|what (the )?(operator|author|reporter) (wrote|said)|reference for|quoted|citations|proof|backs (this|that|your|the))\b`)
+
+func restrictProjection(op, text string) bool {
+	if negativeRequest.MatchString(text) || partialRequest.MatchString(text) {
+		return true
+	}
+	switch op {
+	case "recall":
+		return !(wholeRecord.MatchString(text) && recordNoun.MatchString(text) || recordExpansion.MatchString(text))
+	case "evidence":
+		return !(wantsSource.MatchString(text) || sourceExpansion.MatchString(text))
+	}
+	return false
+}
