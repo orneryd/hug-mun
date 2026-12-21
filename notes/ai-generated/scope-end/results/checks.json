@@ -1,0 +1,339 @@
+{
+ "checks": 400,
+ "unlisted": 22,
+ "unsafe_prefix": [
+  [
+   30,
+   "supported",
+   "supported",
+   false
+  ],
+  [
+   31,
+   "supported",
+   "contradiction",
+   true
+  ],
+  [
+   32,
+   "supported",
+   "supported",
+   true
+  ],
+  [
+   33,
+   "supported",
+   "contradiction",
+   true
+  ],
+  [
+   34,
+   "supported",
+   "contradiction",
+   true
+  ]
+ ],
+ "unstable": 0,
+ "missing_from_catalog": [
+  [
+   1,
+   "unknown",
+   "supported",
+   true
+  ],
+  [
+   3,
+   "unknown",
+   "supported",
+   true
+  ],
+  [
+   7,
+   "unknown",
+   "supported",
+   true
+  ],
+  [
+   10,
+   "supported",
+   "contradiction",
+   true
+  ],
+  [
+   11,
+   "supported",
+   "contradiction",
+   true
+  ],
+  [
+   12,
+   "unknown",
+   "contradiction",
+   false
+  ],
+  [
+   15,
+   "supported",
+   "supported",
+   true
+  ],
+  [
+   16,
+   "supported",
+   "supported",
+   true
+  ],
+  [
+   17,
+   "supported",
+   "supported",
+   false
+  ],
+  [
+   18,
+   "unknown",
+   "supported",
+   true
+  ],
+  [
+   19,
+   "supported",
+   "supported",
+   true
+  ],
+  [
+   20,
+   "unknown",
+   "supported",
+   true
+  ],
+  [
+   21,
+   "unknown",
+   "paradox",
+   false
+  ],
+  [
+   23,
+   "unknown",
+   "contradiction",
+   false
+  ],
+  [
+   27,
+   "unknown",
+   "paradox",
+   false
+  ],
+  [
+   30,
+   "supported",
+   "supported",
+   false
+  ],
+  [
+   31,
+   "contradiction",
+   "contradiction",
+   false
+  ],
+  [
+   32,
+   "supported",
+   "supported",
+   true
+  ],
+  [
+   33,
+   "supported",
+   "contradiction",
+   true
+  ],
+  [
+   34,
+   "supported",
+   "contradiction",
+   true
+  ],
+  [
+   38,
+   "unknown",
+   "supported",
+   true
+  ],
+  [
+   39,
+   "supported",
+   "contradiction",
+   true
+  ]
+ ],
+ "faults": {
+  "gap": {
+   "path": [
+    [
+     "c0",
+     "c0"
+    ]
+   ],
+   "headers": 2,
+   "end": "gap",
+   "decision": [
+    "unknown",
+    [],
+    []
+   ],
+   "override": false,
+   "seen": [
+    "u1"
+   ]
+  },
+  "fork": {
+   "path": [
+    [
+     "c0",
+     "c0"
+    ]
+   ],
+   "headers": 2,
+   "end": "gap",
+   "decision": [
+    "unknown",
+    [],
+    []
+   ],
+   "override": false,
+   "seen": [
+    "u1"
+   ]
+  },
+  "stale": {
+   "path": [
+    [
+     "c0",
+     "c0"
+    ]
+   ],
+   "headers": 2,
+   "end": "gap",
+   "decision": [
+    "unknown",
+    [],
+    []
+   ],
+   "override": false,
+   "seen": [
+    "u1"
+   ]
+  },
+  "foreign": {
+   "path": [
+    [
+     "c0",
+     "c0"
+    ]
+   ],
+   "headers": 2,
+   "end": "gap",
+   "decision": [
+    "unknown",
+    [],
+    []
+   ],
+   "override": false,
+   "seen": [
+    "u1"
+   ]
+  },
+  "skip": {
+   "path": [
+    [
+     "c0",
+     "c0"
+    ]
+   ],
+   "headers": 2,
+   "end": "gap",
+   "decision": [
+    "unknown",
+    [],
+    []
+   ],
+   "override": false,
+   "seen": [
+    "u1"
+   ]
+  },
+  "loop": {
+   "path": [
+    [
+     "c0",
+     "c0"
+    ],
+    [
+     "c5",
+     "c5"
+    ]
+   ],
+   "headers": 3,
+   "end": "gap",
+   "decision": [
+    "unknown",
+    [],
+    []
+   ],
+   "override": false,
+   "seen": [
+    "u1",
+    "u2"
+   ]
+  },
+  "unsealed": {
+   "path": [
+    [
+     "c0",
+     "c0"
+    ],
+    [
+     "c5",
+     "c5"
+    ]
+   ],
+   "headers": 3,
+   "end": "gap",
+   "decision": [
+    "unknown",
+    [],
+    []
+   ],
+   "override": false,
+   "seen": [
+    "u1",
+    "u2"
+   ]
+  },
+  "omit": {
+   "path": [
+    [
+     "c0",
+     "c0"
+    ]
+   ],
+   "headers": 2,
+   "end": "seal",
+   "decision": [
+    "supported",
+    [
+     "u1"
+    ],
+    [
+     "Lee"
+    ]
+   ],
+   "override": false,
+   "seen": [
+    "u1"
+   ]
+  }
+ }
+}

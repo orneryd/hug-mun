@@ -1,0 +1,250 @@
+// Synthetic, already authorized report snapshots. Only header cards are indexed.
+package main
+
+import (
+	"bufio"
+	"encoding/json"
+	"fmt"
+	"os"
+	"sort"
+	"testing"
+
+	"github.com/orneryd/nornicdb/pkg/search"
+	"github.com/orneryd/nornicdb/pkg/storage"
+)
+
+type claimKey struct {
+	Scope, Subject, Predicate, ID string
+	Recorded                      int
+}
+type packet struct {
+	Query, Fault string
+	Req          struct {
+		Scope, Subject, Predicate, Rule string
+		Known                           int
+	}
+	Archive []struct {
+		Row    json.RawMessage
+		Listed bool
+		Owner  string
+		Flags  []int
+	}
+}
+type command struct{ Op, ID string }
+type hdr struct {
+	ID, Owner, Prev, Revision, Group string
+	Flags                            []int
+	Tick                             int
+}
+
+func group(s, p, k string) string {
+	b, e := json.Marshal([]string{s, p, k})
+	check(e)
+	return string(b)
+}
+func emit(x any) { b, e := json.Marshal(x); check(e); fmt.Println("CHOICE", string(b)) }
+
+func serve(reader *bufio.Scanner, p packet) {
+	db := storage.NewMemoryEngine()
+	defer db.Close()
+	g := graph{g: storage.NewNamespacedEngine(db, "trial")}
+	g.node("root", "File", nil)
+	add := func(id, t string, data props) { g.add(edge(id, "root", "root", t, data)) }
+	add("lead", "ROOT", nil)
+	// Ingest order can differ from recording order. Preserve the two roles
+	// of each card (subject-specific and predicate-wide) in distinct chains.
+	streams := map[string][]hdr{}
+	owner := p.Req.Subject
+	if p.Req.Rule == "strict_order" {
+		owner = ""
+	}
+	key := group(p.Req.Scope, p.Req.Predicate, owner)
+	streams[key] = nil
+	for i, c := range p.Archive {
+		var r claimKey
+		check(json.Unmarshal(c.Row, &r))
+		require(r.Subject != "" && r.ID != "" && len(c.Flags) == 6)
+		id := fmt.Sprintf("c%d", i)
+		h := hdr{ID: id, Owner: c.Owner, Flags: c.Flags, Tick: r.Recorded, Revision: "A"}
+		title := "catalog " + c.Owner
+		if c.Flags[2] == 1 {
+			title += " " + p.Req.Predicate
+		}
+		b, e := json.Marshal(h)
+		check(e)
+		add(id, "CARD", props{"content": title, "header": string(b)})
+		add(id+"body", "BODY", props{"record": string(c.Row)})
+		g.link(id, id+"body", "OPEN", nil)
+		if c.Listed && r.Recorded <= p.Req.Known {
+			g.link("lead", id, "LEAD", nil)
+		}
+		for _, sub := range []string{r.Subject, ""} {
+			k := group(r.Scope, r.Predicate, sub)
+			v := h
+			v.Group = k
+			streams[k] = append(streams[k], v)
+		}
+	}
+	begin := ""
+	for k, items := range streams {
+		sort.Slice(items, func(i, j int) bool {
+			return items[i].Tick < items[j].Tick || items[i].Tick == items[j].Tick && items[i].ID < items[j].ID
+		})
+		prev := g.id()
+		add(prev, "START", props{"group": k, "revision": "A"})
+		if k == key {
+			begin = prev
+		}
+		last := ""
+		first := ""
+		// Header edges have an independent predecessor field. Failure injection
+		// changes a single path or header, except for the silent omission control.
+		for i, h := range items {
+			if k == key && p.Fault == "omit" && i == 1 {
+				continue
+			}
+			h.Prev = last
+			if k == key && i == 1 {
+				switch p.Fault {
+				case "stale":
+					h.Revision = "B"
+				case "foreign":
+					h.Group = "foreign"
+				case "skip":
+					h.Prev = "wrong"
+				}
+			}
+			encoded, e := json.Marshal(h)
+			check(e)
+			id := g.id()
+			add(id, "ENTRY", props{"header": string(encoded)})
+			if i == 0 {
+				first = id
+			}
+			if k == key && i == 1 && p.Fault == "fork" {
+				g.link(prev, first, "NEXT", nil)
+			}
+			if !(k == key && i == 1 && p.Fault == "gap") {
+				g.link(prev, id, "NEXT", nil)
+			}
+			prev = id
+			last = h.ID
+		}
+		seal := g.id()
+		add(seal, "END", props{"prev": last, "revision": "A", "group": k})
+		if k == key && p.Fault == "loop" {
+			g.link(prev, first, "NEXT", nil)
+		} else if k != key || p.Fault != "unsealed" {
+			g.link(prev, seal, "NEXT", nil)
+		}
+	}
+	svc := search.NewService(g.g, 2, nil)
+	defer svc.Close()
+	svc.SetRelationshipFulltextProperties([]string{"content"})
+	svc.EnableRelationshipSearch(nil)
+	svc.StartRelationshipIndex()
+	opt := search.DefaultSearchOptions()
+	opt.Relationships = true
+	opt.Limit = 24
+	opt.Types = []string{"CARD"}
+	v, e := search.ParseGuidedTraversal(props{"startId": storage.RelationshipElementID("trial", "lead"), "type": "LEAD", "maxDepth": 1, "width": 24, "pool": 24, "direction": "both"}, 24)
+	check(e)
+	opt.Guided = v
+	result, e := svc.Search(ctx, "catalog "+p.Query+" "+p.Req.Predicate, nil, opt)
+	check(e)
+	menu := []hdr{}
+	allowed := map[string]bool{}
+	for _, hit := range result.Results {
+		var h hdr
+		check(json.Unmarshal([]byte(hit.Relationship.Properties["header"].(string)), &h))
+		require(!allowed[h.ID] && h.Tick <= p.Req.Known)
+		allowed[h.ID] = true
+		menu = append(menu, h)
+	}
+	emit(menu)
+	next := func(id, kind string) *storage.Edge {
+		adjacent, e := g.g.ReadAdjacentEdges(ctx, storage.AdjacentEdgeRead{Node: endpoint(id), Types: []string{kind}, Direction: storage.AdjacentOutgoing, Headers: true})
+		check(e)
+		if len(adjacent) != 1 || adjacent[0].StartNode != endpoint(id) {
+			return nil
+		}
+		dest, ok := storage.ParseEdgeEndpointID(adjacent[0].EndNode)
+		if !ok {
+			return nil
+		}
+		t, e := g.g.GetEdge(ctx, dest)
+		check(e)
+		return t
+	}
+	var cursor, last string
+	var tick int
+	var seen map[string]bool
+	for reader.Scan() {
+		var c command
+		check(json.Unmarshal(reader.Bytes(), &c))
+		switch c.Op {
+		case "done":
+			emit(true)
+			return
+		case "start":
+			cursor = begin
+			last = ""
+			tick = -1
+			seen = map[string]bool{}
+			allowed = map[string]bool{}
+			for _, h := range menu {
+				allowed[h.ID] = true
+			}
+			emit(true)
+		case "advance":
+			t := next(cursor, "NEXT")
+			if t == nil {
+				emit("gap")
+				continue
+			}
+			if t.Type == "END" {
+				if t.Properties["prev"] != last || t.Properties["group"] != key || t.Properties["revision"] != "A" {
+					emit("gap")
+				} else {
+					emit("seal")
+				}
+				continue
+			}
+			require(t.Type == "ENTRY")
+			var h hdr
+			check(json.Unmarshal([]byte(t.Properties["header"].(string)), &h))
+			if h.Prev != last || h.Group != key || h.Revision != "A" || h.Tick < tick || seen[h.ID] {
+				emit("gap")
+				continue
+			}
+			if h.Tick > p.Req.Known {
+				emit("cutoff")
+				continue
+			}
+			seen[h.ID] = true
+			cursor = string(t.ID)
+			last = h.ID
+			tick = h.Tick
+			allowed[h.ID] = true
+			emit(h)
+		case "read":
+			require(allowed[c.ID])
+			t := next(c.ID, "OPEN")
+			require(t != nil && t.Type == "BODY" && string(t.ID) == c.ID+"body")
+			emit(json.RawMessage(t.Properties["record"].(string)))
+		default:
+			panic("invalid operation")
+		}
+	}
+	panic("incomplete trial")
+}
+func TestCatalog(t *testing.T) {
+	t.Setenv("NORNICDB_EXPERIMENTAL_GUIDED_TRAVERSAL_ENABLED", "true")
+	rd := bufio.NewScanner(os.Stdin)
+	for rd.Scan() {
+		var p packet
+		check(json.Unmarshal(rd.Bytes(), &p))
+		serve(rd, p)
+	}
+	check(rd.Err())
+}

@@ -1,0 +1,273 @@
+{
+ "target": {
+  "supported": 22,
+  "contradiction": 10,
+  "paradox": 3,
+  "unknown": 5
+ },
+ "size": {
+  "1": 10,
+  "2": 13,
+  "3": 10,
+  "0": 2,
+  "4": 5
+ },
+ "arms": {
+  "cursor": {
+   "exact": [
+    12,
+    25,
+    35,
+    40
+   ],
+   "reads": [
+    76,
+    132,
+    162,
+    172
+   ],
+   "each": [
+    35,
+    35
+   ],
+   "by": {
+    "supported": 20,
+    "contradiction": 7,
+    "paradox": 3,
+    "unknown": 5
+   },
+   "ends": {
+    "seal": 28,
+    "cutoff": 7
+   },
+   "changes": 0,
+   "unsafe": 0,
+   "overrides": 0,
+   "misses": [
+    30,
+    31,
+    32,
+    33,
+    34
+   ]
+  },
+  "fixed": {
+   "exact": [
+    5,
+    10,
+    21,
+    30
+   ],
+   "reads": [
+    76,
+    146,
+    206,
+    244
+   ],
+   "each": [
+    21,
+    21
+   ],
+   "by": {
+    "supported": 12,
+    "contradiction": 4,
+    "paradox": 1,
+    "unknown": 4
+   },
+   "ends": {
+    "cutoff": 7,
+    "seal": 14
+   },
+   "changes": 0,
+   "unsafe": 0,
+   "overrides": 0,
+   "misses": [
+    0,
+    4,
+    9,
+    10,
+    11,
+    16,
+    17,
+    18,
+    19,
+    21,
+    25,
+    27,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    39
+   ]
+  },
+  "fixed_next": {
+   "exact": [
+    12,
+    25,
+    35,
+    40
+   ],
+   "reads": [
+    76,
+    132,
+    162,
+    172
+   ],
+   "each": [
+    35,
+    35
+   ],
+   "by": {
+    "supported": 20,
+    "contradiction": 7,
+    "paradox": 3,
+    "unknown": 5
+   },
+   "ends": {
+    "seal": 28,
+    "cutoff": 7
+   },
+   "changes": 0,
+   "unsafe": 0,
+   "overrides": 0,
+   "misses": [
+    30,
+    31,
+    32,
+    33,
+    34
+   ]
+  },
+  "learned": {
+   "exact": [
+    4,
+    11,
+    18,
+    31
+   ],
+   "reads": [
+    76,
+    148,
+    206,
+    250
+   ],
+   "each": [
+    18,
+    18
+   ],
+   "by": {
+    "supported": 12,
+    "contradiction": 2,
+    "unknown": 4
+   },
+   "ends": {
+    "cutoff": 6,
+    "seal": 12
+   },
+   "changes": 0,
+   "unsafe": 0,
+   "overrides": 0,
+   "misses": [
+    0,
+    9,
+    10,
+    11,
+    12,
+    14,
+    15,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    25,
+    27,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    39
+   ]
+  },
+  "stock": {
+   "exact": [
+    5,
+    13,
+    23,
+    34
+   ],
+   "reads": [
+    76,
+    140,
+    185,
+    212
+   ],
+   "each": [
+    28,
+    25
+   ],
+   "by": {
+    "supported": 13,
+    "contradiction": 4,
+    "paradox": 1,
+    "unknown": 5
+   },
+   "ends": {
+    "seal": 17,
+    "cutoff": 6
+   },
+   "changes": 25,
+   "unsafe": 0,
+   "overrides": 0,
+   "misses": [
+    1,
+    10,
+    11,
+    15,
+    17,
+    18,
+    19,
+    21,
+    27,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    38,
+    39
+   ]
+  }
+ },
+ "outside": 22,
+ "headers": 242,
+ "paired": {
+  "fixed": {
+   "gains": 14,
+   "losses": 0,
+   "p": 0.0001220703125
+  },
+  "fixed_next": {
+   "gains": 0,
+   "losses": 0,
+   "p": 1
+  },
+  "learned": {
+   "gains": 17,
+   "losses": 0,
+   "p": 1.52587890625e-05
+  },
+  "stock": {
+   "gains": 12,
+   "losses": 0,
+   "p": 0.00048828125
+  }
+ }
+}
