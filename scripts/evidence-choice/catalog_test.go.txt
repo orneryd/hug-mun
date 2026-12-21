@@ -1,0 +1,105 @@
+// Only synthetic, caller-authorized data. One isolated in-memory catalog at a time.
+package main
+
+import (
+	"bufio"
+	"encoding/json"
+	"fmt"
+	"os"
+	"testing"
+
+	"github.com/orneryd/nornicdb/pkg/search"
+	"github.com/orneryd/nornicdb/pkg/storage"
+)
+
+type menuInput struct {
+	Query string
+	Cards []struct{ Title, Header, Record string }
+}
+
+func reply(x any) {
+	data, err := json.Marshal(x)
+	check(err)
+	fmt.Println("CHOICE", string(data))
+}
+
+func serveCatalog(rd *bufio.Scanner, m menuInput) {
+	db := storage.NewMemoryEngine()
+	defer db.Close()
+	g := graph{g: storage.NewNamespacedEngine(db, "trial")}
+	g.node("root", "File", nil)
+	g.add(edge("anchor", "root", "root", "ROOT", nil))
+	require(len(m.Cards) == 4)
+	for j, c := range m.Cards {
+		id := fmt.Sprintf("card%d", j)
+		g.add(edge(id, "root", "root", "CARD", props{"content": c.Title, "header": c.Header}))
+		g.add(edge(id+"body", "root", "root", "BODY", props{"payload": c.Record}))
+		g.link("anchor", id, "LEAD", nil)
+		g.link(id, id+"body", "OPEN", nil)
+	}
+	// A high-overlap header outside the guided component must not enter the menu.
+	g.add(edge("outside", "root", "root", "CARD", props{"content": m.Query}))
+	svc := search.NewService(g.g, 2, nil)
+	defer svc.Close()
+	svc.SetRelationshipFulltextProperties([]string{"content"})
+	svc.EnableRelationshipSearch(nil)
+	svc.StartRelationshipIndex()
+	o := search.DefaultSearchOptions()
+	o.Relationships = true
+	o.Limit = 12
+	o.Types = []string{"CARD"}
+	query := func() []string {
+		res, err := svc.Search(ctx, m.Query, nil, o)
+		check(err)
+		ids := []string{}
+		for _, v := range res.Results {
+			require(v.Relationship != nil && v.Relationship.Type == "CARD")
+			ids = append(ids, string(v.Relationship.ID))
+		}
+		return ids
+	}
+	raw := query()
+	require(len(raw) == 5)
+	v, err := search.ParseGuidedTraversal(props{"startId": storage.RelationshipElementID("trial", "anchor"), "type": "LEAD", "maxDepth": 1, "width": 12, "pool": 12, "direction": "both"}, 12)
+	check(err)
+	o.Guided = v
+	hits := query()
+	require(len(hits) == 4)
+	menu := []props{}
+	for _, id := range hits {
+		require(id != "outside")
+		card, e := g.g.GetEdge(ctx, storage.EdgeID(id))
+		check(e)
+		menu = append(menu, props{"key": id, "data": card.Properties["header"]})
+	}
+	reply(menu)
+	for rd.Scan() {
+		var choice int
+		check(json.Unmarshal(rd.Bytes(), &choice))
+		if choice == -1 {
+			return
+		}
+		require(choice >= 0 && choice < len(hits))
+		id := hits[choice]
+		edges, e := g.g.ReadAdjacentEdges(ctx, storage.AdjacentEdgeRead{Node: endpoint(id), Types: []string{"OPEN"}, Direction: storage.AdjacentOutgoing})
+		check(e)
+		require(len(edges) == 1 && edges[0].StartNode == endpoint(id))
+		body, ok := storage.ParseEdgeEndpointID(edges[0].EndNode)
+		require(ok)
+		target, e := g.g.GetEdge(ctx, body)
+		check(e)
+		require(target.Type == "BODY" && string(body) == id+"body")
+		reply(target.Properties["payload"])
+	}
+	panic("unexpected EOF")
+}
+func TestCatalog(t *testing.T) {
+	t.Setenv("NORNICDB_EXPERIMENTAL_GUIDED_TRAVERSAL_ENABLED", "true")
+	rd := bufio.NewScanner(os.Stdin)
+	for rd.Scan() {
+		var next menuInput
+		check(json.Unmarshal(rd.Bytes(), &next))
+		serveCatalog(rd, next)
+	}
+	check(rd.Err())
+}
