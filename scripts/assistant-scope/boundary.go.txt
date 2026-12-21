@@ -1,0 +1,72 @@
+package main
+
+import (
+	"reflect"
+	"testing"
+)
+
+func TestHistoryAndRecordSeparation(t *testing.T) {
+	q := `Walk me through what became of the "property", step by step.`
+	model := selected(t)
+	if restrictProjection("recall", `Walk me through what became of the [term], step by step.`) == false {
+		t.Fatal("full-record gate must reject this wording even for a mistaken model")
+	}
+	claims := []row{
+		{"claim": "a", "lo": "2025-01-01", "hi": "2026-02-17", "state": "offline"},
+		{"claim": "b", "lo": "2026-02-17", "hi": "2027-01-01", "state": "working"},
+	}
+	calls := []string{}
+	actual, err := answer(model, q, "", "2026-03-01", func(stmt string, params row) ([]row, error) {
+		calls = append(calls, stmt)
+		switch stmt {
+		case lookup:
+			if params["term"] != "property" {
+				t.Fatal(params)
+			}
+			return []row{{"entity": "key1"}}, nil
+		case timeline:
+			if params["key"] != "key1" {
+				t.Fatal(params)
+			}
+			return claims, nil
+		default:
+			t.Fatal("unexpected query", stmt)
+		}
+		return nil, nil
+	})
+	if err != nil || !reflect.DeepEqual(calls, []string{lookup, timeline}) || !reflect.DeepEqual(actual, result("history", claims...)) {
+		t.Fatal(err, calls, actual)
+	}
+}
+
+// Probe the host's glossary inputs without changing the model or any scores.
+func TestPossessiveCandidates(t *testing.T) {
+	r := selected(t)
+	for _, trial := range []struct {
+		name  string
+		found bool
+	}{
+		{"saffron pump", true}, {"saffron pump's", false}, {"saffron pump’s", true},
+	} {
+		calls := 0
+		_, err := answer(r, "Could I inspect the "+trial.name+" complete database record?", "", "2026-12-21", func(s string, p row) ([]row, error) {
+			calls++
+			if s != mentions {
+				t.Fatal(s)
+			}
+			found := false
+			for _, term := range p["terms"].([]any) {
+				if term == "saffron pump" {
+					found = true
+				}
+			}
+			if found != trial.found {
+				t.Errorf("%s inclusion %v", trial.name, found)
+			}
+			return nil, nil
+		})
+		if calls != 1 || err != nil {
+			t.Fatal(calls, err)
+		}
+	}
+}

@@ -6,6 +6,8 @@ These working notes are separate from [TJ Sweet’s manuscript](../../archive/no
 
 ## Current experiments
 
+[Do separate time and scope objectives help?](assistant-scope/README.md) · 21 December 2026 · The selected model and checks gained 12 fresh answers. Four restricted requests still returned too much.
+
 [Which messages should the graph return first?](source-cursor/README.md) · 21 December 2026 · Weighting search rank by message size recovered 330 more complete citation sets at 128,000 bytes. All 14 losses required replies.
 
 [Did three routing fixes transfer?](assistant-transfer/README.md) · 21 December 2026 · The blend recovered three prior misses and lost one net on new questions. Even perfect routing left nine requests unanswered.

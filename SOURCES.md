@@ -362,3 +362,5 @@ The [original BibTeX](archive/nornicdb/docs/research/papers/persistence-semantic
 The [Heimdall assistant study bibliography](notes/ai-generated/heimdall-assistant/README.md#architecture-influences) records the classifier, subword and ternary weight references consulted on 21 December 2026.
 
 The [operation transfer experiment](notes/ai-generated/assistant-transfer/README.md#method-and-cost) links the frozen Qwen configuration, Hugging Face release, training code and earlier classifier study, checked 21 December 2026.
+
+The [time and scope follow-up](notes/ai-generated/assistant-scope/README.md#measurement) identifies the retained architecture, lookup controls and prior pinned software, checked 21 December 2026.
