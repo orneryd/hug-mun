@@ -12,6 +12,7 @@ The [original BibTeX](archive/nornicdb/docs/research/papers/persistence-semantic
 
 ## Experiments and assessment
 
+- [Event routes and message cost](notes/ai-generated/event-routes/README.md), 21 December 2026. Yichen Liu et al., [Event-Centric Memory with Query-Aware Graph Augmentation for Long-Term Conversational Agents, v1, p. 1](https://arxiv.org/pdf/2610.11920v1#page=1). Yuyang Hu et al., [Memory Matters More, v1, p. 1](https://arxiv.org/pdf/2601.04726v1#page=1). Junli Liang et al., [SentGraph, v1, p. 2](https://arxiv.org/pdf/2601.03014v1#page=2).
 - [Disputed sources and second guided traversal](notes/ai-generated/event-review/README.md), 21 December 2026. Hejia Zhang et al., [Multi-Agent Memory Inconsistency, v3, p. 1](https://arxiv.org/pdf/2611.22245v3#page=1). Han Wang, Archiki Prasad, Elias Stengel-Eskin and Mohit Bansal, [Retrieval-Augmented Generation with Conflicting Evidence, v2, p. 1](https://arxiv.org/pdf/2504.13079v2#page=1), COLM 2025.
 - [Compact events and source visibility](notes/ai-generated/event-delivery/README.md), 21 December 2026. Nadezhda Chirkova, Thibault Formal, Vassilina Nikoulina and Stéphane Clinchant, [Provence, v1, p. 4](https://arxiv.org/pdf/2501.16214v1#page=4). Tong Chen et al., [Dense X Retrieval, v3, abstract](https://arxiv.org/abs/2312.06648v3). Fangyuan Xu, Weijia Shi and Eunsol Choi, [RECOMP, v1, abstract](https://arxiv.org/abs/2310.04408v1).
 

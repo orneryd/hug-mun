@@ -1,0 +1,7 @@
+stage,cap,seeds,required,fit,can_be_exact,already_extra,missing_in_pool
+arrival,512,18,42,18,12,6,0
+arrival,1024,18,42,18,10,8,0
+final,512,18,84,16,15,3,0
+final,1024,18,84,18,11,7,0
+later31,512,18,84,16,15,3,0
+later31,1024,18,84,18,11,7,0
