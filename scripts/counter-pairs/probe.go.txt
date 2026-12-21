@@ -1,0 +1,36 @@
+
+// One persistent database, real read-only actions, no simulated sleep.
+func probe(){
+ d:=&trial{local:graph(0),writes:map[int]int{}}
+ defer d.db.Close()
+ c:=h.ActionContext{Context:context.Background(),Database:d,DatabaseAccessMode:auth.FullDatabaseAccessMode,ResolvedAccess:func(string)auth.ResolvedAccess{return auth.ResolvedAccess{Read:true}},Params:props{"questions":[]string{`What is the current status of "copper lift"?`}}}
+ read:=func(){
+ d.nanos=[5]int64{};d.counts=[5]int{}
+ start:=time.Now()
+ a,e:=h.ExecuteAction("heimdall_hugmun_generate",c)
+ check(e)
+ elapsed:=time.Since(start).Nanoseconds()
+ if a.Data["result"]!="facts"||a.Data["attempts"]!=1{panic(a)}
+ rows:=a.Data["rows"].([]props)
+ val,key:=codes(0,1,0)
+ if len(rows)!=1||rows[0]["value"]!=val||rows[0]["citation"].(props)["source"]!=key||d.counts!=[5]int{3,3,3,3,0}{panic("unexpected verification")}
+ b,e:=json.Marshal(props{"action":elapsed,"db":d.nanos,"value":val,"source":key})
+ check(e)
+ fmt.Println("CHECK",string(b))
+ }
+ fmt.Println("READY")
+ scanner:=bufio.NewScanner(os.Stdin)
+ for scanner.Scan(){
+ switch scanner.Text(){
+ case "read":read()
+ case "profile":
+ f,e:=os.Create(os.Args[4]);check(e)
+ check(pprof.StartCPUProfile(f))
+ for i:=0;i<1500;i++{read()}
+ pprof.StopCPUProfile();check(f.Close())
+ case "exit":return
+ default:panic("unsupported request")
+ }
+ }
+ check(scanner.Err())
+}
