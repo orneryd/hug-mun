@@ -6,6 +6,8 @@ These working notes are separate from [TJ Sweet’s manuscript](../../archive/no
 
 ## Current experiments
 
+[Can a model reject a mismatched citation?](citation-pairs/README.md) · 21 December 2026 · Plausible distractors increased mixed-field answers from 5 to 10 in 64 trials. Metal fusion preserved all generated sequences. Four-bit merging changed 14.
+
 [Does a second guided traversal recover missing evidence?](event-review/README.md) · 21 December 2026 · A second walk changed 75 selections without completing any more citation sets. Restoring shortened sources on additional pages recovered 24.
 
 [Can a compact event deliver the relevant part of a source?](event-delivery/README.md) · 21 December 2026 · Context excerpts kept 15/47 complete reply value sets versus 30 for whole messages. Requiring indexed fields and protecting replies recovered the lost coverage. Other actions still went missing.

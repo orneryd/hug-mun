@@ -92,3 +92,5 @@ python3 "$T/paired_times.py" "$U"
 ```
 
 For offline analysis, run the two final commands on `notes/ai-generated/citation-pairs/results`. Run `speed.py` without `--run` on that folder and its `repeat` subfolder. For the separate CPU profile use the [previous profile command](../counter-pairs/README.md#reproduction) with the new driver. The original attempt and first speed pass predated the readiness wait. Use the default wait for reproduction.
+
+Separate [upstream controls](../assistant-scope/README.md#measurement) matched the previous native relationship-to-relationship and guided outputs byte for byte across 100 histories. Fictional report partitions and field offers matched after restoring the offline Python dependencies. These exercise upstream retrieval separately from the assistant's ordinary node timeline. No BEAM answer grading, AttentionIndex, shared database writes or new police inference. Go selector parity passed on 36 questions and four diagnostic phrasings per router. The tagged host tests, evidence module tests, race and vet passed. The local training and benchmark scripts are research harnesses only.

@@ -389,3 +389,5 @@ The [live-generation experiment](notes/ai-generated/live-generation/README.md#re
 The [mixed-precision study](notes/ai-generated/mixed-precision/README.md#reproduction-and-sources) records the Gemma 3 snapshot, training recipe, Qwen control, graph data and model comparisons on 21 December 2026.
 
 The [counterfactual pair study](notes/ai-generated/counter-pairs/README.md#reproduction) records the pinned model, router, host and database inputs for the 21 December 2026 training and verification timing tests.
+
+The [citation pairing and fusion study](notes/ai-generated/citation-pairs/README.md#scope-and-reproduction) records the 21 December 2026 model, Metal implementation, host, read protocol and comparison inputs.
