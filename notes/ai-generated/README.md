@@ -6,6 +6,8 @@ These working notes are separate from [TJ Sweet’s manuscript](../../archive/no
 
 ## Current experiments
 
+[Which report should the assistant open next?](evidence-choice/README.md) · 21 December 2026 · With two reads, fixed priorities reached 29/36, learned ranking 27 and shipped Qwen 10. A third read took fixed priorities to 36/36 on the same count-bounded snapshots.
+
 [Which replies should follow a report?](reply-paths/README.md) · 21 December 2026 · The reader already had the parent for 1,447 of 1,567 missing replies. On a fifth page conditional reply search completed 1,465 citation sets versus 1,464 for ordinary first-fit.
 
 [When should a small model ask for clarification?](claim-policy/README.md) · 21 December 2026 · A 40-weight int8 classifier matched the rules on 48/48 bound snapshots. The frozen ternary router selected 15/16 supported operations.

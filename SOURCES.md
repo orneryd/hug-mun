@@ -398,3 +398,5 @@ The [citation pairing and fusion study](notes/ai-generated/citation-pairs/README
 The [size comparison and decision contract](notes/ai-generated/size-study/README.md#method-and-reproduction) records the 21 December 2026 checkpoint variants, database fixture, model controls and replay commands.
 
 The [clarification study](notes/ai-generated/claim-policy/README.md#reproduction-and-limits) records the 21 December 2026 training, graph read, frozen router files, Qwen control and independent projection inputs.
+
+The [next evidence study](notes/ai-generated/evidence-choice/README.md#reproduce) records the 21 December 2026 catalog and model inputs, synthetic panel, source attribution control and archived results.
