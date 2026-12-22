@@ -1,0 +1,91 @@
+[
+  {
+    "early": [
+      "r01",
+      "r03",
+      "r10",
+      "r12"
+    ],
+    "final": [
+      "r01",
+      "r03",
+      "r10",
+      "r12"
+    ],
+    "why": "r03 repeats r01 at Birch. r12 relays r10 at Depot. Neither relay adds a separate sighting."
+  },
+  {
+    "early": [
+      "r01",
+      "r05"
+    ],
+    "final": [
+      "r01",
+      "r05"
+    ],
+    "why": "r01 describes a blue hatchback drifting. r05 describes a green hatchback weaving and gives a longer prefix."
+  },
+  {
+    "early": [
+      "r04",
+      "r09",
+      "r13"
+    ],
+    "final": [
+      "r04",
+      "r09",
+      "r13",
+      "r18"
+    ],
+    "why": "r04 gives a prefix at Ferry. r09 gives two positions and a direction at Canal. r13 gives an initial at Birch. r18 saw no tag at Ash."
+  },
+  {
+    "early": [
+      "r08"
+    ],
+    "final": [
+      "r08",
+      "r19"
+    ],
+    "why": "r08 names blue and tentatively reads an ending. r19 gives a beginning but leaves the color unresolved."
+  },
+  {
+    "early": [
+      "r06"
+    ],
+    "final": [
+      "r06",
+      "r20"
+    ],
+    "why": "r06 gives a time but cannot attribute the weaving. r20 gives only a vague time and no movement detail."
+  },
+  {
+    "early": [],
+    "final": [
+      "r14"
+    ],
+    "why": "r14 alone describes the early departure and prefix. It arrived after the first cutoff."
+  },
+  {
+    "early": [
+      "r10"
+    ],
+    "final": [
+      "r10",
+      "r15"
+    ],
+    "why": "r10 reports green with no readable plate. r15 reports blue and a reading affected by glare."
+  },
+  {
+    "early": [
+      "r02",
+      "r11"
+    ],
+    "final": [
+      "r02",
+      "r11",
+      "r16"
+    ],
+    "why": "r02 and r11 both give relative times at different locations. r16 gives an approximate clock time and a tentative prefix."
+  }
+]

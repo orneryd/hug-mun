@@ -1,0 +1,60 @@
+[
+  {
+    "ids": [
+      "u67"
+    ],
+    "why": "u67 names the chosen film, its year and its award count."
+  },
+  {
+    "ids": [
+      "a32"
+    ],
+    "why": "a32 flags possible limits in the purchase terms across applications."
+  },
+  {
+    "ids": [
+      "u141"
+    ],
+    "why": "u141 lists the bullet points and timing cues."
+  },
+  {
+    "ids": [
+      "u245"
+    ],
+    "why": "u245 gives the lunch date and the heritage celebration."
+  },
+  {
+    "ids": [
+      "u87",
+      "u105",
+      "u107"
+    ],
+    "why": "u87 reports sending the draft for review. u105 denies ever doing so. u107 links the mock interview feedback to the planned follow-up on impact statements."
+  },
+  {
+    "ids": [
+      "u119",
+      "u157",
+      "u151"
+    ],
+    "why": "u119 identifies the dinner forgone. u157 reports the confidence change. u151 gives both clarity scores."
+  },
+  {
+    "ids": [
+      "u149",
+      "u165",
+      "u213",
+      "u185",
+      "u219"
+    ],
+    "why": "u149 dates the scheduled interview. u165 dates the offer. u213 reports acceptance and signing. u185 explains the choice of start date. u219 denies acceptance."
+  },
+  {
+    "ids": [
+      "u205",
+      "u257",
+      "u261"
+    ],
+    "why": "u205 sets a delivery baseline and target. u257 reports a different baseline and the achieved rate. u261 dates the planned recurring check-ins."
+  }
+]
