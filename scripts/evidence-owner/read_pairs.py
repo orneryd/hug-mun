@@ -18,13 +18,15 @@ from selection import verified
 CONTROLS = BASE + ("focused",)
 
 
-def run(s, x, z, previous, out, *, arms=ARMS, rerank=None):
+def run(s, x, z, previous, out, *, arms=ARMS, rerank=None, planner=None):
     dest = out / "depth"
     dest.mkdir()
     totals = defaultdict(Counter)
     stats = Counter()
     for scope, ts, _ in chats(s, False):
-        reader, docs, parents, _, groups, fees = snapshot(s, scope, ts)
+        reader, docs, parents, spans, groups, fees = snapshot(s, scope, ts)
+        if planner is not None:
+            planner.open_scope(scope, docs, parents, spans)
         pos = {k: i for i, k in enumerate(docs)}
         name = scope + ".json"
         path = scope + ".npz"
@@ -125,6 +127,9 @@ def run(s, x, z, previous, out, *, arms=ARMS, rerank=None):
                     rank,
                     boost,
                     8000,
+                    order=planner(arm, (scope, i), eligible, base, boost, scored)
+                    if planner
+                    else None,
                 )
                 assert not set(drop) & pinned and all(
                     parents[k] in visible for k in take

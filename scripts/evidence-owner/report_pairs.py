@@ -12,7 +12,7 @@ from reports import table
 from selection import verified
 
 
-def run(s, t, w, x, z, previous, out, *, arms=ARMS, rerank=None):
+def run(s, t, w, x, z, previous, out, *, arms=ARMS, rerank=None, planner=None):
     first = police.prior(t / "one", "ordinary")
     prior = police.prior(previous, "focused")
     raw = table(NOTES / "reports.csv")
@@ -102,6 +102,9 @@ def run(s, t, w, x, z, previous, out, *, arms=ARMS, rerank=None):
                 rank,
                 boost,
                 512,
+                order=planner(arm, key, available, plain, boost, scores, links)
+                if planner
+                else None,
             )
             calls.update({arm + "_pass": len(queue), arm + "_take": len(take)})
             keep = (page - set(drop)) | set(take)

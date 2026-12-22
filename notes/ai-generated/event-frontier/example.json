@@ -1,0 +1,50 @@
+{
+  "example": "She repaired it.",
+  "review": {
+    "span": [
+      0,
+      16
+    ],
+    "unit_sha256": "41c9d1222f8f6882073ebfcac7c033fd6a2aae8d54bb22f9e5318b17d434c417",
+    "reason": "open",
+    "readings": [
+      [
+        {
+          "lemma": "repair",
+          "predicate": [
+            4,
+            12
+          ],
+          "cues": [],
+          "actor": null,
+          "object": null
+        }
+      ]
+    ],
+    "references": [
+      {
+        "slot": "actor",
+        "span": [
+          0,
+          3
+        ],
+        "predicate": [
+          4,
+          12
+        ]
+      },
+      {
+        "slot": "object",
+        "span": [
+          13,
+          15
+        ],
+        "predicate": [
+          4,
+          12
+        ]
+      }
+    ]
+  },
+  "if_still_needed": "In the phrase containing “repaired”, who or what does “She” refer to? In the phrase containing “repaired”, who or what does “it” refer to?"
+}

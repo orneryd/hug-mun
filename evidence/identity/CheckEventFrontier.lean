@@ -1,0 +1,19 @@
+import EventFrontier
+#print axioms EventFrontier.noMissingCredit
+#print axioms EventFrontier.openActor
+#print axioms EventFrontier.actionRequired
+#print axioms EventFrontier.actorConflict
+#print axioms EventFrontier.objectConflict
+#print axioms EventFrontier.verbAloneFails
+#print axioms EventFrontier.bounded
+#print axioms EventFrontier.fromRank
+#print axioms EventFrontier.lexicalSurvives
+#print axioms EventFrontier.newNeedsWitness
+#print axioms EventFrontier.scopePreserved
+#print axioms EventFrontier.sourceRetention
+#print axioms EventFrontier.singleGap
+#print axioms EventFrontier.noVacuousReading
+#print axioms EventFrontier.incompleteSuffix
+#print axioms EventFrontier.askOnlyAfterReview
+#print axioms EventFrontier.underdetermined
+#print axioms EventFrontier.rankCannotDisambiguate

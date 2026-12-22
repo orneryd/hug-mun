@@ -6,6 +6,8 @@ These working notes are separate from [TJ Sweet’s manuscript](../../archive/no
 
 ## Current experiments
 
+[Early event search and unresolved references](event-frontier/README.md) · 21 December 2026 · Matching a missing role recovered one citation over early fusion and completed no additional sets. The earlier 1,466 remains best.
+
 [English grammar versus spaCy](erg-reader/README.md) · 21 December 2026 · Both tied lexical retrieval. Six of 59 missing replies reached the four positions the parsers could reorder.
 
 [Combining readers](combine-readers/README.md) · 21 December 2026 · Tied at 1,466 complete sets. [A checked rule for ambiguous readings](combine-readers/parsing.md) preserves agreement field by field.

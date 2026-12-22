@@ -16,9 +16,11 @@ from preference import LIMIT
 from read_review import snapshot
 
 
-def run(s, prior, out):
-    grade_pairs.run(s, prior, out, arms=ARMS, primary="grammar")
-    stats = {a: Counter() for a in ARMS}
+def run(
+    s, prior, out, *, arms=ARMS, primary="grammar", own_list=False, inspect_gap=None
+):
+    grade_pairs.run(s, prior, out, arms=arms, primary=primary)
+    stats = {a: Counter() for a in arms}
     for scope, ts, meta in chats(s, True):
         ix, _ = addresses(ts)
         _, docs, parents, _, groups, fees = snapshot(s, scope, ts)
@@ -49,12 +51,14 @@ def run(s, prior, out):
                 and all(d["eligiblemask"][i, pos[k]] for k in gap)
                 and sum(fees[k] for k in gap) <= min(room, 8000)
             )
-            short = d["neutral_pairrank"][i]
-            options = [pos[k] for k in gap if 0 < short[pos[k]] <= 4]
-            for arm in ARMS:
+            if afford and inspect_gap is not None:
+                inspect_gap(scope, i, gap, d, pos)
+            for arm in arms:
                 got = d[arm][i, idx] <= 5
                 ref = d["neutral_pair"][i, idx] <= 5
                 rank = d[arm + "rank"][i]
+                short = rank if own_list else d["neutral_pairrank"][i]
+                options = [pos[k] for k in gap if 0 < short[pos[k]] <= 4]
                 changed = not np.array_equal(d[arm][i], d["neutral_pair"][i])
                 stats[arm].update(
                     scored=1,

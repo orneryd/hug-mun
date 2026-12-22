@@ -145,7 +145,20 @@ def merit(role, p, r, arm):
 
 
 def exchange(
-    arm, role, sides, eligible, movable, protected, fees, free, hits, base, boost, cap
+    arm,
+    role,
+    sides,
+    eligible,
+    movable,
+    protected,
+    fees,
+    free,
+    hits,
+    base,
+    boost,
+    cap,
+    *,
+    order=None,
 ):
     values = {k: merit(role, p, r, arm) for k, (p, r) in sides.items()}
     # Scores dominate route tie-breakers. Preserve every already qualifying body.
@@ -158,6 +171,9 @@ def exchange(
         (k for k in eligible if values[k] and (arm != "guided_pair" or k in hits)),
         key=lambda k: (-score[k], k),
     )
+    if order is not None:
+        queue = order(queue, score)
+        assert len(queue) == len(set(queue)) and set(queue) <= eligible
     limit = min(cap, 2000) if arm == "compact_pair" else cap
     take, drop, stats = trade(queue, removable, score, fees, free, limit)
     assert set(take) <= eligible and set(drop) <= removable

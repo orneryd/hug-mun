@@ -1,0 +1,15 @@
+corpus,passage,exchange,n
+beam,agreed,cue,23
+beam,agreed,no_event,17
+beam,agreed,no_reading,11
+beam,agreed,open,3
+beam,cue,cue,4044
+beam,disagreement,disagreement,2
+beam,no_event,no_event,317
+beam,no_reading,no_reading,2774
+beam,open,open,375
+reports,agreed,no_event,1
+reports,cue,cue,3
+reports,no_event,no_event,9
+reports,no_reading,no_reading,2
+reports,open,open,5

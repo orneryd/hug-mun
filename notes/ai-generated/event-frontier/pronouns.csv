@@ -1,0 +1,7 @@
+corpus,arm,n,open_query,two_slots,trigger,two_promoted,outside
+beam,any_ref,2000,148,0,28,0,8
+beam,same_ref,2000,148,0,26,0,8
+beam,named_ref,2000,148,0,38,0,10
+fiction,any_ref,108,6,0,0,0,0
+fiction,same_ref,108,6,0,0,0,0
+fiction,named_ref,108,6,0,0,0,0
