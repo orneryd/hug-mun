@@ -1,0 +1,13 @@
+stage,cap,arm,views,paths,added,lost,wrong_added,wrong_lost,withheld,ambiguous,opposed,cross_entity,context,cross_context
+arrival,open,open,18,0,0,0,0,0,18,43,1,33,49,38
+final,open,open,18,0,0,0,0,0,18,38,0,42,110,92
+later31,open,open,18,0,0,0,0,0,18,38,0,42,110,92
+arrival,open,both,18,8,0,0,0,0,18,43,1,33,49,38
+arrival,open,one_end,18,8,7,0,6,0,18,43,1,33,56,44
+arrival,open,anchors,18,8,0,3,0,3,18,43,1,33,46,35
+final,open,both,18,9,0,3,0,3,18,38,0,42,107,89
+final,open,one_end,18,9,15,0,13,0,18,38,0,42,125,105
+final,open,anchors,18,9,0,20,0,20,18,38,0,42,90,72
+later31,open,both,18,9,0,3,0,3,18,38,0,42,107,89
+later31,open,one_end,18,9,15,0,13,0,18,38,0,42,125,105
+later31,open,anchors,18,9,0,20,0,20,18,38,0,42,90,72

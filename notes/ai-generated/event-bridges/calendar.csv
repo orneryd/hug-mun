@@ -1,0 +1,15 @@
+panel,range,n,explicit,missing_before,missing_after,missing_ids,direct_tag,episode_tag,main_only,sessions_only,shifted_only,both_win,combined_still_missing,all_sources
+contradiction_resolution,other,196,9,1,1,2,0,0,0,0,0,0,1,549
+event_ordering,calendar,19,19,14,14,109,7,57,0,1,1,0,13,741
+event_ordering,other,172,0,14,8,16,0,6,1,0,1,5,6,2761
+full,calendar,34,34,18,18,118,7,60,0,1,1,0,17,884
+full,other,1699,263,32,24,55,0,11,1,1,1,7,21,9010
+information_extraction,other,194,16,1,1,1,0,1,0,0,0,0,1,296
+instruction_following,other,198,10,2,2,2,0,0,0,0,0,0,2,266
+knowledge_update,other,189,2,0,0,0,0,0,0,0,0,0,0,531
+multi_session_reasoning,calendar,1,1,0,0,0,0,0,0,0,0,0,0,3
+multi_session_reasoning,other,192,34,0,0,0,0,0,0,0,0,0,0,864
+preference_following,other,195,4,0,0,0,0,0,0,0,0,0,0,375
+summarization,calendar,14,14,4,4,9,0,3,0,0,0,0,4,140
+summarization,other,166,6,12,11,32,0,2,0,0,0,1,11,2838
+temporal_reasoning,other,197,182,2,1,2,0,2,0,1,0,1,0,530
