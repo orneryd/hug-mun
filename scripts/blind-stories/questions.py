@@ -8,11 +8,11 @@ def normalize(q):
     return " ".join(q.casefold().split()).rstrip(" ?.! ")
 
 
-def prepare(writer, replay, data):
+def prepare(writer, replay, data, histories=("05", "14")):
     prior = {normalize(q) for path in replay.glob("*.json")
              for _, q, _ in json.loads(path.read_text())["questions"]}
     assert len(list(replay.glob("*.json"))) == 100
-    for suffix in ("05", "14"):
+    for suffix in histories:
         name = "100K-" + suffix
         questions = json.loads((writer / (suffix+".questions")).read_text())
         gold = json.loads((writer / (suffix+".gold")).read_text())

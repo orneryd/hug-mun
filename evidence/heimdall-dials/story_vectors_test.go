@@ -25,6 +25,13 @@ func TestBlindVectors(t *testing.T) {
 	storyVectors(t, "100K-05", "100K-14", "fiction")
 }
 
+func TestDualVectors(t *testing.T) {
+	if os.Getenv("DUAL_RUN") != "1" {
+		t.Skip("requires frozen input")
+	}
+	storyVectors(t, "100K-01", "100K-02", "100K-05", "fiction")
+}
+
 func storyVectors(t *testing.T, histories ...string) {
 	dir := os.Getenv("STORY_DIR")
 	if dir == "" {

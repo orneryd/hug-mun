@@ -1,0 +1,62 @@
+[
+  {
+    "id": 29,
+    "parts": [
+      "original budget tracker schedule phase from December 16, 2023 to January 15, 2024",
+      "user actions assigned to the December 16 to January 15 phase"
+    ],
+    "intents": [
+      "plan"
+    ],
+    "days": [
+      "12-16",
+      "01-15"
+    ]
+  },
+  {
+    "id": 30,
+    "parts": [
+      "Flask page rendering error before the April 15 deadline",
+      "Flask database access error before the April 15 deadline"
+    ],
+    "intents": [
+      "occurrence",
+      "deadline"
+    ],
+    "days": [
+      "04-15"
+    ]
+  },
+  {
+    "id": 31,
+    "parts": [
+      "intended use of extra time through March 31",
+      "work reported finished on March 29"
+    ],
+    "intents": [
+      "plan",
+      "deadline",
+      "progress"
+    ],
+    "days": [
+      "03-31",
+      "03-29"
+    ]
+  },
+  {
+    "id": 32,
+    "parts": [
+      "focus of the second sprint targeting April 19",
+      "release tagged on April 20 and count of merged branches"
+    ],
+    "intents": [
+      "plan",
+      "deadline",
+      "progress"
+    ],
+    "days": [
+      "04-19",
+      "04-20"
+    ]
+  }
+]

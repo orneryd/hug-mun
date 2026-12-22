@@ -56,6 +56,10 @@ func (g *graph) node(id, label string, values props, vec []float32, svc *search.
 }
 func (g *graph) edge(e *storage.Edge) { must(g.db.CreateEdge(g.ctx, e)) }
 func build(t *testing.T, dir, name string, rows []passage, reports []report) *graph {
+	return buildStreams(t, dir, name, rows, reports, func(string) string { return "SHARES_TOPIC" })
+}
+
+func buildStreams(t *testing.T, dir, name string, rows []passage, reports []report, adjacency func(string) string) *graph {
 	mem, e := storage.NewBadgerEngine(t.TempDir())
 	must(e)
 	t.Cleanup(func() { must(mem.Close()) })
@@ -118,7 +122,7 @@ func build(t *testing.T, dir, name string, rows []passage, reports []report) *gr
 				"cid": m.ID, "event": m.Event, "role": m.Role, "stamp": stamp(m), "recorded": r.Passage.Tick, "content": encode(r)}})
 			s.links = append(s.links, lc.Link(s.scope, prev, rid))
 			if last != "" && src != last {
-				g.edge(&storage.Edge{ID: "step/" + rid, StartNode: last, EndNode: src, Type: "SHARES_TOPIC"})
+				g.edge(&storage.Edge{ID: "step/" + rid, StartNode: last, EndNode: src, Type: adjacency(key)})
 			}
 			if m.Target != "" {
 				g.edge(&storage.Edge{ID: "reference/" + rid, Type: "REFERS_TO", StartNode: storage.EdgeEndpointID(rid), EndNode: storage.EdgeEndpointID(storage.EdgeID(m.Target)), Properties: props{"kind": m.Link}})

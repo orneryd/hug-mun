@@ -47,17 +47,23 @@ func (b blindCounts) assess(name string, r result, need []string) {
 }
 
 func blindTargets(dir, grade, suffix string) [][]string {
+	var qs []string
+	load(dir, "100K-"+suffix+".questions", &qs)
+	return panelTargets(dir, grade, suffix, blind, qs)
+}
+
+func panelTargets(dir, grade, suffix, fixtures string, qs []string) [][]string {
 	name := "100K-" + suffix
 	var original struct {
 		Turns     [][3]string
 		Questions [][3]any
 	}
 	var fresh []struct{ IDs []string }
-	var held, qs []string
+	var held []string
 	load(grade, name+".json", &original)
-	load(blind, suffix+".gold", &fresh)
-	load(blind, suffix+".questions", &held)
-	load(dir, name+".questions", &qs)
+	load(fixtures, suffix+".gold", &fresh)
+	load(fixtures, suffix+".questions", &held)
+
 	rows := sources(dir, name)
 	if len(qs) != 28 || len(original.Questions) != 20 || len(original.Turns) != len(rows) || len(fresh) != 8 || !slices.Equal(qs[:8], held) {
 		panic("panel drift")

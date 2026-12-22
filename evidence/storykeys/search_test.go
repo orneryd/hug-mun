@@ -67,19 +67,12 @@ func add(keys []any, key any) []any {
 	return keys
 }
 
-// Final-history search only. Historical requests use the cutoff-bound queries.
-func (g *graph) retrieval(t *testing.T, dir, name string, rows []passage, rs []report) {
-	var qs []string
-	if name == "fiction" {
-		qs = []string{"What colors were reported near Birch?", "What was seen at Canal?", "When did the report about the Old Mill arrive?"}
-	} else {
-		load(dir, name+".questions", &qs)
-	}
+func (g *graph) delivery(t *testing.T, rows []passage) func([]any) []string {
 	src := map[string]string{}
 	for _, p := range rows {
 		src[p.Key] = p.Text
 	}
-	fetch := func(keys []any) []string {
+	return func(keys []any) []string {
 		var out []string
 		bodies := g.run(deliver, props{"keys": keys})
 		if len(bodies) != len(keys) {
@@ -102,6 +95,17 @@ func (g *graph) retrieval(t *testing.T, dir, name string, rows []passage, rs []r
 		}
 		return out
 	}
+}
+
+// Final-history search only. Historical requests use the cutoff-bound queries.
+func (g *graph) retrieval(t *testing.T, dir, name string, rows []passage, rs []report) {
+	var qs []string
+	if name == "fiction" {
+		qs = []string{"What colors were reported near Birch?", "What was seen at Canal?", "When did the report about the Old Mill arrive?"}
+	} else {
+		load(dir, name+".questions", &qs)
+	}
+	fetch := g.delivery(t, rows)
 	var results []result
 	for _, q := range qs {
 		var res result

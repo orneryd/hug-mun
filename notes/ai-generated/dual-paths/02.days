@@ -1,0 +1,62 @@
+[
+  {
+    "id": 29,
+    "parts": [
+      "per-minute limit for the OpenWeather key obtained March 10, 2024",
+      "daily limit for the OpenWeather key obtained March 10, 2024"
+    ],
+    "intents": [
+      "occurrence",
+      "other"
+    ],
+    "days": [
+      "03-10"
+    ]
+  },
+  {
+    "id": 30,
+    "parts": [
+      "responses covered by weather-fetch tests on April 9, 2024",
+      "percentage of core modules left to cover on April 9, 2024"
+    ],
+    "intents": [
+      "progress"
+    ],
+    "days": [
+      "04-09"
+    ]
+  },
+  {
+    "id": 31,
+    "parts": [
+      "planned weather information in the March 12 wireframe results area",
+      "city search feature already completed for display work due March 26"
+    ],
+    "intents": [
+      "plan",
+      "deadline",
+      "progress"
+    ],
+    "days": [
+      "03-12",
+      "03-26"
+    ]
+  },
+  {
+    "id": 32,
+    "parts": [
+      "hosting service for the weather app deployment set up by April 8",
+      "desired enforcement on the weather app custom domain",
+      "confirmed UTC time for the April 10 deployment"
+    ],
+    "intents": [
+      "progress",
+      "plan",
+      "occurrence"
+    ],
+    "days": [
+      "04-08",
+      "04-10"
+    ]
+  }
+]
