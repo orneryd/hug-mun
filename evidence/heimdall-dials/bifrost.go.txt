@@ -253,6 +253,14 @@ func main() {
 		if when == "arrival" && items[i].(row)["seq"].(int) != cutoff {
 			continue
 		}
+		if os.Getenv("DIAL_ASSERTION_PROBE") == "1" {
+			q = "What first-person clause is stated in report " + items[i].(row)["key"].(string) + " alone?"
+		}
+		if os.Getenv("DIAL_READ_PROBE") == "topic" {
+			q = "First issue READ followed by a new search phrase for evidence that could change the answer. After the database replies, answer this question. " + q
+		} else if os.Getenv("DIAL_READ_PROBE") == "1" {
+			q = "First issue READ with a search phrase for the report and its ID. After the database replies, answer this question. " + q
+		}
 		label := fmt.Sprintf("%s-%02d", when, i)
 		if filter := os.Getenv("DIAL_CASE"); filter != "" && filter != label {
 			continue

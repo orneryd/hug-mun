@@ -1,0 +1,7 @@
+'BoundViews.preserve' does not depend on any axioms
+'BoundViews.noInventedField' depends on axioms: [propext]
+'BoundViews.ownerBound' depends on axioms: [propext]
+'BoundViews.noTieBreak' does not depend on any axioms
+'BoundViews.uniqueBound' depends on axioms: [propext]
+'BoundViews.sameAtChecks' depends on axioms: [propext]
+'BoundViews.indistinguishable' does not depend on any axioms

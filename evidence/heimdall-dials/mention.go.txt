@@ -1,0 +1,32 @@
+// Included only in the study's SÁGA plugin build. The host, not the
+// decoder, establishes the type. Never present a mention as current status.
+func (p *assistant) EmitMention(value, source string, verify func() bool) (string, error) {
+	r := p.model.Load()
+	if r == nil || value == "" || source == "" || verify == nil {
+		return "", errors.New("no binding")
+	}
+	m := surface(r.bits, "")
+	prev := start
+	draft := ""
+	for i := 0; i < int(vocab); i++ {
+		tok := m.next(prev, true)
+		part := (fact{value: value, source: source}).emit(tok)
+		switch tok {
+		case status:
+			part = "Reported literal "
+		case valueSlot, endCitation:
+			if !verify() {
+				return "", errors.New("changed source")
+			}
+		case openCitation, sourceSlot:
+		default:
+			return "", errors.New("unsupported symbol")
+		}
+		draft += part
+		if tok == endCitation {
+			return draft, nil
+		}
+		prev = tok
+	}
+	return "", errors.New("incomplete citation")
+}

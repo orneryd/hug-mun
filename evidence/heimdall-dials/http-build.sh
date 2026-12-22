@@ -17,5 +17,8 @@ cat "$3" >> "$out/artifact.go"
 printf '`\n' >> "$out/artifact.go"
 sed 's/^var Plugin assistant$/type entry struct{ *assistant }\
 var Plugin = entry{new(assistant)}/' plugin.go > "$out/plugin.go"
+if [[ ${DIAL_VIEWS:-0} == 1 ]]; then
+  cat ../heimdall-dials/mention.go.txt >> "$out/plugin.go"
+fi
 printf '{"Replace":{"%s/artifact.go":"%s/artifact.go","%s/plugin.go":"%s/plugin.go"}}' "$PWD" "$out" "$PWD" "$out" >"$out/artifact.json"
 go build "${opts[@]}" -overlay "$out/artifact.json" -buildmode=plugin -o "$out/plugins/saga.so" .

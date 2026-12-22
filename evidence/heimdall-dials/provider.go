@@ -6,6 +6,7 @@ import (
 	"errors"
 	"github.com/orneryd/nornicdb/pkg/auth"
 	h "github.com/orneryd/nornicdb/pkg/heimdall"
+	"os"
 	"strings"
 )
 
@@ -44,6 +45,13 @@ func (p *dials) Respond(ctx context.Context, prompt string) (string, error) {
 	return string(data), err
 }
 func (p *dials) answer(c h.ActionContext, arm string) (row, error) {
+	view := ""
+	if os.Getenv("DIAL_VIEWS") == "1" && arm != "search" && arm != "ingest" {
+		arm, view, _ = strings.Cut(arm, "-")
+		if view != "raw" && view != "fields" && view != "both" {
+			return nil, errors.New("expected explicit view")
+		}
+	}
 	op := "search"
 	switch arm {
 	case "ingest":
@@ -66,8 +74,16 @@ func (p *dials) answer(c h.ActionContext, arm string) (row, error) {
 	q := text(c.Params["question"])
 	out["arm"] = arm
 
+	if view != "" {
+		if e := p.project(c, out, view); e != nil {
+			return nil, e
+		}
+	}
 	if arm == "luna" {
 		out["instructions"] = instruction
+		if view != "" {
+			out["instructions"] = viewInstruction
+		}
 		return p.luna(c, q, out)
 	}
 	if p.scope.Bits != 2 {
@@ -106,6 +122,11 @@ func (p *dials) answer(c h.ActionContext, arm string) (row, error) {
 			return nil, errors.New("unstable read")
 		}
 		out["readback"] = readback
+	}
+	if view != "" {
+		if err := p.report(c, out, q); err != nil {
+			return nil, err
+		}
 	}
 	out["sagaReads"] = trace.calls
 	return out, nil

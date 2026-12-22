@@ -1,6 +1,7 @@
 package main
 
 import (
+	"encoding/json"
 	"errors"
 	"fmt"
 	h "github.com/orneryd/nornicdb/pkg/heimdall"
@@ -42,6 +43,18 @@ func terms(value string) []string {
 	sort.Strings(out)
 	return out
 }
+
+// The reader treats reply addresses as independently citable sources.
+func registerSources(seen map[string]bool, key, replyKey string) error {
+	if key == "" || seen[key] || replyKey == key || replyKey != "" && seen[replyKey] {
+		return errors.New("ambiguous source address")
+	}
+	seen[key] = true
+	if replyKey != "" {
+		seen[replyKey] = true
+	}
+	return nil
+}
 func (p *dials) ingest(c h.ActionContext) (*h.ActionResult, error) {
 	s, err := p.open(c, true)
 	if err != nil {
@@ -63,7 +76,13 @@ func (p *dials) ingest(c h.ActionContext) (*h.ActionResult, error) {
 		if !ok || k == "" || seen[k] || e != nil || n < seq || text(msg["text"]) == "" {
 			return nil, errors.New("invalid or out-of-order message")
 		}
-		seen[k] = true
+		replyKey := ""
+		if os.Getenv("DIAL_VIEWS") == "1" {
+			replyKey = text(msg["replyKey"])
+		}
+		if e := registerSources(seen, k, replyKey); e != nil {
+			return nil, e
+		}
 		seq = n
 	}
 	exists, e := s.query("MATCH (n:Statement) RETURN n.key AS source LIMIT 1", nil)
@@ -94,6 +113,22 @@ func (p *dials) ingest(c h.ActionContext) (*h.ActionResult, error) {
 			}
 			delete(args, "embedding")
 			writes = append(writes, row{"kind": "insert", "params": args, "rows": out})
+			if os.Getenv("DIAL_VIEWS") == "1" {
+				a, e := fields(key, texts[i], text(d["replyKey"]), text(d["reply"]))
+				if e != nil {
+					return nil, e
+				}
+				b, e := json.Marshal(a)
+				if e != nil {
+					return nil, e
+				}
+				params := row{"key": key, "spans": string(b)}
+				records, e := s.query(attach, params)
+				if e != nil || len(records) != 1 || records[0]["source"] != key {
+					return nil, fmt.Errorf("failed field write %s: %v", key, e)
+				}
+				writes = append(writes, row{"kind": "fields", "statement": attach, "params": params, "rows": records})
+			}
 			link := func(kind, stmt, left string, via []string) error {
 				params := row{"left": left, "right": key}
 				if via != nil {
