@@ -6,6 +6,8 @@ These working notes are separate from [TJ Sweet’s manuscript](../../archive/no
 
 ## Current experiments
 
+[Combining readers](combine-readers/README.md) · 21 December 2026 · Tied at 1,466 complete sets. [A checked rule for ambiguous readings](combine-readers/parsing.md) preserves agreement field by field.
+
 [Which side supplies the evidence?](evidence-owner/README.md) · 21 December 2026 · Predicting the speaker lost three complete evidence sets. Limiting replacements to 2,000 bytes preserved the baseline.
 
 [Following a question to an action and its reply](question-event/README.md) · 21 December 2026 · BEAM cited none of 147 proposed missing replies. Two citations were displaced and complete sets stayed at 1,465.
