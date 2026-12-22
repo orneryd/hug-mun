@@ -146,7 +146,11 @@ func (g *graph) expandParent(parent string, base []any, parents map[string]strin
 }
 
 func (g *graph) treeSearch(q dialQuery, rows []passage, fetch func([]any) []string, parents map[string]string) treeRead {
-	d := g.runDials(q, fetch)
+	stride := 2
+	if rows[0].Scope == "fiction" {
+		stride = 1
+	}
+	d := g.dialsWithSize(q, fetch, stride)
 	// Keep replies attached without counting them as independent votes.
 	visible := map[string]bool{}
 	for _, r := range rows {
@@ -176,8 +180,8 @@ func (g *graph) treeSearch(q dialQuery, rows []passage, fetch func([]any) []stri
 		"six": d.Bodies["six"], "dials": d.Bodies["primary"], "tree": fetch(boundary), "all": fetch(all),
 	}}
 	result.Bodies["equal"], result.Bodies["splitEqual"] = g.volumeControls(q, seeds, len(boundary), fetch)
-	for _, arm := range []string{"equal", "splitEqual"} {
-		if len(result.Bodies[arm]) != len(result.Bodies["tree"]) {
+	for _, arm := range []string{"tree", "equal", "splitEqual"} {
+		if len(result.Bodies[arm]) != stride*len(boundary) {
 			panic("different volume")
 		}
 	}

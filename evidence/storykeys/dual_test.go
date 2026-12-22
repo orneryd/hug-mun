@@ -183,6 +183,10 @@ func TestDialVotes(t *testing.T) {
 }
 
 func (g *graph) runDials(q dialQuery, fetch func([]any) []string) dialRead {
+	return g.dialsWithSize(q, fetch, 2)
+}
+
+func (g *graph) dialsWithSize(q dialQuery, fetch func([]any) []string, stride int) dialRead {
 	res := dialRead{Bodies: map[string][]string{}}
 	seeds := g.retrieve(q.Question, "", 6)
 	if len(seeds) != 6 {
@@ -241,8 +245,10 @@ func (g *graph) runDials(q dialQuery, fetch func([]any) []string) dialRead {
 		res.Bodies[k] = fetch(intersect(keep, dropped))
 	}
 	res.Bodies["equal"], res.Bodies["splitEqual"] = g.volumeControls(q, full, len(primary), fetch)
-	if len(res.Bodies["equal"]) != len(res.Bodies["primary"]) || len(res.Bodies["splitEqual"]) != len(res.Bodies["primary"]) {
-		panic("volume mismatch")
+	for _, arm := range []string{"primary", "equal", "splitEqual"} {
+		if len(res.Bodies[arm]) != stride*len(primary) {
+			panic("volume mismatch")
+		}
 	}
 	return res
 }
