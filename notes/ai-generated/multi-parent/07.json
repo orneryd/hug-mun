@@ -1,0 +1,313 @@
+[
+  {
+    "id": 1,
+    "parts": [
+      "Preferred writing assistant for plagiarism checks",
+      "Price difference between the two assistants"
+    ],
+    "intents": [
+      "preference",
+      "other"
+    ],
+    "days": []
+  },
+  {
+    "id": 2,
+    "parts": [
+      "Two suggested questions about women behind the camera in the Montserrat filmmakers interview guide"
+    ],
+    "intents": [
+      "other"
+    ],
+    "days": []
+  },
+  {
+    "id": 3,
+    "parts": [
+      "Essay grade as first announced",
+      "Parts of the essay praised in feedback"
+    ],
+    "intents": [
+      "progress"
+    ],
+    "days": []
+  },
+  {
+    "id": 4,
+    "parts": [
+      "Three-day revision schedule immediately before May essay submission"
+    ],
+    "intents": [
+      "occurrence"
+    ],
+    "days": []
+  },
+  {
+    "id": 5,
+    "parts": [
+      "Citation style confirmed by my instructor",
+      "Journal formatting requirements",
+      "Symposium formatting requirements"
+    ],
+    "intents": [
+      "instruction"
+    ],
+    "days": []
+  },
+  {
+    "id": 6,
+    "parts": [
+      "Two initial essay ideas and chosen period and place",
+      "Broader research scope chosen in July",
+      "Interviews actually scheduled for the expanded project"
+    ],
+    "intents": [
+      "plan",
+      "progress"
+    ],
+    "days": []
+  },
+  {
+    "id": 7,
+    "parts": [
+      "Paid work declined for April drafting",
+      "Paid work declined for the journal in May",
+      "Weekly time split when declining another offer in July"
+    ],
+    "intents": [
+      "occurrence",
+      "availability"
+    ],
+    "days": []
+  },
+  {
+    "id": 8,
+    "parts": [
+      "Conference paper and journal deadlines in early June",
+      "Original July editing window and final paper deadline",
+      "Schedule changes after late feedback"
+    ],
+    "intents": [
+      "deadline",
+      "plan",
+      "correction"
+    ],
+    "days": []
+  },
+  {
+    "id": 9,
+    "parts": [
+      "Rebuttal improvement techniques taught at Michele\u2019s July 8 workshop"
+    ],
+    "intents": [
+      "occurrence"
+    ],
+    "days": [
+      "07-08"
+    ]
+  },
+  {
+    "id": 10,
+    "parts": [
+      "Themes and content of Michele\u2019s Tuesday 6 PM academic writing class"
+    ],
+    "intents": [
+      "occurrence"
+    ],
+    "days": []
+  },
+  {
+    "id": 11,
+    "parts": [
+      "Past download or use of Zotero",
+      "Past download or use of other citation management software"
+    ],
+    "intents": [
+      "occurrence"
+    ],
+    "days": []
+  },
+  {
+    "id": 12,
+    "parts": [
+      "Missed scheduled essay writing sessions",
+      "Missed essay meetings"
+    ],
+    "intents": [
+      "occurrence"
+    ],
+    "days": []
+  },
+  {
+    "id": 13,
+    "parts": [
+      "Five academic work and mentorship topics in order of first mention"
+    ],
+    "intents": [
+      "occurrence"
+    ],
+    "days": []
+  },
+  {
+    "id": 14,
+    "parts": [
+      "Five research and writing project topics in order of first mention"
+    ],
+    "intents": [
+      "occurrence"
+    ],
+    "days": []
+  },
+  {
+    "id": 15,
+    "parts": [
+      "Planned date and time of library meeting with my mentor"
+    ],
+    "intents": [
+      "plan"
+    ],
+    "days": []
+  },
+  {
+    "id": 16,
+    "parts": [
+      "Planned preparation for meeting my essay writing mentor",
+      "Planned follow-up after the mentor meeting"
+    ],
+    "intents": [
+      "plan"
+    ],
+    "days": []
+  },
+  {
+    "id": 17,
+    "parts": [
+      "How to list sources used in my paper"
+    ],
+    "intents": [
+      "request"
+    ],
+    "days": []
+  },
+  {
+    "id": 18,
+    "parts": [
+      "How to edit my draft"
+    ],
+    "intents": [
+      "request"
+    ],
+    "days": []
+  },
+  {
+    "id": 19,
+    "parts": [
+      "Number of sources in my Zotero library"
+    ],
+    "intents": [
+      "progress"
+    ],
+    "days": []
+  },
+  {
+    "id": 20,
+    "parts": [
+      "Word count of my final essay draft"
+    ],
+    "intents": [
+      "progress"
+    ],
+    "days": []
+  },
+  {
+    "id": 21,
+    "parts": [
+      "Initial grade concerns and evolving essay goals through publication",
+      "Changes in feedback on my essay",
+      "Priority improvements for grading and publication targets"
+    ],
+    "intents": [
+      "progress",
+      "plan",
+      "request"
+    ],
+    "days": []
+  },
+  {
+    "id": 22,
+    "parts": [
+      "Total days off and breaks across sessions for stress relief and burnout prevention"
+    ],
+    "intents": [
+      "occurrence"
+    ],
+    "days": []
+  },
+  {
+    "id": 23,
+    "parts": [
+      "Suggested place to work on my essay"
+    ],
+    "intents": [
+      "request"
+    ],
+    "days": []
+  },
+  {
+    "id": 24,
+    "parts": [
+      "Recommended tools and software for starting my essay draft"
+    ],
+    "intents": [
+      "request"
+    ],
+    "days": []
+  },
+  {
+    "id": 25,
+    "parts": [
+      "Development of my work and interactions with Robert",
+      "Key steps and decisions involving Robert"
+    ],
+    "intents": [
+      "progress",
+      "occurrence"
+    ],
+    "days": []
+  },
+  {
+    "id": 26,
+    "parts": [
+      "Progress of my collaboration with Greg",
+      "Progress of related research and writing projects"
+    ],
+    "intents": [
+      "progress"
+    ],
+    "days": []
+  },
+  {
+    "id": 27,
+    "parts": [
+      "First draft completion date",
+      "Target date for improving my essay grades"
+    ],
+    "intents": [
+      "progress",
+      "deadline"
+    ],
+    "days": []
+  },
+  {
+    "id": 28,
+    "parts": [
+      "Date of the missed writing session",
+      "Conference abstract submission deadline"
+    ],
+    "intents": [
+      "occurrence",
+      "deadline"
+    ],
+    "days": []
+  }
+]

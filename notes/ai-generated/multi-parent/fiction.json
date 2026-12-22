@@ -1,0 +1,99 @@
+[
+  {
+    "id": 1,
+    "parts": [
+      "Explicit relays at Birch and Depot paired with their original reports",
+      "Driving described in the originals",
+      "Interpretations added in the retellings"
+    ],
+    "intents": [
+      "occurrence",
+      "other"
+    ],
+    "days": []
+  },
+  {
+    "id": 2,
+    "parts": [
+      "White van tag positions described by each Ferry and Canal caller",
+      "White van tag positions described by each Birch and Ash caller",
+      "Reported travel direction for each white van"
+    ],
+    "intents": [
+      "occurrence"
+    ],
+    "days": []
+  },
+  {
+    "id": 3,
+    "parts": [
+      "Glass Bridge observations at 9:10",
+      "Canal observations at 9:10",
+      "Uncertainty about which car was weaving versus uncertainty about color"
+    ],
+    "intents": [
+      "occurrence"
+    ],
+    "days": []
+  },
+  {
+    "id": 4,
+    "parts": [
+      "Old Mill hatchback time, color and partial tag",
+      "East Gate hatchback time, color and partial tag",
+      "Lake hatchback time, color and partial tag"
+    ],
+    "intents": [
+      "occurrence"
+    ],
+    "days": []
+  },
+  {
+    "id": 5,
+    "parts": [
+      "Firsthand green vehicle driving descriptions at Junction and Birch",
+      "Firsthand green vehicle driving descriptions at Canal and Depot",
+      "Steady driving, staying in lane, weaving or crossing the line by vehicle"
+    ],
+    "intents": [
+      "occurrence"
+    ],
+    "days": []
+  },
+  {
+    "id": 6,
+    "parts": [
+      "Direct blue vehicle plate readings at Birch and the Old Mill",
+      "Direct blue vehicle plate readings at Depot",
+      "Locations where glare affected plate readings"
+    ],
+    "intents": [
+      "occurrence"
+    ],
+    "days": []
+  },
+  {
+    "id": 7,
+    "parts": [
+      "Junction vehicle and tag reported two minutes ago",
+      "Canal vehicle and tag reported two minutes ago",
+      "Quay vehicle and tag reported two minutes ago"
+    ],
+    "intents": [
+      "occurrence"
+    ],
+    "days": []
+  },
+  {
+    "id": 8,
+    "parts": [
+      "Glass Bridge reports of no plate seen, last symbol only or unclear time",
+      "East Gate reports of no plate seen, last symbol only or unclear time",
+      "Ash reports of no plate seen, last symbol only or unclear time"
+    ],
+    "intents": [
+      "occurrence"
+    ],
+    "days": []
+  }
+]

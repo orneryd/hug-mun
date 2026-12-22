@@ -1,0 +1,324 @@
+[
+  {
+    "id": 1,
+    "parts": [
+      "Three message categories for the Friday email experiment",
+      "Planned duration of the email experiment"
+    ],
+    "intents": [
+      "plan"
+    ],
+    "days": []
+  },
+  {
+    "id": 2,
+    "parts": [
+      "Alternative dates in the sample creative workshop survey",
+      "Date selected in the example follow-up"
+    ],
+    "intents": [
+      "hypothetical"
+    ],
+    "days": []
+  },
+  {
+    "id": 3,
+    "parts": [
+      "Cooking time saved by Sunday meal prep",
+      "Takeout costs saved by Sunday meal prep"
+    ],
+    "intents": [
+      "progress"
+    ],
+    "days": []
+  },
+  {
+    "id": 4,
+    "parts": [
+      "Approved social advertising channels and budget",
+      "Budget of the declined influencer proposal"
+    ],
+    "intents": [
+      "occurrence",
+      "plan"
+    ],
+    "days": []
+  },
+  {
+    "id": 5,
+    "parts": [
+      "Expected savings from training an in-house editor",
+      "Improvement in Wednesday editing reviews",
+      "Part-time terms offered to the trainee and November work completed together"
+    ],
+    "intents": [
+      "plan",
+      "progress",
+      "occurrence"
+    ],
+    "days": []
+  },
+  {
+    "id": 6,
+    "parts": [
+      "Original July workweek goal",
+      "Hours saved by July 1 and how they were used",
+      "Evening call limits at home and during launch week"
+    ],
+    "intents": [
+      "plan",
+      "progress",
+      "availability"
+    ],
+    "days": [
+      "07-01"
+    ]
+  },
+  {
+    "id": 7,
+    "parts": [
+      "August pilot feedback and delayed social launch",
+      "November marketing blocks and review advice on finishing versus promotion",
+      "December pilot release target"
+    ],
+    "intents": [
+      "progress",
+      "plan",
+      "deadline"
+    ],
+    "days": []
+  },
+  {
+    "id": 8,
+    "parts": [
+      "Spending on casting celebration and family outing for filming progress",
+      "Reported spending on September team event",
+      "Budget for planned December family event"
+    ],
+    "intents": [
+      "occurrence",
+      "plan"
+    ],
+    "days": []
+  },
+  {
+    "id": 9,
+    "parts": [
+      "Mindfulness techniques introduced to reach stress level 4/10 by May 1"
+    ],
+    "intents": [
+      "occurrence",
+      "deadline"
+    ],
+    "days": [
+      "05-01"
+    ]
+  },
+  {
+    "id": 10,
+    "parts": [
+      "Atmosphere at the April 20 dinner celebrating casting completion"
+    ],
+    "intents": [
+      "occurrence"
+    ],
+    "days": [
+      "04-20"
+    ]
+  },
+  {
+    "id": 11,
+    "parts": [
+      "Meetings declined to protect writing time"
+    ],
+    "intents": [
+      "occurrence"
+    ],
+    "days": []
+  },
+  {
+    "id": 12,
+    "parts": [
+      "Location scouts attended with Jeremy"
+    ],
+    "intents": [
+      "occurrence"
+    ],
+    "days": []
+  },
+  {
+    "id": 13,
+    "parts": [
+      "Five workload management strategies and support options in order of first mention"
+    ],
+    "intents": [
+      "occurrence"
+    ],
+    "days": []
+  },
+  {
+    "id": 14,
+    "parts": [
+      "Six creative collaboration topics and related plans in order of first mention"
+    ],
+    "intents": [
+      "occurrence",
+      "plan"
+    ],
+    "days": []
+  },
+  {
+    "id": 15,
+    "parts": [
+      "Days of my kids\u2019 afterschool activities at their school"
+    ],
+    "intents": [
+      "availability"
+    ],
+    "days": []
+  },
+  {
+    "id": 16,
+    "parts": [
+      "Plans for regular video calls with the experienced industry professional",
+      "Using those calls to improve schedule management"
+    ],
+    "intents": [
+      "plan"
+    ],
+    "days": []
+  },
+  {
+    "id": 17,
+    "parts": [
+      "Scheduled meeting times at Montserrat Studios"
+    ],
+    "intents": [
+      "plan"
+    ],
+    "days": []
+  },
+  {
+    "id": 18,
+    "parts": [
+      "Past meeting times at East Janethaven Library"
+    ],
+    "intents": [
+      "occurrence"
+    ],
+    "days": []
+  },
+  {
+    "id": 19,
+    "parts": [
+      "Budget for post-production software licenses",
+      "Additional plugin budget"
+    ],
+    "intents": [
+      "plan"
+    ],
+    "days": []
+  },
+  {
+    "id": 20,
+    "parts": [
+      "Number of days scheduled for sound mixing sessions with Jeremy"
+    ],
+    "intents": [
+      "plan"
+    ],
+    "days": []
+  },
+  {
+    "id": 21,
+    "parts": [
+      "Total scenes filmed by July 5",
+      "Scenes remaining after July 5"
+    ],
+    "intents": [
+      "progress"
+    ],
+    "days": [
+      "07-05"
+    ]
+  },
+  {
+    "id": 22,
+    "parts": [
+      "Distinct reminder and planning methods for tasks",
+      "Distinct reminder and planning methods for family events"
+    ],
+    "intents": [
+      "occurrence"
+    ],
+    "days": []
+  },
+  {
+    "id": 23,
+    "parts": [
+      "How to organize my workday for productivity"
+    ],
+    "intents": [
+      "request"
+    ],
+    "days": []
+  },
+  {
+    "id": 24,
+    "parts": [
+      "How to organize tasks for easy updates and sharing with others"
+    ],
+    "intents": [
+      "request"
+    ],
+    "days": []
+  },
+  {
+    "id": 25,
+    "parts": [
+      "Recent time management",
+      "Recent stress management",
+      "Recent management of creative collaborations"
+    ],
+    "intents": [
+      "progress"
+    ],
+    "days": []
+  },
+  {
+    "id": 26,
+    "parts": [
+      "Changes to the pilot episode timeline",
+      "Development of pilot episode tasks"
+    ],
+    "intents": [
+      "progress",
+      "plan"
+    ],
+    "days": []
+  },
+  {
+    "id": 27,
+    "parts": [
+      "Date of the 3 PM meeting that threatened my writing block",
+      "Date I moved the client meeting from 11 AM to 4 PM"
+    ],
+    "intents": [
+      "occurrence",
+      "correction"
+    ],
+    "days": []
+  },
+  {
+    "id": 28,
+    "parts": [
+      "Date casting was completed",
+      "Date the pilot episode reached 75% completion"
+    ],
+    "intents": [
+      "progress",
+      "occurrence"
+    ],
+    "days": []
+  }
+]
