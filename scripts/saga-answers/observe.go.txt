@@ -1,0 +1,134 @@
+package main
+
+import (
+	"context"
+	"fmt"
+	"maps"
+	"regexp"
+
+	"github.com/orneryd/nornicdb/pkg/auth"
+	h "github.com/orneryd/nornicdb/pkg/heimdall"
+	"github.com/orneryd/nornicdb/pkg/nornicdb"
+	"github.com/orneryd/nornicdb/pkg/storage"
+)
+
+// Single use, local snapshot. No network or external caller data.
+type observer struct {
+	h.DatabaseRouter
+	db                  *nornicdb.DB
+	mode, id            string
+	steps, reads, walks int
+	revoked             bool
+}
+
+func (*observer) DefaultDatabaseName() string                 { return "nornic" }
+func (*observer) ResolveDatabase(name string) (string, error) { return name, nil }
+func (o *observer) Query(ctx context.Context, db, stmt string, args row) ([]row, error) {
+	if o.revoked || db != "nornic" {
+		panic("outside receipt")
+	}
+	o.reads++
+	if stmt == guided {
+		o.walks++
+	}
+	res, e := o.db.GetCypherExecutor().Execute(ctx, stmt, args)
+	if e != nil {
+		return nil, e
+	}
+	var rows []row
+	for _, v := range res.Rows {
+		item := row{}
+		for j, k := range res.Columns {
+			item[k] = v[j]
+		}
+		rows = append(rows, item)
+	}
+	return rows, nil
+}
+func (o *observer) FactProgress(ctx context.Context) error {
+	o.steps++
+	if o.steps != 2 {
+		return nil
+	}
+	switch o.mode {
+	case "revoke":
+		o.revoked = true
+	case "change":
+		store := o.db.GetStorage()
+		old, e := store.GetNode(ctx, storage.NodeID("claim-"+o.id))
+		check(e)
+		next := *old
+		next.Properties = maps.Clone(old.Properties)
+		next.Properties["state"] = "Z8???"
+		next.Properties["activeSource"] = "revision"
+		return store.UpdateNode(ctx, storage.NodeUpdateRequest{Before: old, After: &next})
+	}
+	return nil
+}
+
+func observe(db *nornicdb.DB, m *router, data corpus, q, mode string) row {
+	ctx := context.Background()
+	engine := db.GetStorage()
+	ids := regexp.MustCompile(`\br[0-9]+\b`).FindAllString(q, -1)
+	if len(ids) != 1 || data.Fields[ids[0]] == "" {
+		return row{"op": "unbound"}
+	}
+	d := &observer{db: db, id: ids[0], mode: mode}
+	node := func(id, label string, p row) {
+		p["key"] = id
+		_, e := engine.CreateNode(ctx, &storage.Node{ID: storage.NodeID(id), Labels: []string{label}, Properties: p})
+		check(e)
+	}
+	edge := func(a, t, b string, p row) {
+		check(engine.CreateEdge(ctx, &storage.Edge{ID: storage.EdgeID(a + t + b), Type: t, StartNode: storage.NodeID(a), EndNode: storage.NodeID(b), Properties: p}))
+	}
+	// These are timeless report contents in an isolated receipt snapshot.
+	// Open bounds describe field visibility, never the underlying incident.
+	const lo = "2001-01-01"
+	const hi = "2099-01-01"
+	for _, r := range data.Rows {
+		id := r[0].(string)
+		v := data.Fields[id]
+		if v == "" {
+			continue
+		}
+		a, e, l, c := "alias-"+id, "entity-"+id, "lane-"+id, "claim-"+id
+		node(a, "Alias", row{"term": "plate " + id})
+		node(e, "Entity", row{"title": "plate " + id})
+		node(l, "Lane", row{})
+		node(c, "Claim", row{"since": lo, "until": hi, "title": "observation", "content": "observation", "state": v, "activeSource": id})
+		node(id, "Evidence", row{"content": r[3], "state": v})
+		edge(a, "DENOTES", e, nil)
+		edge(e, "TRACK", l, row{"validFrom": lo, "validTo": hi})
+		edge(l, "TRACK", c, row{"validFrom": lo, "validTo": hi})
+		edge(e, "START", c, nil)
+		edge(c, "SUPPORTED_BY", id, nil)
+		if mode == "change" && id == d.id {
+			node("revision", "Evidence", row{"content": "Synthetic correction. Starts with Z8.", "state": "Z8???"})
+			edge(c, "SUPPORTED_BY", "revision", nil)
+			edge("revision", "SUPERSEDES", id, nil)
+		}
+	}
+	svc, e := db.GetOrCreateSearchService("nornic", engine)
+	check(e)
+	check(svc.BuildIndexes(ctx))
+	db.GetCypherExecutor().SetSearchService(svc)
+	p := &assistant{}
+	p.model.Store(m)
+	check(p.Start())
+	if mode != "raw" {
+		q = fmt.Sprintf(`What is the current status of "plate %s"?`, d.id)
+	}
+	res, e := p.generate(h.ActionContext{Context: ctx, Database: d, DatabaseAccessMode: auth.FullDatabaseAccessMode, ResolvedAccess: func(string) auth.ResolvedAccess { return auth.ResolvedAccess{Read: !d.revoked} }, Params: row{"questions": []string{q}}})
+	out := row{"op": mode, "walks": d.walks, "reads": d.reads, "steps": d.steps}
+	if e != nil {
+		if !d.revoked || res != nil {
+			panic(e)
+		}
+		out["revoked"] = true
+		return out
+	}
+	out["text"] = res.Message
+	out["data"] = res.Data
+	return out
+}

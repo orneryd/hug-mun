@@ -1,0 +1,7 @@
+stage,arm,n,required,hits,lists,other,shown
+arrival,first,18,49,22,9,22,67
+arrival,follow,18,49,42,12,68,137
+final,first,18,98,31,1,18,72
+final,follow,18,98,62,1,105,197
+later31,first,18,98,31,1,18,72
+later31,follow,18,98,62,1,105,197

@@ -1,0 +1,65 @@
+package main
+
+import (
+	"context"
+	"encoding/json"
+	"fmt"
+	"os"
+
+	"github.com/orneryd/nornicdb/pkg/nornicdb"
+	"github.com/orneryd/nornicdb/pkg/storage"
+)
+
+// The staging scope contains only the already-authorized document set.
+// Addresses come from retrieval. No question text is interpreted as Cypher.
+const packetQuery = `MATCH (p:EvidencePage {key:$key})-[:INCLUDES]->(s:Report)
+RETURN s.key AS source, s.packet AS packet`
+
+func queryPackets() {
+	var input struct {
+		Docs  map[string]json.RawMessage
+		Pages [][]string
+	}
+	check(json.NewDecoder(os.Stdin).Decode(&input))
+	ctx := context.Background()
+	db, e := nornicdb.Open("", nil)
+	check(e)
+	defer db.Close()
+	store := db.GetStorage()
+	for k, v := range input.Docs {
+		_, e = store.CreateNode(ctx, &storage.Node{ID: storage.NodeID("doc-" + k), Labels: []string{"Report"}, Properties: row{"key": k, "packet": string(v)}})
+		check(e)
+	}
+	out := json.NewEncoder(os.Stdout)
+	for j, ids := range input.Pages {
+		key := fmt.Sprint("page-", j)
+		_, e = store.CreateNode(ctx, &storage.Node{ID: storage.NodeID(key), Labels: []string{"EvidencePage"}, Properties: row{"key": key}})
+		check(e)
+		for _, k := range ids {
+			if _, ok := input.Docs[k]; !ok {
+				panic("unavailable")
+			}
+			check(store.CreateEdge(ctx, &storage.Edge{ID: storage.EdgeID(key + "-" + k), Type: "INCLUDES", StartNode: storage.NodeID(key), EndNode: storage.NodeID("doc-" + k)}))
+		}
+		res, e := db.GetCypherExecutor().Execute(ctx, packetQuery, row{"key": key})
+		check(e)
+		if len(res.Rows) != len(ids) {
+			panic("page cardinality")
+		}
+		docs := map[string]json.RawMessage{}
+		for _, fields := range res.Rows {
+			addr := fields[0].(string)
+			content := fields[1].(string)
+			if content != string(input.Docs[addr]) {
+				panic("unbound content")
+			}
+			docs[addr] = json.RawMessage(content)
+		}
+		for _, addr := range ids {
+			if docs[addr] == nil {
+				panic("missing packet")
+			}
+		}
+		check(out.Encode(row{"reports": docs}))
+	}
+}

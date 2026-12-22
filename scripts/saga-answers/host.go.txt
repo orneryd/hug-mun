@@ -1,0 +1,293 @@
+// Offline research adapter. Only the host can open the fixed snapshot.
+// Only fixed read statements run against the in-memory corpus.
+package main
+
+import (
+	"bufio"
+	"context"
+	"encoding/json"
+	"errors"
+	"fmt"
+	"os"
+	"regexp"
+	"sort"
+	"strings"
+
+	"github.com/orneryd/nornicdb/pkg/nornicdb"
+	"github.com/orneryd/nornicdb/pkg/storage"
+)
+
+type record [4]any
+type corpus struct {
+	Rows   []record
+	Fields map[string]string
+	Cases  []struct {
+		Question     string
+		Guided, Rank []string
+	}
+}
+type request struct {
+	Kind string
+	Case int
+}
+
+var termsRE = regexp.MustCompile(`[\pL\pN]+`)
+
+func words(text string) []string {
+	uniq := map[string]bool{}
+	var out []string
+	for _, s := range termsRE.FindAllString(strings.ToLower(text), -1) {
+		if !uniq[s] {
+			uniq[s] = true
+			out = append(out, s)
+		}
+	}
+	return out
+}
+func check(e error) {
+	if e != nil {
+		panic(e)
+	}
+}
+func readfile(path string) []byte { b, e := os.ReadFile(path); check(e); return b }
+
+func main() {
+	m, e := load(string(readfile(os.Args[1])))
+	check(e)
+	if os.Args[2] == "deliver" {
+		deliver(m, os.Args[3])
+		return
+	}
+	if os.Args[2] == "query" {
+		queryPackets()
+		return
+	}
+	if os.Args[2] == "pages" {
+		pages(m)
+		return
+	}
+	var data corpus
+	check(json.Unmarshal(readfile(os.Args[2]), &data))
+	ctx := context.Background()
+	db, e := nornicdb.Open("", nil)
+	check(e)
+	defer db.Close()
+	engine := db.GetStorage()
+	var nodes []*storage.Node
+	put := func(key, label string, v any) {
+		raw, e := json.Marshal(v)
+		check(e)
+		nodes = append(nodes, &storage.Node{ID: storage.NodeID(key), Labels: []string{label}, Properties: row{"raw": string(raw)}})
+	}
+	posts := map[string][]string{}
+	allowed := map[string]bool{}
+	for _, r := range data.Rows {
+		id := r[0].(string)
+		if allowed[id] || strings.Contains(id, ":") {
+			panic("bad address")
+		}
+		allowed[id] = true
+		put("report:"+id, "Report", r)
+		for _, s := range words(r[3].(string)) {
+			posts[s] = append(posts[s], id)
+		}
+	}
+	for id, v := range data.Fields {
+		if !allowed[id] {
+			panic("field outside receipt")
+		}
+		put("field:"+id, "Observation", []string{id, v})
+	}
+	for s, ids := range posts {
+		put("term:"+s, "Posting", ids)
+	}
+	for len(nodes) > 0 {
+		n := min(128, len(nodes))
+		for _, node := range nodes[:n] {
+			_, e := engine.CreateNode(ctx, node)
+			check(e)
+		}
+		nodes = nodes[n:]
+	}
+	posts = nil
+	get := func(key string, dst any) {
+		n, e := engine.GetNode(ctx, storage.NodeID(key))
+		check(e)
+		check(json.Unmarshal([]byte(n.Properties["raw"].(string)), dst))
+	}
+	scan := bufio.NewScanner(os.Stdin)
+	enc := json.NewEncoder(os.Stdout)
+	for scan.Scan() {
+		var req request
+		check(json.Unmarshal(scan.Bytes(), &req))
+		c := data.Cases[req.Case]
+		op := m.choose(c.Question)
+		if req.Kind == "live" || req.Kind == "change" || req.Kind == "revoke" || req.Kind == "raw" {
+			check(enc.Encode(observe(db, m, data, c.Question, req.Kind)))
+			continue
+		}
+		if req.Kind == "copy" {
+			if veto.MatchString(c.Question) {
+				check(enc.Encode(row{"op": op, "held": true}))
+				continue
+			}
+			// The caller chooses the plate projection. Never substitute an alternative report.
+			ids := regexp.MustCompile(`\br[0-9]+\b`).FindAllString(c.Question, -1)
+			if op != "evidence" || len(ids) != 1 || !allowed[ids[0]] || data.Fields[ids[0]] == "" {
+				check(enc.Encode(row{"op": op, "held": true}))
+				continue
+			}
+			key := "field:" + ids[0]
+			decoder := surface(m.bits, c.Question)
+			f := fact{}
+			var text strings.Builder
+			last := start
+			checks := 0
+			for step := 0; step < int(vocab); step++ {
+				tok := decoder.next(last, true)
+				if tok == hold {
+					break
+				}
+				if tok == valueSlot || tok == sourceSlot || tok == endCitation {
+					var pair []string
+					get(key, &pair)
+					checks++
+					if len(pair) != 2 || pair[0] != ids[0] || len(pair[1]) != 5 || (checks > 1 && (f.source != pair[0] || f.value != pair[1])) {
+						panic("unverified field")
+					}
+					f.value = pair[1]
+					f.source = pair[0]
+				}
+				text.WriteString(f.emit(tok))
+				last = tok
+				if tok == endCitation {
+					break
+				}
+			}
+			if last != endCitation || checks != 3 {
+				panic("copy failed")
+			}
+			check(enc.Encode(row{"op": op, "text": text.String(), "id": f.source, "pattern": f.value, "reads": checks}))
+			continue
+		}
+		d := &observer{db: db}
+		result, e := answer(m, c.Question, "", "", func(stmt string, args row) ([]row, error) {
+			return d.Query(ctx, "nornic", stmt, args)
+		})
+		check(e)
+		if req.Kind != "probe" {
+			panic("unexpected request")
+		}
+		out := row{"op": op, "native": result, "reads": d.reads}
+		if result["result"] != "unknown" || blocked(op) || op == "clarify" || op == "schema" {
+			check(enc.Encode(out))
+			continue
+		}
+		// Experimental evidence channel. Keep the answer withheld. A source
+		// excerpt can support further review but cannot establish a status.
+		decoder := surface(m.bits, c.Question)
+		if decoder.next(start, true) != status || decoder.next(status, true) != valueSlot {
+			check(enc.Encode(out))
+			continue
+		}
+		// The classifier has no subword decoder. A missing whole-word feature is
+		// a reason for a database read, never evidence of an absent real-world fact.
+		scores := map[string]int{}
+		unknown := []string{}
+		missing := []string{}
+		lookups := 0
+		terms := words(c.Question)
+
+		for _, w := range terms {
+			_, known := m.weights[w]
+			if !known {
+				unknown = append(unknown, w)
+			}
+			node, err := engine.GetNode(ctx, storage.NodeID("term:"+w))
+			lookups++
+			if errors.Is(err, storage.ErrNotFound) {
+				missing = append(missing, w)
+				continue
+			}
+			check(err)
+			var ids []string
+			check(json.Unmarshal([]byte(node.Properties["raw"].(string)), &ids))
+			if len(ids)*2 > len(allowed) {
+				continue
+			}
+			weight := max(1, 100/(len(ids)+1))
+
+			for _, id := range ids {
+				scores[id] += weight
+			}
+		}
+		for j, id := range c.Guided {
+			if allowed[id] {
+				scores[id] += max(1, 9-j)
+			}
+		}
+		for j, id := range c.Rank {
+			if allowed[id] {
+				scores[id] += max(1, 5-j)
+			}
+		}
+		var ids []string
+		for id := range scores {
+			if !allowed[id] {
+				panic("unbound")
+			}
+			ids = append(ids, id)
+		}
+		pos := map[string]int{}
+		for j, r := range data.Rows {
+			pos[r[0].(string)] = j
+		}
+		sort.Slice(ids, func(i, j int) bool {
+			a, b := ids[i], ids[j]
+			if scores[a] != scores[b] {
+				return scores[a] > scores[b]
+			}
+			return pos[a] < pos[b]
+		})
+		out["unknown"] = unknown
+		out["missing"] = missing
+		out["termReads"] = lookups
+		out["order"] = ids
+		if len(ids) > 0 {
+			// Re-enter generation with the exact passage at the unresolved
+			// slot. The untrusted quote is escaped. Do not emit "Status".
+			key := "report:" + ids[0]
+			var cached record
+			get(key, &cached)
+			if cached[0] != ids[0] {
+				panic("wrong address")
+			}
+			f := fact{value: cached[3].(string), source: ids[0]}
+			var quote strings.Builder
+			quote.WriteString(f.emit(valueSlot))
+			prev := valueSlot
+			for _, expected := range []symbol{openCitation, sourceSlot, endCitation} {
+				next := decoder.next(prev, true)
+				if next != expected {
+					panic("unexpected surface")
+				}
+				if next == sourceSlot || next == endCitation {
+					var current record
+					get(key, &current)
+					if current != cached {
+						panic("changed report")
+					}
+				}
+				quote.WriteString(f.emit(next))
+				prev = next
+			}
+			out["excerpt"] = quote.String()
+			out["rows"] = []record{cached}
+		}
+		check(enc.Encode(out))
+	}
+	if err := scan.Err(); err != nil {
+		fmt.Fprintln(os.Stderr, err)
+		os.Exit(1)
+	}
+}

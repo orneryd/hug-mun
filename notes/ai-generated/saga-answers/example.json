@@ -1,0 +1,135 @@
+{
+  "scope": "example",
+  "question": "When will I get the bike back?",
+  "status": "evidence_only",
+  "gap": "unresolved",
+  "completeness": "unknown",
+  "occurrence": "unverified",
+  "check_accounts": "review candidates only",
+  "order": "mention order only",
+  "time_basis": "recorded is message time. Dates in quotes have unverified roles.",
+  "columns": {
+    "action_candidates": [
+      "start",
+      "end",
+      "actor",
+      "verb",
+      "object",
+      "cues"
+    ],
+    "observations": [
+      "start",
+      "end",
+      "literal",
+      "candidate_unit"
+    ],
+    "parser_checks": [
+      "start",
+      "end",
+      "reason",
+      "quote"
+    ]
+  },
+  "sources": [
+    {
+      "id": "u3",
+      "role": "user",
+      "recorded": null,
+      "occurrence_time": null,
+      "span": [
+        0,
+        32
+      ],
+      "length": 32,
+      "quote": "The shop says the bike is ready.",
+      "action_candidates": [],
+      "observations": [],
+      "parser_checks": []
+    },
+    {
+      "id": "a4",
+      "role": "assistant",
+      "recorded": null,
+      "occurrence_time": null,
+      "span": [
+        0,
+        31
+      ],
+      "length": 31,
+      "quote": "Did they mean ready for pickup?",
+      "action_candidates": [],
+      "observations": [],
+      "parser_checks": []
+    },
+    {
+      "id": "u1",
+      "role": "user",
+      "recorded": null,
+      "occurrence_time": null,
+      "span": [
+        0,
+        38
+      ],
+      "length": 38,
+      "quote": "I plan to get the bike back on Friday.",
+      "action_candidates": [
+        [
+          2,
+          6,
+          "I",
+          "plan",
+          "bike",
+          [
+            "modal_cue"
+          ]
+        ]
+      ],
+      "observations": [
+        [
+          31,
+          37,
+          "Friday",
+          "weekday"
+        ]
+      ],
+      "parser_checks": []
+    },
+    {
+      "id": "u5",
+      "role": "user",
+      "recorded": null,
+      "occurrence_time": null,
+      "span": [
+        0,
+        47
+      ],
+      "length": 47,
+      "quote": "The mechanic says the bike still needs a chain.",
+      "action_candidates": [],
+      "observations": [],
+      "parser_checks": []
+    }
+  ],
+  "links": [
+    [
+      "u1",
+      "next_mention object bike",
+      "u3"
+    ],
+    [
+      "u3",
+      "check_accounts",
+      "u5"
+    ],
+    [
+      "u3",
+      "next_mention object bike",
+      "u5"
+    ],
+    [
+      "u3",
+      "reply",
+      "a4"
+    ]
+  ]
+}

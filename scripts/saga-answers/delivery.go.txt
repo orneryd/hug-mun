@@ -1,0 +1,82 @@
+package main
+
+import (
+	"bufio"
+	"context"
+	"crypto/sha256"
+	"encoding/json"
+	"io"
+	"os"
+
+	"github.com/orneryd/nornicdb/pkg/storage"
+)
+
+// Replay a sealed source stream. The receiver is local and there is no
+// model-provided query. Each process can read exactly one offline history.
+func deliver(m *router, path string) {
+	f, e := os.Open(path)
+	check(e)
+	defer f.Close()
+	db := storage.NewMemoryEngine()
+	defer db.Close()
+	ctx := context.Background()
+	src := bufio.NewReader(f)
+	var directory []storage.NodeID
+	var digests [][32]byte
+	for {
+		line, err := src.ReadBytes('\n')
+		if err == io.EOF && len(line) == 0 {
+			break
+		}
+		check(err)
+		var rowID struct{ ID string }
+		check(json.Unmarshal(line, &rowID))
+		if rowID.ID == "" {
+			panic("empty id")
+		}
+		id := storage.NodeID("nornic:" + rowID.ID)
+		_, err = db.CreateNode(ctx, &storage.Node{ID: id, Labels: []string{"Report"}, Properties: row{"packet": string(line)}})
+		check(err)
+		directory = append(directory, id)
+		digests = append(digests, sha256.Sum256(line))
+	}
+	in, out := json.NewDecoder(os.Stdin), json.NewEncoder(os.Stdout)
+	for {
+		var order []int
+		if e := in.Decode(&order); e == io.EOF {
+			return
+		} else {
+			check(e)
+		}
+		seen := make([]bool, len(directory))
+		bytes := 0
+		dec := surface(m.bits, "")
+		for _, i := range order {
+			if seen[i] {
+				panic("duplicate delivery")
+			}
+			seen[i] = true
+			if dec.next(start, true) != status || dec.next(status, true) != valueSlot {
+				panic("value withheld")
+			}
+			key := directory[i]
+			node, e := db.GetNode(ctx, key)
+			check(e)
+			packet := node.Properties["packet"].(string)
+			if sha256.Sum256([]byte(packet)) != digests[i] {
+				panic("stale source")
+			}
+			if dec.next(valueSlot, true) != openCitation || dec.next(openCitation, true) != sourceSlot {
+				panic("missing citation")
+			}
+			again, e := db.GetNode(ctx, key)
+			check(e)
+			if again.ID != key || again.Properties["packet"] != packet || dec.next(sourceSlot, true) != endCitation {
+				panic("source changed")
+			}
+			bytes += len(packet)
+		}
+		// Consume locally. Export only the receipt and counts.
+		check(out.Encode(row{"checked": len(order), "bytes": bytes, "sources": len(directory)}))
+	}
+}

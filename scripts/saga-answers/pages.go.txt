@@ -1,0 +1,143 @@
+package main
+
+import (
+	"context"
+	"encoding/json"
+	"io"
+	"math"
+	"os"
+	"sort"
+
+	"github.com/orneryd/nornicdb/pkg/storage"
+)
+
+// One authorized, immutable receipt. No cross-receipt keys or source text.
+type frame struct {
+	Question            string
+	IDs                 []string
+	Terms               [][]string
+	Lengths             []int
+	Query, Base, Guided []string
+	Pairs               [][2]string
+}
+
+func rank(f frame, op string) map[string][]int {
+	n := len(f.IDs)
+	if len(f.Terms) != n || len(f.Lengths) != n {
+		panic("incomplete receipt")
+	}
+	positions := map[string]int{}
+	freq := map[string]int{}
+	for i, k := range f.IDs {
+		if _, ok := positions[k]; ok || k == "" {
+			panic("invalid address")
+		}
+		positions[k] = i
+		for _, w := range f.Terms[i] {
+			freq[w]++
+		}
+	}
+	links := make([]int, n)
+	for _, pair := range f.Pairs {
+		i, a := positions[pair[0]]
+		j, b := positions[pair[1]]
+		if !a || !b || i == j || links[i] != 0 || links[j] != 0 {
+			panic("invalid reply pair")
+		}
+		links[i], links[j] = j+1, i+1
+	}
+	weights := map[string]float64{}
+	for _, t := range f.Query {
+		weights[t] = math.Log(float64(n+1) / float64(freq[t]+1))
+	}
+	score := make([]float64, n)
+	for i, v := range f.Terms {
+		for _, t := range v {
+			score[i] += weights[t]
+		}
+		score[i] /= math.Sqrt(16 + float64(f.Lengths[i]))
+	}
+	ordered := func(s []float64) []int {
+		idx := make([]int, n)
+		for i := range idx {
+			idx[i] = i
+		}
+		sort.SliceStable(idx, func(i, j int) bool { return s[idx[i]] > s[idx[j]] })
+		return idx
+	}
+	lex := ordered(score)
+	rrf := make([]float64, n)
+	for _, list := range [][]string{f.Base, f.Guided} {
+		for j, k := range list {
+			if i, ok := positions[k]; ok {
+				rrf[i] += 1 / float64(60+j)
+			}
+		}
+	}
+	initial := ordered(rrf)
+	for j, i := range lex {
+		if score[i] > 0 {
+			rrf[i] += 1 / float64(60+j)
+		}
+	}
+	boost := func(alpha float64) []int {
+		q := append([]float64(nil), rrf...)
+		for i, j := range links {
+			if j > 0 {
+				q[i] += alpha * rrf[j-1]
+			}
+		}
+		return ordered(q)
+	}
+	alpha := 0.5
+	switch op {
+	case "history", "before", "after", "at", "related":
+		alpha = 0.85
+	case "count", "list", "now", "resolve":
+		alpha = 0.15
+	}
+	return map[string][]int{"initial": initial, "terms": lex, "fusion": ordered(rrf), "reply": boost(.5), "adaptive": boost(alpha)}
+}
+
+// Each input is a local copy already scoped by the offline driver. A router
+// vote can change order only. It cannot grant an action or extend scope.
+func pages(m *router) {
+	in, out := json.NewDecoder(os.Stdin), json.NewEncoder(os.Stdout)
+	ctx := context.Background()
+	for {
+		var raw json.RawMessage
+		if err := in.Decode(&raw); err != nil {
+			if err == io.EOF {
+				return
+			}
+			panic(err)
+		}
+		var header struct{ Question string }
+		check(json.Unmarshal(raw, &header))
+		db := storage.NewMemoryEngine()
+		_, e := db.CreateNode(ctx, &storage.Node{ID: "nornic:receipt", Labels: []string{"Receipt"}, Properties: row{"index": string(raw)}})
+		check(e)
+		op := m.choose(header.Question)
+		// Use the short form as an abstract value/citation pair. No date
+		// is asserted by a receipt, even if a date appears in the question.
+		dec := surface(m.bits, "")
+		if dec.next(start, true) != status || dec.next(status, true) != valueSlot {
+			panic("bad surface")
+		}
+		receipt, e := db.GetNode(ctx, "nornic:receipt")
+		check(e)
+		var f frame
+		check(json.Unmarshal([]byte(receipt.Properties["index"].(string)), &f))
+		order := rank(f, op)
+		if dec.next(valueSlot, true) != openCitation || dec.next(openCitation, true) != sourceSlot {
+			panic("missing citation")
+		}
+		current, e := db.GetNode(ctx, "nornic:receipt")
+		check(e)
+		if current.Properties["index"] != string(raw) || dec.next(sourceSlot, true) != endCitation {
+			panic("receipt changed")
+		}
+		check(db.Close())
+		check(out.Encode(row{"op": op, "orders": order}))
+	}
+}
