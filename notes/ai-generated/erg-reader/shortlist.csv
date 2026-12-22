@@ -1,0 +1,7 @@
+arm,scored,changed,added,lost,win,loss,shortlisted,first,affordable,gap_required,gap_pool,gap_first,gap_all,gap_seen
+neutral_pair,1733,0,0,0,0,0,29,8,43,59,6,3,2,3
+dependency,1733,114,0,0,0,0,29,10,43,59,6,2,2,3
+grammar,1733,2,0,0,0,0,29,8,43,59,6,3,2,3
+agreement,1733,1,0,0,0,0,29,8,43,59,6,3,2,3
+expanded,1733,84,1,0,0,0,29,10,43,59,6,4,2,3
+expanded_agreement,1733,81,1,0,0,0,29,10,43,59,6,4,2,3

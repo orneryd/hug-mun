@@ -18,7 +18,7 @@ from selection import verified
 CONTROLS = BASE + ("focused",)
 
 
-def run(s, x, z, previous, out):
+def run(s, x, z, previous, out, *, arms=ARMS, rerank=None):
     dest = out / "depth"
     dest.mkdir()
     totals = defaultdict(Counter)
@@ -57,7 +57,7 @@ def run(s, x, z, previous, out):
         assert data["ids"].tolist() == list(docs)
         with np.load(s / "distinct-evidence-v1/replay/orders" / path) as f:
             orders = f["mention"]
-        for arm in ARMS:
+        for arm in arms:
             data[arm] = data["conditional"].copy()
             data[arm + "cost"] = data["conditionalcost"].copy()
             data[arm + "held"] = np.zeros_like(data["conditional"], bool)
@@ -106,9 +106,14 @@ def run(s, x, z, previous, out):
                 protected=len(pinned),
             )
             stats[q.role] += 1
-            for arm in ARMS:
+            for arm in arms:
+                policy, rank = (
+                    (arm, base)
+                    if rerank is None
+                    else rerank(arm, (scope, i), eligible, base)
+                )
                 take, drop, queue, counts = exchange(
-                    arm,
+                    policy,
                     q.role,
                     scored,
                     eligible,
@@ -117,7 +122,7 @@ def run(s, x, z, previous, out):
                     fees,
                     LIMIT - paid,
                     guided,
-                    base,
+                    rank,
                     boost,
                     8000,
                 )

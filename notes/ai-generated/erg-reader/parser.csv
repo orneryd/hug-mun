@@ -1,0 +1,10 @@
+arm,kind,n,unique,analysis,two,event,both_roles,agreed_event
+dependency,questions,2000,1999,2000,0,1933,96,1933
+dependency,replies,7566,6932,7566,0,6839,1641,6839
+dependency,reports,48,48,48,0,29,2,29
+grammar,questions,2000,1999,213,209,199,12,197
+grammar,replies,7566,6932,489,474,303,36,263
+grammar,reports,48,48,38,36,22,3,16
+expanded,questions,2000,1999,1299,1289,1284,137,1281
+expanded,replies,7566,6932,4792,4768,4508,1037,4443
+expanded,reports,48,48,41,36,26,3,22

@@ -12,7 +12,7 @@ from reports import table
 from selection import verified
 
 
-def run(s, t, w, x, z, previous, out):
+def run(s, t, w, x, z, previous, out, *, arms=ARMS, rerank=None):
     first = police.prior(t / "one", "ordinary")
     prior = police.prior(previous, "focused")
     raw = table(NOTES / "reports.csv")
@@ -84,10 +84,13 @@ def run(s, t, w, x, z, previous, out):
             to_relay=sum(k == links[k][1] for k in available),
         )
         result = {}
-        for arm in ARMS:
+        for arm in arms:
             # A citation query needs a connection on both sides. No dialogue speaker assumed.
+            policy, rank = (
+                (arm, plain) if rerank is None else rerank(arm, key, available, plain)
+            )
             take, drop, queue, _ = exchange(
-                arm,
+                policy,
                 "both",
                 scores,
                 available,
@@ -96,7 +99,7 @@ def run(s, t, w, x, z, previous, out):
                 fees,
                 512 - prior[key]["bytes"] + first[key]["bytes"],
                 hits,
-                plain,
+                rank,
                 boost,
                 512,
             )
@@ -118,7 +121,7 @@ def run(s, t, w, x, z, previous, out):
     totals = defaultdict(Counter)
     for row in police.load(out / "incidents.json"):
         a = row["arm"]
-        if a not in ARMS:
+        if a not in arms:
             continue
         key = row["stage"], row["cap"], row["source"]
         before = prior[key]

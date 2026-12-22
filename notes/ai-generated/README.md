@@ -6,6 +6,8 @@ These working notes are separate from [TJ Sweet’s manuscript](../../archive/no
 
 ## Current experiments
 
+[English grammar versus spaCy](erg-reader/README.md) · 21 December 2026 · Both tied lexical retrieval. Six of 59 missing replies reached the four positions the parsers could reorder.
+
 [Combining readers](combine-readers/README.md) · 21 December 2026 · Tied at 1,466 complete sets. [A checked rule for ambiguous readings](combine-readers/parsing.md) preserves agreement field by field.
 
 [Which side supplies the evidence?](evidence-owner/README.md) · 21 December 2026 · Predicting the speaker lost three complete evidence sets. Limiting replacements to 2,000 bytes preserved the baseline.

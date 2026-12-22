@@ -1,0 +1,11 @@
+arm,corpus,views,no_pool,comparisons,can_compare,any_vote,verb_only,one_role,both_roles
+dependency,beam,2000,71,7566,6660,1132,2168,465,1
+dependency,reports,108,100,8,2,0,0,0,0
+grammar,beam,2000,71,7566,43,11,6,5,0
+grammar,reports,108,100,8,2,0,0,0,0
+agreement,beam,2000,71,7566,36,9,7,2,0
+agreement,reports,108,100,8,2,0,0,0,0
+expanded,beam,2000,71,7566,3039,712,1155,245,3
+expanded,reports,108,100,8,2,0,0,0,0
+expanded_agreement,beam,2000,71,7566,2995,699,1161,201,2
+expanded_agreement,reports,108,100,8,2,0,0,0,0

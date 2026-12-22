@@ -16,16 +16,16 @@ from read_pairs import ARMS, CONTROLS, SOURCES
 from read_review import snapshot
 
 
-def run(s, previous, out):
+def run(s, previous, out, *, arms=ARMS, primary="owner"):
     prior = ("peak", "tight", "bound", "focused")
     score_exchange.run(
         s,
         previous,
         out,
-        arms=prior + ARMS,
+        arms=prior + arms,
         controls=tuple(k for k in CONTROLS if k not in prior),
-        primary="owner",
-        compare=tuple(k for k in prior + ARMS if k != "owner"),
+        primary=primary,
+        compare=tuple(k for k in prior + arms if k != primary),
     )
     totals = defaultdict(Counter)
     roles = defaultdict(Counter)
@@ -74,9 +74,9 @@ def run(s, previous, out):
                 incomplete=int(bool(gap)),
                 reachable=len(possible),
                 affordable=int(affordable),
-                changed=int(d["ownerheld"][i].any()),
+                changed=int(d[primary + "held"][i].any()),
             )
-            for arm in ARMS:
+            for arm in arms:
                 held = d[arm + "held"][i]
                 got = d[arm][i]
                 rank = d[arm + "rank"][i]
@@ -104,7 +104,7 @@ def run(s, previous, out):
                     else 0,
                     "added_gap": useful if affordable else 0,
                     "completed": int(affordable and gain),
-                    "different": int(not np.array_equal(got, d["owner"][i])),
+                    "different": int(not np.array_equal(got, d[primary][i])),
                 }
                 by_role[arm, hint].update(v)
                 totals[arm].update(v)
