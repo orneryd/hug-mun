@@ -1,0 +1,13 @@
+arm,scored,won,lost,won_with_reply,lost_with_reply,added_replies,lost_replies,added_reports,lost_reports,reserved_gains,orig_missed_replies
+peak,1733,0,4,0,4,12,21,0,0,12,1485
+tight,1733,1,0,1,0,3,2,0,0,3,1485
+bound,1733,0,0,0,0,0,0,0,0,0,1485
+focused,1733,0,0,0,0,0,2,0,0,0,1485
+owner,1733,0,3,0,3,3,5,0,0,3,1485
+neutral_pair,1733,1,3,1,3,5,5,0,0,5,1485
+explicit_only,1733,0,3,0,3,3,5,0,0,3,1485
+reply_score,1733,0,3,0,3,5,5,0,0,5,1485
+body_score,1733,0,2,0,2,1,2,0,0,1,1485
+direct_pair,1733,0,3,0,3,3,5,0,0,3,1485
+guided_pair,1733,0,3,0,3,3,5,0,0,3,1485
+compact_pair,1733,0,0,0,0,2,1,0,0,2,1485

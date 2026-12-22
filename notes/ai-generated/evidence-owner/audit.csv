@@ -1,0 +1,6 @@
+group,compact_kept,compact_no_trade,larger_than_compact,n,neutral_retrieved,no_overlap,parent_cited,prior_tight_won,support_threshold,user_hint
+all_displaced,4,2,4,5,,1,1,,4,
+complete_before,3,2,3,3,,1,1,,2,
+filtered_citations,,,,92,2,,,,,56
+neutral_winning_additions,,,,1,,,1,0,,1
+partial_before,1,0,1,2,,,0,,2,
