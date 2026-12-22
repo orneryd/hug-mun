@@ -1,0 +1,10 @@
+[
+  {"early":["r01","r03","r10","r12"],"final":["r01","r03","r10","r12"],"why":"r03 repeats r01 and adds a possible explanation. r12 relays r10 without witnessing the event."},
+  {"early":["r04","r09","r13"],"final":["r04","r09","r13","r18"],"why":"r04 gives a prefix, r09 two positions and r13 an initial. r18 later reports no visible tag."},
+  {"early":["r02","r07","r11"],"final":["r02","r07","r11"],"why":"r02 and r07 describe driving and partial tags. r11 gives a prefix only. All three use relative times."},
+  {"early":["r06","r08"],"final":["r06","r08","r19"],"why":"r06 is unsure which car weaved. r08 gives a tentative suffix. r19 later adds a prefix and uncertain color."},
+  {"early":[],"final":["r14","r17"],"why":"Both arrive late. r14 gives a prefix and r17 a final character at a different time and place."},
+  {"early":["r02","r05","r11"],"final":["r02","r05","r11","r16"],"why":"r02 describes steady travel, r05 weaving and a longer prefix, r11 a prefix only. r16 adds a tentative prefix."},
+  {"early":["r07"],"final":["r07","r15"],"why":"r07 supplies a suffix. r15 later gives a longer reading with glare. Neither establishes a shared vehicle."},
+  {"early":["r10"],"final":["r10","r20"],"why":"r10 reports no readable plate at a stated time. r20 adds a dark vehicle with no plate and no precise time."}
+]
