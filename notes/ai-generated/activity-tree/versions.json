@@ -1,0 +1,22 @@
+{
+  "100K-01": {
+    "originalExport": "25ffebbfd9178560a0b0a77571048475b0a0fac6025e038c9297b421eecdbbbc",
+    "correctedRubrics": "468bc915a603710457edafe9cd48a8b371516b5e4124daaf64624f0a29db765d",
+    "identicalQuestionsAndCitations": 20
+  },
+  "100K-02": {
+    "originalExport": "be939e09a30374be57162f11acef78b6605844bc89f792e3eeb269ada1f9efe6",
+    "correctedRubrics": "06b9318e2be5453af86f4c339d78ef02fe252dddc8cde7643fdb2e991f106781",
+    "identicalQuestionsAndCitations": 20
+  },
+  "100K-08": {
+    "originalExport": "52a887b984ecae4c1f015e5bab073c94421e32c8caca37bb77925f582f31c1fb",
+    "correctedRubrics": "8cf561662992be303b22f35eda01c2b15a04ba9c0704b59d586e5a948ab4b2d1",
+    "identicalQuestionsAndCitations": 20
+  },
+  "100K-13": {
+    "originalExport": "e3daa6111dfed734ecf3f5321ab45c5105ed0a52ef021b6a55b5cecfb84ce626",
+    "correctedRubrics": "b75f9b6b16b7f8acbf60eca1a4d75c283a6f58d9ae230b98cf7ce0289450614d",
+    "identicalQuestionsAndCitations": 20
+  }
+}

@@ -1,0 +1,326 @@
+{
+  "fresh/A08": {
+    "counts": {
+      "allAvailable": 2144,
+      "allMessages": 1268,
+      "dialsMessages": 204,
+      "multiComplete": 4,
+      "multiNeedsSeveralNewParents": 0,
+      "multiSpansParents": 0,
+      "multiUngrouped": 0,
+      "questions": 8,
+      "splitEqualMessages": 910,
+      "treeMessages": 910
+    },
+    "freshMisses": [
+      {
+        "arm": "dials",
+        "missing": [
+          "u105"
+        ],
+        "ordinal": 5
+      },
+      {
+        "arm": "six",
+        "missing": [
+          "u105",
+          "u87"
+        ],
+        "ordinal": 5
+      },
+      {
+        "arm": "dials",
+        "missing": [
+          "u149"
+        ],
+        "ordinal": 7
+      },
+      {
+        "arm": "six",
+        "missing": [
+          "u149",
+          "u185"
+        ],
+        "ordinal": 7
+      },
+      {
+        "arm": "six",
+        "missing": [
+          "u261"
+        ],
+        "ordinal": 8
+      }
+    ]
+  },
+  "fresh/A13": {
+    "counts": {
+      "allAvailable": 2480,
+      "allMessages": 1308,
+      "dialsMessages": 220,
+      "multiComplete": 4,
+      "multiNeedsSeveralNewParents": 0,
+      "multiSpansParents": 2,
+      "multiUngrouped": 0,
+      "questions": 8,
+      "splitEqualMessages": 740,
+      "treeMessages": 740
+    },
+    "freshMisses": [
+      {
+        "arm": "six",
+        "missing": [
+          "u127",
+          "u137"
+        ],
+        "ordinal": 5
+      },
+      {
+        "arm": "six",
+        "missing": [
+          "u71"
+        ],
+        "ordinal": 7
+      },
+      {
+        "arm": "dials",
+        "missing": [
+          "u279"
+        ],
+        "ordinal": 8
+      },
+      {
+        "arm": "six",
+        "missing": [
+          "u271",
+          "u279"
+        ],
+        "ordinal": 8
+      }
+    ]
+  },
+  "fresh/B08": {
+    "counts": {
+      "allAvailable": 2144,
+      "allMessages": 860,
+      "dialsMessages": 198,
+      "multiComplete": 3,
+      "multiNeedsSeveralNewParents": 0,
+      "multiSpansParents": 2,
+      "multiUngrouped": 0,
+      "questions": 8,
+      "splitEqualMessages": 620,
+      "treeMessages": 620
+    },
+    "freshMisses": [
+      {
+        "arm": "six",
+        "missing": [
+          "u105",
+          "u87"
+        ],
+        "ordinal": 5
+      },
+      {
+        "arm": "all",
+        "missing": [
+          "u149"
+        ],
+        "ordinal": 7
+      },
+      {
+        "arm": "dials",
+        "missing": [
+          "u149"
+        ],
+        "ordinal": 7
+      },
+      {
+        "arm": "equal",
+        "missing": [
+          "u149"
+        ],
+        "ordinal": 7
+      },
+      {
+        "arm": "six",
+        "missing": [
+          "u149",
+          "u185"
+        ],
+        "ordinal": 7
+      },
+      {
+        "arm": "tree",
+        "missing": [
+          "u149"
+        ],
+        "ordinal": 7
+      },
+      {
+        "arm": "six",
+        "missing": [
+          "u261"
+        ],
+        "ordinal": 8
+      }
+    ]
+  },
+  "fresh/B13": {
+    "counts": {
+      "allAvailable": 2480,
+      "allMessages": 390,
+      "dialsMessages": 208,
+      "multiComplete": 4,
+      "multiNeedsSeveralNewParents": 0,
+      "multiSpansParents": 2,
+      "multiUngrouped": 0,
+      "questions": 8,
+      "splitEqualMessages": 336,
+      "treeMessages": 336
+    },
+    "freshMisses": [
+      {
+        "arm": "equal",
+        "missing": [
+          "u127",
+          "u137"
+        ],
+        "ordinal": 5
+      },
+      {
+        "arm": "six",
+        "missing": [
+          "u127",
+          "u137"
+        ],
+        "ordinal": 5
+      },
+      {
+        "arm": "splitEqual",
+        "missing": [
+          "u137"
+        ],
+        "ordinal": 5
+      },
+      {
+        "arm": "six",
+        "missing": [
+          "u71"
+        ],
+        "ordinal": 7
+      },
+      {
+        "arm": "six",
+        "missing": [
+          "u271",
+          "u279"
+        ],
+        "ordinal": 8
+      }
+    ]
+  },
+  "legacy/A01": {
+    "counts": {
+      "allAtLeast90Percent": 18,
+      "allAvailable": 3384,
+      "allMessages": 3284,
+      "dialsMessages": 370,
+      "questions": 18,
+      "splitEqualMessages": 2458,
+      "treeMessages": 2458
+    },
+    "freshMisses": []
+  },
+  "legacy/A02": {
+    "counts": {
+      "allAtLeast90Percent": 18,
+      "allAvailable": 3600,
+      "allMessages": 3462,
+      "dialsMessages": 446,
+      "questions": 18,
+      "splitEqualMessages": 1990,
+      "treeMessages": 1990
+    },
+    "freshMisses": []
+  },
+  "legacy/B01": {
+    "counts": {
+      "allAtLeast90Percent": 18,
+      "allAvailable": 3384,
+      "allMessages": 3284,
+      "dialsMessages": 412,
+      "questions": 18,
+      "splitEqualMessages": 1786,
+      "treeMessages": 1786
+    },
+    "freshMisses": []
+  },
+  "legacy/B02": {
+    "counts": {
+      "allAtLeast90Percent": 18,
+      "allAvailable": 3600,
+      "allMessages": 3462,
+      "dialsMessages": 478,
+      "questions": 18,
+      "splitEqualMessages": 1552,
+      "treeMessages": 1552
+    },
+    "freshMisses": []
+  },
+  "replay/A08": {
+    "counts": {
+      "allAvailable": 4824,
+      "allMessages": 2816,
+      "alreadyComplete": 11,
+      "dialsMessages": 402,
+      "missingOneParent": 3,
+      "missingSeveralParents": 4,
+      "questions": 18,
+      "splitEqualMessages": 1982,
+      "treeMessages": 1982
+    },
+    "freshMisses": []
+  },
+  "replay/A13": {
+    "counts": {
+      "allAvailable": 5580,
+      "allMessages": 2976,
+      "alreadyComplete": 9,
+      "dialsMessages": 530,
+      "missingOneParent": 7,
+      "missingSeveralParents": 2,
+      "questions": 18,
+      "splitEqualMessages": 1728,
+      "treeMessages": 1728
+    },
+    "freshMisses": []
+  },
+  "replay/B08": {
+    "counts": {
+      "allAvailable": 4824,
+      "allMessages": 2148,
+      "alreadyComplete": 10,
+      "dialsMessages": 390,
+      "missingOneParent": 4,
+      "missingSeveralParents": 4,
+      "questions": 18,
+      "splitEqualMessages": 1500,
+      "treeMessages": 1500
+    },
+    "freshMisses": []
+  },
+  "replay/B13": {
+    "counts": {
+      "allAvailable": 5580,
+      "allMessages": 642,
+      "alreadyComplete": 9,
+      "dialsMessages": 436,
+      "missingOneParent": 5,
+      "missingSeveralParents": 4,
+      "questions": 18,
+      "splitEqualMessages": 582,
+      "treeMessages": 582
+    },
+    "freshMisses": []
+  }
+}

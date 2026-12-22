@@ -65,6 +65,15 @@ theorem uniqueWinner (votes : Nat → Nat) (x : winner votes p) (y : winner vote
   · exact eq
   · exact False.elim (Nat.lt_asymm (x.2 q eq) (y.2 p (Ne.symm eq)))
 
+-- If two distinct parents are still missing, even an ideal choice of one
+-- parent cannot complete the set. This applies to full child reads too.
+theorem oneParentLimit (expand : Report → Prop)
+    (scope : ∀ x, expand x → ¬ base x → x.parent = choice)
+    (a b : Report) (diff : a.parent ≠ b.parent)
+    (ma : ¬ base a) (mb : ¬ base b) : ¬ (expand a ∧ expand b) := by
+  rintro ⟨ha, hb⟩
+  exact diff ((scope a ha ma).trans (scope b hb mb).symm)
+
 end ActivityTree
 #print axioms ActivityTree.noDisplacement
 #print axioms ActivityTree.noChoice
@@ -73,3 +82,4 @@ end ActivityTree
 #print axioms ActivityTree.otherParent
 #print axioms ActivityTree.interior
 #print axioms ActivityTree.uniqueWinner
+#print axioms ActivityTree.oneParentLimit
