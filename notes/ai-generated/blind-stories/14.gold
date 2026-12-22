@@ -1,0 +1,56 @@
+[
+  {
+    "ids": [
+      "a100"
+    ],
+    "why": "a100 lists Catan, Ticket to Ride and Codenames, then schedules Tangled at 4 PM."
+  },
+  {
+    "ids": [
+      "u101"
+    ],
+    "why": "u101 records a shift from 10 AM to 11 AM to allow extra rest after travel."
+  },
+  {
+    "ids": [
+      "a178"
+    ],
+    "why": "a178 allocates $58 to cupcakes, $10 to fruit and $2 to popcorn."
+  },
+  {
+    "ids": [
+      "u251"
+    ],
+    "why": "u251 describes thicker blackout curtains to improve daytime viewing."
+  },
+  {
+    "ids": [
+      "u27",
+      "u85"
+    ],
+    "why": "u27 prices Netflix at $15.99 and Disney+ at $7.99. u85 says $14.99 exceeded the budget and names The Flight Attendant."
+  },
+  {
+    "ids": [
+      "u133",
+      "u227",
+      "u265"
+    ],
+    "why": "u133 describes switching from 4K to 1080p. u227 reports 75% less buffering after the upgrade. u265 later denies ever upgrading."
+  },
+  {
+    "ids": [
+      "u205",
+      "u235"
+    ],
+    "why": "u205 sets a $30 snack budget. u235 reports star-shaped cookies, blue punch and a donation to a local daycare."
+  },
+  {
+    "ids": [
+      "u53",
+      "u159",
+      "u215"
+    ],
+    "why": "u53 requests platform availability. u159 asks for alternatives for family viewing. u215 requires checking subtitle availability."
+  }
+]

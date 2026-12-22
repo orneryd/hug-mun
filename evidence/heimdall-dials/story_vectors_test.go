@@ -15,12 +15,23 @@ import (
 
 // Cache only local BGE outputs. The experiment has no chat-model dependency.
 func TestStoryVectors(t *testing.T) {
+	storyVectors(t, "100K-03", "100K-15", "fiction")
+}
+
+func TestBlindVectors(t *testing.T) {
+	if os.Getenv("BLIND_RUN") != "1" {
+		t.Skip("requires frozen inputs")
+	}
+	storyVectors(t, "100K-05", "100K-14", "fiction")
+}
+
+func storyVectors(t *testing.T, histories ...string) {
 	dir := os.Getenv("STORY_DIR")
 	if dir == "" {
 		t.Skip("private replay input required")
 	}
 	out := map[string][]float64{}
-	for _, scope := range []string{"100K-03", "100K-15", "fiction"} {
+	for _, scope := range histories {
 		var texts []string
 		path := filepath.Join(dir, scope)
 		if scope != "fiction" {

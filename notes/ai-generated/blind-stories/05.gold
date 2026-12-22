@@ -1,0 +1,55 @@
+[
+  {
+    "ids": [
+      "u45"
+    ],
+    "why": "u45 reports two hours on coins and dice and four correct out of five coin problems."
+  },
+  {
+    "ids": [
+      "a56"
+    ],
+    "why": "a56 names inclusion-exclusion and identifies the kings of hearts and diamonds."
+  },
+  {
+    "ids": [
+      "u117"
+    ],
+    "why": "u117 gives the reported 20% improvement and compares coin tosses with card draws."
+  },
+  {
+    "ids": [
+      "a172"
+    ],
+    "why": "a172 lists choose, select and group, then gives 455 ways for the science fair example."
+  },
+  {
+    "ids": [
+      "a6",
+      "a216"
+    ],
+    "why": "a6 recommends a chi-square test for observed versus expected colours. a216 suggests lowering the defect threshold to eight or nine units."
+  },
+  {
+    "ids": [
+      "u65",
+      "u133",
+      "u235"
+    ],
+    "why": "u65 asks for steps and concrete examples. u133 requests visual aids such as trees for dependence. u235 pairs algebra with diagrams for complex problems."
+  },
+  {
+    "ids": [
+      "u169",
+      "u187"
+    ],
+    "why": "u169 reports 90% on the last five. u187 gives a quiz score change from 75% to 92%."
+  },
+  {
+    "ids": [
+      "u217",
+      "u233"
+    ],
+    "why": "u217 gives the change from 20 to 12 minutes. u233 reports 10 minutes in the birthday question."
+  }
+]
