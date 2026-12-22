@@ -1,6 +1,6 @@
 # Research sources
 
-The [original BibTeX](archive/nornicdb/docs/research/papers/persistence-semantics-nornicdb/references.bib) and [expanded notes](archive/nornicdb/docs/research/papers/persistence-semantics-nornicdb/related-work.md) belong to the manuscript. This supplementary reading list records works consulted for later research through 21 December 2026. Inclusion does not imply that a work cites or evaluates NornicDB.
+The [original BibTeX](archive/nornicdb/docs/research/papers/persistence-semantics-nornicdb/references.bib) and [expanded notes](archive/nornicdb/docs/research/papers/persistence-semantics-nornicdb/related-work.md) belong to the manuscript. This supplementary reading list records works consulted for later research through 22 December 2026. Inclusion does not imply that a work cites or evaluates NornicDB.
 
 ## Primary record
 
@@ -11,6 +11,8 @@ The [original BibTeX](archive/nornicdb/docs/research/papers/persistence-semantic
 - [NornicDB policy bootstrap](https://github.com/orneryd/NornicDB/blob/dcabe2225b0a253e80e8c3489b4e96dc40a1c7ba/docs/user-guides/ebbinghaus-roynard-bootstrap.md), [session changes](https://github.com/orneryd/NornicDB/pull/2215), [typed results](https://github.com/orneryd/NornicDB/pull/2220) and [memory comparison](https://github.com/orneryd/NornicDB/pull/2221).
 
 ## Experiments and assessment
+
+- [Checking one event before stopping](notes/ai-generated/event-completion/methods.md), 22 December 2026. Song et al., [Event Nugget and Event Coreference Annotation, pp. 39–40](https://aclanthology.org/W16-1005.pdf#page=3), 2016 workshop proceedings. Ning, Wu and Roth, [A Multi-Axis Annotation Scheme for Event Temporal Relations, pp. 1–3](https://arxiv.org/pdf/1804.07828v1#page=3), arXiv preprint v1.
 
 - [Following a report to its responses](notes/ai-generated/reply-paths/README.md), 21 December 2026. Devarsh Gandhi et al., [Scalaris: A Scalable Enterprise Memory Architecture for Conversational AI Assistants, v1, p. 2](https://arxiv.org/pdf/2611.02612v1#page=2). Di Wu et al., [LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory, v1, p. 21](https://arxiv.org/pdf/2410.10813v1#page=21). Sewon Min et al., [Joint Passage Ranking for Diverse Multi-Answer Retrieval, v2, pp. 1–2](https://arxiv.org/pdf/2104.08445v2#page=1).
 - [Speaker preference and source delivery](notes/ai-generated/speaker-paths/README.md), 21 December 2026. Haobo Zheng et al., [SpeakerMem-R1: Speaker-Centered Dual-Track Memory for Multi-Party Dialogue, v1, p. 1](https://arxiv.org/pdf/2609.26780v1#page=1). Achira Lin et al., [PERSIST: Who-What-When Memory Across Sessions for Full-Duplex Spoken Dialogue, v1, p. 1](https://arxiv.org/pdf/2610.07725v1#page=1). Ali Rahbar, [My Mom Is Not Your Mom: Measuring False Merges of Context-Dependent Reference in Agent Memory, v1, Table 1](https://arxiv.org/pdf/2612.25673v1#page=3).

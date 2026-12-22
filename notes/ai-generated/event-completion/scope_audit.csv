@@ -1,0 +1,13 @@
+group,value,n,incomplete,missing,missing_in_any_verb,missing_reply,triggered,missed_after_cursor,after_in_verb
+ability,contradiction_resolution,196,1,2,0,0,7,0,0
+ability,event_ordering,191,10,24,1,0,0,0,0
+ability,information_extraction,194,1,1,0,1,5,0,0
+ability,instruction_following,198,2,2,0,0,6,2,0
+ability,knowledge_update,189,0,0,0,0,5,0,0
+ability,multi_session_reasoning,193,0,0,0,0,3,0,0
+ability,preference_following,195,0,0,0,0,2,0,0
+ability,summarization,180,11,32,7,16,2,0,0
+ability,temporal_reasoning,197,1,2,0,0,0,0,0
+action_count,0,165,3,9,0,0,0,0,0
+action_count,1,598,5,9,0,1,30,2,0
+action_count,multiple,970,18,45,8,16,0,0,0

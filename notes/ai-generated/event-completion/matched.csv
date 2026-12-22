@@ -1,0 +1,7 @@
+control,arm,n,full,lost_before,lost_after,missing_before,missing_after,delayed,additional_bytes
+bound,cursor,30,30,7,1,15,2,22,76798312
+fields,bound,43,43,20,12,31,20,15,21146051
+fields,cursor,30,30,13,1,24,2,23,81904968
+fields,verb,325,324,212,161,776,591,148,90696201
+verb,bound,43,43,16,12,26,20,12,19921064
+verb,cursor,30,30,10,1,20,2,23,81216091
