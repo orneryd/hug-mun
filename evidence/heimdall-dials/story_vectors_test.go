@@ -1,0 +1,62 @@
+//go:build storykeys
+
+package main
+
+import (
+	"bufio"
+	"crypto/sha256"
+	"encoding/json"
+	"fmt"
+	"os"
+	"path/filepath"
+	"slices"
+	"testing"
+)
+
+// Cache only local BGE outputs. The experiment has no chat-model dependency.
+func TestStoryVectors(t *testing.T) {
+	dir := os.Getenv("STORY_DIR")
+	if dir == "" {
+		t.Skip("private replay input required")
+	}
+	out := map[string][]float64{}
+	for _, scope := range []string{"100K-03", "100K-15", "fiction"} {
+		var texts []string
+		path := filepath.Join(dir, scope)
+		if scope != "fiction" {
+			readData(t, path+".questions", &texts)
+		} else {
+			texts = []string{"What colors were reported near Birch?", "What was seen at Canal?", "When did the report about the Old Mill arrive?"}
+		}
+		f, e := os.Open(path + ".jsonl")
+		if e != nil {
+			t.Fatal(e)
+		}
+		s := bufio.NewScanner(f)
+		s.Buffer(nil, 8<<20)
+		for s.Scan() {
+			var v struct{ Speaker, Text string }
+			if e = json.Unmarshal(s.Bytes(), &v); e != nil {
+				t.Fatal(e)
+			}
+			if v.Speaker != "assistant" {
+				texts = append(texts, v.Text)
+			}
+		}
+		if e := s.Err(); e != nil {
+			t.Fatal(e)
+		}
+		f.Close()
+		for batch := range slices.Chunk(texts, 8) {
+			vs, e := embed(t.Context(), batch)
+			if e != nil {
+				t.Fatal(scope, e)
+			}
+			for i, v := range vs {
+				out[fmt.Sprintf("%x", sha256.Sum256([]byte(batch[i])))] = v
+			}
+		}
+	}
+	saveData(t, filepath.Join(dir, "vectors.json"), out)
+	t.Log("distinct text vectors", len(out))
+}

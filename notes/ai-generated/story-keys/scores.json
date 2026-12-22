@@ -1,0 +1,316 @@
+{
+  "BEAM/cursor": {
+    "all": 23,
+    "cases": 23,
+    "exact": 23,
+    "hits": 41,
+    "required": 41,
+    "returned": 41
+  },
+  "BEAM/cutoff": {
+    "all": 23,
+    "cases": 23,
+    "exact": 20,
+    "extra": 12,
+    "hits": 41,
+    "required": 41,
+    "returned": 53
+  },
+  "BEAM/entity": {
+    "all": 23,
+    "cases": 23,
+    "exact": 17,
+    "extra": 86,
+    "hits": 41,
+    "required": 41,
+    "returned": 127
+  },
+  "BEAM/event": {
+    "all": 23,
+    "cases": 23,
+    "exact": 14,
+    "extra": 44,
+    "hits": 41,
+    "required": 41,
+    "returned": 85
+  },
+  "BEAM/none": {
+    "all": 23,
+    "cases": 23,
+    "exact": 23,
+    "hits": 41,
+    "required": 41,
+    "returned": 41
+  },
+  "BEAM/order": {
+    "all": 23,
+    "cases": 23,
+    "exact": 21,
+    "hits": 41,
+    "orderOnly": 2,
+    "required": 41,
+    "returned": 41
+  },
+  "BEAM/role": {
+    "all": 23,
+    "cases": 23,
+    "exact": 15,
+    "extra": 18,
+    "hits": 41,
+    "required": 41,
+    "returned": 59
+  },
+  "BEAM/search": {
+    "abstention": 4,
+    "allMarked": 11,
+    "emptyWalks": 57,
+    "loss": 2,
+    "missMarked": 3,
+    "missUnmarked": 64,
+    "questions": 40,
+    "streams": 41,
+    "unbound": 8,
+    "unmarked": 84,
+    "walks": 80,
+    "win": 1
+  },
+  "BEAM/search/direct": {
+    "all": 18,
+    "cases": 36,
+    "extra": 712,
+    "hits": 44,
+    "missing": 67,
+    "required": 111,
+    "returned": 756
+  },
+  "BEAM/search/equal": {
+    "all": 19,
+    "cases": 36,
+    "extra": 712,
+    "hits": 44,
+    "missing": 67,
+    "required": 111,
+    "returned": 756
+  },
+  "BEAM/search/flat": {
+    "all": 15,
+    "cases": 36,
+    "extra": 395,
+    "hits": 37,
+    "missing": 74,
+    "required": 111,
+    "returned": 432
+  },
+  "BEAM/search/guided": {
+    "all": 17,
+    "cases": 36,
+    "extra": 458,
+    "hits": 40,
+    "missing": 71,
+    "required": 111,
+    "returned": 498
+  },
+  "BEAM/search/sealed": {
+    "all": 18,
+    "cases": 36,
+    "extra": 712,
+    "hits": 44,
+    "missing": 67,
+    "required": 111,
+    "returned": 756
+  },
+  "BEAM/window": {
+    "all": 23,
+    "cases": 23,
+    "exact": 20,
+    "extra": 11,
+    "hits": 41,
+    "required": 41,
+    "returned": 52
+  },
+  "all/cursor": {
+    "all": 32,
+    "cases": 32,
+    "exact": 32,
+    "hits": 58,
+    "required": 58,
+    "returned": 58
+  },
+  "all/cutoff": {
+    "all": 32,
+    "cases": 32,
+    "exact": 25,
+    "extra": 16,
+    "hits": 58,
+    "required": 58,
+    "returned": 74
+  },
+  "all/entity": {
+    "all": 32,
+    "cases": 32,
+    "exact": 19,
+    "extra": 135,
+    "hits": 58,
+    "required": 58,
+    "returned": 193
+  },
+  "all/event": {
+    "all": 32,
+    "cases": 32,
+    "exact": 23,
+    "extra": 44,
+    "hits": 58,
+    "required": 58,
+    "returned": 102
+  },
+  "all/none": {
+    "all": 32,
+    "cases": 32,
+    "exact": 32,
+    "hits": 58,
+    "required": 58,
+    "returned": 58
+  },
+  "all/order": {
+    "all": 32,
+    "cases": 32,
+    "exact": 29,
+    "hits": 58,
+    "orderOnly": 3,
+    "required": 58,
+    "returned": 58
+  },
+  "all/role": {
+    "all": 32,
+    "cases": 32,
+    "exact": 21,
+    "extra": 22,
+    "hits": 58,
+    "required": 58,
+    "returned": 80
+  },
+  "all/window": {
+    "all": 32,
+    "cases": 32,
+    "exact": 29,
+    "extra": 11,
+    "hits": 58,
+    "required": 58,
+    "returned": 69
+  },
+  "fiction/cursor": {
+    "all": 9,
+    "cases": 9,
+    "exact": 9,
+    "hits": 17,
+    "required": 17,
+    "returned": 17
+  },
+  "fiction/cutoff": {
+    "all": 9,
+    "cases": 9,
+    "exact": 5,
+    "extra": 4,
+    "hits": 17,
+    "required": 17,
+    "returned": 21
+  },
+  "fiction/entity": {
+    "all": 9,
+    "cases": 9,
+    "exact": 2,
+    "extra": 49,
+    "hits": 17,
+    "required": 17,
+    "returned": 66
+  },
+  "fiction/event": {
+    "all": 9,
+    "cases": 9,
+    "exact": 9,
+    "hits": 17,
+    "required": 17,
+    "returned": 17
+  },
+  "fiction/none": {
+    "all": 9,
+    "cases": 9,
+    "exact": 9,
+    "hits": 17,
+    "required": 17,
+    "returned": 17
+  },
+  "fiction/order": {
+    "all": 9,
+    "cases": 9,
+    "exact": 8,
+    "hits": 17,
+    "orderOnly": 1,
+    "required": 17,
+    "returned": 17
+  },
+  "fiction/role": {
+    "all": 9,
+    "cases": 9,
+    "exact": 6,
+    "extra": 4,
+    "hits": 17,
+    "required": 17,
+    "returned": 21
+  },
+  "fiction/search": {
+    "allMarked": 3,
+    "emptyWalks": 1,
+    "questions": 3,
+    "streams": 11,
+    "walks": 6
+  },
+  "fiction/search/direct": {
+    "all": 3,
+    "cases": 3,
+    "extra": 18,
+    "hits": 9,
+    "required": 9,
+    "returned": 27
+  },
+  "fiction/search/equal": {
+    "all": 3,
+    "cases": 3,
+    "extra": 18,
+    "hits": 9,
+    "required": 9,
+    "returned": 27
+  },
+  "fiction/search/flat": {
+    "all": 3,
+    "cases": 3,
+    "extra": 9,
+    "hits": 9,
+    "required": 9,
+    "returned": 18
+  },
+  "fiction/search/guided": {
+    "all": 3,
+    "cases": 3,
+    "extra": 12,
+    "hits": 9,
+    "required": 9,
+    "returned": 21
+  },
+  "fiction/search/sealed": {
+    "all": 3,
+    "cases": 3,
+    "extra": 18,
+    "hits": 9,
+    "required": 9,
+    "returned": 27
+  },
+  "fiction/window": {
+    "all": 9,
+    "cases": 9,
+    "exact": 9,
+    "hits": 17,
+    "required": 17,
+    "returned": 17
+  }
+}

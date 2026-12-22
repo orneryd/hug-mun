@@ -1,0 +1,15 @@
+{
+  "anchor_histories_with_duplicates": 8,
+  "anchor_missing": 325327,
+  "anchor_nonunique_rows": 139,
+  "index_histories_with_duplicates": 87,
+  "index_missing": 203416,
+  "index_nonunique_rows": 110882,
+  "key_histories_with_duplicates": 0,
+  "key_missing": 0,
+  "key_nonunique_rows": 0,
+  "messages": 327116,
+  "original_histories_with_duplicates": 4,
+  "original_missing": 0,
+  "original_nonunique_rows": 3440
+}

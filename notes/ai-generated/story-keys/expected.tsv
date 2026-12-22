@@ -1,0 +1,33 @@
+case	claims
+early	p1 p2 p3
+sprint	p2
+change	p4
+launch	p7 p9
+review	p3
+april	p2 p3 p4 p6 p5
+known	p2 p3 p4
+may	p8 p7 p9
+occurred	-
+plan	v1
+free	v2
+visit	v3
+unbound	-
+conflict	k1 k2
+before	o1 o2
+history	o1 o2 o3 o4 o5 o6
+reorder	o6
+refund	-
+miles	g2
+meet	k3 k4
+dispatch	n2
+attire	n3 n5
+festival	f1 f2
+birch	b1 b2 b3
+firsthand	b1 b3
+relay	b2
+late	-
+arrived	m1
+ties	c1 c2 c4 c3
+earlyCanal	c1 c2 c3
+noTime	h1 h2
+exact	d1

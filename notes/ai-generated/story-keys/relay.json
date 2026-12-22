@@ -1,0 +1,93 @@
+{
+  "executed": {
+    "columns": [
+      "id",
+      "recorded",
+      "stamp",
+      "body"
+    ],
+    "cypher": "MATCH (a:Topic)-[r:REPORT]->(m:Passage) WHERE r.recorded <= $cutoff AND a.key = $entity AND r.event = $event AND r.role = $role RETURN r.cid AS id, r.recorded AS recorded, r.stamp AS stamp, r.content AS body ORDER BY recorded, id",
+    "params": {
+      "cutoff": 31,
+      "entity": "birch",
+      "event": "s1",
+      "role": "relay"
+    },
+    "rows": [
+      [
+        "b2",
+        8,
+        5,
+        "{\"Claim\":{\"ID\":\"b2\",\"Source\":\"r03\",\"Entity\":\"birch\",\"Event\":\"s1\",\"Role\":\"relay\",\"Time\":\"05\",\"Precision\":\"minute_tick\",\"Link\":\"quotes\",\"Target\":\"b1\",\"Anchor\":\"repeating r01\",\"Start\":63,\"End\":76},\"Passage\":{\"Scope\":\"fiction\",\"Key\":\"r03\",\"Speaker\":\"w03\",\"SHA256\":\"c88559b74873d5ad45fcfc651582b7b9921e2d70806a45fb70180eb33727f4e4\",\"Text\":\"The dispatcher called it a possible impaired driver. I am only repeating r01, the blue hatchback at Birch at 9:05, starting Q7.\",\"Tick\":8,\"Original\":null,\"Index\":null,\"Anchor\":null,\"Path\":null}}"
+      ]
+    ]
+  },
+  "response": {
+    "Scope": "fiction",
+    "Revision": "2f9812e47eed221bbc5f85ebd16c89562338b3d86ff336ceaf41150154686ef5",
+    "Topic": "birch",
+    "Cutoff": 31,
+    "Coverage": "complete_marked_prefix",
+    "Finding": "reports",
+    "Matches": [
+      {
+        "Claim": {
+          "ID": "b2",
+          "Source": "r03",
+          "Entity": "birch",
+          "Event": "s1",
+          "Role": "relay",
+          "Time": "05",
+          "Precision": "minute_tick",
+          "Link": "quotes",
+          "Target": "b1",
+          "Anchor": "repeating r01",
+          "Start": 63,
+          "End": 76
+        },
+        "Passage": {
+          "Scope": "fiction",
+          "Key": "r03",
+          "Speaker": "w03",
+          "SHA256": "c88559b74873d5ad45fcfc651582b7b9921e2d70806a45fb70180eb33727f4e4",
+          "Text": "The dispatcher called it a possible impaired driver. I am only repeating r01, the blue hatchback at Birch at 9:05, starting Q7.",
+          "Tick": 8,
+          "Original": null,
+          "Index": null,
+          "Anchor": null,
+          "Path": null
+        }
+      }
+    ],
+    "Support": [
+      {
+        "Claim": {
+          "ID": "b1",
+          "Source": "r01",
+          "Entity": "birch",
+          "Event": "s1",
+          "Role": "observation",
+          "Time": "05",
+          "Precision": "minute_tick",
+          "Link": "",
+          "Target": "",
+          "Anchor": "blue hatchback",
+          "Start": 24,
+          "End": 38
+        },
+        "Passage": {
+          "Scope": "fiction",
+          "Key": "r01",
+          "Speaker": "w01",
+          "SHA256": "8e387edf8b033fbbb1962f06d9def6d944ceb17d586691f0da8bda0463110dfa",
+          "Text": "At 9:05 PM near Birch a blue hatchback drifted across a lane. First two characters Q7. I only saw the start.",
+          "Tick": 6,
+          "Original": null,
+          "Index": null,
+          "Anchor": null,
+          "Path": null
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,55 @@
+scope	id	source	entity	event	role	time	precision	link	target	anchor
+100K-03	p1	u1	project	kickoff	intent	2024-03-15T09:00+01:00	minute			09:00 AM CET
+100K-03	p2	u13	project	sprint1	due	2024-04-01	day			first sprint
+100K-03	p3	u35	project	reviewA	planned	2024-04-02	day			peer review
+100K-03	p4	u53	project	sprintUnknown	revised	2024-04-05	day	possible_move	p2	new sprint deadline
+100K-03	p5	u83	project	sprint2	due	2024-04-20	day			Sprint 2 with a deadline
+100K-03	p6	u113	project	reviewB	planned	2024-04-15	day	possible_same	p3	getting ready for the scheduled peer review
+100K-03	p7	u123	project	launch	planned	2024-05-10	day			public launch
+100K-03	p8	u165	project	approval	reported	2024-05-03	day			approved
+100K-03	p9	u179	project	launch	planned	2024-05-10	day	restates	p7	launching
+100K-15	k1	u15	expo	meeting	reported	2018	year			met Kyle
+100K-15	v1	u35	store	trip	planned	next Saturday 3 PM	relative			planning to visit
+100K-15	a1	u57	calendar	appointments	intent		unknown			other appointments
+100K-15	v2	u57	store	trip	availability	next Saturday 4 PM	relative	related	v1	free at 4 PM
+100K-15	k2	u61	expo	attendance	denied		unknown	conflicts	k1	been to sneaker expos
+100K-15	o1	u71	shoes	order	reported	04-01 19:45	no_year			placed an order
+100K-15	o2	u99	shoes	delivery	expected	04-04 14:00	no_year	possible_same_order	o1	expected to arrive
+100K-15	g1	u105	run	threeMiles	goal	05-01	no_year			run 3 miles
+100K-15	o3	u115	shoes	online	denied		unknown	conflicts	o1	never placed
+100K-15	o4	u117	shoes	receipt	reported	04-30	no_year	possible_same_order	o1	got on April 30
+100K-15	o5	u117	shoes	return	considered		unknown	related	o4	considering returning
+100K-15	o6	u117	shoes	reorder	reported	05-01	no_year	related	o4	reordered
+100K-15	v3	u119	store	mayTrip	reported	05-03 16:00	no_year	possible_same	v1	visited
+100K-15	k3	u133	mall	shopping	planned	05-09 11:00	no_year			meet Kyle
+100K-15	k4	u135	mall	shopping	planned	05-09 11:00	no_year	restates	k3	shopping trip
+100K-15	g2	u145	run	threeMiles	reported	05-08	no_year	related	g1	first 3-mile run
+100K-15	n1	u219	dunk	purchase	reported	07-30	no_year			just bought
+100K-15	n2	u227	dunk	shipping	reported	08-03 10:15	no_year	related	n1	shipped
+100K-15	n3	u227	dunk	wear	planned		unknown			planning to wear
+100K-15	n4	u229	dunk	spend	reported		unknown	possible_same	n1	just spent
+100K-15	n5	u239	dunk	wear	planned		unknown	related	n3	planning to wear
+100K-15	n6	u245	dunk	return	considered		unknown			considering returning
+100K-15	n7	u249	dunk	care	planned	08-07 14:00	no_year			session scheduled
+100K-15	f1	u269	festival	film	planned	08-20	no_year			film festival
+100K-15	f2	u271	festival	unknown	planned	08-22	no_year	possible_same	f1	festival coming up
+fiction	b1	r01	birch	s1	observation	05	minute_tick			blue hatchback
+fiction	j1	r02	junction	s2	observation	05	derived_tick			Two minutes ago
+fiction	b2	r03	birch	s1	relay	05	minute_tick	quotes	b1	repeating r01
+fiction	t1	r04	ferry	s4	observation	06	minute_tick			white van
+fiction	b3	r05	birch	s5	observation	06	approx_tick	possible_same	b1	green hatchback
+fiction	h1	r06	bridge	s6	uncertain	10	minute_tick			two cars
+fiction	c1	r07	canal	s7	observation	10	derived_tick			Two minutes back
+fiction	c2	r08	canal	s8	observation	10	minute_tick			blue compact
+fiction	c3	r09	canal	s9	observation	12	minute_tick			white van
+fiction	d1	r10	depot	s10	observation	15	minute_tick			green car
+fiction	q1	r11	quay	s11	observation	15	derived_tick			two minutes ago
+fiction	d2	r12	depot	s10	relay	15	minute_tick	quotes	d1	relaying r10
+fiction	b4	r13	birch	s13	observation	17	minute_tick			white van
+fiction	m1	r14	mill	s14	observation	01	minute_tick			blue hatchback
+fiction	d3	r15	depot	s15	uncertain	16	minute_tick			glare
+fiction	l1	r16	lake	s16	uncertain	21	approx_tick			looked like
+fiction	e1	r17	gate	s17	observation	22	minute_tick			blue hatchback
+fiction	z1	r18	ash	s18	observation	23	minute_tick			white van
+fiction	c4	r19	canal	s19	uncertain	10	minute_tick			blue or green
+fiction	h2	r20	bridge	s20	uncertain		unknown			no clear time
