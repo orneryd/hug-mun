@@ -1,0 +1,75 @@
+// Export a subset of real writes and both complete HTTP bodies. Run in
+// scratch after audit and review the files for privacy before sharing.
+package main
+
+import (
+	"encoding/json"
+	"fmt"
+	"os"
+	"path/filepath"
+	"strings"
+)
+
+type row = map[string]any
+
+func read(name string) []byte {
+	b, e := os.ReadFile(name)
+	if e != nil {
+		panic(e)
+	}
+	return b
+}
+func decode(file string) row {
+	var r row
+	if e := json.Unmarshal(read(file), &r); e != nil {
+		panic(e)
+	}
+	return r
+}
+func main() {
+	dest := os.Args[1]
+	for _, key := range []string{"02", "10", "11", "18", "arrival", "final"} {
+		path, graph := "pairedbeam/final-"+key, "pairedbeam/import.json"
+		if key == "arrival" || key == "final" {
+			path = "pairedpolice/" + key + "-06"
+			graph = "pairedpolice/import.json"
+			if key == "arrival" {
+				graph = "arrival-12/import.json"
+				if _, err := os.Stat(graph); err != nil {
+					graph = "arrival12.json"
+				}
+			}
+		}
+		a := decode(path + "-saga.json")
+		seed := a["initial"].(row)["rows"].([]any)[0].(row)["source"]
+		ingest := decode(graph)
+		var writes []row
+		counts := map[string]int{}
+		for _, v := range ingest["writes"].([]any) {
+			w := v.(row)
+			params := w["params"].(row)
+			kind := w["kind"].(string)
+			counts[kind]++
+			if params["key"] == seed || params["right"] == seed || params["left"] == seed {
+				writes = append(writes, w)
+			}
+		}
+		out := row{"seed": seed, "queries": ingest["queries"], "writes": writes, "counts": counts}
+		for _, arm := range []string{"saga", "luna"} {
+			out[arm] = string(read(path + "-" + arm + ".http.json"))
+		}
+		b, e := json.Marshal(out)
+		if e != nil {
+			panic(e)
+		}
+		for _, bad := range []string{"Bearer ", "/Users/", "@", "sk-", "-----BEGIN"} {
+			if strings.Contains(string(b), bad) {
+				panic("review " + key + " " + bad)
+			}
+		}
+		if e := os.WriteFile(filepath.Join(dest, "trace-"+key+".json"), b, 0600); e != nil {
+			panic(e)
+		}
+		fmt.Println(key, seed, counts, len(b))
+	}
+}

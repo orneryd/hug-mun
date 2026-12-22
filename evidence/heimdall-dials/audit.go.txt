@@ -1,0 +1,169 @@
+// Offline trace checks only. No references, rubrics or model judges.
+package main
+
+import (
+	"crypto/sha256"
+	"encoding/json"
+	"fmt"
+	"os"
+	"path/filepath"
+	"reflect"
+	"sort"
+	"strings"
+)
+
+type row = map[string]any
+
+func require(ok bool, v any) {
+	if !ok {
+		panic(v)
+	}
+}
+func data(f string) []byte { b, e := os.ReadFile(f); require(e == nil, e); return b }
+func get(f string) row {
+	var w struct {
+		Choices []struct{ Message struct{ Content string } }
+	}
+	require(json.Unmarshal(data(f+".http.json"), &w) == nil && len(w.Choices) == 1, f)
+	b := data(f + ".json")
+	require(w.Choices[0].Message.Content == string(b), f)
+	var r row
+	require(json.Unmarshal(b, &r) == nil, f)
+	return r
+}
+func rows(v any) []any { r, _ := v.(row)["rows"].([]any); return r }
+func tag(a any) string { return fmt.Sprint(a) }
+func main() {
+	groups := map[string]map[string]int{}
+	inputs, outputs := 0, 0
+	var observations []row
+	for _, dir := range []string{"pairedbeam", "pairedpolice", "arrival-*", "calibrated*", "quarantined*"} {
+		files, e := filepath.Glob(filepath.Join(dir, "*-saga.json"))
+		require(e == nil, e)
+		for _, file := range files {
+			key := strings.TrimSuffix(file, "-saga.json")
+			a, b := get(key+"-saga"), get(key+"-luna")
+			group := strings.Split(filepath.Base(key), "-")[0]
+			if dir == "pairedbeam" {
+				group = "conversation"
+			} else if strings.Contains(dir, "*") && dir != "arrival-*" {
+				group = "typed"
+			}
+			if groups[group] == nil {
+				groups[group] = map[string]int{}
+			}
+			m := groups[group]
+			m["pairs"]++
+			require(a["arm"] == "saga" && b["arm"] == "luna" && a["question"] == b["question"] && reflect.DeepEqual(a["final"], b["final"]), key)
+			for _, v := range []row{a, b} {
+				require(v["coverage"] == "unknown", key)
+				for _, hit := range rows(v["initial"]) {
+					r := hit.(row)
+					require(r["search_method"] == "rrf_hybrid" && r["fallback_triggered"] == false, key)
+				}
+				need := map[any]bool{}
+				for _, r := range rows(v["initial"]) {
+					need[r.(row)["source"]] = true
+				}
+				for _, item := range v["walks"].([]any) {
+					w := item.(row)
+					m["walks"]++
+					both, _ := w["both"].([]any)
+					near := map[any]bool{}
+					for _, r := range append(rows(w["earlier"]), rows(w["later"])...) {
+						near[r.(row)["source"]] = true
+					}
+					expected := map[any]bool{}
+					for _, r := range rows(w["guided"]) {
+						x := r.(row)["source"]
+						if near[x] {
+							expected[x] = true
+						}
+					}
+					require(len(expected) == len(both), key)
+					for _, x := range both {
+						require(expected[x], key)
+						delete(expected, x)
+						need[x] = true
+					}
+				}
+				require(len(need) == len(rows(v["final"])), key)
+				for _, r := range rows(v["final"]) {
+					x := r.(row)
+					require(need[x["source"]] && x["quote"] != "", key)
+					delete(need, x["source"])
+				}
+			}
+			if group == "conversation" {
+				n := get(filepath.Join("nochain", filepath.Base(key)+"-search"))
+				for _, item := range n["walks"].([]any) {
+					w := item.(row)
+					require(len(rows(w["earlier"]))+len(rows(w["later"])) == 0, key)
+				}
+				if len(rows(a["final"])) > len(rows(a["initial"])) {
+					m["expanded"]++
+				}
+			}
+			m["scope_"+tag(a["scope"])]++
+			m["generator_"+tag(a["generation"].(row)["result"])]++
+			if a["readback"] != nil {
+				require(reflect.DeepEqual(a["readback"], a["final"]), key)
+				m["readbacks"]++
+			}
+			turns := b["turns"].([]any)
+			m["extra"] += len(turns) - 1
+			for _, t := range turns {
+				u := t.(row)["usage"].(row)
+				require(u["model"] == "gpt-6-luna" && u["status"] == "completed", key)
+				inputs += int(u["input"].(float64))
+				outputs += int(u["output"].(float64))
+			}
+			if group == "typed" {
+				require(len(a["sagaReads"].([]any)) == 12 && a["generation"].(row)["result"] == "facts", key)
+			}
+			m["initial"] += len(rows(a["initial"]))
+			m["delivered"] += len(rows(a["final"]))
+			observations = append(observations, row{"run": key, "scope": a["scope"], "generator": a["generation"].(row)["result"], "sources": len(rows(a["final"])), "turns": len(turns), "sagaSHA": fmt.Sprintf("%x", sha256.Sum256(data(key+"-saga.http.json"))), "lunaSHA": fmt.Sprintf("%x", sha256.Sum256(data(key+"-luna.http.json")))})
+		}
+	}
+	for k, n := range map[string]int{"typed": 4, "arrival": 20, "final": 20, "later31": 20, "conversation": 20} {
+		require(groups[k]["pairs"] == n, k)
+	}
+	for _, snapshot := range []string{"final", "later31"} {
+		for i := 0; i < 20; i++ {
+			key := fmt.Sprintf("%s-%02d", snapshot, i)
+			want := fmt.Sprintf("r%02d", i+1)
+			first := get("pairedpolice/" + key + "-saga")
+			second := get("keys/" + key + "-search")
+			contains := func(x row, name string) bool {
+				for _, r := range rows(x["final"]) {
+					if r.(row)["source"] == name {
+						return true
+					}
+				}
+				return false
+			}
+			require(contains(second, want) && len(rows(second["direct"])) == 1 && rows(second["direct"])[0].(row)["source"] == want, key)
+			metrics := groups[snapshot]
+			metrics["namedAfter"]++
+			if contains(first, want) {
+				metrics["namedBefore"]++
+			}
+			for _, v := range rows(first["final"]) {
+				if !contains(second, tag(v.(row)["source"])) {
+					metrics["otherRowsAbsentAcrossBuilds"]++
+				}
+			}
+			if i == 5 {
+				x, y := get("pinned/"+key+"-saga"), get("pinned/"+key+"-luna")
+				require(contains(x, want) && reflect.DeepEqual(x["final"], y["final"]), key)
+				u := y["turns"].([]any)[0].(row)["usage"].(row)
+				inputs += int(u["input"].(float64))
+				outputs += int(u["output"].(float64))
+			}
+		}
+	}
+	sort.Slice(observations, func(i, j int) bool { return tag(observations[i]["run"]) < tag(observations[j]["run"]) })
+	out, _ := json.MarshalIndent(row{"groups": groups, "input": inputs, "output": outputs, "runs": observations}, "", "  ")
+	fmt.Println(string(out))
+}

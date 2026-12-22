@@ -1,0 +1,308 @@
+// Run one corpus in an empty embedded NornicDB with the real server database router.
+package main
+
+import (
+	"bytes"
+	"context"
+	"crypto/rand"
+	"crypto/sha256"
+	"encoding/csv"
+	"encoding/json"
+	"errors"
+	"fmt"
+	"github.com/orneryd/nornicdb/pkg/auth"
+	"github.com/orneryd/nornicdb/pkg/config"
+	h "github.com/orneryd/nornicdb/pkg/heimdall"
+	"github.com/orneryd/nornicdb/pkg/nornicdb"
+	"github.com/orneryd/nornicdb/pkg/server"
+	"github.com/orneryd/nornicdb/pkg/storage"
+	"io"
+	"net/http"
+	"os"
+	"path/filepath"
+	"strconv"
+	"strings"
+	"time"
+)
+
+type row = map[string]any
+
+func must(e error) {
+	if e != nil {
+		panic(e)
+	}
+}
+func input(path string) ([]any, []string) {
+	f, e := os.Open(path)
+	must(e)
+	defer f.Close()
+	var items []any
+	var questions []string
+	if filepath.Ext(path) == ".csv" {
+		records, e := csv.NewReader(f).ReadAll()
+		must(e)
+		for _, line := range records[1:] {
+			tick, e := strconv.Atoi(line[1])
+			must(e)
+			items = append(items, row{"key": line[0], "recorded": line[1], "seq": tick, "text": line[3], "speaker": line[2]})
+			questions = append(questions, "What plate characters are stated in report "+line[0]+" alone?")
+		}
+	} else {
+		// Only the raw rows and questions are decoded. Other fields, including old ranks, are skipped.
+		var src struct {
+			Rows  [][]any
+			Cases []struct{ Question string }
+		}
+		must(json.NewDecoder(f).Decode(&src))
+		for i, r := range src.Rows {
+			if r[1] != "user" {
+				continue
+			}
+			d := row{"key": r[0], "speaker": r[1], "seq": i + 1, "recorded": r[2], "text": r[3]}
+			if i+1 < len(src.Rows) && src.Rows[i+1][1] == "assistant" {
+				d["replyKey"] = src.Rows[i+1][0]
+				d["reply"] = src.Rows[i+1][3]
+			}
+			items = append(items, d)
+		}
+		for _, q := range src.Cases {
+			questions = append(questions, q.Question)
+		}
+	}
+	return items, questions
+}
+
+// The server loads both .so files after provider construction.
+type dispatch struct{}
+
+func (dispatch) ModelPath() string { return "dials" }
+func (dispatch) Close() error      { return nil }
+func (dispatch) Generate(ctx context.Context, prompt string, params h.GenerateParams) (string, error) {
+	p, ok := h.GetSubsystemManager().GetPlugin("dials")
+	if !ok {
+		return "", errors.New("dials unavailable")
+	}
+	provider, ok := p.(interface {
+		Respond(context.Context, string) (string, error)
+	})
+	if !ok {
+		return "", errors.New("provider unavailable")
+	}
+	return provider.Respond(ctx, prompt)
+}
+func (g dispatch) GenerateStream(ctx context.Context, s string, p h.GenerateParams, f func(string) error) error {
+	v, e := g.Generate(ctx, s, p)
+	if e != nil {
+		return e
+	}
+	return f(v)
+}
+func main() {
+	ctx := context.Background()
+	root, source, run := os.Args[1], os.Args[2], os.Args[3]
+	items, questions := input(source)
+	control := os.Getenv("DIAL_STATUS_CONTROL")
+	if control != "" {
+		if control != "calibrated" && control != "quarantined" {
+			panic("unexpected test condition")
+		}
+		items = []any{row{"key": "receiptsecond", "speaker": "operator", "seq": 1, "recorded": "", "text": "Operator entered " + control}}
+		questions = []string{`What is the current status of "opal crane"?`}
+	}
+	when := "final"
+	cutoff := 1 << 30
+	if len(os.Args) > 4 && os.Args[4] != "probe" {
+		when = os.Args[4]
+		if when == "later31" {
+			cutoff = 31
+		} else if when == "arrival" {
+			var e error
+			cutoff, e = strconv.Atoi(os.Args[5])
+			must(e)
+		} else {
+			panic("unknown snapshot")
+		}
+		end := 0
+		for _, item := range items {
+			if item.(row)["seq"].(int) <= cutoff {
+				end++
+			}
+		}
+		items = items[:end]
+		questions = questions[:end]
+	}
+	cfg := nornicdb.DefaultConfig()
+	cfg.Memory.EmbeddingDimensions = 1024
+	db, e := nornicdb.Open("", cfg)
+	must(e)
+	defer db.Close()
+
+	h.RegisterHeimdallProvider("dials", func(h.Config) (h.Generator, error) { return dispatch{}, nil })
+	ac := auth.DefaultAuthConfig()
+	ac.SecurityEnabled = true
+	ac.JWTSecret = make([]byte, 48)
+	_, e = rand.Read(ac.JWTSecret)
+	must(e)
+	st := storage.NewMemoryEngine()
+	defer st.Close()
+	a, e := auth.NewAuthenticator(ac, st)
+	must(e)
+	login := func(name string, role auth.Role) string {
+		var b [20]byte
+		_, err := rand.Read(b[:])
+		must(err)
+		pass := fmt.Sprintf("Tr!9%x", b)
+		_, err = a.CreateUser(ctx, name, pass, []auth.Role{role})
+		must(err)
+		t, _, err := a.Authenticate(ctx, name, pass, "127.0.0.1", "dials")
+		must(err)
+		return t.AccessToken
+	}
+	read, write := login("reviewer", auth.RoleViewer), login("importer", auth.RoleAdmin)
+	conf := server.DefaultConfig()
+	conf.Port = 0
+	conf.Address = "127.0.0.1"
+	conf.BoltEnabled = false
+	conf.PluginsDir = ""
+	conf.HeimdallPluginsDir = filepath.Join(root, "plugins")
+	flags := config.LoadDefaults().Features
+	// Accommodate the single corpus import through Bifrost's request validator.
+	flags.HeimdallMaxContextTokens = 262144
+	flags.HeimdallContextSize = 262144
+	flags.HeimdallMaxUserTokens = 240000
+	flags.HeimdallEnabled = true
+	flags.HeimdallProvider = "dials"
+	flags.HeimdallModel = "dials"
+	flags.HeimdallMCPEnable = false
+	flags.SearchRerankEnabled = false
+	conf.Features = &flags
+	srv, e := server.New(db, a, conf)
+	must(e)
+	must(srv.Start())
+	defer func() { must(srv.Stop(ctx)) }()
+	url := "http://" + srv.Addr() + "/api/bifrost/chat/completions"
+	path := filepath.Join(root, run)
+	must(os.MkdirAll(path, 0700))
+	for t := time.Now(); ; time.Sleep(50 * time.Millisecond) {
+		if _, ok := h.GetHeimdallAction("heimdall_hugmun_generate"); ok {
+			if p, ok := h.GetSubsystemManager().GetPlugin("dials"); ok && p.Status() == h.StatusRunning {
+				break
+			}
+		}
+		if time.Since(t) > 10*time.Second {
+			panic(fmt.Sprint(h.ListHeimdallActions()))
+		}
+	}
+	client := http.Client{Timeout: 150 * time.Second}
+	invoke := func(label, arm string, params row, token string) (row, error) {
+		msg, err := json.Marshal(row{"arm": arm, "params": params})
+		must(err)
+		body, err := json.Marshal(row{"model": "dials", "stream": false, "messages": []row{{"role": "user", "content": "DIAL " + string(msg)}}})
+		must(err)
+		req, err := http.NewRequest("POST", url, bytes.NewReader(body))
+		must(err)
+		req.Header.Set("Content-Type", "application/json")
+		if token != "" {
+			req.Header.Set("Authorization", "Bearer "+token)
+		}
+		res, err := client.Do(req)
+		must(err)
+		defer res.Body.Close()
+		b, err := io.ReadAll(res.Body)
+		must(err)
+		fmt.Println("HTTP", res.StatusCode, arm, label, len(b))
+		if label != "" {
+			must(os.WriteFile(filepath.Join(path, label+".http.json"), b, 0600))
+		}
+		if res.StatusCode != 200 {
+			return nil, fmt.Errorf("HTTP %d", res.StatusCode)
+		}
+		var wire struct {
+			Choices []struct{ Message struct{ Content string } }
+		}
+		must(json.Unmarshal(b, &wire))
+		var out row
+		err = json.Unmarshal([]byte(strings.TrimSpace(wire.Choices[0].Message.Content)), &out)
+		if err != nil {
+			return nil, err
+		}
+		if out["error"] != nil {
+			return nil, fmt.Errorf("%v", out["error"])
+		}
+		if label != "" {
+			must(os.WriteFile(filepath.Join(path, label+".json"), []byte(wire.Choices[0].Message.Content), 0600))
+		}
+		return out, nil
+	}
+	if _, err := invoke("", "search", row{"question": questions[0]}, ""); err == nil || err.Error() != "HTTP 401" {
+		panic(fmt.Sprintf("anonymous boundary %v", err))
+	}
+	if _, err := invoke("denial", "ingest", row{"messages": items[:1]}, read); err == nil || err.Error() != "caller denied" {
+		panic(fmt.Sprintf("write boundary %v", err))
+	}
+	_, e = invoke("import", "ingest", row{"messages": items}, write)
+	must(e)
+	if control != "" {
+		attest(ctx, db, control)
+	}
+	must(db.BuildSearchIndexes(ctx))
+	for i, q := range questions {
+		if len(os.Args) > 4 && os.Args[4] == "probe" && i != 0 {
+			continue
+		}
+		if when == "arrival" && items[i].(row)["seq"].(int) != cutoff {
+			continue
+		}
+		label := fmt.Sprintf("%s-%02d", when, i)
+		if filter := os.Getenv("DIAL_CASE"); filter != "" && filter != label {
+			continue
+		}
+		var rows string
+		params := row{"question": q, "cutoff": cutoff}
+		for _, arm := range strings.Split(os.Getenv("DIAL_ARMS"), ",") {
+			result, err := invoke(label+"-"+arm, arm, params, read)
+			must(err)
+			if arm == "search" {
+				continue
+			}
+			raw, err := json.Marshal(result["final"].(row)["rows"])
+			must(err)
+			if rows != "" && rows != string(raw) {
+				panic("different evidence")
+			}
+			rows = string(raw)
+			params["compare"] = fmt.Sprintf("%x", sha256.Sum256(raw))
+		}
+		fmt.Println("DONE", run, when, i)
+	}
+}
+
+// Existing two-state control from heimdall-assistant/demo. The active
+// source also attests the structured value required by live generation.
+// This fixture is isolated from both report corpora.
+func attest(ctx context.Context, db *nornicdb.DB, state string) {
+	store := db.GetStorage()
+	node := func(id, label string, p row) {
+		p["key"] = id
+		_, e := store.CreateNode(ctx, &storage.Node{ID: storage.NodeID(id), Labels: []string{label}, Properties: p})
+		must(e)
+	}
+	edge := func(a, kind, b string, p row) {
+		must(store.CreateEdge(ctx, &storage.Edge{ID: storage.EdgeID(a + kind + b), StartNode: storage.NodeID(a), Type: kind, EndNode: storage.NodeID(b), Properties: p}))
+	}
+	node("alias", "Alias", row{"term": "opal crane"})
+	node("subject", "Entity", row{"kind": "hoists", "title": "Bay 47"})
+	edge("alias", "DENOTES", "subject", nil)
+	node("lane", "Lane", row{})
+	edge("subject", "TRACK", "lane", row{"validFrom": "2001-01-01", "validTo": "2099-01-01"})
+	for i, id := range []string{"first", "second"} {
+		a, b := []string{"2001-01-01", "2024-06-01"}[i], []string{"2024-06-01", "2099-01-01"}[i]
+		value := []string{"inspection", state}[i]
+		node(id, "Claim", row{"since": a, "until": b, "state": value, "title": "observation", "content": "observation"})
+		node("receipt"+id, "Evidence", row{"content": "Operator entered " + value, "state": value})
+		edge(id, "SUPPORTED_BY", "receipt"+id, nil)
+		edge("lane", "TRACK", id, row{"validFrom": a, "validTo": b})
+	}
+	edge("subject", "START", "first", nil)
+	edge("first", "NEXT", "second", nil)
+}
