@@ -6,6 +6,8 @@ These working notes are separate from [TJ Sweet’s manuscript](../../archive/no
 
 ## Current experiments
 
+[Subjects and separate discussion and occurrence dates](subject-clocks/README.md) · 21 December 2026 · 1,694/1,733 complete lists. A broad comparison reached 1,707 and read most of the history. No independent date gain on BEAM.
+
 [Reading between event mentions](event-bridges/README.md) · 21 December 2026 · Six extra ordering lists, 1,691/1,733 overall. Complete conversation sections reached 1,692. Fourteen remaining ordering misses involved a date range.
 
 [Unlimited evidence retrieval](open-evidence/README.md) · 21 December 2026 · Keeping earlier results and following links recovered 217 complete lists. 1,683/1,733 complete, with 1,130 whole histories across 2,000 requests.
