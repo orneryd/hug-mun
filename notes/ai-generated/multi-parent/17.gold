@@ -1,0 +1,61 @@
+[
+  {
+    "ids": [
+      "u61"
+    ],
+    "why": "u61 gives the filters and trial length."
+  },
+  {
+    "ids": [
+      "a260"
+    ],
+    "why": "a260 contains the proposed dates and illustrative selection."
+  },
+  {
+    "ids": [
+      "u167"
+    ],
+    "why": "u167 reports both savings."
+  },
+  {
+    "ids": [
+      "u247"
+    ],
+    "why": "u247 identifies both platforms and compares the budgets."
+  },
+  {
+    "ids": [
+      "u71",
+      "u129",
+      "u203",
+      "u267"
+    ],
+    "why": "u71 quantifies the training decision. u129 reports the review speed gain. u203 gives the assistant role and terms. u267 records the November output and time."
+  },
+  {
+    "ids": [
+      "u49",
+      "u169",
+      "u105",
+      "u255"
+    ],
+    "why": "u49 states the original hours goal. u169 dates the actual reduction and reallocation. u105 gives the earlier evening boundary. u255 gives the launch week agreement."
+  },
+  {
+    "ids": [
+      "u199",
+      "u243",
+      "u249"
+    ],
+    "why": "u199 explains the priority shift and postponement. u243 specifies the promotion blocks and release target. u249 reports the review recommendation."
+  },
+  {
+    "ids": [
+      "u109",
+      "u177",
+      "u225",
+      "u273"
+    ],
+    "why": "u109 covers the casting dinner. u177 gives the filming outing expense. u225 records the team celebration cost. u273 identifies the planned family budget."
+  }
+]

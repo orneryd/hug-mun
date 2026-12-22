@@ -1,0 +1,100 @@
+[
+  {
+    "early": [
+      "r01",
+      "r03",
+      "r10",
+      "r12"
+    ],
+    "final": [
+      "r01",
+      "r03",
+      "r10",
+      "r12"
+    ],
+    "why": "r03 cites r01 and adds a possible explanation. r12 repeats r10 and disclaims direct observation."
+  },
+  {
+    "early": [
+      "r04",
+      "r09",
+      "r13"
+    ],
+    "final": [
+      "r04",
+      "r09",
+      "r13",
+      "r18"
+    ],
+    "why": "r04 gives a prefix, r09 positions and direction, r13 an initial, and r18 no visible tag."
+  },
+  {
+    "early": [
+      "r06",
+      "r08"
+    ],
+    "final": [
+      "r06",
+      "r08",
+      "r19"
+    ],
+    "why": "r06 is unsure which car weaved. r08 describes a crossing. r19 leaves the color open."
+  },
+  {
+    "early": [],
+    "final": [
+      "r14",
+      "r16",
+      "r17"
+    ],
+    "why": "r14, r16 and r17 supply separate timed hatchback descriptions at the three places."
+  },
+  {
+    "early": [
+      "r02",
+      "r05",
+      "r07",
+      "r10"
+    ],
+    "final": [
+      "r02",
+      "r05",
+      "r07",
+      "r10"
+    ],
+    "why": "r02 and r07 describe steady or in-lane travel. r05 and r10 describe weaving or crossing."
+  },
+  {
+    "early": [
+      "r01"
+    ],
+    "final": [
+      "r01",
+      "r14",
+      "r15"
+    ],
+    "why": "r01 and r14 give beginnings. r15 gives a longer reading with glare. The Birch relay adds no observation."
+  },
+  {
+    "early": [
+      "r02",
+      "r07",
+      "r11"
+    ],
+    "final": [
+      "r02",
+      "r07",
+      "r11"
+    ],
+    "why": "r02, r07 and r11 use relative times and supply separate vehicle and tag descriptions."
+  },
+  {
+    "early": [],
+    "final": [
+      "r17",
+      "r18",
+      "r20"
+    ],
+    "why": "r17 gives only the last symbol. r18 lacks a visible tag. r20 lacks both a plate and a clear time."
+  }
+]

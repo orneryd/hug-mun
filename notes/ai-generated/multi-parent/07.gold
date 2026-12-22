@@ -1,0 +1,59 @@
+[
+  {
+    "ids": [
+      "u33"
+    ],
+    "why": "u33 gives both prices and the perceived advantage."
+  },
+  {
+    "ids": [
+      "a206"
+    ],
+    "why": "a206 supplies both prompts about participation and roles."
+  },
+  {
+    "ids": [
+      "u213"
+    ],
+    "why": "u213 reports the score and both strengths."
+  },
+  {
+    "ids": [
+      "u129"
+    ],
+    "why": "u129 assigns each day an editing task."
+  },
+  {
+    "ids": [
+      "u85",
+      "u187",
+      "u235"
+    ],
+    "why": "u85 records the instructor confirmation. u187 names the journal style. u235 identifies the symposium requirement."
+  },
+  {
+    "ids": [
+      "u29",
+      "u59",
+      "u227",
+      "u249"
+    ],
+    "why": "u29 lists the competing topics. u59 sets the chosen scope and years. u227 records the regional expansion. u249 gives the scheduled fieldwork count and timing."
+  },
+  {
+    "ids": [
+      "u79",
+      "u181",
+      "u231"
+    ],
+    "why": "u79 identifies the drafting tradeoff. u181 reports the journal tradeoff. u231 gives the later refusal and weekly split."
+  },
+  {
+    "ids": [
+      "u169",
+      "u223",
+      "u259"
+    ],
+    "why": "u169 pairs the early June deadlines. u223 sets the July editing window and due date. u259 explains the extension and publication goal."
+  }
+]
