@@ -11,9 +11,16 @@ baseline = runpy.run_path(str(Path(__file__).resolve().parents[1] / "blind-stori
 
 
 def prepare(writer, grade, out, plans):
-    for pair, src in [(("08", "13"), writer), (("01", "02"), study/"dual-paths")]:
+    sources = [(("01", "02"), study / "dual-paths")]
+    fresh = ("08","13")
+    if (writer/"07.questions").exists():
+        fresh = ("07","17")
+        sources.append((("08","13"), study/"activity-tree"))
+    sources.append((fresh,writer))
+    fixed = {n: src for pair, src in sources for n in pair if pair != fresh}
+    for pair, src in sources:
         baseline["prepare"](src, grade, out, pair)
-    for n in ("08", "13", "fiction", "01", "02"):
+    for n in (*fresh, "fiction", *fixed):
         base = out / (n if n == "fiction" else "100K-"+n)
         if n == "fiction":
             texts = json.loads((writer/"fiction.questions").read_text())
@@ -27,10 +34,10 @@ def prepare(writer, grade, out, plans):
         else:
             texts = json.loads(base.with_suffix(".questions").read_text())
         if plans is None:
-            if n not in ("01", "02"):
+            if n not in fixed:
                 (out / (n+".txt")).write_text("".join(f"{i+1} {q}\n" for i,q in enumerate(texts)))
             continue
-        routes = json.loads(((study/"dual-paths" if n in ("01","02") else plans)/(n+".json")).read_text())
+        routes = json.loads((fixed.get(n, plans)/(n+".json")).read_text())
         queries = []
         for i,(text, row) in enumerate(zip(texts, routes, strict=True)):
             assert row["id"] == i+1 and set(row) == {"id","parts","intents","days"}

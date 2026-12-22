@@ -8,6 +8,8 @@ test "$(git -C "$STORY_DB" rev-parse HEAD^{tree})" = 7312dfb63eba3853fd43f4677fe
 git -C "$STORY_DB" diff --quiet HEAD --
 export NORNICDB_EXPERIMENTAL_GUIDED_TRAVERSAL_ENABLED=true NORNICDB_VECTOR_CPU_BRUTE_MAX_N=1000
 export GOWORK=off GOMAXPROCS=3 TREE_RUN=1
+extra=()
+if [[ ${MULTI_RUN:-} = 1 ]]; then extra=(01 02 07 08 13 17); fi
 labels="$STORY_GRADE"
 overlay="${TREE_OVERLAY:-}"
 unset STORY_GRADE TREE_OVERLAY
@@ -18,14 +20,14 @@ if [ "${1:-}" = embed ]; then
   exit
 fi
 capture() {
-  go test "${args[@]}" "$@" -run '^TestTree(Search|Votes|Namesakes)$|^TestStory$/^fiction$' -v ./storykeys
+  go test "${args[@]}" "$@" -run '^TestTree(Search|Votes|Namesakes|Independent)$|^TestStory$/^fiction$' -v ./storykeys
 }
 score() {
   STORY_GRADE="$1" go test "${args[@]}" "${@:2}" -run '^TestTreeScore$' ./storykeys
 }
 capture
 (cd "$STORY_DIR" && shasum -a 256 [AB]*.tree fiction.{answers,search,admitted} fiction.*.rows > tree.sha256)
-python3 ../scripts/activity-tree/versions.py "$labels" "${overlay:?corrected rubric root}" "$STORY_DIR/../corrected" > "$STORY_DIR/versions.json"
+python3 ../scripts/activity-tree/versions.py "$labels" "${overlay:?corrected rubric root}" "$STORY_DIR/../corrected" "${extra[@]}" > "$STORY_DIR/versions.json"
 score "$labels"
 cp "$STORY_DIR/tree.json" "$STORY_DIR/original.json"
 score "$STORY_DIR/../corrected"

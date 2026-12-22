@@ -5,10 +5,10 @@ import sys
 from pathlib import Path
 
 
-def convert(original, overlay, dest):
+def convert(original, overlay, dest, histories=("01", "02", "08", "13")):
     dest.mkdir(exist_ok=True)
     hashes = {}
-    for suffix in ("01", "02", "08", "13"):
+    for suffix in histories:
         name = "100K-" + suffix
         source = (original / (name+".json")).read_bytes()
         corrected = (overlay / name / "rubrics.json").read_bytes()
@@ -29,4 +29,4 @@ def convert(original, overlay, dest):
 
 
 if __name__ == "__main__":
-    convert(*map(Path, sys.argv[1:]))
+    convert(*map(Path, sys.argv[1:4]), **({"histories": sys.argv[4:]} if len(sys.argv)>4 else {}))

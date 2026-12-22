@@ -19,7 +19,18 @@ MATCH (a)-[:PART_OF]->(p:Endeavor)
 WHERE m.key IN $keys RETURN p.key AS parent, m.key AS source`
 const childKeys = `MATCH (a:Topic)-[:PART_OF]->(p:Endeavor) WHERE p.key = $parent RETURN a.key AS activity ORDER BY activity`
 
+const multiStudy = "../../notes/ai-generated/multi-parent"
+
+func panels() []string {
+	names := []string{"08", "13", "fiction19", "fiction26", "01", "02"}
+	if os.Getenv("MULTI_RUN") == "1" {
+		names = append(names, "07", "17")
+	}
+	return names
+}
+
 type treeRead struct {
+	Votes           []string `json:",omitempty"` // one per aspect, empty on abstention
 	Bodies          map[string][]string
 	Selected        string
 	Children, Empty int
@@ -168,13 +179,7 @@ func (g *graph) treeSearch(q dialQuery, rows []passage, fetch func([]any) []stri
 		return ks
 	}
 	seeds := keys(d.Bodies["split"])
-	votes := g.run(parentVotes, props{"keys": seeds})
-	for _, r := range votes {
-		if !slices.Contains(seeds, r[1]) {
-			panic("vote outside seeds")
-		}
-	}
-	p := dominant(votes)
+	p := g.pick(seeds)
 	boundary, all, n := g.expandParent(p, keys(d.Bodies["primary"]), parents)
 	result := treeRead{Selected: p, Children: n, Empty: d.Empty, Bodies: map[string][]string{
 		"six": d.Bodies["six"], "dials": d.Bodies["primary"], "tree": fetch(boundary), "all": fetch(all),
@@ -184,6 +189,9 @@ func (g *graph) treeSearch(q dialQuery, rows []passage, fetch func([]any) []stri
 		if len(result.Bodies[arm]) != stride*len(boundary) {
 			panic("different volume")
 		}
+	}
+	if os.Getenv("MULTI_RUN") == "1" {
+		g.extend(&result, q, parents, seeds, boundary, all, fetch, stride)
 	}
 	return result
 }
@@ -234,7 +242,11 @@ func treeInputs(t *testing.T, dir, panel string) ([]passage, []report, map[strin
 		panel = panel[:1] + name
 	}
 	rows := sources(dir, name)
-	rs := readFacets(t, treeStudy, panel, rows, nil, fiction)
+	study := treeStudy
+	if suffix == "07" || suffix == "17" {
+		study = multiStudy
+	}
+	rs := readFacets(t, study, panel, rows, nil, fiction)
 	if suffix == "fiction19" {
 		rows = slices.DeleteFunc(rows, func(p passage) bool { return p.Tick > 19 })
 		rs = slices.DeleteFunc(rs, func(r report) bool { return r.Passage.Tick > 19 })
@@ -261,7 +273,7 @@ func TestTreeSearch(t *testing.T) {
 	if dir == "" || os.Getenv("TREE_RUN") != "1" {
 		t.Skip("requires frozen inputs")
 	}
-	for _, suffix := range []string{"08", "13", "fiction19", "fiction26", "01", "02"} {
+	for _, suffix := range panels() {
 		name := "100K-" + suffix
 		if strings.HasPrefix(suffix, "fiction") {
 			name = "fiction"

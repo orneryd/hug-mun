@@ -14,11 +14,15 @@ func hierarchyLabels(dir, grade, n string, qs []dialQuery) [][]string {
 	for _, q := range qs {
 		texts = append(texts, q.Question)
 	}
+	study := treeStudy
+	if n == "07" || n == "17" || (strings.HasPrefix(n, "fiction") && os.Getenv("MULTI_RUN") == "1") {
+		study = multiStudy
+	}
 	if strings.HasPrefix(n, "fiction") {
 		var held []string
 		var gold []struct{ Early, Final []string }
-		load(treeStudy, "fiction.questions", &held)
-		load(treeStudy, "fiction.gold", &gold)
+		load(study, "fiction.questions", &held)
+		load(study, "fiction.gold", &gold)
 		if len(gold) != 8 || !slices.Equal(texts, held) {
 			panic("fiction drift")
 		}
@@ -32,7 +36,6 @@ func hierarchyLabels(dir, grade, n string, qs []dialQuery) [][]string {
 		}
 		return needs
 	}
-	study := treeStudy
 	if n == "01" || n == "02" {
 		study = dual
 	}
@@ -48,13 +51,25 @@ func (b blindCounts) scoreTree(group string, i int, r treeRead, need []string) {
 	if r.Selected == "" {
 		paths["noParent"]++
 	}
-	if len(r.Bodies) != 6 {
+	arms := 6
+	if os.Getenv("MULTI_RUN") == "1" {
+		arms = 10
+		row["parents"] = len(r.selection())
+	}
+	if len(r.Bodies) != arms {
 		panic("missing arm")
 	}
 	primary := r.Bodies["tree"]
 	for k, ids := range r.Bodies {
 		m := b.get(group + "/" + k)
 		m.measure(ids, need, false)
+		if arms == 10 && complete(r.Bodies["multi"], need) != complete(ids, need) {
+			if complete(ids, need) {
+				m["multiLosses"]++
+			} else {
+				m["multiWins"]++
+			}
+		}
 		one := tally{}
 		one.measure(ids, need, false)
 		row[k] = one["hits"]
@@ -75,7 +90,7 @@ func TestTreeScore(t *testing.T) {
 		t.Skip("grade after capture")
 	}
 	b := blindCounts{map[string]tally{}, map[string][]tally{}}
-	for _, n := range []string{"08", "13", "fiction19", "fiction26", "01", "02"} {
+	for _, n := range panels() {
 		name := "100K-" + n
 		fiction := strings.HasPrefix(n, "fiction")
 		if fiction {
@@ -120,9 +135,23 @@ func TestTreeScore(t *testing.T) {
 					}
 					pop = "legacy"
 				}
+				multi := os.Getenv("MULTI_RUN") == "1"
+				if multi && (n == "08" || n == "13") {
+					if i < 8 {
+						pop = "prior"
+					} else {
+						pop = "priorReplay"
+					}
+				}
 				path := pop + "/" + who
 				checks := b.get(path + "/audit")
 				checks["requests"]++
+				if multi {
+					if len(r.Votes) != len(qs[i].Parts) {
+						t.Fatal("missing aspect votes")
+					}
+					r.auditMulti(checks, need[i], owner)
+				}
 				checks["emptyWalks"] += r.Empty
 				if r.Selected == "" {
 					checks["noParent"]++
@@ -153,6 +182,9 @@ func TestTreeScore(t *testing.T) {
 				if len(need[i]) == 0 {
 					if fiction {
 						checks["unknown"]++
+						if multi {
+							checks["unknownMultiCandidates"] += len(r.Bodies["multi"])
+						}
 						checks["unknownCandidates"] += len(r.Bodies["tree"])
 					} else if pop == "fresh" {
 						t.Fatal("empty fresh target")

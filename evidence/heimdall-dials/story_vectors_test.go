@@ -36,7 +36,11 @@ func TestTreeVectors(t *testing.T) {
 	if os.Getenv("TREE_RUN") != "1" {
 		t.Skip("requires frozen inputs")
 	}
-	storyVectors(t, "100K-01", "100K-02", "100K-08", "100K-13", "fiction")
+	scopes := []string{"100K-01", "100K-02", "100K-08", "100K-13", "fiction"}
+	if os.Getenv("MULTI_RUN") == "1" {
+		scopes = append(scopes, "100K-07", "100K-17")
+	}
+	storyVectors(t, scopes...)
 }
 
 func storyVectors(t *testing.T, histories ...string) {
