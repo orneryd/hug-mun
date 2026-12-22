@@ -1,0 +1,52 @@
+{
+  "A05": {
+    "same": 28,
+    "empty": 2,
+    "walks": 56,
+    "missed": [
+      {
+        "question": 6,
+        "source": "u133",
+        "topic": "conditional_probability",
+        "seeded": [
+          "birthday_paradox",
+          "event_rules",
+          "probability_progress",
+          "simple_probability"
+        ],
+        "in_equal": true
+      }
+    ]
+  },
+  "B05": {
+    "same": 28,
+    "empty": 2,
+    "walks": 56,
+    "missed": [
+      {
+        "question": 6,
+        "source": "u133",
+        "topic": "conditional_probability",
+        "seeded": [
+          "joint_probability",
+          "probability_basics",
+          "probability_progress",
+          "probability_puzzles"
+        ],
+        "in_equal": true
+      }
+    ]
+  },
+  "A14": {
+    "same": 28,
+    "empty": 1,
+    "walks": 56,
+    "missed": []
+  },
+  "B14": {
+    "same": 28,
+    "empty": 2,
+    "walks": 56,
+    "missed": []
+  }
+}
