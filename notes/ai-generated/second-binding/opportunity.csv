@@ -1,0 +1,11 @@
+kind,n,incomplete,missing,user,reply,eligible,under_cap,fits,proposed,proposed_under_cap,proposed_fits,single_gap,single_eligible,single_fit,single_under_cap,single_user,single_user_under_cap,single_user_room,single_fits_empty_page,single_proposed,single_proposed_fit
+all,1733,267,2249,765,1484,1362,50,5,5,2,0,66,38,0,4,25,25,0,66,1,0
+contradiction_resolution,196,1,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+event_ordering,191,45,587,587,0,0,0,0,0,0,0,10,0,0,0,10,10,0,10,0,0
+information_extraction,194,21,33,3,30,28,2,1,1,1,0,14,13,0,1,0,0,0,14,1,0
+instruction_following,198,4,5,5,0,0,0,0,0,0,0,3,0,0,0,3,3,0,3,0,0
+knowledge_update,189,1,1,1,0,0,0,0,0,0,0,1,0,0,0,1,1,0,1,0,0
+multi_session_reasoning,193,32,88,10,78,73,4,0,0,0,0,15,12,0,1,1,1,0,15,0,0
+preference_following,195,6,8,8,0,0,0,0,0,0,0,4,0,0,0,4,4,0,4,0,0
+summarization,180,143,1496,124,1372,1258,44,4,4,1,0,13,13,0,2,0,0,0,13,0,0
+temporal_reasoning,197,14,29,25,4,3,0,0,0,0,0,6,0,0,0,6,6,0,6,0,0

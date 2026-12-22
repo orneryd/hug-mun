@@ -1,0 +1,6 @@
+arm,triggered,no_match,offered,under_cap,blocked,added,removed,guided,bytes
+targeted,239,0,2136,22,238,1,0,0,1184
+rank_only,239,0,167157,225,173,66,0,22,74751
+question_only,239,210,122,2,29,0,0,0,0
+local_only,239,0,2136,22,238,1,0,0,1184
+swap,239,0,2136,22,229,10,9,0,15967

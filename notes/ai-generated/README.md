@@ -6,6 +6,8 @@ These working notes are separate from [TJ Sweet’s manuscript](../../archive/no
 
 ## Current experiments
 
+[Can a second read identify who did what?](second-binding/README.md) · 21 December 2026 · 36/36 on supplied event links. BEAM held at 1,466/1,733. None of the 66 one-source gaps could close with a reply appended to the full page.
+
 [Early event search and unresolved references](event-frontier/README.md) · 21 December 2026 · Matching a missing role recovered one citation over early fusion and completed no additional sets. The earlier 1,466 remains best.
 
 [English grammar versus spaCy](erg-reader/README.md) · 21 December 2026 · Both tied lexical retrieval. Six of 59 missing replies reached the four positions the parsers could reorder.

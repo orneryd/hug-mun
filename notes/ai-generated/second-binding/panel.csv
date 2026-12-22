@@ -1,0 +1,5 @@
+arm,n,exact,fields,unsupported,missed,conflicts
+none,36,4,24,0,32,0
+latest,36,16,44,8,16,0
+unscoped,36,0,0,24,32,0
+scoped,36,36,72,0,0,8

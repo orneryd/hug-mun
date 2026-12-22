@@ -1,0 +1,7 @@
+arm,scored,won,lost,won_with_reply,lost_with_reply,added_replies,lost_replies,added_reports,lost_reports,reserved_gains,orig_missed_replies
+tight,1733,1,0,1,0,3,2,0,0,3,1485
+targeted,1733,1,0,1,0,3,2,0,0,0,1485
+rank_only,1733,1,0,1,0,3,2,0,0,0,1485
+question_only,1733,1,0,1,0,3,2,0,0,0,1485
+local_only,1733,1,0,1,0,3,2,0,0,0,1485
+swap,1733,1,0,1,0,3,2,0,0,0,1485
