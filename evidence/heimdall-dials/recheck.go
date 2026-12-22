@@ -127,16 +127,7 @@ func (p *dials) recheck(c h.ActionContext, q string, out row) (row, error) {
 			return nil, e
 		}
 		// The generated search text is private, as are unverified drafts.
-		delete(extra, "question")
-		for _, w := range extraWalks(extra) {
-			delete(w["guided"].(call).Params["request"].(row), "query")
-		}
-		if v, ok := extra["initial"].(call); ok {
-			delete(v.Params["request"].(row), "query")
-		}
-		if v, ok := extra["direct"].(*call); ok && v != nil {
-			delete(v.Params, "terms")
-		}
+		redactQuery(extra)
 		out["extra"] = extra
 	}
 	if compete {
@@ -229,3 +220,15 @@ func (p *dials) recheck(c h.ActionContext, q string, out row) (row, error) {
 	return out, nil
 }
 func extraWalks(out row) []row { walks, _ := out["walks"].([]row); return walks }
+func redactQuery(extra row) {
+	delete(extra, "question")
+	for _, w := range extraWalks(extra) {
+		delete(w["guided"].(call).Params["request"].(row), "query")
+	}
+	if v, ok := extra["initial"].(call); ok {
+		delete(v.Params["request"].(row), "query")
+	}
+	if v, ok := extra["direct"].(*call); ok && v != nil {
+		delete(v.Params, "terms")
+	}
+}

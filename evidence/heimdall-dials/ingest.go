@@ -130,6 +130,13 @@ func (p *dials) ingest(c h.ActionContext) (*h.ActionResult, error) {
 				}
 				writes = append(writes, row{"kind": "fields", "statement": attach, "params": params, "rows": records})
 			}
+			if os.Getenv("DIAL_PARSE_FILE") != "" {
+				write, e := writeParse(s, key, texts[i])
+				if e != nil {
+					return nil, e
+				}
+				writes = append(writes, write)
+			}
 			if os.Getenv("DIAL_COMPETE") == "1" {
 				if a, ok := identify(key, text(d["speaker"]), text(texts[i]), n); ok {
 					a = resolve(a, histories[a.Slot])

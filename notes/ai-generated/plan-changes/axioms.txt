@@ -1,0 +1,11 @@
+'Plans.disjoint' depends on axioms: [propext]
+'Plans.correctionOnly' depends on axioms: [propext]
+'Plans.boundPrior' depends on axioms: [propext, Quot.sound]
+'Plans.movePreservesPrior' depends on axioms: [propext, Quot.sound]
+'Plans.moveEndsCurrent' depends on axioms: [propext, Quot.sound]
+'Plans.correctionRemoves' depends on axioms: [propext, Quot.sound]
+'Plans.noVisitFromAvailability' depends on axioms: [propext]
+'Plans.availabilityLeavesPlan' depends on axioms: [propext, Quot.sound]
+'Plans.evidencePreserved' depends on axioms: [propext, Quot.sound]
+'Plans.intactPrefix' depends on axioms: [propext, Quot.sound]
+'Plans.preservesComplete' does not depend on any axioms

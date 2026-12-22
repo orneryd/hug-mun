@@ -1,0 +1,13 @@
+{
+  "additionalReads": 72,
+  "calls": 111,
+  "emptyGuided": 6,
+  "emptyIntersection": 6,
+  "emptyOrder": 1,
+  "input": 437648,
+  "output": 27279,
+  "positive": 109,
+  "reasoning": 17845,
+  "searches": 112,
+  "walks": 223
+}

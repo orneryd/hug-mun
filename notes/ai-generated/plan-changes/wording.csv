@@ -1,0 +1,13 @@
+statement,head,actor,object,flags
+Mara rescheduled the appointment.,reschedule,Mara,appointment,
+Mara rescheduled the appointment. Does that work?,reschedule,Mara,appointment,
+"Mara rescheduled the appointment, does that work?",reschedule,Mara,appointment,question
+Is it true that Mara rescheduled the appointment?,reschedule,Mara,appointment,question embedded
+I corrected the address.,correct,I,address,
+I corrected the address. Does that work?,correct,I,address,
+"I corrected the address, does that work?",correct,I,address,question
+Is it true that I corrected the address?,correct,I,address,question embedded
+The mechanic postponed the repair.,postpone,mechanic,repair,
+The mechanic postponed the repair. Does that work?,postpone,mechanic,repair,
+"The mechanic postponed the repair, does that work?",postpone,mechanic,repair,question
+Is it true that The mechanic postponed the repair?,postpone,mechanic,repair,question embedded

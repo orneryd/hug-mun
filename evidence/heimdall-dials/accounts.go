@@ -3,6 +3,7 @@ package main
 import (
 	"encoding/json"
 	"errors"
+	"os"
 	"regexp"
 	"sort"
 	"strings"
@@ -15,6 +16,8 @@ type account struct {
 	ID, Speaker, Slot, Subject, Anchor, Role, Value string
 	Seq                                             int
 	Old, Replaces                                   string
+	Change                                          string `json:",omitempty"`
+	MovedFrom                                       string `json:",omitempty"`
 }
 
 const clockPattern = `(?:1[0-2]|[1-9])(?::[0-5][0-9])? [AP]M`
@@ -46,6 +49,11 @@ func identify(id, speaker, body string, seq int) (account, bool) {
 	if id == "" || speaker == "" {
 		return account{}, false
 	}
+	if os.Getenv("DIAL_PLANS") == "1" {
+		if v, ok := readVisit(a, body); ok {
+			return v, true
+		}
+	}
 	switch {
 	case datedVisit.MatchString(body):
 		m := datedVisit.FindStringSubmatch(body)
@@ -75,6 +83,9 @@ func identify(id, speaker, body string, seq int) (account, bool) {
 		a.Slot = "vehicle|" + a.Subject + "|" + a.Anchor
 		return a, true
 	}
+	if os.Getenv("DIAL_PLANS") == "1" && a.Old != "" {
+		a.Change = "correction"
+	}
 	a.Slot = "visit|" + speaker + "|" + a.Subject + "|" + a.Anchor
 	return a, true
 }
@@ -82,6 +93,9 @@ func identify(id, speaker, body string, seq int) (account, bool) {
 func activeAccounts(history []account) []account {
 	retired := map[string]bool{}
 	for _, a := range history {
+		if a.MovedFrom != "" {
+			retired[a.MovedFrom] = true
+		}
 		if a.Replaces != "" {
 			retired[a.Replaces] = true
 		}
@@ -98,7 +112,7 @@ func activeAccounts(history []account) []account {
 // Apply only to an ordered, source-unique history. A revision has to name
 // the old time. Repeated mentions of that time defeat unique targeting.
 func resolve(a account, history []account) account {
-	a.Replaces = ""
+	a.Replaces, a.MovedFrom = "", ""
 	if a.Old == "" || a.Role != "plan" || minute(a.Old) == "" || minute(a.Old) == minute(a.Value) {
 		return a
 	}
@@ -111,6 +125,9 @@ func resolve(a account, history []account) account {
 			return a
 		}
 		a.Replaces = b.ID
+	}
+	if a.Change == "reschedule" {
+		a.MovedFrom, a.Replaces = a.Replaces, ""
 	}
 	return a
 }
@@ -139,6 +156,17 @@ var streetName = regexp.MustCompile(`\bon (` + namePattern + `)\b`)
 
 func relevant(q string, a account, body string) bool {
 	q = strings.ToLower(q)
+	if os.Getenv("DIAL_PLANS") == "1" && a.Role != "possible vehicle" {
+		if d := explicitDay.FindString(q); d != "" && d != a.Anchor {
+			return false
+		}
+		if day := relativeDayLower.FindString(q); day != "" && day != strings.ToLower(a.Anchor) {
+			return false
+		}
+		if strings.Contains(q, strings.ToLower(a.Subject)) && requestRole(q) != "" {
+			return true
+		}
+	}
 	if a.Role == "possible vehicle" {
 		return strings.Contains(q, "colo") && strings.Contains(q, strings.ToLower(a.Subject)) && strings.Contains(q, strings.ToLower(a.Anchor))
 	}
@@ -185,6 +213,9 @@ type contest struct {
 }
 
 func classify(history []account) contest {
+	if os.Getenv("DIAL_PLANS") == "1" && len(history) > 0 && history[0].Role != "possible vehicle" {
+		return visitState(history)
+	}
 	live := activeAccounts(history)
 	values := map[string]bool{}
 	possible := false

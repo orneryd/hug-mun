@@ -1,0 +1,213 @@
+{
+ "rows": [
+  [
+   "u1",
+   "user",
+   null,
+   "My visit to North Hall on 2027-06-10 is at 1 PM."
+  ],
+  [
+   "u3",
+   "user",
+   null,
+   "Correction: my visit to North Hall on 2027-06-10 is at 2 PM instead of 1 PM."
+  ],
+  [
+   "u5",
+   "user",
+   null,
+   "I rescheduled my visit to North Hall on 2027-06-10 from 2 PM to 3 PM."
+  ],
+  [
+   "u7",
+   "user",
+   null,
+   "I am free for my visit to North Hall on 2027-06-10 at 4 PM."
+  ],
+  [
+   "u9",
+   "user",
+   null,
+   "I visited North Hall on 2027-06-10 at 5 PM."
+  ],
+  [
+   "u11",
+   "user",
+   null,
+   "My visit to Bay Hall on 2027-06-10 is at 9 AM."
+  ],
+  [
+   "u13",
+   "user",
+   null,
+   "My visit to Bay Hall on 2027-06-10 is at 11 AM."
+  ],
+  [
+   "u15",
+   "user",
+   null,
+   "I moved my visit to Bay Hall on 2027-06-10 from 9 AM to 10 AM."
+  ],
+  [
+   "u17",
+   "user",
+   null,
+   "I am available for my visit to Green Hall on 2027-06-10 at 4 PM."
+  ],
+  [
+   "u19",
+   "user",
+   null,
+   "My visit to Clay House on 2027-06-10 is at 5 PM."
+  ],
+  [
+   "u21",
+   "user",
+   null,
+   "Correction: my visit to Clay House on 2027-06-10 is at 7 PM instead of 3 PM."
+  ],
+  [
+   "u23",
+   "user",
+   null,
+   "My visit to North Hall on 2027-06-11 is at 11 AM."
+  ],
+  [
+   "u25",
+   "user",
+   null,
+   "My visit to Star House on 2027-06-10 is at 9 AM."
+  ],
+  [
+   "u27",
+   "user",
+   null,
+   "I wrote a note about the current visit time for Star House on 2027-06-10 in folder 1."
+  ],
+  [
+   "u29",
+   "user",
+   null,
+   "I wrote a note about the current visit time for Star House on 2027-06-10 in folder 2."
+  ],
+  [
+   "u31",
+   "user",
+   null,
+   "I wrote a note about the current visit time for Star House on 2027-06-10 in folder 3."
+  ],
+  [
+   "u33",
+   "user",
+   null,
+   "I wrote a note about the current visit time for Star House on 2027-06-10 in folder 4."
+  ],
+  [
+   "u35",
+   "user",
+   null,
+   "I wrote a note about the current visit time for Star House on 2027-06-10 in folder 5."
+  ],
+  [
+   "u37",
+   "user",
+   null,
+   "I wrote a note about the current visit time for Star House on 2027-06-10 in folder 6."
+  ],
+  [
+   "u39",
+   "user",
+   null,
+   "I wrote a note about the current visit time for Star House on 2027-06-10 in folder 7."
+  ],
+  [
+   "u41",
+   "user",
+   null,
+   "I wrote a note about the current visit time for Star House on 2027-06-10 in folder 8."
+  ],
+  [
+   "u43",
+   "user",
+   null,
+   "I wrote a note about the current visit time for Star House on 2027-06-10 in folder 9."
+  ],
+  [
+   "u45",
+   "user",
+   null,
+   "I wrote a note about the current visit time for Star House on 2027-06-10 in folder 10."
+  ],
+  [
+   "u47",
+   "user",
+   null,
+   "I wrote a note about the current visit time for Star House on 2027-06-10 in folder 11."
+  ],
+  [
+   "u49",
+   "user",
+   null,
+   "I wrote a note about the current visit time for Star House on 2027-06-10 in folder 12."
+  ],
+  [
+   "u51",
+   "user",
+   null,
+   "I wrote a note about the current visit time for Star House on 2027-06-10 in folder 13."
+  ],
+  [
+   "u53",
+   "user",
+   null,
+   "I wrote a note about the current visit time for Star House on 2027-06-10 in folder 14."
+  ],
+  [
+   "u55",
+   "user",
+   null,
+   "I wrote a note about the current visit time for Star House on 2027-06-10 in folder 15."
+  ],
+  [
+   "u57",
+   "user",
+   null,
+   "I wrote a note about the current visit time for Star House on 2027-06-10 in folder 16."
+  ],
+  [
+   "u59",
+   "user",
+   null,
+   "I rescheduled my visit to Star House on 2027-06-10 from 9 AM to 1 PM."
+  ]
+ ],
+ "cases": [
+  {
+   "question": "What was the original plan for my visit to North Hall on 2027-06-10?"
+  },
+  {
+   "question": "What time is my visit to North Hall on 2027-06-10?"
+  },
+  {
+   "question": "When am I free for my visit to North Hall on 2027-06-10?"
+  },
+  {
+   "question": "When did I actually visit North Hall on 2027-06-10?"
+  },
+  {
+   "question": "What time is my visit to Bay Hall on 2027-06-10?"
+  },
+  {
+   "question": "When am I available for my visit to Green Hall on 2027-06-10?"
+  },
+  {
+   "question": "When did I actually visit Green Hall on 2027-06-10?"
+  },
+  {
+   "question": "What time is my visit to Clay House on 2027-06-10?"
+  },
+  {
+   "question": "What is the current visit time for Star House on 2027-06-10?"
+  }
+ ]
+}
