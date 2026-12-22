@@ -1,0 +1,16 @@
+stage,arm,views,with_peer,peer_count,changed_fields,closed,premature,bytes_to_peers,available_bytes,other_before
+arrival,dynamic,18,15,49,12,1,1,15786,17269,60
+arrival,frozen,18,15,49,12,1,1,16003,17269,62
+arrival,lexical,18,15,49,12,1,1,16154,17269,63
+arrival,neighbors,18,15,49,12,1,1,16003,17269,62
+arrival,no_guide,18,15,49,12,1,1,14341,17269,46
+final,dynamic,18,18,98,24,7,7,29822,31949,129
+final,frozen,18,18,98,24,7,7,30039,31949,131
+final,lexical,18,18,98,25,7,7,29822,31949,129
+final,neighbors,18,18,98,24,7,7,30039,31949,131
+final,no_guide,18,18,98,22,7,7,28399,31949,116
+later31,dynamic,18,18,98,24,7,7,29822,31949,129
+later31,frozen,18,18,98,24,7,7,30039,31949,131
+later31,lexical,18,18,98,25,7,7,29822,31949,129
+later31,neighbors,18,18,98,24,7,7,30039,31949,131
+later31,no_guide,18,18,98,22,7,7,28399,31949,116

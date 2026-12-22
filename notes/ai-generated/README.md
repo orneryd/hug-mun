@@ -6,6 +6,8 @@ These working notes are separate from [TJ Sweet’s manuscript](../../archive/no
 
 ## Current experiments
 
+[Reading for unresolved event fields](progressive-fields/README.md) · 22 December 2026 · All 1,707 complete lists survived exhaustive reading. Stopping at the first candidate for every requested field would have lost 923.
+
 [Matching retrieval volume](matched-volume/README.md) · 21 December 2026 · Broad topic search completed 17/19 ordering lists with date ranges. Equal-count swaps completed 11. Four neighboring exchanges kept every complete list but lost two individual citations.
 
 [Subjects and separate discussion and occurrence dates](subject-clocks/README.md) · 21 December 2026 · 1,694/1,733 complete lists. A broad comparison reached 1,707 and read most of the history. No independent date gain on BEAM.
