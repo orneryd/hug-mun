@@ -1,0 +1,92 @@
+[
+  {
+    "id": 1,
+    "parts": [
+      "calls explicitly repeating reports about Birch or Depot",
+      "original report behind each repeated call"
+    ],
+    "intents": [
+      "occurrence"
+    ],
+    "days": []
+  },
+  {
+    "id": 2,
+    "parts": [
+      "each firsthand Birch witness’s hatchback color description",
+      "hatchback lane movement at Birch",
+      "hatchback plate prefix at Birch"
+    ],
+    "intents": [
+      "occurrence"
+    ],
+    "days": []
+  },
+  {
+    "id": 3,
+    "parts": [
+      "reported white van plate details by location",
+      "reported destinations or directions for vans"
+    ],
+    "intents": [
+      "occurrence"
+    ],
+    "days": []
+  },
+  {
+    "id": 4,
+    "parts": [
+      "plate portions described by each caller placing a car at Canal at 9:10",
+      "certainty about car color at Canal at 9:10"
+    ],
+    "intents": [
+      "occurrence"
+    ],
+    "days": []
+  },
+  {
+    "id": 5,
+    "parts": [
+      "timing reported by Glass Bridge callers",
+      "whether witnesses at Glass Bridge could identify the weaving car"
+    ],
+    "intents": [
+      "occurrence"
+    ],
+    "days": []
+  },
+  {
+    "id": 6,
+    "parts": [
+      "whether a blue hatchback was seen leaving the Old Mill",
+      "reported time and plate fragment for that departure"
+    ],
+    "intents": [
+      "occurrence"
+    ],
+    "days": []
+  },
+  {
+    "id": 7,
+    "parts": [
+      "vehicle colors in firsthand Depot accounts",
+      "times firsthand Depot witnesses gave",
+      "how well firsthand witnesses at Depot could read the plates"
+    ],
+    "intents": [
+      "occurrence"
+    ],
+    "days": []
+  },
+  {
+    "id": 8,
+    "parts": [
+      "green vehicles at Junction, the Quay or Lake with possible Q7 plate prefix",
+      "time description from each matching witness"
+    ],
+    "intents": [
+      "occurrence"
+    ],
+    "days": []
+  }
+]

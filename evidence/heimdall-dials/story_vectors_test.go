@@ -32,6 +32,13 @@ func TestDualVectors(t *testing.T) {
 	storyVectors(t, "100K-01", "100K-02", "100K-05", "fiction")
 }
 
+func TestTreeVectors(t *testing.T) {
+	if os.Getenv("TREE_RUN") != "1" {
+		t.Skip("requires frozen inputs")
+	}
+	storyVectors(t, "100K-01", "100K-02", "100K-08", "100K-13", "fiction")
+}
+
 func storyVectors(t *testing.T, histories ...string) {
 	dir := os.Getenv("STORY_DIR")
 	if dir == "" {
@@ -44,7 +51,10 @@ func storyVectors(t *testing.T, histories ...string) {
 		if scope != "fiction" {
 			readData(t, path+".questions", &texts)
 		} else {
-			texts = []string{"What colors were reported near Birch?", "What was seen at Canal?", "When did the report about the Old Mill arrive?"}
+			if os.Getenv("TREE_RUN") == "1" {
+				readData(t, path+".questions", &texts)
+			}
+			texts = append(texts, "What colors were reported near Birch?", "What was seen at Canal?", "When did the report about the Old Mill arrive?")
 		}
 		f, e := os.Open(path + ".jsonl")
 		if e != nil {

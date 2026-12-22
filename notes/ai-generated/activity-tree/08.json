@@ -1,0 +1,319 @@
+[
+  {
+    "id": 1,
+    "parts": [
+      "recent documentary highlighted ahead of older work in my letter",
+      "awards won by that documentary"
+    ],
+    "intents": [
+      "occurrence"
+    ],
+    "days": []
+  },
+  {
+    "id": 2,
+    "parts": [
+      "paid versus free cover letter templates",
+      "warning about limits on reusing a paid template"
+    ],
+    "intents": [
+      "occurrence"
+    ],
+    "days": []
+  },
+  {
+    "id": 3,
+    "parts": [
+      "two additions that made my one-page interview cheat sheet easier to skim"
+    ],
+    "intents": [
+      "occurrence"
+    ],
+    "days": []
+  },
+  {
+    "id": 4,
+    "parts": [
+      "occasion for the team lunch I organized in July",
+      "scheduled day of the July team lunch"
+    ],
+    "intents": [
+      "occurrence",
+      "plan"
+    ],
+    "days": []
+  },
+  {
+    "id": 5,
+    "parts": [
+      "Greg’s role in my application",
+      "conflicting accounts of sending Greg the cover letter",
+      "what to revisit with Greg after the mock interview"
+    ],
+    "intents": [
+      "occurrence",
+      "correction",
+      "plan"
+    ],
+    "days": []
+  },
+  {
+    "id": 6,
+    "parts": [
+      "speaking clearly before the interview and what I gave up for the storytelling event",
+      "how I felt after the storytelling event",
+      "changes in my coach’s clarity scores"
+    ],
+    "intents": [
+      "progress",
+      "occurrence"
+    ],
+    "days": []
+  },
+  {
+    "id": 7,
+    "parts": [
+      "Island Media interview, offer and contract milestones",
+      "choice of start date at Island Media",
+      "conflicting reports of whether I accepted the offer"
+    ],
+    "intents": [
+      "occurrence",
+      "plan",
+      "correction"
+    ],
+    "days": []
+  },
+  {
+    "id": 8,
+    "parts": [
+      "on-time delivery figures in my 90-day plan",
+      "first-month on-time delivery numbers reported",
+      "team communication follow-up routine I chose"
+    ],
+    "intents": [
+      "plan",
+      "progress"
+    ],
+    "days": []
+  },
+  {
+    "id": 9,
+    "parts": [
+      "topics and questions on the June 14 HR call about onboarding and benefits"
+    ],
+    "intents": [
+      "occurrence"
+    ],
+    "days": [
+      "06-14"
+    ]
+  },
+  {
+    "id": 10,
+    "parts": [
+      "qualifications of the senior content strategist on the May 12 interview panel"
+    ],
+    "intents": [
+      "other"
+    ],
+    "days": [
+      "05-12"
+    ]
+  },
+  {
+    "id": 11,
+    "parts": [
+      "remote project collaboration with Michael"
+    ],
+    "intents": [
+      "occurrence"
+    ],
+    "days": []
+  },
+  {
+    "id": 12,
+    "parts": [
+      "whether I submitted my cover letter to Greg for review"
+    ],
+    "intents": [
+      "occurrence"
+    ],
+    "days": []
+  },
+  {
+    "id": 13,
+    "parts": [
+      "five mentions in conversation order of my personal and professional progress"
+    ],
+    "intents": [
+      "progress",
+      "occurrence"
+    ],
+    "days": []
+  },
+  {
+    "id": 14,
+    "parts": [
+      "five mentions in conversation order of professional connections and preparation"
+    ],
+    "intents": [
+      "occurrence"
+    ],
+    "days": []
+  },
+  {
+    "id": 15,
+    "parts": [
+      "where I met Laura"
+    ],
+    "intents": [
+      "occurrence"
+    ],
+    "days": []
+  },
+  {
+    "id": 16,
+    "parts": [
+      "how I came to consider attending the networking event",
+      "prior connection that influenced the decision"
+    ],
+    "intents": [
+      "occurrence",
+      "plan"
+    ],
+    "days": []
+  },
+  {
+    "id": 17,
+    "parts": [
+      "organizing multiple points in my CV"
+    ],
+    "intents": [
+      "request"
+    ],
+    "days": []
+  },
+  {
+    "id": 18,
+    "parts": [
+      "amount offered for the position"
+    ],
+    "intents": [
+      "occurrence"
+    ],
+    "days": []
+  },
+  {
+    "id": 19,
+    "parts": [
+      "scheduled time of my Zoom call with the creative director"
+    ],
+    "intents": [
+      "plan"
+    ],
+    "days": []
+  },
+  {
+    "id": 20,
+    "parts": [
+      "number of scheduled remote work days per week"
+    ],
+    "intents": [
+      "plan"
+    ],
+    "days": []
+  },
+  {
+    "id": 21,
+    "parts": [
+      "count of cover letter submission or revision mentions",
+      "when interview preparation began"
+    ],
+    "intents": [
+      "occurrence"
+    ],
+    "days": []
+  },
+  {
+    "id": 22,
+    "parts": [
+      "cover letter deadlines for the senior producer role",
+      "Zoom call with the creative director",
+      "prioritizing interview preparation given my clarity improvements"
+    ],
+    "intents": [
+      "deadline",
+      "plan",
+      "progress"
+    ],
+    "days": []
+  },
+  {
+    "id": 23,
+    "parts": [
+      "cover letter structure to highlight past project achievements"
+    ],
+    "intents": [
+      "request"
+    ],
+    "days": []
+  },
+  {
+    "id": 24,
+    "parts": [
+      "easy access to portfolio links in my cover letter"
+    ],
+    "intents": [
+      "request"
+    ],
+    "days": []
+  },
+  {
+    "id": 25,
+    "parts": [
+      "professional development over the past few months",
+      "management of project responsibilities over the past few months"
+    ],
+    "intents": [
+      "progress",
+      "occurrence"
+    ],
+    "days": []
+  },
+  {
+    "id": 26,
+    "parts": [
+      "how my preparations for upcoming opportunities developed",
+      "evolving plans for upcoming challenges"
+    ],
+    "intents": [
+      "progress",
+      "plan"
+    ],
+    "days": []
+  },
+  {
+    "id": 27,
+    "parts": [
+      "planned finish date for revising my cover letter",
+      "date of my Zoom call with the creative director"
+    ],
+    "intents": [
+      "deadline",
+      "plan"
+    ],
+    "days": []
+  },
+  {
+    "id": 28,
+    "parts": [
+      "date I submitted my cover letter",
+      "date of follow-up with Greg to improve the letter"
+    ],
+    "intents": [
+      "occurrence"
+    ],
+    "days": []
+  }
+]

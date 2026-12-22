@@ -1,0 +1,326 @@
+[
+  {
+    "id": 1,
+    "parts": [
+      "day five return in the Libby loan example",
+      "what to queue on day five in that example"
+    ],
+    "intents": [
+      "hypothetical"
+    ],
+    "days": []
+  },
+  {
+    "id": 2,
+    "parts": [
+      "reason for switching away from print after eight in the evening",
+      "next reading change I was considering"
+    ],
+    "intents": [
+      "occurrence",
+      "plan"
+    ],
+    "days": []
+  },
+  {
+    "id": 3,
+    "parts": [
+      "weekly time freed up by declining the TV pilot",
+      "when I turned down the TV pilot"
+    ],
+    "intents": [
+      "availability",
+      "occurrence"
+    ],
+    "days": []
+  },
+  {
+    "id": 4,
+    "parts": [
+      "daily routine added after reading to feel closer to the story",
+      "duration of that activity"
+    ],
+    "intents": [
+      "occurrence"
+    ],
+    "days": []
+  },
+  {
+    "id": 5,
+    "parts": [
+      "original and revised winter Goodreads targets",
+      "editing work declined to make time for reading",
+      "reported finish compared with both targets and the deadline"
+    ],
+    "intents": [
+      "plan",
+      "progress",
+      "deadline"
+    ],
+    "days": []
+  },
+  {
+    "id": 6,
+    "parts": [
+      "winter studio work, Kelly’s reading group and the call I chose",
+      "January meeting I moved",
+      "turnout at the discussion Kelly and I hosted"
+    ],
+    "intents": [
+      "occurrence",
+      "plan"
+    ],
+    "days": []
+  },
+  {
+    "id": 7,
+    "parts": [
+      "The Expanse commute suggestion and page target",
+      "progress on the first three Expanse books by late February",
+      "what I picked for a change of pace"
+    ],
+    "intents": [
+      "plan",
+      "progress",
+      "occurrence"
+    ],
+    "days": []
+  },
+  {
+    "id": 8,
+    "parts": [
+      "why I paused Audible and what brought me back",
+      "Outlander paperback order and audio format",
+      "daily reading pace for the June Outlander goal"
+    ],
+    "intents": [
+      "occurrence",
+      "plan",
+      "progress"
+    ],
+    "days": []
+  },
+  {
+    "id": 9,
+    "parts": [
+      "atmosphere of the February 20 discussion of The Poppy War hosted by Kelly and me"
+    ],
+    "intents": [
+      "occurrence"
+    ],
+    "days": [
+      "02-20"
+    ]
+  },
+  {
+    "id": 10,
+    "parts": [
+      "March 20 book club discussion and decisions about The Nightingale and The Witcher"
+    ],
+    "intents": [
+      "occurrence"
+    ],
+    "days": [
+      "03-20"
+    ]
+  },
+  {
+    "id": 11,
+    "parts": [
+      "meeting Kelly at a book club or library event"
+    ],
+    "intents": [
+      "occurrence"
+    ],
+    "days": []
+  },
+  {
+    "id": 12,
+    "parts": [
+      "narrator recommended for The Poppy War",
+      "audiobooks I listened to by that narrator"
+    ],
+    "intents": [
+      "occurrence"
+    ],
+    "days": []
+  },
+  {
+    "id": 13,
+    "parts": [
+      "five mentions of book club activities in conversation order"
+    ],
+    "intents": [
+      "occurrence"
+    ],
+    "days": []
+  },
+  {
+    "id": 14,
+    "parts": [
+      "six mentions of shared entertainment interests with Douglas in conversation order"
+    ],
+    "intents": [
+      "occurrence",
+      "preference"
+    ],
+    "days": []
+  },
+  {
+    "id": 15,
+    "parts": [
+      "number of series on my reading list",
+      "total page count of the reading list"
+    ],
+    "intents": [
+      "plan"
+    ],
+    "days": []
+  },
+  {
+    "id": 16,
+    "parts": [
+      "earlier spending advice for a variety of print books within my limits"
+    ],
+    "intents": [
+      "occurrence"
+    ],
+    "days": []
+  },
+  {
+    "id": 17,
+    "parts": [
+      "audiobook recommendations for me"
+    ],
+    "intents": [
+      "request"
+    ],
+    "days": []
+  },
+  {
+    "id": 18,
+    "parts": [
+      "book recommendations for me"
+    ],
+    "intents": [
+      "request"
+    ],
+    "days": []
+  },
+  {
+    "id": 19,
+    "parts": [
+      "target number of books for my winter reading challenge"
+    ],
+    "intents": [
+      "plan"
+    ],
+    "days": []
+  },
+  {
+    "id": 20,
+    "parts": [
+      "monthly budget for books and subscriptions"
+    ],
+    "intents": [
+      "plan"
+    ],
+    "days": []
+  },
+  {
+    "id": 21,
+    "parts": [
+      "count of distinct book series or genres I wanted to explore across conversations"
+    ],
+    "intents": [
+      "preference",
+      "plan"
+    ],
+    "days": []
+  },
+  {
+    "id": 22,
+    "parts": [
+      "shorter series and longer commitments in my reading plan",
+      "time available for reading",
+      "reading preferences and enjoyment goals across sessions"
+    ],
+    "intents": [
+      "plan",
+      "availability",
+      "preference"
+    ],
+    "days": []
+  },
+  {
+    "id": 23,
+    "parts": [
+      "new additions to my book collection",
+      "portable book suggestions"
+    ],
+    "intents": [
+      "request",
+      "preference"
+    ],
+    "days": []
+  },
+  {
+    "id": 24,
+    "parts": [
+      "book suggestions for my reading list over the next few weeks"
+    ],
+    "intents": [
+      "request",
+      "plan"
+    ],
+    "days": []
+  },
+  {
+    "id": 25,
+    "parts": [
+      "changes to my reading goals over time",
+      "how my reading strategies developed"
+    ],
+    "intents": [
+      "progress",
+      "plan"
+    ],
+    "days": []
+  },
+  {
+    "id": 26,
+    "parts": [
+      "how my choices of fiction books evolved",
+      "changes in my plans for budgeting for fiction"
+    ],
+    "intents": [
+      "plan",
+      "preference"
+    ],
+    "days": []
+  },
+  {
+    "id": 27,
+    "parts": [
+      "date I downloaded the trilogy",
+      "date I finished reading the trilogy"
+    ],
+    "intents": [
+      "occurrence",
+      "progress"
+    ],
+    "days": []
+  },
+  {
+    "id": 28,
+    "parts": [
+      "start date of my freelance editing job",
+      "deadline for reading the first four Outlander books"
+    ],
+    "intents": [
+      "plan",
+      "deadline"
+    ],
+    "days": []
+  }
+]

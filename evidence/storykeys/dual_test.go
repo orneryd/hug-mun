@@ -32,7 +32,11 @@ func facets(t *testing.T, panel string, rows []passage) []report {
 		name = "R05"
 		prior = blindMarks(t, panel, rows)
 	}
-	f, e := os.Open(filepath.Join(dual, name+".tsv"))
+	return readFacets(t, dual, name, rows, prior, false)
+}
+func readFacets(t *testing.T, dir, name string, rows []passage, prior []report, single bool) []report {
+	t.Helper()
+	f, e := os.Open(filepath.Join(dir, name+".tsv"))
 	must(e)
 	defer f.Close()
 	parser := csv.NewReader(f)
@@ -40,14 +44,18 @@ func facets(t *testing.T, panel string, rows []passage) []report {
 	parser.FieldsPerRecord = 6
 	lines, e := parser.ReadAll()
 	must(e)
-	if (len(lines)-1)*2 != len(rows) {
+	stride := 2
+	if single {
+		stride = 1
+	}
+	if (len(lines)-1)*stride != len(rows) {
 		t.Fatal("incomplete map")
 	}
 	var marks []mark
 	for i, line := range lines[1:] {
-		p := rows[2*i]
+		p := rows[stride*i]
 		lo, hi := number(line[4]), number(line[5])
-		if p.Key != line[0] || p.Speaker != "user" || rows[2*i+1].Speaker != "assistant" || lo < 0 || lo >= hi || hi > int64(len(p.Text)) || !utf8.ValidString(p.Text[lo:hi]) {
+		if p.Key != line[0] || !single && (p.Speaker != "user" || rows[2*i+1].Speaker != "assistant") || lo < 0 || lo >= hi || hi > int64(len(p.Text)) || !utf8.ValidString(p.Text[lo:hi]) {
 			t.Fatal("bad span", p.Key)
 		}
 		topic := line[1]
@@ -232,20 +240,19 @@ func (g *graph) runDials(q dialQuery, fetch func([]any) []string) dialRead {
 		}
 		res.Bodies[k] = fetch(intersect(keep, dropped))
 	}
-	n := len(primary)
+	res.Bodies["equal"], res.Bodies["splitEqual"] = g.volumeControls(q, full, len(primary), fetch)
+	if len(res.Bodies["equal"]) != len(res.Bodies["primary"]) || len(res.Bodies["splitEqual"]) != len(res.Bodies["primary"]) {
+		panic("volume mismatch")
+	}
+	return res
+}
+func (g *graph) volumeControls(q dialQuery, full []any, n int, fetch func([]any) []string) ([]string, []string) {
 	whole := ranked(g.retrieve(q.Question, "", int64(n)))
 	lists := [][]any{whole}
 	for _, part := range q.Parts {
 		lists = append(lists, ranked(g.retrieve(part, "", int64(n))))
 	}
-	res.Bodies["equal"] = fetch(whole)
-	res.Bodies["splitEqual"] = fetch(roundRobin(full, lists, n))
-	for _, k := range []string{"primary", "equal", "splitEqual"} {
-		if len(res.Bodies[k]) != 2*n {
-			panic("volume mismatch")
-		}
-	}
-	return res
+	return fetch(whole), fetch(roundRobin(full, lists, n))
 }
 
 func TestDualSearch(t *testing.T) {
