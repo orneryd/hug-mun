@@ -1,0 +1,13 @@
+arm,scored,won,lost,won_with_reply,lost_with_reply,added_replies,lost_replies,added_reports,lost_reports,reserved_gains,orig_missed_replies
+tight,1733,1,0,1,0,3,2,0,0,3,1485
+guarded,1733,1,1,1,0,5,2,0,1,2,1485
+strict,1733,1,0,1,0,5,2,0,0,2,1485
+joint,1733,1,0,1,0,6,2,1,0,4,1485
+last,1733,1,0,1,0,5,2,1,0,3,1485
+joint_single,1733,2,0,1,0,6,2,2,0,5,1485
+last_single,1733,1,0,1,0,5,2,0,0,2,1485
+joint_keep,1733,1,0,1,0,6,2,1,0,4,1485
+last_keep,1733,1,0,1,0,5,2,0,0,2,1485
+pair_keep,1733,2,0,1,0,6,2,2,0,5,1485
+timeline_keep,1733,1,0,1,0,6,2,1,0,4,1485
+no_guide,1733,1,0,1,0,6,2,1,0,4,1485

@@ -1,0 +1,13 @@
+arm,scored,added,lost,won,lost_sets,changed
+tight,1733,0,0,0,0,0
+guarded,1733,2,1,0,1,329
+strict,1733,2,0,0,0,225
+joint,1733,4,0,0,0,1018
+last,1733,3,0,0,0,590
+joint_single,1733,5,0,1,0,1129
+last_single,1733,2,0,0,0,790
+joint_keep,1733,4,0,0,0,836
+last_keep,1733,2,0,0,0,360
+pair_keep,1733,5,0,1,0,1122
+timeline_keep,1733,4,0,0,0,1035
+no_guide,1733,4,0,0,0,1018

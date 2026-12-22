@@ -6,6 +6,8 @@ These working notes are separate from [TJ Sweet’s manuscript](../../archive/no
 
 ## Current experiments
 
+[Protecting connected evidence across two pages](joint-pages/README.md) · 21 December 2026 · Four more citations, no new complete lists. Relaxing timeline protection completed one ordering list in a secondary comparison.
+
 [Weighted agreement and displacement](weighted-paths/README.md) · 21 December 2026 · Selective protection lost one complete list. Strict retention preserved 1,466/1,733 and added two citations.
 
 [Four independent searches and one graph hop](facet-paths/README.md) · 21 December 2026 · 173 missing citations reached the candidate pool. Three gained, three displaced. Complete sets held at 1,466/1,733.
