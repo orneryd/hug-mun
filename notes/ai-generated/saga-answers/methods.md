@@ -55,3 +55,11 @@ python "$A/query.py" "$S" "$Q" "$R"
 ```
 
 Use [plain.py](../../../scripts/saga-answers/plain.py) for the independent Qwen comparator with Q, 0, 20 and the configured local forward. Append retry on a second invocation for clipped outputs. Use [ordinary_reports.py](../../../scripts/saga-answers/ordinary_reports.py) run with the fiction directory, model path and free port. The separate [Luna protocol](luna.md) requires explicit paid opt-in. Use the same private output and meter for every arm. Put scripts/beam-full first on PYTHONPATH for luna_trial.py, pass Q and one of canary, pilot, all, required, history and paired in that order. Restore the earlier environment before running luna_score.py with S, Q and N. Use a fresh results directory with the sibling fictional key available for a new study.
+
+## Five public walkthroughs
+
+[Walkthrough code](../../../scripts/saga-answers/walkthrough.py) · [Interactive examples](https://hug-mun-architecture.corkyfern6.chatgpt.site/#examples)
+
+These five original fictional examples are separate from all benchmark panels. We supplied the verb, actor, object, topic, values, review links and recording dates. Each example starts with the two user messages sharing the most unique words of at least three characters with the question. Input order breaks ties. This tiny control makes each selection inspectable. The BEAM first page uses saved hybrid ranks. Both use the same passage, envelope, link and response code. Each demonstration opens its own NornicDB store and executes the real page query. Luna receives the confirmed inline packet under the optional read instructions. No expected answer enters the prompt. All five answered without requesting an additional read. No performance claim follows from these hand-authored examples.
+
+For a local replay run walkthrough.py with Q, R and a new private directory after building the driver above. It writes examples.json. To obtain fresh model outputs use the same API environment as the optional trial, with ALLOW_PUBLIC_LUNA=yes and a separate estimated $0.10 ceiling. Otherwise it runs offline and uses existing logs only when present. The public site freezes the five runs, with raw packets, query parameters and model text. It makes no live calls.
