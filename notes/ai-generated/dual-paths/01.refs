@@ -1,0 +1,6 @@
+[
+  {"ids":["u3"],"why":"u3 assigns adding income, adding expenses and viewing transactions to the December 16 to January 15 milestone."},
+  {"ids":["u21"],"why":"u21 links the April 15 deadline to TemplateNotFound on rendering and OperationalError for a missing table on database access."},
+  {"ids":["u53","u87"],"why":"u53 reserves the extension through March 31 for final testing and bug fixes. u87 reports that sprint one was completed on March 29 with authentication and basic transaction CRUD."},
+  {"ids":["u87","u149"],"why":"u87 sets analytics as the April 19 sprint goal. u149 reports tagging v1.0.0 on April 20 and 12 merged branches."}
+]

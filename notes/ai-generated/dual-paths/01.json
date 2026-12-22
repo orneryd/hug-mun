@@ -1,0 +1,315 @@
+[
+  {
+    "id": 1,
+    "parts": [
+      "budget tracker v1.0.0 release tag date",
+      "commit count and merged branches at v1.0.0"
+    ],
+    "intents": [
+      "occurrence",
+      "progress"
+    ],
+    "days": []
+  },
+  {
+    "id": 2,
+    "parts": [
+      "two indexed transaction fields",
+      "query execution time before and after indexing transactions"
+    ],
+    "intents": [
+      "progress"
+    ],
+    "days": []
+  },
+  {
+    "id": 3,
+    "parts": [
+      "running format_code by hand",
+      "recommended command to check hooks across the whole repository"
+    ],
+    "intents": [
+      "occurrence"
+    ],
+    "days": []
+  },
+  {
+    "id": 4,
+    "parts": [
+      "Confluence draft GET /users example request body",
+      "Confluence draft POST /users example request body"
+    ],
+    "intents": [
+      "other"
+    ],
+    "days": []
+  },
+  {
+    "id": 5,
+    "parts": [
+      "first budget tracker sprint original focus and end date",
+      "revised first sprint target and purpose of extra time",
+      "reported first sprint finish date and completed features"
+    ],
+    "intents": [
+      "plan",
+      "deadline",
+      "progress"
+    ],
+    "days": []
+  },
+  {
+    "id": 6,
+    "parts": [
+      "target main.py size reduction for separate analytics blueprint",
+      "reported main.py size reduction after cleanup"
+    ],
+    "intents": [
+      "plan",
+      "progress"
+    ],
+    "days": []
+  },
+  {
+    "id": 7,
+    "parts": [
+      "proposed SQLite expense classification column type and default",
+      "Alembic v1.2 upgrade additions to the expense table"
+    ],
+    "intents": [
+      "plan"
+    ],
+    "days": []
+  },
+  {
+    "id": 8,
+    "parts": [
+      "Render setup review Gunicorn worker count and port",
+      "Gunicorn worker class to try after review"
+    ],
+    "intents": [
+      "occurrence",
+      "plan"
+    ],
+    "days": []
+  },
+  {
+    "id": 9,
+    "parts": [
+      "user feedback before public launch",
+      "UI/UX improvements made in response to user feedback"
+    ],
+    "intents": [
+      "progress"
+    ],
+    "days": []
+  },
+  {
+    "id": 10,
+    "parts": [
+      "personal development background",
+      "previous development projects"
+    ],
+    "intents": [
+      "other",
+      "occurrence"
+    ],
+    "days": []
+  },
+  {
+    "id": 11,
+    "parts": [
+      "Flask routes used in this project",
+      "HTTP request handling in this project"
+    ],
+    "intents": [
+      "occurrence"
+    ],
+    "days": []
+  },
+  {
+    "id": 12,
+    "parts": [
+      "Flask-Login integration for session management"
+    ],
+    "intents": [
+      "progress"
+    ],
+    "days": []
+  },
+  {
+    "id": 13,
+    "parts": [
+      "personal budget tracker development topics in order of first mention"
+    ],
+    "intents": [
+      "occurrence"
+    ],
+    "days": []
+  },
+  {
+    "id": 14,
+    "parts": [
+      "app development topics in order of first mention",
+      "app deployment topics in order of first mention"
+    ],
+    "intents": [
+      "occurrence"
+    ],
+    "days": []
+  },
+  {
+    "id": 15,
+    "parts": [
+      "first sprint end date"
+    ],
+    "intents": [
+      "deadline"
+    ],
+    "days": []
+  },
+  {
+    "id": 16,
+    "parts": [
+      "sprint task schedule for backend features",
+      "sprint task schedule for frontend features",
+      "on-time completion of sprint features"
+    ],
+    "intents": [
+      "plan",
+      "progress"
+    ],
+    "days": []
+  },
+  {
+    "id": 17,
+    "parts": [
+      "how to implement a login feature"
+    ],
+    "intents": [
+      "request"
+    ],
+    "days": []
+  },
+  {
+    "id": 18,
+    "parts": [
+      "libraries used in the project"
+    ],
+    "intents": [
+      "other"
+    ],
+    "days": []
+  },
+  {
+    "id": 19,
+    "parts": [
+      "dashboard API average response time"
+    ],
+    "intents": [
+      "other"
+    ],
+    "days": []
+  },
+  {
+    "id": 20,
+    "parts": [
+      "count of commits merged into the Git main branch"
+    ],
+    "intents": [
+      "progress"
+    ],
+    "days": []
+  },
+  {
+    "id": 21,
+    "parts": [
+      "requested new columns for the transactions table"
+    ],
+    "intents": [
+      "plan"
+    ],
+    "days": []
+  },
+  {
+    "id": 22,
+    "parts": [
+      "distinct user roles planned across sessions",
+      "distinct security features planned across sessions"
+    ],
+    "intents": [
+      "plan"
+    ],
+    "days": []
+  },
+  {
+    "id": 23,
+    "parts": [
+      "Flask libraries for user login",
+      "Flask tools for income and expense tracking",
+      "Flask libraries for basic analytics"
+    ],
+    "intents": [
+      "request",
+      "plan"
+    ],
+    "days": []
+  },
+  {
+    "id": 24,
+    "parts": [
+      "recommended steps to improve app security features"
+    ],
+    "intents": [
+      "request"
+    ],
+    "days": []
+  },
+  {
+    "id": 25,
+    "parts": [
+      "budget tracker development timeline and implemented features",
+      "budget tracker security enhancements",
+      "budget tracker documentation efforts"
+    ],
+    "intents": [
+      "progress"
+    ],
+    "days": []
+  },
+  {
+    "id": 26,
+    "parts": [
+      "budget tracker security challenges and solutions",
+      "budget tracker database challenges and solutions"
+    ],
+    "intents": [
+      "progress"
+    ],
+    "days": []
+  },
+  {
+    "id": 27,
+    "parts": [
+      "transaction management feature completion date",
+      "final deployment deadline"
+    ],
+    "intents": [
+      "deadline",
+      "progress"
+    ],
+    "days": []
+  },
+  {
+    "id": 28,
+    "parts": [
+      "first sprint end date",
+      "sprint 2 analytics feature completion deadline"
+    ],
+    "intents": [
+      "deadline",
+      "occurrence"
+    ],
+    "days": []
+  }
+]

@@ -1,0 +1,312 @@
+[
+  {
+    "id": 1,
+    "parts": [
+      "Figma weather app wireframe completion date",
+      "three main sections of the weather app wireframe"
+    ],
+    "intents": [
+      "occurrence",
+      "progress"
+    ],
+    "days": []
+  },
+  {
+    "id": 2,
+    "parts": [
+      "average autocomplete input delay with event listeners and DOM updates",
+      "target autocomplete input delay"
+    ],
+    "intents": [
+      "progress",
+      "plan"
+    ],
+    "days": []
+  },
+  {
+    "id": 3,
+    "parts": [
+      "suggested Charles Proxy menu path for slow connection testing",
+      "recommended Charles Proxy speeds for city suggestions"
+    ],
+    "intents": [
+      "occurrence"
+    ],
+    "days": []
+  },
+  {
+    "id": 4,
+    "parts": [
+      "desired Cypress version for the weather app",
+      "weather app user flows for end-to-end testing"
+    ],
+    "intents": [
+      "plan",
+      "preference"
+    ],
+    "days": []
+  },
+  {
+    "id": 5,
+    "parts": [
+      "daily OpenWeather limit when caching was postponed",
+      "new daily allowance requested for API key settings"
+    ],
+    "intents": [
+      "plan",
+      "correction"
+    ],
+    "days": []
+  },
+  {
+    "id": 6,
+    "parts": [
+      "first API integration test run date and coverage",
+      "API integration coverage when requesting a Jest invalid key test"
+    ],
+    "intents": [
+      "occurrence",
+      "progress"
+    ],
+    "days": []
+  },
+  {
+    "id": 7,
+    "parts": [
+      "weather app planned MVP deadline and time reserved for testing and deployment",
+      "reported weather app feature-complete date",
+      "confirmed weather app deployment timestamp in UTC"
+    ],
+    "intents": [
+      "deadline",
+      "plan",
+      "progress"
+    ],
+    "days": []
+  },
+  {
+    "id": 8,
+    "parts": [
+      "seven-day uptime reported when requesting Slack alerts",
+      "later seven-day availability figure",
+      "requested Slack uptime alert threshold"
+    ],
+    "intents": [
+      "availability",
+      "plan"
+    ],
+    "days": []
+  },
+  {
+    "id": 9,
+    "parts": [
+      "Airbnb style guide ESLint rules enforced in this project"
+    ],
+    "intents": [
+      "other"
+    ],
+    "days": []
+  },
+  {
+    "id": 10,
+    "parts": [
+      "bugs logged on the Jira board besides the autocomplete.js TypeError"
+    ],
+    "intents": [
+      "occurrence"
+    ],
+    "days": []
+  },
+  {
+    "id": 11,
+    "parts": [
+      "obtaining the project API key"
+    ],
+    "intents": [
+      "occurrence"
+    ],
+    "days": []
+  },
+  {
+    "id": 12,
+    "parts": [
+      "autocomplete feature bugs fixed in the project"
+    ],
+    "intents": [
+      "occurrence",
+      "progress"
+    ],
+    "days": []
+  },
+  {
+    "id": 13,
+    "parts": [
+      "city autocomplete implementation topics in order of first mention"
+    ],
+    "intents": [
+      "occurrence"
+    ],
+    "days": []
+  },
+  {
+    "id": 14,
+    "parts": [
+      "weather app error handling topics in order of first mention",
+      "weather app promise rejection topics in order of first mention"
+    ],
+    "intents": [
+      "occurrence"
+    ],
+    "days": []
+  },
+  {
+    "id": 15,
+    "parts": [
+      "technologies used to start the project targeting the API endpoint"
+    ],
+    "intents": [
+      "occurrence"
+    ],
+    "days": []
+  },
+  {
+    "id": 16,
+    "parts": [
+      "recommended request flow management for frequent retries",
+      "recommended handling of bursts of requests to the service"
+    ],
+    "intents": [
+      "occurrence"
+    ],
+    "days": []
+  },
+  {
+    "id": 17,
+    "parts": [
+      "common API error responses"
+    ],
+    "intents": [
+      "request"
+    ],
+    "days": []
+  },
+  {
+    "id": 18,
+    "parts": [
+      "typical REST API errors an application should handle"
+    ],
+    "intents": [
+      "request"
+    ],
+    "days": []
+  },
+  {
+    "id": 19,
+    "parts": [
+      "current daily call quota for the application API key"
+    ],
+    "intents": [
+      "other"
+    ],
+    "days": []
+  },
+  {
+    "id": 20,
+    "parts": [
+      "current API integration module test coverage percentage"
+    ],
+    "intents": [
+      "progress"
+    ],
+    "days": []
+  },
+  {
+    "id": 21,
+    "parts": [
+      "desired weather app features across conversations",
+      "weather app concerns to address across conversations"
+    ],
+    "intents": [
+      "plan"
+    ],
+    "days": []
+  },
+  {
+    "id": 22,
+    "parts": [
+      "latest tested fetch call latency",
+      "latest tested autocomplete API response time"
+    ],
+    "intents": [
+      "progress"
+    ],
+    "days": []
+  },
+  {
+    "id": 23,
+    "parts": [
+      "simple caching system for app API responses"
+    ],
+    "intents": [
+      "request",
+      "preference"
+    ],
+    "days": []
+  },
+  {
+    "id": 24,
+    "parts": [
+      "tracking status and results for each deployment workflow step"
+    ],
+    "intents": [
+      "request"
+    ],
+    "days": []
+  },
+  {
+    "id": 25,
+    "parts": [
+      "weather app development steps and milestones",
+      "weather app key features and improvements"
+    ],
+    "intents": [
+      "progress"
+    ],
+    "days": []
+  },
+  {
+    "id": 26,
+    "parts": [
+      "lessons from implementing city autocomplete in the weather app",
+      "lessons from improving city autocomplete in the weather app"
+    ],
+    "intents": [
+      "progress"
+    ],
+    "days": []
+  },
+  {
+    "id": 27,
+    "parts": [
+      "date OpenWeather API key obtained",
+      "weather app UI wireframe completion date"
+    ],
+    "intents": [
+      "occurrence",
+      "progress"
+    ],
+    "days": []
+  },
+  {
+    "id": 28,
+    "parts": [
+      "date the project meeting was scheduled",
+      "project testing period start date"
+    ],
+    "intents": [
+      "plan",
+      "occurrence"
+    ],
+    "days": []
+  }
+]

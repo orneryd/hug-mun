@@ -1,0 +1,14 @@
+[
+  {
+    "id": 1,
+    "parts": [
+      "standing instructions for explaining probability in general",
+      "standing instructions for illustrating dependent events",
+      "standing instructions for presenting complex problems"
+    ],
+    "intents": [
+      "instruction"
+    ],
+    "days": []
+  }
+]
