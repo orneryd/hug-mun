@@ -1,0 +1,7 @@
+arm,scored,offers,useful,single_offered,added,purchased_hit,user_added,user_lost,lost,won,lost_sets,changed
+intersect,1733,38554,173,5,3,3,0,1,3,0,0,164
+local,1733,21088,104,2,2,2,0,1,3,0,0,94
+exchange_only,1733,34440,155,5,3,3,0,1,3,0,0,133
+union,1733,940805,1613,51,10,8,3,6,11,2,3,1251
+words,1733,1201068,1705,49,11,6,3,6,11,1,3,1304
+no_vote,1733,38554,173,5,3,3,0,1,3,0,0,164

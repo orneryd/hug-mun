@@ -6,6 +6,8 @@ These working notes are separate from [TJ Sweet’s manuscript](../../archive/no
 
 ## Current experiments
 
+[Four independent searches and one graph hop](facet-paths/README.md) · 21 December 2026 · 173 missing citations reached the candidate pool. Three gained, three displaced. Complete sets held at 1,466/1,733.
+
 [Reserving space before the last page fills](early-binding/README.md) · 21 December 2026 · One extra cited reply, no newly complete lists. Both rubrics held at 1,466/1,733.
 
 [Can a second read identify who did what?](second-binding/README.md) · 21 December 2026 · 36/36 on supplied event links. BEAM held at 1,466/1,733. None of the 66 one-source gaps could close with a reply appended to the full page.

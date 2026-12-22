@@ -1,0 +1,7 @@
+arm,missing,affordable,offered,affordable_offered,selected,single,single_affordable,single_affordable_multi,single_affordable_offered,single_selected
+intersect,2249,808,173,26,3,66,29,5,1,0
+local,2249,808,104,6,2,66,29,5,0,0
+exchange_only,2249,808,155,9,3,66,29,5,1,0
+union,2249,808,1613,383,8,66,29,5,19,1
+words,2249,808,1705,432,6,66,29,5,17,0
+no_vote,2249,808,173,26,3,66,29,5,1,0

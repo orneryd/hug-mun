@@ -1,0 +1,7 @@
+arm,targets,distractors,hits,false_leads
+intersect,6,8,4,4
+local,6,8,2,2
+exchange_only,6,8,3,3
+union,6,8,6,7
+words,6,8,6,7
+no_vote,6,8,4,4

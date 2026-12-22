@@ -1,0 +1,15 @@
+case,target,intersect,local,exchange_only,union,words,no_vote
+direct,1,1,1,1,1,1,1
+reworded,1,1,1,1,1,1,1
+separate,1,0,0,0,1,1,0
+exchange,1,1,0,1,1,1,1
+timeline,1,1,0,0,1,1,1
+missing_link,1,0,0,0,1,1,0
+same_axis,0,0,0,0,1,1,0
+other_place,0,0,0,0,1,1,0
+namesake,0,1,1,1,1,1,1
+other_event,0,1,1,1,1,1,1
+topic_change,0,1,0,1,1,1,1
+other_day,0,1,0,0,1,1,1
+no_local,0,0,0,0,0,0,0
+disconnected,0,0,0,0,1,1,0

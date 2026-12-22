@@ -1,0 +1,16 @@
+cap,arm,control,delta,low,high
+full,tight,conditional,1,0.0,3.0
+full,intersect,tight,0,0.0,0.0
+full,early,conditional,1,0.0,3.0
+full,intersect,early,0,0.0,0.0
+full,intersect,conditional,1,0.0,3.0
+full,local,conditional,1,0.0,3.0
+full,intersect,local,0,0.0,0.0
+full,exchange_only,conditional,1,0.0,3.0
+full,intersect,exchange_only,0,0.0,0.0
+full,union,conditional,0,-5.0,5.0
+full,intersect,union,1,-3.0,5.0
+full,words,conditional,-1,-6.0,3.0
+full,intersect,words,2,-2.0,6.0
+full,no_vote,conditional,1,0.0,3.0
+full,intersect,no_vote,0,0.0,0.0
