@@ -1,0 +1,11 @@
+arm,scored,added,lost,selected_hit,won,lost_sets,changed
+tight,1733,0,0,0,0,0,0
+intersect,1733,3,3,3,0,0,164
+union,1733,10,11,8,2,3,1251
+guarded,1733,2,1,2,0,1,329
+weighted,1733,10,11,8,2,3,1251
+union_guard,1733,3,1,3,0,1,323
+strict,1733,2,0,2,0,0,225
+rare_guard,1733,2,1,2,0,1,330
+local_guard,1733,2,1,2,0,1,330
+vote_guard,1733,2,1,2,0,1,328

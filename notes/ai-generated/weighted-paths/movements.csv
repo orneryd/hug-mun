@@ -1,0 +1,7 @@
+arm,direction,count,user,direct,changes_complete,pair,timeline
+weighted,added,10,3,9,2,6,2
+weighted,lost,11,6,8,3,4,5
+guarded,added,2,0,2,0,2,0
+guarded,lost,1,1,0,1,0,1
+strict,added,2,0,2,0,2,0
+strict,lost,0,0,0,0,0,0

@@ -6,6 +6,8 @@ These working notes are separate from [TJ Sweet’s manuscript](../../archive/no
 
 ## Current experiments
 
+[Weighted agreement and displacement](weighted-paths/README.md) · 21 December 2026 · Selective protection lost one complete list. Strict retention preserved 1,466/1,733 and added two citations.
+
 [Four independent searches and one graph hop](facet-paths/README.md) · 21 December 2026 · 173 missing citations reached the candidate pool. Three gained, three displaced. Complete sets held at 1,466/1,733.
 
 [Reserving space before the last page fills](early-binding/README.md) · 21 December 2026 · One extra cited reply, no newly complete lists. Both rubrics held at 1,466/1,733.

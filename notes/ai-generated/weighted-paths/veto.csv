@@ -1,0 +1,6 @@
+arm,reason,n,protected,foregone,saved_sets,foregone_sets
+guarded,overlap,822,10,8,2,2
+guarded,votes,100,0,0,0,0
+strict,absolute,1026,11,8,3,2
+union_guard,overlap,820,10,7,2,2
+union_guard,votes,108,0,0,0,0
