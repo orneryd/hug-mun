@@ -1,0 +1,10 @@
+[
+  "When did I tag the budget tracker’s v1.0.0 release, and how many commits and merged branches did I report at that point?",
+  "Which two transaction fields did I say I’d indexed, and how long did the query take before and after that change?",
+  "When I asked if I had to run format_code by hand, what command did you give me to check the hooks across the whole repository?",
+  "In my draft Confluence page, how did the GET and POST examples for /users differ in what they expected in the request body?",
+  "Can you reconstruct the first budget tracker sprint from my updates? What was the original focus and end date, what was the revised target and purpose of the extra time, and when did I later say we finished and with which features?",
+  "How did the reduction in main.py size I reported after cleanup compare with the target I’d set when proposing a separate analytics blueprint?",
+  "What column type and default did I propose for classifying expenses in SQLite, and what would the later Alembic v1.2 upgrade add to the same table?",
+  "When I asked for a review of my Render setup, how many Gunicorn workers was I running and on which port? Which worker class did I say I’d try after the review?"
+]

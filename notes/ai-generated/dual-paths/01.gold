@@ -1,0 +1,10 @@
+[
+  {"ids":["u149"],"why":"u149 dates the v1.0.0 tag to April 20 and reports 150 commits and 12 branches merged."},
+  {"ids":["u69"],"why":"u69 identifies the indexes actually added as transactions.date and transactions.type and gives the change from 450 ms to 120 ms."},
+  {"ids":["a146"],"why":"a146 answers the manual formatting question and explicitly gives pre-commit run --all-files for verification."},
+  {"ids":["u177"],"why":"u177 contains both draft examples, with no body for GET and JSON for POST."},
+  {"ids":["u29","u53","u87"],"why":"u29 gives the original March 29 target and registration and login scope. u53 moves the target to March 31 for final testing and bug fixes. u87 reports March 29 completion with authentication and basic transaction CRUD."},
+  {"ids":["u103","u161"],"why":"u103 sets a 20% goal for the analytics blueprint proposal. u161 reports a 30% reduction after cleanup without attributing it solely to that proposal."},
+  {"ids":["u107","u163"],"why":"u107 specifies category VARCHAR(50) with an Uncategorized default for transactions. u163 shows v1.2 adding nullable notes of type TEXT to transactions."},
+  {"ids":["u119","u121"],"why":"u119 states the existing three workers on port 10000. u121 records the intention to try gevent after review."}
+]

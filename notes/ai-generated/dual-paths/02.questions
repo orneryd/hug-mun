@@ -1,0 +1,10 @@
+[
+  "When did I finish the weather app wireframe in Figma, and what were its three main sections?",
+  "When I was looking at event listeners and DOM updates, what was the average delay for autocomplete input and what was I aiming for?",
+  "For testing city suggestions over a slow connection, which menu path did you suggest in Charles Proxy and which speeds did you say to set?",
+  "Which version of Cypress did I want to use for the weather app, and which user flows did I name for end-to-end testing?",
+  "What daily OpenWeather limit did I mention when explaining why I’d put off caching, and what new daily allowance did I later want the API key settings to reflect?",
+  "How did API integration coverage change from my first test run to the point when I asked for a Jest test for an invalid key? What date was that first run?",
+  "Can you put the weather app milestones in order, from the planned MVP deadline and the time reserved for testing and deployment to the reported feature-complete date and the deployment timestamp I confirmed in UTC?",
+  "How did the seven-day uptime I reported when asking for Slack alerts compare with my later seven-day availability figure, and below what uptime did I want an alert?"
+]

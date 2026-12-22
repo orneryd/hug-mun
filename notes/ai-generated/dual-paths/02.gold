@@ -1,0 +1,10 @@
+[
+  {"ids":["u43"],"why":"u43 dates the finished wireframe to March 12, 2024 and names input, results, and error display."},
+  {"ids":["u121"],"why":"u121 connects event listeners and DOM updates to average input latency around 520 ms and a 290 ms goal."},
+  {"ids":["a128"],"why":"a128 recommends Proxy > Throttle Settings in Charles Proxy and setting upload and download speeds."},
+  {"ids":["u173"],"why":"u173 specifies Cypress v12 for search, autocomplete, error display, and retry."},
+  {"ids":["u47","u67"],"why":"u47 links the caching delay to the 1,000-call daily limit. u67 gives the new quota of 1,200 calls per day for the settings update."},
+  {"ids":["u115","u129"],"why":"u115 dates the initial API integration run to March 27, 2024 and reports 65% coverage. u129 reports 78% when requesting the invalid-key test."},
+  {"ids":["u51","u187","u197"],"why":"u51 sets the MVP deadline at April 5, 2024 with two weeks reserved for testing and deployment. u187 reports feature completion on April 9, 2024. u197 confirms deployment on April 10, 2024 at 14:30 UTC."},
+  {"ids":["u153","u191"],"why":"u153 gives 99.9% uptime over seven days and the requested alert below 99%. u191 reports 100% availability over the later seven-day observation."}
+]
