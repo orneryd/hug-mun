@@ -18,6 +18,9 @@ func hierarchyLabels(dir, grade, n string, qs []dialQuery) [][]string {
 	if n == "07" || n == "17" || (strings.HasPrefix(n, "fiction") && os.Getenv("MULTI_RUN") == "1") {
 		study = multiStudy
 	}
+	if n == "06" || n == "09" || (rankRun() && strings.HasPrefix(n, "fiction")) {
+		study = rankStudy
+	}
 	if strings.HasPrefix(n, "fiction") {
 		var held []string
 		var gold []struct{ Early, Final []string }
@@ -56,6 +59,9 @@ func (b blindCounts) scoreTree(group string, i int, r treeRead, need []string) {
 		arms = 10
 		row["parents"] = len(r.selection())
 	}
+	if rankRun() {
+		arms = 14
+	}
 	if len(r.Bodies) != arms {
 		panic("missing arm")
 	}
@@ -63,7 +69,7 @@ func (b blindCounts) scoreTree(group string, i int, r treeRead, need []string) {
 	for k, ids := range r.Bodies {
 		m := b.get(group + "/" + k)
 		m.measure(ids, need, false)
-		if arms == 10 && complete(r.Bodies["multi"], need) != complete(ids, need) {
+		if arms >= 10 && complete(r.Bodies["multi"], need) != complete(ids, need) {
 			if complete(ids, need) {
 				m["multiLosses"]++
 			} else {
@@ -143,6 +149,13 @@ func TestTreeScore(t *testing.T) {
 						pop = "priorReplay"
 					}
 				}
+				if rankRun() && (n == "07" || n == "17") {
+					if i < 8 {
+						pop = "previous"
+					} else {
+						pop = "previousReplay"
+					}
+				}
 				path := pop + "/" + who
 				checks := b.get(path + "/audit")
 				checks["requests"]++
@@ -184,6 +197,9 @@ func TestTreeScore(t *testing.T) {
 						checks["unknown"]++
 						if multi {
 							checks["unknownMultiCandidates"] += len(r.Bodies["multi"])
+							if rankRun() {
+								checks["unknownRankedCandidates"] += len(r.Bodies["ranked"])
+							}
 						}
 						checks["unknownCandidates"] += len(r.Bodies["tree"])
 					} else if pop == "fresh" {

@@ -40,6 +40,9 @@ func TestTreeVectors(t *testing.T) {
 	if os.Getenv("MULTI_RUN") == "1" {
 		scopes = append(scopes, "100K-07", "100K-17")
 	}
+	if os.Getenv("RANK_CHAINS") == "1" {
+		scopes = append(scopes, "100K-06", "100K-09")
+	}
 	storyVectors(t, scopes...)
 }
 

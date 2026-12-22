@@ -13,9 +13,12 @@ baseline = runpy.run_path(str(Path(__file__).resolve().parents[1] / "blind-stori
 def prepare(writer, grade, out, plans):
     sources = [(("01", "02"), study / "dual-paths")]
     fresh = ("08","13")
-    if (writer/"07.questions").exists():
+    if (writer/"07.questions").exists() or (writer/"06.questions").exists():
         fresh = ("07","17")
         sources.append((("08","13"), study/"activity-tree"))
+    if (writer/"06.questions").exists():
+        sources.append((fresh, study/"multi-parent"))
+        fresh = ("06","09")
     sources.append((fresh,writer))
     fixed = {n: src for pair, src in sources for n in pair if pair != fresh}
     for pair, src in sources:

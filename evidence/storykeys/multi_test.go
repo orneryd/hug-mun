@@ -29,7 +29,7 @@ func (r treeRead) selection() []string {
 	return out
 }
 
-func (g *graph) extend(r *treeRead, q dialQuery, parents map[string]string, seeds, boundary, all []any, fetch func([]any) []string, stride int) {
+func (g *graph) extend(r *treeRead, q dialQuery, parents map[string]string, seeds, boundary, all []any, fetch func([]any) []string, stride int, chains *[][]any) {
 	if len(q.Parts) < 1 || len(q.Parts) > 3 {
 		panic("bad decomposition")
 	}
@@ -44,7 +44,7 @@ func (g *graph) extend(r *treeRead, q dialQuery, parents map[string]string, seed
 		if p == r.Selected {
 			continue
 		}
-		edges, chain, _ := g.expandParent(p, nil, parents)
+		edges, chain, _ := g.collectParent(p, nil, parents, chains)
 		for _, k := range edges {
 			boundary = add(boundary, k)
 		}

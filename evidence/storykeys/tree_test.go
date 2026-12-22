@@ -26,6 +26,9 @@ func panels() []string {
 	if os.Getenv("MULTI_RUN") == "1" {
 		names = append(names, "07", "17")
 	}
+	if rankRun() {
+		names = append(names, "06", "09")
+	}
 	return names
 }
 
@@ -118,6 +121,10 @@ func TestTreeVotes(t *testing.T) {
 }
 
 func (g *graph) expandParent(parent string, base []any, parents map[string]string) ([]any, []any, int) {
+	return g.collectParent(parent, base, parents, nil)
+}
+
+func (g *graph) collectParent(parent string, base []any, parents map[string]string, chains *[][]any) ([]any, []any, int) {
 	edges, all := slices.Clone(base), slices.Clone(base)
 	if parent == "" {
 		return edges, all, 0
@@ -139,15 +146,22 @@ func (g *graph) expandParent(parent string, base []any, parents map[string]strin
 		if len(rs) == 0 {
 			panic("empty child")
 		}
+		var chain []any
 		for i, r := range rs {
 			if r.Claim.Entity != topic {
 				panic("wrong child")
 			}
 			k := r.Claim.Source
 			all = add(all, k)
+			if chains != nil {
+				chain = append(chain, k)
+			}
 			if i == 0 || i == len(rs)-1 {
 				edges = add(edges, k)
 			}
+		}
+		if chains != nil {
+			*chains = append(*chains, chain)
 		}
 	}
 	if len(expected) != 0 || len(children) == 0 {
@@ -180,7 +194,12 @@ func (g *graph) treeSearch(q dialQuery, rows []passage, fetch func([]any) []stri
 	}
 	seeds := keys(d.Bodies["split"])
 	p := g.pick(seeds)
-	boundary, all, n := g.expandParent(p, keys(d.Bodies["primary"]), parents)
+	var chains [][]any
+	var capture *[][]any
+	if rankRun() {
+		capture = &chains
+	}
+	boundary, all, n := g.collectParent(p, keys(d.Bodies["primary"]), parents, capture)
 	result := treeRead{Selected: p, Children: n, Empty: d.Empty, Bodies: map[string][]string{
 		"six": d.Bodies["six"], "dials": d.Bodies["primary"], "tree": fetch(boundary), "all": fetch(all),
 	}}
@@ -191,7 +210,10 @@ func (g *graph) treeSearch(q dialQuery, rows []passage, fetch func([]any) []stri
 		}
 	}
 	if os.Getenv("MULTI_RUN") == "1" {
-		g.extend(&result, q, parents, seeds, boundary, all, fetch, stride)
+		g.extend(&result, q, parents, seeds, boundary, all, fetch, stride, capture)
+		if rankRun() {
+			g.rankChains(&result, q, chains, keys(result.Bodies["splitMatched"]), keys(result.Bodies["dials"]), len(visible), stride, fetch)
+		}
 	}
 	return result
 }
@@ -245,6 +267,9 @@ func treeInputs(t *testing.T, dir, panel string) ([]passage, []report, map[strin
 	study := treeStudy
 	if suffix == "07" || suffix == "17" {
 		study = multiStudy
+	}
+	if suffix == "06" || suffix == "09" {
+		study = rankStudy
 	}
 	rs := readFacets(t, study, panel, rows, nil, fiction)
 	if suffix == "fiction19" {

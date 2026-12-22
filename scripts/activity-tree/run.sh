@@ -10,17 +10,21 @@ export NORNICDB_EXPERIMENTAL_GUIDED_TRAVERSAL_ENABLED=true NORNICDB_VECTOR_CPU_B
 export GOWORK=off GOMAXPROCS=3 TREE_RUN=1
 extra=(01 02 08 13)
 if [[ ${MULTI_RUN:-} = 1 ]]; then extra=(01 02 07 08 13 17); fi
+if [[ ${RANK_CHAINS:-} = 1 ]]; then
+  export MULTI_RUN=1
+  extra=(01 02 06 07 08 09 13 17)
+fi
 labels="$STORY_GRADE"
 overlay="${TREE_OVERLAY:-}"
 unset STORY_GRADE TREE_OVERLAY
 m="$STORY_DIR/replay.mod"
-args=(-tags=storykeys,noui,nolocalllm -modfile="$m" -mod=readonly -timeout=5m -count=1)
+args=(-tags=storykeys,noui,nolocalllm -modfile="$m" -mod=readonly -timeout=10m -count=1)
 if [ "${1:-}" = embed ]; then
   go test "${args[@]}" -run '^TestTreeVectors$' ./heimdall-dials -v
   exit
 fi
 capture() {
-  go test "${args[@]}" "$@" -run '^TestTree(Search|Votes|Namesakes|Independent)$|^TestStory$/^fiction$' -v ./storykeys
+  go test "${args[@]}" "$@" -run '^TestTree(Search|Votes|Namesakes|Independent|Ranked)$|^TestStory$/^fiction$' -v ./storykeys
 }
 score() {
   STORY_GRADE="$1" go test "${args[@]}" "${@:2}" -run '^TestTreeScore$' ./storykeys
