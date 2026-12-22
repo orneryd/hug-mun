@@ -1,0 +1,2619 @@
+{
+  "details": {
+    "A01/14": {
+      "deeperMiss": [],
+      "messages": 162,
+      "missing": [
+        "u121"
+      ],
+      "positionMiss": [
+        "u121"
+      ],
+      "required": 4,
+      "viaDials": [],
+      "viaRank": [],
+      "viaSplit": [
+        "u119",
+        "u63",
+        "u7"
+      ]
+    },
+    "A01/25": {
+      "deeperMiss": [
+        "a152",
+        "u151"
+      ],
+      "messages": 162,
+      "missing": [],
+      "positionMiss": [],
+      "required": 10,
+      "viaDials": [],
+      "viaRank": [
+        "a152",
+        "u151"
+      ],
+      "viaSplit": [
+        "a10",
+        "a118",
+        "a178",
+        "a6",
+        "u117",
+        "u177",
+        "u5",
+        "u9"
+      ]
+    },
+    "A02/11": {
+      "deeperMiss": [],
+      "messages": 114,
+      "missing": [
+        "u35"
+      ],
+      "positionMiss": [
+        "u35"
+      ],
+      "required": 4,
+      "viaDials": [],
+      "viaRank": [],
+      "viaSplit": [
+        "u33",
+        "u37",
+        "u71"
+      ]
+    },
+    "A06/1": {
+      "deeperMiss": [],
+      "messages": 130,
+      "missing": [],
+      "positionMiss": [],
+      "required": 1,
+      "viaDials": [],
+      "viaRank": [],
+      "viaSplit": [
+        "u65"
+      ]
+    },
+    "A06/2": {
+      "deeperMiss": [],
+      "messages": 120,
+      "missing": [],
+      "positionMiss": [],
+      "required": 1,
+      "viaDials": [],
+      "viaRank": [],
+      "viaSplit": [
+        "a170"
+      ]
+    },
+    "A06/3": {
+      "deeperMiss": [],
+      "messages": 104,
+      "missing": [],
+      "positionMiss": [],
+      "required": 1,
+      "viaDials": [],
+      "viaRank": [],
+      "viaSplit": [
+        "u133"
+      ]
+    },
+    "A06/4": {
+      "deeperMiss": [],
+      "messages": 108,
+      "missing": [],
+      "positionMiss": [],
+      "required": 1,
+      "viaDials": [],
+      "viaRank": [],
+      "viaSplit": [
+        "u141"
+      ]
+    },
+    "A06/5": {
+      "deeperMiss": [],
+      "messages": 118,
+      "missing": [],
+      "positionMiss": [],
+      "required": 3,
+      "viaDials": [],
+      "viaRank": [],
+      "viaSplit": [
+        "u115",
+        "u163",
+        "u57"
+      ]
+    },
+    "A06/6": {
+      "deeperMiss": [],
+      "messages": 156,
+      "missing": [],
+      "positionMiss": [],
+      "required": 4,
+      "viaDials": [],
+      "viaRank": [],
+      "viaSplit": [
+        "u117",
+        "u155",
+        "u207",
+        "u27"
+      ]
+    },
+    "A06/7": {
+      "deeperMiss": [],
+      "messages": 106,
+      "missing": [],
+      "positionMiss": [],
+      "required": 4,
+      "viaDials": [],
+      "viaRank": [],
+      "viaSplit": [
+        "u121",
+        "u143",
+        "u35",
+        "u71"
+      ]
+    },
+    "A06/8": {
+      "deeperMiss": [],
+      "messages": 124,
+      "missing": [],
+      "positionMiss": [],
+      "required": 4,
+      "viaDials": [],
+      "viaRank": [],
+      "viaSplit": [
+        "a228",
+        "u199",
+        "u225",
+        "u257"
+      ]
+    },
+    "A07/1": {
+      "deeperMiss": [],
+      "messages": 138,
+      "missing": [],
+      "positionMiss": [],
+      "required": 1,
+      "viaDials": [],
+      "viaRank": [],
+      "viaSplit": [
+        "u33"
+      ]
+    },
+    "A07/2": {
+      "deeperMiss": [],
+      "messages": 28,
+      "missing": [],
+      "positionMiss": [],
+      "required": 1,
+      "viaDials": [],
+      "viaRank": [],
+      "viaSplit": [
+        "a206"
+      ]
+    },
+    "A07/3": {
+      "deeperMiss": [],
+      "messages": 104,
+      "missing": [],
+      "positionMiss": [],
+      "required": 1,
+      "viaDials": [],
+      "viaRank": [],
+      "viaSplit": [
+        "u213"
+      ]
+    },
+    "A07/4": {
+      "deeperMiss": [],
+      "messages": 108,
+      "missing": [],
+      "positionMiss": [],
+      "required": 1,
+      "viaDials": [],
+      "viaRank": [],
+      "viaSplit": [
+        "u129"
+      ]
+    },
+    "A07/5": {
+      "deeperMiss": [],
+      "messages": 150,
+      "missing": [],
+      "positionMiss": [],
+      "required": 3,
+      "viaDials": [],
+      "viaRank": [],
+      "viaSplit": [
+        "u187",
+        "u235",
+        "u85"
+      ]
+    },
+    "A07/6": {
+      "deeperMiss": [],
+      "messages": 156,
+      "missing": [],
+      "positionMiss": [],
+      "required": 4,
+      "viaDials": [],
+      "viaRank": [],
+      "viaSplit": [
+        "u227",
+        "u249",
+        "u29",
+        "u59"
+      ]
+    },
+    "A07/7": {
+      "deeperMiss": [],
+      "messages": 144,
+      "missing": [],
+      "positionMiss": [],
+      "required": 3,
+      "viaDials": [],
+      "viaRank": [],
+      "viaSplit": [
+        "u181",
+        "u231",
+        "u79"
+      ]
+    },
+    "A07/8": {
+      "deeperMiss": [],
+      "messages": 134,
+      "missing": [],
+      "positionMiss": [],
+      "required": 3,
+      "viaDials": [],
+      "viaRank": [],
+      "viaSplit": [
+        "u169",
+        "u223",
+        "u259"
+      ]
+    },
+    "A08/1": {
+      "deeperMiss": [],
+      "messages": 152,
+      "missing": [],
+      "positionMiss": [],
+      "required": 1,
+      "viaDials": [],
+      "viaRank": [],
+      "viaSplit": [
+        "u67"
+      ]
+    },
+    "A08/13": {
+      "deeperMiss": [],
+      "messages": 186,
+      "missing": [],
+      "positionMiss": [
+        "u59"
+      ],
+      "required": 5,
+      "viaDials": [],
+      "viaRank": [
+        "u59"
+      ],
+      "viaSplit": [
+        "u117",
+        "u175",
+        "u229",
+        "u9"
+      ]
+    },
+    "A08/2": {
+      "deeperMiss": [],
+      "messages": 158,
+      "missing": [],
+      "positionMiss": [],
+      "required": 1,
+      "viaDials": [],
+      "viaRank": [],
+      "viaSplit": [
+        "a32"
+      ]
+    },
+    "A08/3": {
+      "deeperMiss": [],
+      "messages": 142,
+      "missing": [],
+      "positionMiss": [],
+      "required": 1,
+      "viaDials": [],
+      "viaRank": [],
+      "viaSplit": [
+        "u141"
+      ]
+    },
+    "A08/4": {
+      "deeperMiss": [],
+      "messages": 74,
+      "missing": [],
+      "positionMiss": [],
+      "required": 1,
+      "viaDials": [],
+      "viaRank": [],
+      "viaSplit": [
+        "u245"
+      ]
+    },
+    "A08/5": {
+      "deeperMiss": [],
+      "messages": 166,
+      "missing": [],
+      "positionMiss": [],
+      "required": 3,
+      "viaDials": [],
+      "viaRank": [],
+      "viaSplit": [
+        "u105",
+        "u107",
+        "u87"
+      ]
+    },
+    "A08/6": {
+      "deeperMiss": [],
+      "messages": 192,
+      "missing": [],
+      "positionMiss": [],
+      "required": 3,
+      "viaDials": [],
+      "viaRank": [],
+      "viaSplit": [
+        "u119",
+        "u151",
+        "u157"
+      ]
+    },
+    "A08/7": {
+      "deeperMiss": [],
+      "messages": 188,
+      "missing": [],
+      "positionMiss": [],
+      "required": 5,
+      "viaDials": [],
+      "viaRank": [],
+      "viaSplit": [
+        "u149",
+        "u165",
+        "u185",
+        "u213",
+        "u219"
+      ]
+    },
+    "A08/8": {
+      "deeperMiss": [],
+      "messages": 208,
+      "missing": [],
+      "positionMiss": [],
+      "required": 3,
+      "viaDials": [],
+      "viaRank": [],
+      "viaSplit": [
+        "u205",
+        "u257",
+        "u261"
+      ]
+    },
+    "A09/1": {
+      "deeperMiss": [],
+      "messages": 98,
+      "missing": [],
+      "positionMiss": [],
+      "required": 1,
+      "viaDials": [],
+      "viaRank": [],
+      "viaSplit": [
+        "u15"
+      ]
+    },
+    "A09/2": {
+      "deeperMiss": [],
+      "messages": 112,
+      "missing": [],
+      "positionMiss": [],
+      "required": 1,
+      "viaDials": [],
+      "viaRank": [],
+      "viaSplit": [
+        "a84"
+      ]
+    },
+    "A09/21": {
+      "deeperMiss": [
+        "u83"
+      ],
+      "messages": 160,
+      "missing": [],
+      "positionMiss": [],
+      "required": 3,
+      "viaDials": [],
+      "viaRank": [
+        "u83"
+      ],
+      "viaSplit": [
+        "u11",
+        "u131"
+      ]
+    },
+    "A09/3": {
+      "deeperMiss": [],
+      "messages": 108,
+      "missing": [],
+      "positionMiss": [],
+      "required": 1,
+      "viaDials": [],
+      "viaRank": [],
+      "viaSplit": [
+        "u65"
+      ]
+    },
+    "A09/4": {
+      "deeperMiss": [],
+      "messages": 92,
+      "missing": [],
+      "positionMiss": [],
+      "required": 1,
+      "viaDials": [],
+      "viaRank": [],
+      "viaSplit": [
+        "u203"
+      ]
+    },
+    "A09/5": {
+      "deeperMiss": [],
+      "messages": 152,
+      "missing": [],
+      "positionMiss": [],
+      "required": 5,
+      "viaDials": [],
+      "viaRank": [],
+      "viaSplit": [
+        "u147",
+        "u45",
+        "u47",
+        "u81",
+        "u97"
+      ]
+    },
+    "A09/6": {
+      "deeperMiss": [],
+      "messages": 172,
+      "missing": [],
+      "positionMiss": [],
+      "required": 4,
+      "viaDials": [],
+      "viaRank": [],
+      "viaSplit": [
+        "u111",
+        "u193",
+        "u53",
+        "u83"
+      ]
+    },
+    "A09/7": {
+      "deeperMiss": [],
+      "messages": 84,
+      "missing": [],
+      "positionMiss": [],
+      "required": 5,
+      "viaDials": [
+        "u21"
+      ],
+      "viaRank": [],
+      "viaSplit": [
+        "a246",
+        "u225",
+        "u245",
+        "u265"
+      ]
+    },
+    "A09/8": {
+      "deeperMiss": [],
+      "messages": 82,
+      "missing": [],
+      "positionMiss": [],
+      "required": 4,
+      "viaDials": [],
+      "viaRank": [],
+      "viaSplit": [
+        "u115",
+        "u161",
+        "u213",
+        "u243"
+      ]
+    },
+    "A13/1": {
+      "deeperMiss": [],
+      "messages": 138,
+      "missing": [],
+      "positionMiss": [],
+      "required": 1,
+      "viaDials": [],
+      "viaRank": [],
+      "viaSplit": [
+        "a48"
+      ]
+    },
+    "A13/2": {
+      "deeperMiss": [],
+      "messages": 154,
+      "missing": [],
+      "positionMiss": [],
+      "required": 1,
+      "viaDials": [],
+      "viaRank": [],
+      "viaSplit": [
+        "u83"
+      ]
+    },
+    "A13/21": {
+      "deeperMiss": [
+        "u35"
+      ],
+      "messages": 134,
+      "missing": [
+        "u35"
+      ],
+      "positionMiss": [],
+      "required": 3,
+      "viaDials": [],
+      "viaRank": [],
+      "viaSplit": [
+        "u131",
+        "u191"
+      ]
+    },
+    "A13/25": {
+      "deeperMiss": [],
+      "messages": 148,
+      "missing": [
+        "u29"
+      ],
+      "positionMiss": [
+        "u29"
+      ],
+      "required": 5,
+      "viaDials": [],
+      "viaRank": [],
+      "viaSplit": [
+        "a196",
+        "a218",
+        "a80",
+        "a82"
+      ]
+    },
+    "A13/3": {
+      "deeperMiss": [],
+      "messages": 140,
+      "missing": [],
+      "positionMiss": [],
+      "required": 1,
+      "viaDials": [],
+      "viaRank": [],
+      "viaSplit": [
+        "u229"
+      ]
+    },
+    "A13/4": {
+      "deeperMiss": [],
+      "messages": 140,
+      "missing": [],
+      "positionMiss": [],
+      "required": 1,
+      "viaDials": [],
+      "viaRank": [],
+      "viaSplit": [
+        "u281"
+      ]
+    },
+    "A13/5": {
+      "deeperMiss": [],
+      "messages": 152,
+      "missing": [],
+      "positionMiss": [],
+      "required": 4,
+      "viaDials": [],
+      "viaRank": [],
+      "viaSplit": [
+        "u127",
+        "u133",
+        "u137",
+        "u267"
+      ]
+    },
+    "A13/6": {
+      "deeperMiss": [],
+      "messages": 50,
+      "missing": [],
+      "positionMiss": [],
+      "required": 3,
+      "viaDials": [],
+      "viaRank": [],
+      "viaSplit": [
+        "u165",
+        "u223",
+        "u91"
+      ]
+    },
+    "A13/7": {
+      "deeperMiss": [],
+      "messages": 164,
+      "missing": [],
+      "positionMiss": [],
+      "required": 3,
+      "viaDials": [],
+      "viaRank": [],
+      "viaSplit": [
+        "u195",
+        "u217",
+        "u71"
+      ]
+    },
+    "A13/8": {
+      "deeperMiss": [],
+      "messages": 160,
+      "missing": [],
+      "positionMiss": [],
+      "required": 4,
+      "viaDials": [],
+      "viaRank": [],
+      "viaSplit": [
+        "u249",
+        "u269",
+        "u271",
+        "u279"
+      ]
+    },
+    "A17/1": {
+      "deeperMiss": [],
+      "messages": 56,
+      "missing": [],
+      "positionMiss": [],
+      "required": 1,
+      "viaDials": [],
+      "viaRank": [],
+      "viaSplit": [
+        "u61"
+      ]
+    },
+    "A17/16": {
+      "deeperMiss": [
+        "a32",
+        "u31"
+      ],
+      "messages": 80,
+      "missing": [],
+      "positionMiss": [],
+      "required": 6,
+      "viaDials": [
+        "a30",
+        "a32",
+        "u29",
+        "u31"
+      ],
+      "viaRank": [],
+      "viaSplit": [
+        "a28",
+        "u27"
+      ]
+    },
+    "A17/2": {
+      "deeperMiss": [],
+      "messages": 88,
+      "missing": [],
+      "positionMiss": [],
+      "required": 1,
+      "viaDials": [],
+      "viaRank": [],
+      "viaSplit": [
+        "a260"
+      ]
+    },
+    "A17/3": {
+      "deeperMiss": [],
+      "messages": 114,
+      "missing": [],
+      "positionMiss": [],
+      "required": 1,
+      "viaDials": [],
+      "viaRank": [],
+      "viaSplit": [
+        "u167"
+      ]
+    },
+    "A17/4": {
+      "deeperMiss": [],
+      "messages": 80,
+      "missing": [],
+      "positionMiss": [],
+      "required": 1,
+      "viaDials": [],
+      "viaRank": [],
+      "viaSplit": [
+        "u247"
+      ]
+    },
+    "A17/5": {
+      "deeperMiss": [],
+      "messages": 110,
+      "missing": [],
+      "positionMiss": [],
+      "required": 4,
+      "viaDials": [],
+      "viaRank": [],
+      "viaSplit": [
+        "u129",
+        "u203",
+        "u267",
+        "u71"
+      ]
+    },
+    "A17/6": {
+      "deeperMiss": [],
+      "messages": 142,
+      "missing": [],
+      "positionMiss": [],
+      "required": 4,
+      "viaDials": [],
+      "viaRank": [],
+      "viaSplit": [
+        "u105",
+        "u169",
+        "u255",
+        "u49"
+      ]
+    },
+    "A17/7": {
+      "deeperMiss": [],
+      "messages": 96,
+      "missing": [],
+      "positionMiss": [],
+      "required": 3,
+      "viaDials": [],
+      "viaRank": [],
+      "viaSplit": [
+        "u199",
+        "u243",
+        "u249"
+      ]
+    },
+    "A17/8": {
+      "deeperMiss": [],
+      "messages": 92,
+      "missing": [],
+      "positionMiss": [],
+      "required": 4,
+      "viaDials": [],
+      "viaRank": [],
+      "viaSplit": [
+        "u109",
+        "u177",
+        "u225",
+        "u273"
+      ]
+    },
+    "Afiction19/1": {
+      "deeperMiss": [],
+      "messages": 13,
+      "missing": [],
+      "positionMiss": [],
+      "required": 4,
+      "viaDials": [],
+      "viaRank": [],
+      "viaSplit": [
+        "r01",
+        "r03",
+        "r10",
+        "r12"
+      ]
+    },
+    "Afiction19/2": {
+      "deeperMiss": [],
+      "messages": 13,
+      "missing": [],
+      "positionMiss": [],
+      "required": 3,
+      "viaDials": [],
+      "viaRank": [],
+      "viaSplit": [
+        "r04",
+        "r09",
+        "r13"
+      ]
+    },
+    "Afiction19/3": {
+      "deeperMiss": [],
+      "messages": 11,
+      "missing": [],
+      "positionMiss": [],
+      "required": 3,
+      "viaDials": [],
+      "viaRank": [],
+      "viaSplit": [
+        "r02",
+        "r07",
+        "r11"
+      ]
+    },
+    "Afiction19/4": {
+      "deeperMiss": [],
+      "messages": 12,
+      "missing": [],
+      "positionMiss": [],
+      "required": 2,
+      "viaDials": [],
+      "viaRank": [],
+      "viaSplit": [
+        "r06",
+        "r08"
+      ]
+    },
+    "Afiction19/6": {
+      "deeperMiss": [],
+      "messages": 11,
+      "missing": [],
+      "positionMiss": [],
+      "required": 3,
+      "viaDials": [],
+      "viaRank": [],
+      "viaSplit": [
+        "r02",
+        "r05",
+        "r11"
+      ]
+    },
+    "Afiction19/7": {
+      "deeperMiss": [],
+      "messages": 13,
+      "missing": [],
+      "positionMiss": [],
+      "required": 1,
+      "viaDials": [],
+      "viaRank": [],
+      "viaSplit": [
+        "r07"
+      ]
+    },
+    "Afiction19/8": {
+      "deeperMiss": [],
+      "messages": 12,
+      "missing": [],
+      "positionMiss": [],
+      "required": 1,
+      "viaDials": [],
+      "viaRank": [],
+      "viaSplit": [
+        "r10"
+      ]
+    },
+    "Afiction26/1": {
+      "deeperMiss": [],
+      "messages": 19,
+      "missing": [],
+      "positionMiss": [],
+      "required": 4,
+      "viaDials": [],
+      "viaRank": [],
+      "viaSplit": [
+        "r01",
+        "r03",
+        "r10",
+        "r12"
+      ]
+    },
+    "Afiction26/2": {
+      "deeperMiss": [],
+      "messages": 20,
+      "missing": [],
+      "positionMiss": [],
+      "required": 4,
+      "viaDials": [],
+      "viaRank": [],
+      "viaSplit": [
+        "r04",
+        "r09",
+        "r13",
+        "r18"
+      ]
+    },
+    "Afiction26/3": {
+      "deeperMiss": [],
+      "messages": 18,
+      "missing": [],
+      "positionMiss": [],
+      "required": 3,
+      "viaDials": [],
+      "viaRank": [],
+      "viaSplit": [
+        "r02",
+        "r07",
+        "r11"
+      ]
+    },
+    "Afiction26/4": {
+      "deeperMiss": [],
+      "messages": 18,
+      "missing": [],
+      "positionMiss": [],
+      "required": 3,
+      "viaDials": [],
+      "viaRank": [],
+      "viaSplit": [
+        "r06",
+        "r08",
+        "r19"
+      ]
+    },
+    "Afiction26/5": {
+      "deeperMiss": [],
+      "messages": 15,
+      "missing": [],
+      "positionMiss": [],
+      "required": 2,
+      "viaDials": [],
+      "viaRank": [],
+      "viaSplit": [
+        "r14",
+        "r17"
+      ]
+    },
+    "Afiction26/6": {
+      "deeperMiss": [],
+      "messages": 17,
+      "missing": [],
+      "positionMiss": [],
+      "required": 4,
+      "viaDials": [],
+      "viaRank": [],
+      "viaSplit": [
+        "r02",
+        "r05",
+        "r11",
+        "r16"
+      ]
+    },
+    "Afiction26/7": {
+      "deeperMiss": [],
+      "messages": 16,
+      "missing": [],
+      "positionMiss": [],
+      "required": 2,
+      "viaDials": [],
+      "viaRank": [],
+      "viaSplit": [
+        "r07",
+        "r15"
+      ]
+    },
+    "Afiction26/8": {
+      "deeperMiss": [],
+      "messages": 18,
+      "missing": [],
+      "positionMiss": [],
+      "required": 2,
+      "viaDials": [],
+      "viaRank": [],
+      "viaSplit": [
+        "r10",
+        "r20"
+      ]
+    },
+    "B01/22": {
+      "deeperMiss": [],
+      "messages": 116,
+      "missing": [
+        "u151"
+      ],
+      "positionMiss": [
+        "u151"
+      ],
+      "required": 3,
+      "viaDials": [],
+      "viaRank": [],
+      "viaSplit": [
+        "u17",
+        "u85"
+      ]
+    },
+    "B02/26": {
+      "deeperMiss": [],
+      "messages": 122,
+      "missing": [
+        "a26"
+      ],
+      "positionMiss": [
+        "a26"
+      ],
+      "required": 10,
+      "viaDials": [],
+      "viaRank": [],
+      "viaSplit": [
+        "a22",
+        "a24",
+        "a54",
+        "a96",
+        "a98",
+        "u21",
+        "u53",
+        "u95",
+        "u97"
+      ]
+    },
+    "B06/1": {
+      "deeperMiss": [],
+      "messages": 162,
+      "missing": [],
+      "positionMiss": [],
+      "required": 1,
+      "viaDials": [],
+      "viaRank": [],
+      "viaSplit": [
+        "u65"
+      ]
+    },
+    "B06/13": {
+      "deeperMiss": [
+        "u111"
+      ],
+      "messages": 152,
+      "missing": [],
+      "positionMiss": [],
+      "required": 6,
+      "viaDials": [],
+      "viaRank": [
+        "u111",
+        "u5"
+      ],
+      "viaSplit": [
+        "u157",
+        "u207",
+        "u61",
+        "u7"
+      ]
+    },
+    "B06/2": {
+      "deeperMiss": [],
+      "messages": 144,
+      "missing": [],
+      "positionMiss": [],
+      "required": 1,
+      "viaDials": [],
+      "viaRank": [],
+      "viaSplit": [
+        "a170"
+      ]
+    },
+    "B06/25": {
+      "deeperMiss": [],
+      "messages": 154,
+      "missing": [
+        "a8"
+      ],
+      "positionMiss": [
+        "a8"
+      ],
+      "required": 5,
+      "viaDials": [],
+      "viaRank": [],
+      "viaSplit": [
+        "a112",
+        "a2",
+        "a58",
+        "a6"
+      ]
+    },
+    "B06/3": {
+      "deeperMiss": [],
+      "messages": 160,
+      "missing": [],
+      "positionMiss": [],
+      "required": 1,
+      "viaDials": [],
+      "viaRank": [],
+      "viaSplit": [
+        "u133"
+      ]
+    },
+    "B06/4": {
+      "deeperMiss": [],
+      "messages": 130,
+      "missing": [],
+      "positionMiss": [],
+      "required": 1,
+      "viaDials": [],
+      "viaRank": [],
+      "viaSplit": [
+        "u141"
+      ]
+    },
+    "B06/5": {
+      "deeperMiss": [],
+      "messages": 172,
+      "missing": [],
+      "positionMiss": [],
+      "required": 3,
+      "viaDials": [],
+      "viaRank": [],
+      "viaSplit": [
+        "u115",
+        "u163",
+        "u57"
+      ]
+    },
+    "B06/6": {
+      "deeperMiss": [],
+      "messages": 182,
+      "missing": [],
+      "positionMiss": [],
+      "required": 4,
+      "viaDials": [],
+      "viaRank": [],
+      "viaSplit": [
+        "u117",
+        "u155",
+        "u207",
+        "u27"
+      ]
+    },
+    "B06/7": {
+      "deeperMiss": [],
+      "messages": 162,
+      "missing": [],
+      "positionMiss": [],
+      "required": 4,
+      "viaDials": [],
+      "viaRank": [],
+      "viaSplit": [
+        "u121",
+        "u143",
+        "u35",
+        "u71"
+      ]
+    },
+    "B06/8": {
+      "deeperMiss": [],
+      "messages": 184,
+      "missing": [],
+      "positionMiss": [],
+      "required": 4,
+      "viaDials": [],
+      "viaRank": [],
+      "viaSplit": [
+        "a228",
+        "u199",
+        "u225",
+        "u257"
+      ]
+    },
+    "B07/1": {
+      "deeperMiss": [],
+      "messages": 138,
+      "missing": [],
+      "positionMiss": [],
+      "required": 1,
+      "viaDials": [],
+      "viaRank": [],
+      "viaSplit": [
+        "u33"
+      ]
+    },
+    "B07/2": {
+      "deeperMiss": [],
+      "messages": 26,
+      "missing": [],
+      "positionMiss": [],
+      "required": 1,
+      "viaDials": [],
+      "viaRank": [],
+      "viaSplit": [
+        "a206"
+      ]
+    },
+    "B07/3": {
+      "deeperMiss": [],
+      "messages": 86,
+      "missing": [],
+      "positionMiss": [],
+      "required": 1,
+      "viaDials": [],
+      "viaRank": [],
+      "viaSplit": [
+        "u213"
+      ]
+    },
+    "B07/4": {
+      "deeperMiss": [],
+      "messages": 110,
+      "missing": [],
+      "positionMiss": [],
+      "required": 1,
+      "viaDials": [],
+      "viaRank": [],
+      "viaSplit": [
+        "u129"
+      ]
+    },
+    "B07/5": {
+      "deeperMiss": [],
+      "messages": 132,
+      "missing": [],
+      "positionMiss": [],
+      "required": 3,
+      "viaDials": [],
+      "viaRank": [],
+      "viaSplit": [
+        "u187",
+        "u235",
+        "u85"
+      ]
+    },
+    "B07/6": {
+      "deeperMiss": [],
+      "messages": 142,
+      "missing": [],
+      "positionMiss": [],
+      "required": 4,
+      "viaDials": [],
+      "viaRank": [],
+      "viaSplit": [
+        "u227",
+        "u249",
+        "u29",
+        "u59"
+      ]
+    },
+    "B07/7": {
+      "deeperMiss": [],
+      "messages": 102,
+      "missing": [],
+      "positionMiss": [],
+      "required": 3,
+      "viaDials": [],
+      "viaRank": [],
+      "viaSplit": [
+        "u181",
+        "u231",
+        "u79"
+      ]
+    },
+    "B07/8": {
+      "deeperMiss": [],
+      "messages": 124,
+      "missing": [],
+      "positionMiss": [],
+      "required": 3,
+      "viaDials": [],
+      "viaRank": [],
+      "viaSplit": [
+        "u169",
+        "u223",
+        "u259"
+      ]
+    },
+    "B08/1": {
+      "deeperMiss": [],
+      "messages": 120,
+      "missing": [],
+      "positionMiss": [],
+      "required": 1,
+      "viaDials": [],
+      "viaRank": [],
+      "viaSplit": [
+        "u67"
+      ]
+    },
+    "B08/2": {
+      "deeperMiss": [],
+      "messages": 130,
+      "missing": [],
+      "positionMiss": [],
+      "required": 1,
+      "viaDials": [],
+      "viaRank": [],
+      "viaSplit": [
+        "a32"
+      ]
+    },
+    "B08/21": {
+      "deeperMiss": [
+        "u21"
+      ],
+      "messages": 122,
+      "missing": [],
+      "positionMiss": [
+        "u21"
+      ],
+      "required": 3,
+      "viaDials": [],
+      "viaRank": [
+        "u21"
+      ],
+      "viaSplit": [
+        "u107",
+        "u87"
+      ]
+    },
+    "B08/25": {
+      "deeperMiss": [],
+      "messages": 138,
+      "missing": [
+        "u205"
+      ],
+      "positionMiss": [
+        "u205"
+      ],
+      "required": 5,
+      "viaDials": [],
+      "viaRank": [],
+      "viaSplit": [
+        "u203",
+        "u253",
+        "u85",
+        "u9"
+      ]
+    },
+    "B08/3": {
+      "deeperMiss": [],
+      "messages": 108,
+      "missing": [],
+      "positionMiss": [],
+      "required": 1,
+      "viaDials": [],
+      "viaRank": [],
+      "viaSplit": [
+        "u141"
+      ]
+    },
+    "B08/4": {
+      "deeperMiss": [],
+      "messages": 32,
+      "missing": [],
+      "positionMiss": [],
+      "required": 1,
+      "viaDials": [],
+      "viaRank": [],
+      "viaSplit": [
+        "u245"
+      ]
+    },
+    "B08/5": {
+      "deeperMiss": [],
+      "messages": 146,
+      "missing": [],
+      "positionMiss": [],
+      "required": 3,
+      "viaDials": [],
+      "viaRank": [],
+      "viaSplit": [
+        "u105",
+        "u107",
+        "u87"
+      ]
+    },
+    "B08/6": {
+      "deeperMiss": [],
+      "messages": 152,
+      "missing": [],
+      "positionMiss": [],
+      "required": 3,
+      "viaDials": [],
+      "viaRank": [],
+      "viaSplit": [
+        "u119",
+        "u151",
+        "u157"
+      ]
+    },
+    "B08/7": {
+      "deeperMiss": [],
+      "messages": 82,
+      "missing": [],
+      "positionMiss": [],
+      "required": 5,
+      "viaDials": [],
+      "viaRank": [],
+      "viaSplit": [
+        "u149",
+        "u165",
+        "u185",
+        "u213",
+        "u219"
+      ]
+    },
+    "B08/8": {
+      "deeperMiss": [],
+      "messages": 58,
+      "missing": [],
+      "positionMiss": [],
+      "required": 3,
+      "viaDials": [],
+      "viaRank": [],
+      "viaSplit": [
+        "u205",
+        "u257",
+        "u261"
+      ]
+    },
+    "B09/1": {
+      "deeperMiss": [],
+      "messages": 114,
+      "missing": [],
+      "positionMiss": [],
+      "required": 1,
+      "viaDials": [],
+      "viaRank": [],
+      "viaSplit": [
+        "u15"
+      ]
+    },
+    "B09/2": {
+      "deeperMiss": [],
+      "messages": 136,
+      "missing": [],
+      "positionMiss": [],
+      "required": 1,
+      "viaDials": [],
+      "viaRank": [],
+      "viaSplit": [
+        "a84"
+      ]
+    },
+    "B09/3": {
+      "deeperMiss": [],
+      "messages": 120,
+      "missing": [],
+      "positionMiss": [],
+      "required": 1,
+      "viaDials": [],
+      "viaRank": [],
+      "viaSplit": [
+        "u65"
+      ]
+    },
+    "B09/4": {
+      "deeperMiss": [],
+      "messages": 76,
+      "missing": [],
+      "positionMiss": [],
+      "required": 1,
+      "viaDials": [],
+      "viaRank": [],
+      "viaSplit": [
+        "u203"
+      ]
+    },
+    "B09/5": {
+      "deeperMiss": [],
+      "messages": 180,
+      "missing": [],
+      "positionMiss": [],
+      "required": 5,
+      "viaDials": [],
+      "viaRank": [],
+      "viaSplit": [
+        "u147",
+        "u45",
+        "u47",
+        "u81",
+        "u97"
+      ]
+    },
+    "B09/6": {
+      "deeperMiss": [],
+      "messages": 176,
+      "missing": [],
+      "positionMiss": [],
+      "required": 4,
+      "viaDials": [],
+      "viaRank": [],
+      "viaSplit": [
+        "u111",
+        "u193",
+        "u53",
+        "u83"
+      ]
+    },
+    "B09/7": {
+      "deeperMiss": [
+        "u21"
+      ],
+      "messages": 68,
+      "missing": [
+        "u21"
+      ],
+      "positionMiss": [
+        "u21"
+      ],
+      "required": 5,
+      "viaDials": [],
+      "viaRank": [],
+      "viaSplit": [
+        "a246",
+        "u225",
+        "u245",
+        "u265"
+      ]
+    },
+    "B09/8": {
+      "deeperMiss": [],
+      "messages": 86,
+      "missing": [],
+      "positionMiss": [],
+      "required": 4,
+      "viaDials": [],
+      "viaRank": [],
+      "viaSplit": [
+        "u115",
+        "u161",
+        "u213",
+        "u243"
+      ]
+    },
+    "B13/1": {
+      "deeperMiss": [],
+      "messages": 84,
+      "missing": [],
+      "positionMiss": [],
+      "required": 1,
+      "viaDials": [],
+      "viaRank": [],
+      "viaSplit": [
+        "a48"
+      ]
+    },
+    "B13/2": {
+      "deeperMiss": [],
+      "messages": 102,
+      "missing": [],
+      "positionMiss": [],
+      "required": 1,
+      "viaDials": [],
+      "viaRank": [],
+      "viaSplit": [
+        "u83"
+      ]
+    },
+    "B13/3": {
+      "deeperMiss": [],
+      "messages": 84,
+      "missing": [],
+      "positionMiss": [],
+      "required": 1,
+      "viaDials": [],
+      "viaRank": [],
+      "viaSplit": [
+        "u229"
+      ]
+    },
+    "B13/4": {
+      "deeperMiss": [],
+      "messages": 108,
+      "missing": [],
+      "positionMiss": [],
+      "required": 1,
+      "viaDials": [],
+      "viaRank": [],
+      "viaSplit": [
+        "u281"
+      ]
+    },
+    "B13/5": {
+      "deeperMiss": [],
+      "messages": 98,
+      "missing": [],
+      "positionMiss": [],
+      "required": 4,
+      "viaDials": [],
+      "viaRank": [],
+      "viaSplit": [
+        "u127",
+        "u133",
+        "u137",
+        "u267"
+      ]
+    },
+    "B13/6": {
+      "deeperMiss": [],
+      "messages": 32,
+      "missing": [],
+      "positionMiss": [],
+      "required": 3,
+      "viaDials": [],
+      "viaRank": [],
+      "viaSplit": [
+        "u165",
+        "u223",
+        "u91"
+      ]
+    },
+    "B13/7": {
+      "deeperMiss": [],
+      "messages": 72,
+      "missing": [],
+      "positionMiss": [],
+      "required": 3,
+      "viaDials": [],
+      "viaRank": [],
+      "viaSplit": [
+        "u195",
+        "u217",
+        "u71"
+      ]
+    },
+    "B13/8": {
+      "deeperMiss": [],
+      "messages": 54,
+      "missing": [],
+      "positionMiss": [],
+      "required": 4,
+      "viaDials": [],
+      "viaRank": [],
+      "viaSplit": [
+        "u249",
+        "u269",
+        "u271",
+        "u279"
+      ]
+    },
+    "B17/1": {
+      "deeperMiss": [],
+      "messages": 70,
+      "missing": [],
+      "positionMiss": [],
+      "required": 1,
+      "viaDials": [],
+      "viaRank": [],
+      "viaSplit": [
+        "u61"
+      ]
+    },
+    "B17/16": {
+      "deeperMiss": [
+        "a32",
+        "u31"
+      ],
+      "messages": 86,
+      "missing": [],
+      "positionMiss": [],
+      "required": 6,
+      "viaDials": [
+        "a30",
+        "a32",
+        "u29",
+        "u31"
+      ],
+      "viaRank": [],
+      "viaSplit": [
+        "a28",
+        "u27"
+      ]
+    },
+    "B17/2": {
+      "deeperMiss": [],
+      "messages": 78,
+      "missing": [],
+      "positionMiss": [],
+      "required": 1,
+      "viaDials": [],
+      "viaRank": [],
+      "viaSplit": [
+        "a260"
+      ]
+    },
+    "B17/3": {
+      "deeperMiss": [],
+      "messages": 96,
+      "missing": [],
+      "positionMiss": [],
+      "required": 1,
+      "viaDials": [],
+      "viaRank": [],
+      "viaSplit": [
+        "u167"
+      ]
+    },
+    "B17/4": {
+      "deeperMiss": [],
+      "messages": 70,
+      "missing": [],
+      "positionMiss": [],
+      "required": 1,
+      "viaDials": [],
+      "viaRank": [],
+      "viaSplit": [
+        "u247"
+      ]
+    },
+    "B17/5": {
+      "deeperMiss": [],
+      "messages": 150,
+      "missing": [],
+      "positionMiss": [],
+      "required": 4,
+      "viaDials": [],
+      "viaRank": [],
+      "viaSplit": [
+        "u129",
+        "u203",
+        "u267",
+        "u71"
+      ]
+    },
+    "B17/6": {
+      "deeperMiss": [],
+      "messages": 154,
+      "missing": [],
+      "positionMiss": [],
+      "required": 4,
+      "viaDials": [],
+      "viaRank": [],
+      "viaSplit": [
+        "u105",
+        "u169",
+        "u255",
+        "u49"
+      ]
+    },
+    "B17/7": {
+      "deeperMiss": [],
+      "messages": 90,
+      "missing": [],
+      "positionMiss": [],
+      "required": 3,
+      "viaDials": [],
+      "viaRank": [],
+      "viaSplit": [
+        "u199",
+        "u243",
+        "u249"
+      ]
+    },
+    "B17/8": {
+      "deeperMiss": [],
+      "messages": 78,
+      "missing": [],
+      "positionMiss": [],
+      "required": 4,
+      "viaDials": [],
+      "viaRank": [],
+      "viaSplit": [
+        "u109",
+        "u177",
+        "u225",
+        "u273"
+      ]
+    },
+    "Bfiction19/1": {
+      "deeperMiss": [],
+      "messages": 12,
+      "missing": [],
+      "positionMiss": [],
+      "required": 4,
+      "viaDials": [],
+      "viaRank": [],
+      "viaSplit": [
+        "r01",
+        "r03",
+        "r10",
+        "r12"
+      ]
+    },
+    "Bfiction19/2": {
+      "deeperMiss": [],
+      "messages": 12,
+      "missing": [],
+      "positionMiss": [],
+      "required": 3,
+      "viaDials": [],
+      "viaRank": [],
+      "viaSplit": [
+        "r04",
+        "r09",
+        "r13"
+      ]
+    },
+    "Bfiction19/3": {
+      "deeperMiss": [],
+      "messages": 11,
+      "missing": [],
+      "positionMiss": [],
+      "required": 3,
+      "viaDials": [],
+      "viaRank": [],
+      "viaSplit": [
+        "r02",
+        "r07",
+        "r11"
+      ]
+    },
+    "Bfiction19/4": {
+      "deeperMiss": [],
+      "messages": 11,
+      "missing": [],
+      "positionMiss": [],
+      "required": 2,
+      "viaDials": [],
+      "viaRank": [],
+      "viaSplit": [
+        "r06",
+        "r08"
+      ]
+    },
+    "Bfiction19/6": {
+      "deeperMiss": [],
+      "messages": 11,
+      "missing": [],
+      "positionMiss": [],
+      "required": 3,
+      "viaDials": [],
+      "viaRank": [],
+      "viaSplit": [
+        "r02",
+        "r05",
+        "r11"
+      ]
+    },
+    "Bfiction19/7": {
+      "deeperMiss": [],
+      "messages": 13,
+      "missing": [],
+      "positionMiss": [],
+      "required": 1,
+      "viaDials": [],
+      "viaRank": [],
+      "viaSplit": [
+        "r07"
+      ]
+    },
+    "Bfiction19/8": {
+      "deeperMiss": [],
+      "messages": 12,
+      "missing": [],
+      "positionMiss": [],
+      "required": 1,
+      "viaDials": [],
+      "viaRank": [],
+      "viaSplit": [
+        "r10"
+      ]
+    },
+    "Bfiction26/1": {
+      "deeperMiss": [],
+      "messages": 20,
+      "missing": [],
+      "positionMiss": [],
+      "required": 4,
+      "viaDials": [],
+      "viaRank": [],
+      "viaSplit": [
+        "r01",
+        "r03",
+        "r10",
+        "r12"
+      ]
+    },
+    "Bfiction26/2": {
+      "deeperMiss": [],
+      "messages": 16,
+      "missing": [],
+      "positionMiss": [],
+      "required": 4,
+      "viaDials": [],
+      "viaRank": [],
+      "viaSplit": [
+        "r04",
+        "r09",
+        "r13",
+        "r18"
+      ]
+    },
+    "Bfiction26/3": {
+      "deeperMiss": [],
+      "messages": 14,
+      "missing": [],
+      "positionMiss": [],
+      "required": 3,
+      "viaDials": [],
+      "viaRank": [],
+      "viaSplit": [
+        "r02",
+        "r07",
+        "r11"
+      ]
+    },
+    "Bfiction26/4": {
+      "deeperMiss": [],
+      "messages": 12,
+      "missing": [],
+      "positionMiss": [],
+      "required": 3,
+      "viaDials": [],
+      "viaRank": [],
+      "viaSplit": [
+        "r06",
+        "r08",
+        "r19"
+      ]
+    },
+    "Bfiction26/5": {
+      "deeperMiss": [],
+      "messages": 16,
+      "missing": [],
+      "positionMiss": [],
+      "required": 2,
+      "viaDials": [],
+      "viaRank": [],
+      "viaSplit": [
+        "r14",
+        "r17"
+      ]
+    },
+    "Bfiction26/6": {
+      "deeperMiss": [],
+      "messages": 14,
+      "missing": [],
+      "positionMiss": [],
+      "required": 4,
+      "viaDials": [],
+      "viaRank": [],
+      "viaSplit": [
+        "r02",
+        "r05",
+        "r11",
+        "r16"
+      ]
+    },
+    "Bfiction26/7": {
+      "deeperMiss": [],
+      "messages": 19,
+      "missing": [],
+      "positionMiss": [],
+      "required": 2,
+      "viaDials": [],
+      "viaRank": [],
+      "viaSplit": [
+        "r07",
+        "r15"
+      ]
+    },
+    "Bfiction26/8": {
+      "deeperMiss": [],
+      "messages": 16,
+      "missing": [],
+      "positionMiss": [],
+      "required": 2,
+      "viaDials": [],
+      "viaRank": [],
+      "viaSplit": [
+        "r10",
+        "r20"
+      ]
+    }
+  },
+  "totals": {
+    "all/A": {
+      "captures": 240,
+      "emptyWalks": 85,
+      "nothingAdded": 10,
+      "samePosition": 31
+    },
+    "all/B": {
+      "captures": 240,
+      "emptyWalks": 79,
+      "nothingAdded": 15,
+      "samePosition": 43
+    },
+    "beam/A": {
+      "abstentions": 16,
+      "addedInterior": 2,
+      "available": 36450,
+      "cases": 143,
+      "deeperComplete": 114,
+      "deeperHits": 353,
+      "deeperLosses": 3,
+      "deeperMessages": 16866,
+      "deeperWins": 3,
+      "dialsComplete": 85,
+      "dialsHits": 224,
+      "dialsLosses": 0,
+      "dialsMessages": 3550,
+      "dialsWins": 29,
+      "distinctPosition": 134,
+      "missInside": 41,
+      "missOutside": 15,
+      "multiAllComplete": 122,
+      "multiAllHits": 369,
+      "multiAllLosses": 15,
+      "multiAllMessages": 22764,
+      "multiAllWins": 7,
+      "multiComplete": 98,
+      "multiHits": 306,
+      "multiLosses": 0,
+      "multiMessages": 13904,
+      "multiWins": 16,
+      "nearFull": 0,
+      "positionComplete": 114,
+      "positionHits": 349,
+      "positionLosses": 1,
+      "positionMessages": 16866,
+      "positionWins": 1,
+      "protectedComplete": 110,
+      "protectedHits": 334,
+      "protectedLosses": 0,
+      "protectedMessages": 14412,
+      "protectedWins": 4,
+      "rankedComplete": 114,
+      "rankedHits": 350,
+      "rankedLosses": 0,
+      "rankedMessages": 16866,
+      "rankedWins": 0,
+      "required": 406,
+      "splitMatchedComplete": 108,
+      "splitMatchedHits": 326,
+      "splitMatchedLosses": 0,
+      "splitMatchedMessages": 13904,
+      "splitMatchedWins": 6,
+      "unmapped": 1
+    },
+    "beam/B": {
+      "abstentions": 16,
+      "addedInterior": 0,
+      "available": 36450,
+      "cases": 143,
+      "deeperComplete": 109,
+      "deeperHits": 338,
+      "deeperLosses": 4,
+      "deeperMessages": 14598,
+      "deeperWins": 3,
+      "dialsComplete": 82,
+      "dialsHits": 220,
+      "dialsLosses": 0,
+      "dialsMessages": 3332,
+      "dialsWins": 26,
+      "distinctPosition": 123,
+      "missInside": 44,
+      "missOutside": 31,
+      "multiAllComplete": 115,
+      "multiAllHits": 345,
+      "multiAllLosses": 14,
+      "multiAllMessages": 19494,
+      "multiAllWins": 7,
+      "multiComplete": 96,
+      "multiHits": 298,
+      "multiLosses": 4,
+      "multiMessages": 11842,
+      "multiWins": 16,
+      "nearFull": 0,
+      "positionComplete": 107,
+      "positionHits": 332,
+      "positionLosses": 0,
+      "positionMessages": 14598,
+      "positionWins": 1,
+      "protectedComplete": 104,
+      "protectedHits": 319,
+      "protectedLosses": 0,
+      "protectedMessages": 12352,
+      "protectedWins": 4,
+      "rankedComplete": 108,
+      "rankedHits": 331,
+      "rankedLosses": 0,
+      "rankedMessages": 14598,
+      "rankedWins": 0,
+      "required": 406,
+      "splitMatchedComplete": 103,
+      "splitMatchedHits": 311,
+      "splitMatchedLosses": 0,
+      "splitMatchedMessages": 11842,
+      "splitMatchedWins": 5,
+      "unmapped": 1
+    },
+    "fiction19/A": {
+      "addedInterior": 0,
+      "available": 91,
+      "cases": 7,
+      "deeperComplete": 7,
+      "deeperHits": 17,
+      "deeperLosses": 0,
+      "deeperMessages": 85,
+      "deeperWins": 0,
+      "dialsComplete": 7,
+      "dialsHits": 17,
+      "dialsLosses": 0,
+      "dialsMessages": 63,
+      "dialsWins": 0,
+      "distinctPosition": 0,
+      "missInside": 0,
+      "missOutside": 0,
+      "multiAllComplete": 7,
+      "multiAllHits": 17,
+      "multiAllLosses": 0,
+      "multiAllMessages": 80,
+      "multiAllWins": 0,
+      "multiComplete": 7,
+      "multiHits": 17,
+      "multiLosses": 0,
+      "multiMessages": 79,
+      "multiWins": 0,
+      "nearFull": 5,
+      "positionComplete": 7,
+      "positionHits": 17,
+      "positionLosses": 0,
+      "positionMessages": 85,
+      "positionWins": 0,
+      "protectedComplete": 7,
+      "protectedHits": 17,
+      "protectedLosses": 0,
+      "protectedMessages": 83,
+      "protectedWins": 0,
+      "rankedComplete": 7,
+      "rankedHits": 17,
+      "rankedLosses": 0,
+      "rankedMessages": 85,
+      "rankedWins": 0,
+      "required": 17,
+      "splitMatchedComplete": 7,
+      "splitMatchedHits": 17,
+      "splitMatchedLosses": 0,
+      "splitMatchedMessages": 79,
+      "splitMatchedWins": 0,
+      "unknown": 1,
+      "unknownCandidates": 11
+    },
+    "fiction19/B": {
+      "addedInterior": 0,
+      "available": 91,
+      "cases": 7,
+      "deeperComplete": 7,
+      "deeperHits": 17,
+      "deeperLosses": 0,
+      "deeperMessages": 82,
+      "deeperWins": 0,
+      "dialsComplete": 7,
+      "dialsHits": 17,
+      "dialsLosses": 0,
+      "dialsMessages": 63,
+      "dialsWins": 0,
+      "distinctPosition": 0,
+      "missInside": 0,
+      "missOutside": 0,
+      "multiAllComplete": 7,
+      "multiAllHits": 17,
+      "multiAllLosses": 0,
+      "multiAllMessages": 77,
+      "multiAllWins": 0,
+      "multiComplete": 7,
+      "multiHits": 17,
+      "multiLosses": 0,
+      "multiMessages": 76,
+      "multiWins": 0,
+      "nearFull": 4,
+      "positionComplete": 7,
+      "positionHits": 17,
+      "positionLosses": 0,
+      "positionMessages": 82,
+      "positionWins": 0,
+      "protectedComplete": 7,
+      "protectedHits": 17,
+      "protectedLosses": 0,
+      "protectedMessages": 80,
+      "protectedWins": 0,
+      "rankedComplete": 7,
+      "rankedHits": 17,
+      "rankedLosses": 0,
+      "rankedMessages": 82,
+      "rankedWins": 0,
+      "required": 17,
+      "splitMatchedComplete": 7,
+      "splitMatchedHits": 17,
+      "splitMatchedLosses": 0,
+      "splitMatchedMessages": 76,
+      "splitMatchedWins": 0,
+      "unknown": 1,
+      "unknownCandidates": 11
+    },
+    "fiction26/A": {
+      "addedInterior": 0,
+      "available": 160,
+      "cases": 8,
+      "deeperComplete": 8,
+      "deeperHits": 24,
+      "deeperLosses": 0,
+      "deeperMessages": 141,
+      "deeperWins": 0,
+      "dialsComplete": 8,
+      "dialsHits": 24,
+      "dialsLosses": 0,
+      "dialsMessages": 74,
+      "dialsWins": 0,
+      "distinctPosition": 1,
+      "missInside": 0,
+      "missOutside": 0,
+      "multiAllComplete": 8,
+      "multiAllHits": 24,
+      "multiAllLosses": 0,
+      "multiAllMessages": 134,
+      "multiAllWins": 0,
+      "multiComplete": 8,
+      "multiHits": 24,
+      "multiLosses": 0,
+      "multiMessages": 125,
+      "multiWins": 0,
+      "nearFull": 5,
+      "positionComplete": 8,
+      "positionHits": 24,
+      "positionLosses": 0,
+      "positionMessages": 141,
+      "positionWins": 0,
+      "protectedComplete": 8,
+      "protectedHits": 24,
+      "protectedLosses": 0,
+      "protectedMessages": 128,
+      "protectedWins": 0,
+      "rankedComplete": 8,
+      "rankedHits": 24,
+      "rankedLosses": 0,
+      "rankedMessages": 141,
+      "rankedWins": 0,
+      "required": 24,
+      "splitMatchedComplete": 8,
+      "splitMatchedHits": 24,
+      "splitMatchedLosses": 0,
+      "splitMatchedMessages": 125,
+      "splitMatchedWins": 0
+    },
+    "fiction26/B": {
+      "addedInterior": 0,
+      "available": 160,
+      "cases": 8,
+      "deeperComplete": 8,
+      "deeperHits": 24,
+      "deeperLosses": 0,
+      "deeperMessages": 127,
+      "deeperWins": 0,
+      "dialsComplete": 8,
+      "dialsHits": 24,
+      "dialsLosses": 0,
+      "dialsMessages": 69,
+      "dialsWins": 0,
+      "distinctPosition": 0,
+      "missInside": 0,
+      "missOutside": 0,
+      "multiAllComplete": 8,
+      "multiAllHits": 24,
+      "multiAllLosses": 0,
+      "multiAllMessages": 116,
+      "multiAllWins": 0,
+      "multiComplete": 8,
+      "multiHits": 24,
+      "multiLosses": 0,
+      "multiMessages": 114,
+      "multiWins": 0,
+      "nearFull": 2,
+      "positionComplete": 8,
+      "positionHits": 24,
+      "positionLosses": 0,
+      "positionMessages": 127,
+      "positionWins": 0,
+      "protectedComplete": 8,
+      "protectedHits": 24,
+      "protectedLosses": 0,
+      "protectedMessages": 118,
+      "protectedWins": 0,
+      "rankedComplete": 8,
+      "rankedHits": 24,
+      "rankedLosses": 0,
+      "rankedMessages": 127,
+      "rankedWins": 0,
+      "required": 24,
+      "splitMatchedComplete": 8,
+      "splitMatchedHits": 24,
+      "splitMatchedLosses": 0,
+      "splitMatchedMessages": 114,
+      "splitMatchedWins": 0
+    },
+    "fresh/A": {
+      "addedInterior": 0,
+      "available": 4224,
+      "cases": 16,
+      "deeperComplete": 16,
+      "deeperHits": 41,
+      "deeperLosses": 0,
+      "deeperMessages": 1866,
+      "deeperWins": 0,
+      "dialsComplete": 14,
+      "dialsHits": 39,
+      "dialsLosses": 0,
+      "dialsMessages": 500,
+      "dialsWins": 2,
+      "distinctPosition": 15,
+      "missInside": 0,
+      "missOutside": 0,
+      "multiAllComplete": 15,
+      "multiAllHits": 40,
+      "multiAllLosses": 0,
+      "multiAllMessages": 2696,
+      "multiAllWins": 1,
+      "multiComplete": 14,
+      "multiHits": 39,
+      "multiLosses": 0,
+      "multiMessages": 1400,
+      "multiWins": 2,
+      "nearFull": 0,
+      "positionComplete": 16,
+      "positionHits": 41,
+      "positionLosses": 0,
+      "positionMessages": 1866,
+      "positionWins": 0,
+      "protectedComplete": 16,
+      "protectedHits": 41,
+      "protectedLosses": 0,
+      "protectedMessages": 1504,
+      "protectedWins": 0,
+      "rankedComplete": 16,
+      "rankedHits": 41,
+      "rankedLosses": 0,
+      "rankedMessages": 1866,
+      "rankedWins": 0,
+      "required": 41,
+      "splitMatchedComplete": 15,
+      "splitMatchedHits": 40,
+      "splitMatchedLosses": 0,
+      "splitMatchedMessages": 1400,
+      "splitMatchedWins": 1
+    },
+    "fresh/B": {
+      "addedInterior": 0,
+      "available": 4224,
+      "cases": 16,
+      "deeperComplete": 15,
+      "deeperHits": 40,
+      "deeperLosses": 0,
+      "deeperMessages": 2252,
+      "deeperWins": 0,
+      "dialsComplete": 14,
+      "dialsHits": 39,
+      "dialsLosses": 0,
+      "dialsMessages": 418,
+      "dialsWins": 1,
+      "distinctPosition": 16,
+      "missInside": 0,
+      "missOutside": 1,
+      "multiAllComplete": 14,
+      "multiAllHits": 39,
+      "multiAllLosses": 0,
+      "multiAllMessages": 2540,
+      "multiAllWins": 1,
+      "multiComplete": 14,
+      "multiHits": 39,
+      "multiLosses": 0,
+      "multiMessages": 1736,
+      "multiWins": 1,
+      "nearFull": 0,
+      "positionComplete": 15,
+      "positionHits": 40,
+      "positionLosses": 0,
+      "positionMessages": 2252,
+      "positionWins": 0,
+      "protectedComplete": 15,
+      "protectedHits": 40,
+      "protectedLosses": 0,
+      "protectedMessages": 1794,
+      "protectedWins": 0,
+      "rankedComplete": 15,
+      "rankedHits": 40,
+      "rankedLosses": 0,
+      "rankedMessages": 2252,
+      "rankedWins": 0,
+      "required": 41,
+      "splitMatchedComplete": 15,
+      "splitMatchedHits": 40,
+      "splitMatchedLosses": 0,
+      "splitMatchedMessages": 1736,
+      "splitMatchedWins": 0
+    },
+    "previous/A": {
+      "addedInterior": 0,
+      "available": 4368,
+      "cases": 16,
+      "deeperComplete": 16,
+      "deeperHits": 36,
+      "deeperLosses": 0,
+      "deeperMessages": 1740,
+      "deeperWins": 0,
+      "dialsComplete": 14,
+      "dialsHits": 33,
+      "dialsLosses": 0,
+      "dialsMessages": 396,
+      "dialsWins": 2,
+      "distinctPosition": 16,
+      "missInside": 0,
+      "missOutside": 0,
+      "multiAllComplete": 16,
+      "multiAllHits": 36,
+      "multiAllLosses": 0,
+      "multiAllMessages": 2040,
+      "multiAllWins": 0,
+      "multiComplete": 15,
+      "multiHits": 35,
+      "multiLosses": 0,
+      "multiMessages": 1310,
+      "multiWins": 1,
+      "nearFull": 0,
+      "positionComplete": 16,
+      "positionHits": 36,
+      "positionLosses": 0,
+      "positionMessages": 1740,
+      "positionWins": 0,
+      "protectedComplete": 16,
+      "protectedHits": 36,
+      "protectedLosses": 0,
+      "protectedMessages": 1358,
+      "protectedWins": 0,
+      "rankedComplete": 16,
+      "rankedHits": 36,
+      "rankedLosses": 0,
+      "rankedMessages": 1740,
+      "rankedWins": 0,
+      "required": 36,
+      "splitMatchedComplete": 16,
+      "splitMatchedHits": 36,
+      "splitMatchedLosses": 0,
+      "splitMatchedMessages": 1310,
+      "splitMatchedWins": 0
+    },
+    "previous/B": {
+      "addedInterior": 0,
+      "available": 4368,
+      "cases": 16,
+      "deeperComplete": 16,
+      "deeperHits": 36,
+      "deeperLosses": 0,
+      "deeperMessages": 1646,
+      "deeperWins": 0,
+      "dialsComplete": 14,
+      "dialsHits": 33,
+      "dialsLosses": 0,
+      "dialsMessages": 406,
+      "dialsWins": 2,
+      "distinctPosition": 15,
+      "missInside": 0,
+      "missOutside": 0,
+      "multiAllComplete": 16,
+      "multiAllHits": 36,
+      "multiAllLosses": 0,
+      "multiAllMessages": 2064,
+      "multiAllWins": 0,
+      "multiComplete": 15,
+      "multiHits": 35,
+      "multiLosses": 0,
+      "multiMessages": 1224,
+      "multiWins": 1,
+      "nearFull": 0,
+      "positionComplete": 16,
+      "positionHits": 36,
+      "positionLosses": 0,
+      "positionMessages": 1646,
+      "positionWins": 0,
+      "protectedComplete": 16,
+      "protectedHits": 36,
+      "protectedLosses": 0,
+      "protectedMessages": 1292,
+      "protectedWins": 0,
+      "rankedComplete": 16,
+      "rankedHits": 36,
+      "rankedLosses": 0,
+      "rankedMessages": 1646,
+      "rankedWins": 0,
+      "required": 36,
+      "splitMatchedComplete": 16,
+      "splitMatchedHits": 36,
+      "splitMatchedLosses": 0,
+      "splitMatchedMessages": 1224,
+      "splitMatchedWins": 0
+    },
+    "prior/A": {
+      "addedInterior": 0,
+      "available": 4624,
+      "cases": 16,
+      "deeperComplete": 16,
+      "deeperHits": 36,
+      "deeperLosses": 0,
+      "deeperMessages": 2378,
+      "deeperWins": 0,
+      "dialsComplete": 13,
+      "dialsHits": 33,
+      "dialsLosses": 0,
+      "dialsMessages": 424,
+      "dialsWins": 3,
+      "distinctPosition": 15,
+      "missInside": 0,
+      "missOutside": 0,
+      "multiAllComplete": 16,
+      "multiAllHits": 36,
+      "multiAllLosses": 0,
+      "multiAllMessages": 2946,
+      "multiAllWins": 0,
+      "multiComplete": 16,
+      "multiHits": 36,
+      "multiLosses": 0,
+      "multiMessages": 1852,
+      "multiWins": 0,
+      "nearFull": 0,
+      "positionComplete": 16,
+      "positionHits": 36,
+      "positionLosses": 0,
+      "positionMessages": 2378,
+      "positionWins": 0,
+      "protectedComplete": 16,
+      "protectedHits": 36,
+      "protectedLosses": 0,
+      "protectedMessages": 1904,
+      "protectedWins": 0,
+      "rankedComplete": 16,
+      "rankedHits": 36,
+      "rankedLosses": 0,
+      "rankedMessages": 2378,
+      "rankedWins": 0,
+      "required": 36,
+      "splitMatchedComplete": 16,
+      "splitMatchedHits": 36,
+      "splitMatchedLosses": 0,
+      "splitMatchedMessages": 1852,
+      "splitMatchedWins": 0
+    },
+    "prior/B": {
+      "addedInterior": 0,
+      "available": 4624,
+      "cases": 16,
+      "deeperComplete": 16,
+      "deeperHits": 36,
+      "deeperLosses": 0,
+      "deeperMessages": 1462,
+      "deeperWins": 0,
+      "dialsComplete": 15,
+      "dialsHits": 35,
+      "dialsLosses": 0,
+      "dialsMessages": 406,
+      "dialsWins": 1,
+      "distinctPosition": 13,
+      "missInside": 0,
+      "missOutside": 0,
+      "multiAllComplete": 15,
+      "multiAllHits": 35,
+      "multiAllLosses": 0,
+      "multiAllMessages": 1478,
+      "multiAllWins": 1,
+      "multiComplete": 15,
+      "multiHits": 35,
+      "multiLosses": 0,
+      "multiMessages": 1114,
+      "multiWins": 1,
+      "nearFull": 0,
+      "positionComplete": 16,
+      "positionHits": 36,
+      "positionLosses": 0,
+      "positionMessages": 1462,
+      "positionWins": 0,
+      "protectedComplete": 16,
+      "protectedHits": 36,
+      "protectedLosses": 0,
+      "protectedMessages": 1168,
+      "protectedWins": 0,
+      "rankedComplete": 16,
+      "rankedHits": 36,
+      "rankedLosses": 0,
+      "rankedMessages": 1462,
+      "rankedWins": 0,
+      "required": 36,
+      "splitMatchedComplete": 16,
+      "splitMatchedHits": 36,
+      "splitMatchedLosses": 0,
+      "splitMatchedMessages": 1114,
+      "splitMatchedWins": 0
+    }
+  }
+}

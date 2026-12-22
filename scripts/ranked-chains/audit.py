@@ -60,6 +60,10 @@ for who in "AB":
                 if category=="abstention":
                     totals[label+"/"+who]["abstentions"]+=1
                     continue
+                if sources == []:
+                    assert not any(c["ordinal"]==i+1 for c in scores["Cases"][pop+"/"+panel])
+                    totals[label+"/"+who]["unmapped"]+=1
+                    continue
                 need = {ids[k] for k in flatten(sources)}
             tally = totals[label+"/"+who]
             if not need:

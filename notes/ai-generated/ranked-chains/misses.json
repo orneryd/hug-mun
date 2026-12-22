@@ -1,0 +1,311 @@
+{
+  "A": {
+    "byCitationCount": {
+      "1": {
+        "deeper": 39,
+        "misses": 2,
+        "multiAll": 37,
+        "position": 39,
+        "protected": 39,
+        "questions": 41,
+        "ranked": 39,
+        "required": 41
+      },
+      "2-3": {
+        "deeper": 61,
+        "misses": 1,
+        "multiAll": 60,
+        "position": 63,
+        "protected": 61,
+        "questions": 63,
+        "ranked": 62,
+        "required": 136
+      },
+      "4+": {
+        "deeper": 14,
+        "misses": 53,
+        "multiAll": 25,
+        "position": 12,
+        "protected": 10,
+        "questions": 39,
+        "ranked": 13,
+        "required": 229
+      }
+    },
+    "categories": {
+      "contradiction_resolution": {
+        "deeper": 16,
+        "inside": 1,
+        "misses": 1,
+        "multiAll": 16,
+        "position": 15,
+        "protected": 15,
+        "questions": 16,
+        "ranked": 15,
+        "required": 34
+      },
+      "event_ordering": {
+        "deeper": 7,
+        "inside": 14,
+        "misses": 24,
+        "multiAll": 8,
+        "outside": 10,
+        "position": 5,
+        "protected": 5,
+        "questions": 16,
+        "ranked": 6,
+        "required": 81
+      },
+      "information_extraction": {
+        "deeper": 15,
+        "misses": 0,
+        "multiAll": 16,
+        "position": 16,
+        "protected": 16,
+        "questions": 16,
+        "ranked": 16,
+        "required": 29
+      },
+      "instruction_following": {
+        "deeper": 14,
+        "misses": 2,
+        "multiAll": 12,
+        "outside": 2,
+        "position": 14,
+        "protected": 14,
+        "questions": 16,
+        "ranked": 14,
+        "required": 17
+      },
+      "knowledge_update": {
+        "deeper": 16,
+        "misses": 0,
+        "multiAll": 16,
+        "position": 16,
+        "protected": 16,
+        "questions": 16,
+        "ranked": 16,
+        "required": 31
+      },
+      "multi_session_reasoning": {
+        "deeper": 10,
+        "inside": 9,
+        "misses": 10,
+        "multiAll": 12,
+        "outside": 1,
+        "position": 12,
+        "protected": 10,
+        "questions": 16,
+        "ranked": 11,
+        "required": 61
+      },
+      "preference_following": {
+        "deeper": 15,
+        "misses": 0,
+        "multiAll": 15,
+        "position": 15,
+        "protected": 15,
+        "questions": 15,
+        "ranked": 15,
+        "required": 17
+      },
+      "summarization": {
+        "deeper": 5,
+        "inside": 17,
+        "misses": 19,
+        "multiAll": 11,
+        "outside": 2,
+        "position": 5,
+        "protected": 3,
+        "questions": 16,
+        "ranked": 5,
+        "required": 106
+      },
+      "temporal_reasoning": {
+        "deeper": 16,
+        "misses": 0,
+        "multiAll": 16,
+        "position": 16,
+        "protected": 16,
+        "questions": 16,
+        "ranked": 16,
+        "required": 30
+      }
+    },
+    "tally": {
+      "fourthOrWorse": 22,
+      "inEarlierBoundary": 17,
+      "incomplete": 29,
+      "inside": 41,
+      "insideOnlyQuestions": 20,
+      "mixedQuestions": 3,
+      "outside": 15,
+      "outsideOnlyQuestions": 6,
+      "questions": 143,
+      "second": 11,
+      "third": 8,
+      "unassigned": 2
+    }
+  },
+  "B": {
+    "byCitationCount": {
+      "1": {
+        "deeper": 38,
+        "misses": 3,
+        "multiAll": 35,
+        "position": 38,
+        "protected": 38,
+        "questions": 41,
+        "ranked": 38,
+        "required": 41
+      },
+      "2-3": {
+        "deeper": 61,
+        "misses": 4,
+        "multiAll": 60,
+        "position": 60,
+        "protected": 59,
+        "questions": 63,
+        "ranked": 61,
+        "required": 136
+      },
+      "4+": {
+        "deeper": 10,
+        "misses": 68,
+        "multiAll": 20,
+        "position": 9,
+        "protected": 7,
+        "questions": 39,
+        "ranked": 9,
+        "required": 229
+      }
+    },
+    "categories": {
+      "contradiction_resolution": {
+        "deeper": 15,
+        "inside": 2,
+        "misses": 2,
+        "multiAll": 16,
+        "position": 15,
+        "protected": 15,
+        "questions": 16,
+        "ranked": 15,
+        "required": 34
+      },
+      "event_ordering": {
+        "deeper": 4,
+        "inside": 14,
+        "misses": 22,
+        "multiAll": 7,
+        "outside": 8,
+        "position": 5,
+        "protected": 4,
+        "questions": 16,
+        "ranked": 5,
+        "required": 81
+      },
+      "information_extraction": {
+        "deeper": 15,
+        "misses": 0,
+        "multiAll": 16,
+        "position": 16,
+        "protected": 16,
+        "questions": 16,
+        "ranked": 16,
+        "required": 29
+      },
+      "instruction_following": {
+        "deeper": 14,
+        "misses": 2,
+        "multiAll": 11,
+        "outside": 2,
+        "position": 14,
+        "protected": 14,
+        "questions": 16,
+        "ranked": 14,
+        "required": 17
+      },
+      "knowledge_update": {
+        "deeper": 16,
+        "misses": 0,
+        "multiAll": 16,
+        "position": 16,
+        "protected": 16,
+        "questions": 16,
+        "ranked": 16,
+        "required": 31
+      },
+      "multi_session_reasoning": {
+        "deeper": 11,
+        "inside": 4,
+        "misses": 14,
+        "multiAll": 11,
+        "outside": 10,
+        "position": 10,
+        "protected": 8,
+        "questions": 16,
+        "ranked": 11,
+        "required": 61
+      },
+      "preference_following": {
+        "deeper": 14,
+        "misses": 1,
+        "multiAll": 14,
+        "outside": 1,
+        "position": 14,
+        "protected": 14,
+        "questions": 15,
+        "ranked": 14,
+        "required": 17
+      },
+      "summarization": {
+        "deeper": 4,
+        "inside": 24,
+        "misses": 34,
+        "multiAll": 8,
+        "outside": 10,
+        "position": 1,
+        "protected": 1,
+        "questions": 16,
+        "ranked": 1,
+        "required": 106
+      },
+      "temporal_reasoning": {
+        "deeper": 16,
+        "misses": 0,
+        "multiAll": 16,
+        "position": 16,
+        "protected": 16,
+        "questions": 16,
+        "ranked": 16,
+        "required": 30
+      }
+    },
+    "tally": {
+      "fourthOrWorse": 23,
+      "inEarlierBoundary": 21,
+      "incomplete": 35,
+      "inside": 44,
+      "insideOnlyQuestions": 19,
+      "mixedQuestions": 3,
+      "outside": 31,
+      "outsideOnlyQuestions": 13,
+      "questions": 143,
+      "second": 10,
+      "third": 11
+    }
+  },
+  "deferral": {
+    "phraseRanks": [
+      14,
+      55,
+      91
+    ],
+    "wholeRank": 71,
+    "winners": [
+      "",
+      "",
+      "canada-visa"
+    ]
+  }
+}
