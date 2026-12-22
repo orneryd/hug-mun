@@ -1,0 +1,1502 @@
+{
+  "A01": {
+    "audit": {
+      "emptyWalks": 11,
+      "plural": 0,
+      "requests": 28,
+      "unbound": 0
+    },
+    "probes": []
+  },
+  "A02": {
+    "audit": {
+      "emptyWalks": 6,
+      "plural": 0,
+      "requests": 28,
+      "unbound": 0
+    },
+    "probes": []
+  },
+  "A07": {
+    "audit": {
+      "allAvailable": 2080,
+      "atLeast90Percent": 0,
+      "emptyWalks": 14,
+      "neededMultiple": 4,
+      "plural": 7,
+      "requests": 28,
+      "unbound": 0
+    },
+    "probes": [
+      {
+        "messages": 112,
+        "missing": [],
+        "neededParents": [
+          "persuasive-writing"
+        ],
+        "onlyFull": [],
+        "ordinal": 1,
+        "recovered": [],
+        "scopes": [
+          "film-essay",
+          "persuasive-writing"
+        ]
+      },
+      {
+        "messages": 22,
+        "missing": [],
+        "neededParents": [
+          "film-research"
+        ],
+        "onlyFull": [],
+        "ordinal": 2,
+        "recovered": [],
+        "scopes": [
+          "film-research"
+        ]
+      },
+      {
+        "messages": 82,
+        "missing": [],
+        "neededParents": [
+          "film-essay"
+        ],
+        "onlyFull": [],
+        "ordinal": 3,
+        "recovered": [],
+        "scopes": [
+          "film-essay"
+        ]
+      },
+      {
+        "messages": 88,
+        "missing": [
+          "u129"
+        ],
+        "neededParents": [
+          "film-essay"
+        ],
+        "onlyFull": [
+          "u129"
+        ],
+        "ordinal": 4,
+        "recovered": [],
+        "scopes": [
+          "film-essay"
+        ]
+      },
+      {
+        "messages": 110,
+        "missing": [],
+        "neededParents": [
+          "conference-paper",
+          "film-essay",
+          "journal-publication"
+        ],
+        "onlyFull": [],
+        "ordinal": 5,
+        "recovered": [],
+        "scopes": [
+          "conference-paper",
+          "film-essay"
+        ]
+      },
+      {
+        "messages": 110,
+        "missing": [],
+        "neededParents": [
+          "film-essay",
+          "film-research"
+        ],
+        "onlyFull": [],
+        "ordinal": 6,
+        "recovered": [
+          "u29",
+          "u59"
+        ],
+        "scopes": [
+          "film-essay",
+          "film-research"
+        ]
+      },
+      {
+        "messages": 116,
+        "missing": [],
+        "neededParents": [
+          "academic-career",
+          "film-essay",
+          "journal-publication"
+        ],
+        "onlyFull": [],
+        "ordinal": 7,
+        "recovered": [],
+        "scopes": [
+          "film-essay",
+          "persuasive-writing"
+        ]
+      },
+      {
+        "messages": 100,
+        "missing": [],
+        "neededParents": [
+          "academic-career",
+          "conference-paper"
+        ],
+        "onlyFull": [],
+        "ordinal": 8,
+        "recovered": [],
+        "scopes": [
+          "conference-paper",
+          "film-essay"
+        ]
+      }
+    ]
+  },
+  "A08": {
+    "audit": {
+      "allAvailable": 2144,
+      "atLeast90Percent": 0,
+      "emptyWalks": 11,
+      "neededMultiple": 0,
+      "plural": 3,
+      "requests": 28,
+      "unbound": 0
+    },
+    "probes": [
+      {
+        "messages": 128,
+        "missing": [],
+        "neededParents": [
+          "producer_job_search"
+        ],
+        "onlyFull": [],
+        "ordinal": 1,
+        "recovered": [],
+        "scopes": [
+          "producer_job_search"
+        ]
+      },
+      {
+        "messages": 128,
+        "missing": [],
+        "neededParents": [
+          "producer_job_search"
+        ],
+        "onlyFull": [],
+        "ordinal": 2,
+        "recovered": [],
+        "scopes": [
+          "producer_job_search"
+        ]
+      },
+      {
+        "messages": 128,
+        "missing": [],
+        "neededParents": [
+          "producer_job_search"
+        ],
+        "onlyFull": [],
+        "ordinal": 3,
+        "recovered": [],
+        "scopes": [
+          "producer_job_search"
+        ]
+      },
+      {
+        "messages": 56,
+        "missing": [],
+        "neededParents": [
+          "producer_job_search"
+        ],
+        "onlyFull": [],
+        "ordinal": 4,
+        "recovered": [],
+        "scopes": [
+          "island_media_role"
+        ]
+      },
+      {
+        "messages": 132,
+        "missing": [],
+        "neededParents": [
+          "producer_job_search"
+        ],
+        "onlyFull": [],
+        "ordinal": 5,
+        "recovered": [],
+        "scopes": [
+          "producer_job_search"
+        ]
+      },
+      {
+        "messages": 136,
+        "missing": [],
+        "neededParents": [
+          "producer_job_search"
+        ],
+        "onlyFull": [],
+        "ordinal": 6,
+        "recovered": [],
+        "scopes": [
+          "producer_job_search"
+        ]
+      },
+      {
+        "messages": 150,
+        "missing": [],
+        "neededParents": [
+          "producer_job_search"
+        ],
+        "onlyFull": [],
+        "ordinal": 7,
+        "recovered": [],
+        "scopes": [
+          "producer_job_search"
+        ]
+      },
+      {
+        "messages": 166,
+        "missing": [],
+        "neededParents": [
+          "island_media_role"
+        ],
+        "onlyFull": [],
+        "ordinal": 8,
+        "recovered": [],
+        "scopes": [
+          "island_media_role",
+          "producer_job_search"
+        ]
+      }
+    ]
+  },
+  "A13": {
+    "audit": {
+      "allAvailable": 2480,
+      "atLeast90Percent": 0,
+      "emptyWalks": 8,
+      "neededMultiple": 2,
+      "plural": 2,
+      "requests": 28,
+      "unbound": 0
+    },
+    "probes": [
+      {
+        "messages": 108,
+        "missing": [],
+        "neededParents": [
+          "winter_reading"
+        ],
+        "onlyFull": [],
+        "ordinal": 1,
+        "recovered": [],
+        "scopes": [
+          "winter_reading"
+        ]
+      },
+      {
+        "messages": 116,
+        "missing": [],
+        "neededParents": [
+          "winter_reading"
+        ],
+        "onlyFull": [],
+        "ordinal": 2,
+        "recovered": [],
+        "scopes": [
+          "winter_reading"
+        ]
+      },
+      {
+        "messages": 102,
+        "missing": [],
+        "neededParents": [
+          "winter_reading"
+        ],
+        "onlyFull": [],
+        "ordinal": 3,
+        "recovered": [],
+        "scopes": [
+          "winter_reading"
+        ]
+      },
+      {
+        "messages": 108,
+        "missing": [],
+        "neededParents": [
+          "winter_reading"
+        ],
+        "onlyFull": [],
+        "ordinal": 4,
+        "recovered": [],
+        "scopes": [
+          "winter_reading"
+        ]
+      },
+      {
+        "messages": 110,
+        "missing": [],
+        "neededParents": [
+          "winter_reading"
+        ],
+        "onlyFull": [],
+        "ordinal": 5,
+        "recovered": [],
+        "scopes": [
+          "winter_reading"
+        ]
+      },
+      {
+        "messages": 38,
+        "missing": [],
+        "neededParents": [
+          "book_club"
+        ],
+        "onlyFull": [],
+        "ordinal": 6,
+        "recovered": [],
+        "scopes": [
+          "book_club"
+        ]
+      },
+      {
+        "messages": 120,
+        "missing": [],
+        "neededParents": [
+          "shared_reading",
+          "winter_reading"
+        ],
+        "onlyFull": [],
+        "ordinal": 7,
+        "recovered": [],
+        "scopes": [
+          "winter_reading"
+        ]
+      },
+      {
+        "messages": 126,
+        "missing": [],
+        "neededParents": [
+          "outlander_reading",
+          "winter_reading"
+        ],
+        "onlyFull": [],
+        "ordinal": 8,
+        "recovered": [],
+        "scopes": [
+          "outlander_reading",
+          "winter_reading"
+        ]
+      }
+    ]
+  },
+  "A17": {
+    "audit": {
+      "allAvailable": 2288,
+      "atLeast90Percent": 0,
+      "emptyWalks": 9,
+      "neededMultiple": 2,
+      "plural": 4,
+      "requests": 28,
+      "unbound": 1
+    },
+    "probes": [
+      {
+        "messages": 42,
+        "missing": [],
+        "neededParents": [
+          "productivity"
+        ],
+        "onlyFull": [],
+        "ordinal": 1,
+        "recovered": [],
+        "scopes": [
+          "productivity"
+        ]
+      },
+      {
+        "messages": 62,
+        "missing": [],
+        "neededParents": [
+          "creative-workshop"
+        ],
+        "onlyFull": [],
+        "ordinal": 2,
+        "recovered": [],
+        "scopes": [
+          "creative-workshop",
+          "pilot-episode"
+        ]
+      },
+      {
+        "messages": 84,
+        "missing": [],
+        "neededParents": [
+          "family"
+        ],
+        "onlyFull": [],
+        "ordinal": 3,
+        "recovered": [],
+        "scopes": [
+          "family",
+          "pilot-episode"
+        ]
+      },
+      {
+        "messages": 64,
+        "missing": [],
+        "neededParents": [
+          "pilot-episode"
+        ],
+        "onlyFull": [],
+        "ordinal": 4,
+        "recovered": [],
+        "scopes": [
+          "pilot-episode"
+        ]
+      },
+      {
+        "messages": 80,
+        "missing": [],
+        "neededParents": [
+          "pilot-episode",
+          "productivity"
+        ],
+        "onlyFull": [],
+        "ordinal": 5,
+        "recovered": [],
+        "scopes": [
+          "pilot-episode"
+        ]
+      },
+      {
+        "messages": 102,
+        "missing": [],
+        "neededParents": [
+          "family",
+          "work-life-balance"
+        ],
+        "onlyFull": [],
+        "ordinal": 6,
+        "recovered": [],
+        "scopes": [
+          "family",
+          "pilot-episode",
+          "work-life-balance"
+        ]
+      },
+      {
+        "messages": 74,
+        "missing": [],
+        "neededParents": [
+          "pilot-episode"
+        ],
+        "onlyFull": [],
+        "ordinal": 7,
+        "recovered": [],
+        "scopes": [
+          "pilot-episode"
+        ]
+      },
+      {
+        "messages": 62,
+        "missing": [],
+        "neededParents": [
+          "pilot-episode"
+        ],
+        "onlyFull": [],
+        "ordinal": 8,
+        "recovered": [],
+        "scopes": [
+          "pilot-episode"
+        ]
+      }
+    ]
+  },
+  "Afiction19": {
+    "audit": {
+      "allAvailable": 78,
+      "atLeast90Percent": 0,
+      "emptyWalks": 7,
+      "neededMultiple": 0,
+      "plural": 0,
+      "requests": 8,
+      "unbound": 1
+    },
+    "probes": [
+      {
+        "messages": 11,
+        "missing": [],
+        "neededParents": [
+          "car_sightings"
+        ],
+        "onlyFull": [],
+        "ordinal": 1,
+        "recovered": [],
+        "scopes": [
+          "car_sightings"
+        ]
+      },
+      {
+        "messages": 9,
+        "missing": [],
+        "neededParents": [
+          "van_sightings"
+        ],
+        "onlyFull": [],
+        "ordinal": 2,
+        "recovered": [],
+        "scopes": []
+      },
+      {
+        "messages": 11,
+        "missing": [],
+        "neededParents": [
+          "car_sightings"
+        ],
+        "onlyFull": [],
+        "ordinal": 3,
+        "recovered": [],
+        "scopes": [
+          "car_sightings"
+        ]
+      },
+      {
+        "messages": 11,
+        "missing": [],
+        "neededParents": [],
+        "onlyFull": [],
+        "ordinal": 4,
+        "recovered": [],
+        "scopes": [
+          "car_sightings"
+        ]
+      },
+      {
+        "messages": 10,
+        "missing": [],
+        "neededParents": [
+          "car_sightings"
+        ],
+        "onlyFull": [],
+        "ordinal": 5,
+        "recovered": [],
+        "scopes": [
+          "car_sightings"
+        ]
+      },
+      {
+        "messages": 11,
+        "missing": [],
+        "neededParents": [
+          "car_sightings"
+        ],
+        "onlyFull": [],
+        "ordinal": 6,
+        "recovered": [],
+        "scopes": [
+          "car_sightings"
+        ]
+      },
+      {
+        "messages": 10,
+        "missing": [],
+        "neededParents": [
+          "car_sightings"
+        ],
+        "onlyFull": [],
+        "ordinal": 7,
+        "recovered": [],
+        "scopes": [
+          "car_sightings"
+        ]
+      },
+      {
+        "messages": 11,
+        "missing": [],
+        "neededParents": [],
+        "onlyFull": [],
+        "ordinal": 8,
+        "recovered": [],
+        "scopes": [
+          "car_sightings"
+        ]
+      }
+    ]
+  },
+  "Afiction26": {
+    "audit": {
+      "allAvailable": 160,
+      "atLeast90Percent": 0,
+      "emptyWalks": 10,
+      "neededMultiple": 1,
+      "plural": 0,
+      "requests": 8,
+      "unbound": 0
+    },
+    "probes": [
+      {
+        "messages": 16,
+        "missing": [],
+        "neededParents": [
+          "car_sightings"
+        ],
+        "onlyFull": [],
+        "ordinal": 1,
+        "recovered": [],
+        "scopes": [
+          "car_sightings"
+        ]
+      },
+      {
+        "messages": 10,
+        "missing": [],
+        "neededParents": [
+          "van_sightings"
+        ],
+        "onlyFull": [],
+        "ordinal": 2,
+        "recovered": [],
+        "scopes": [
+          "van_sightings"
+        ]
+      },
+      {
+        "messages": 16,
+        "missing": [],
+        "neededParents": [
+          "car_sightings"
+        ],
+        "onlyFull": [],
+        "ordinal": 3,
+        "recovered": [],
+        "scopes": [
+          "car_sightings"
+        ]
+      },
+      {
+        "messages": 14,
+        "missing": [],
+        "neededParents": [
+          "car_sightings"
+        ],
+        "onlyFull": [],
+        "ordinal": 4,
+        "recovered": [],
+        "scopes": [
+          "car_sightings"
+        ]
+      },
+      {
+        "messages": 15,
+        "missing": [],
+        "neededParents": [
+          "car_sightings"
+        ],
+        "onlyFull": [],
+        "ordinal": 5,
+        "recovered": [],
+        "scopes": [
+          "car_sightings"
+        ]
+      },
+      {
+        "messages": 14,
+        "missing": [],
+        "neededParents": [
+          "car_sightings"
+        ],
+        "onlyFull": [],
+        "ordinal": 6,
+        "recovered": [],
+        "scopes": [
+          "car_sightings"
+        ]
+      },
+      {
+        "messages": 13,
+        "missing": [],
+        "neededParents": [
+          "car_sightings"
+        ],
+        "onlyFull": [],
+        "ordinal": 7,
+        "recovered": [],
+        "scopes": [
+          "car_sightings"
+        ]
+      },
+      {
+        "messages": 15,
+        "missing": [],
+        "neededParents": [
+          "car_sightings",
+          "van_sightings",
+          "vehicle_sightings"
+        ],
+        "onlyFull": [],
+        "ordinal": 8,
+        "recovered": [],
+        "scopes": [
+          "car_sightings"
+        ]
+      }
+    ]
+  },
+  "B01": {
+    "audit": {
+      "emptyWalks": 6,
+      "plural": 0,
+      "requests": 28,
+      "unbound": 0
+    },
+    "probes": []
+  },
+  "B02": {
+    "audit": {
+      "emptyWalks": 2,
+      "plural": 0,
+      "requests": 28,
+      "unbound": 0
+    },
+    "probes": []
+  },
+  "B07": {
+    "audit": {
+      "allAvailable": 2080,
+      "atLeast90Percent": 0,
+      "emptyWalks": 13,
+      "neededMultiple": 4,
+      "plural": 8,
+      "requests": 28,
+      "unbound": 0
+    },
+    "probes": [
+      {
+        "messages": 112,
+        "missing": [],
+        "neededParents": [
+          "academic_writing"
+        ],
+        "onlyFull": [],
+        "ordinal": 1,
+        "recovered": [],
+        "scopes": [
+          "academic_writing",
+          "film_essay"
+        ]
+      },
+      {
+        "messages": 20,
+        "missing": [],
+        "neededParents": [
+          "film_research"
+        ],
+        "onlyFull": [],
+        "ordinal": 2,
+        "recovered": [],
+        "scopes": [
+          "film_research"
+        ]
+      },
+      {
+        "messages": 74,
+        "missing": [],
+        "neededParents": [
+          "film_essay"
+        ],
+        "onlyFull": [],
+        "ordinal": 3,
+        "recovered": [],
+        "scopes": [
+          "film_essay"
+        ]
+      },
+      {
+        "messages": 86,
+        "missing": [
+          "u129"
+        ],
+        "neededParents": [
+          "film_essay"
+        ],
+        "onlyFull": [
+          "u129"
+        ],
+        "ordinal": 4,
+        "recovered": [],
+        "scopes": [
+          "film_essay"
+        ]
+      },
+      {
+        "messages": 102,
+        "missing": [],
+        "neededParents": [
+          "conference_paper",
+          "film_essay",
+          "journal_article"
+        ],
+        "onlyFull": [],
+        "ordinal": 5,
+        "recovered": [],
+        "scopes": [
+          "conference_paper",
+          "film_essay"
+        ]
+      },
+      {
+        "messages": 98,
+        "missing": [],
+        "neededParents": [
+          "film_essay",
+          "film_research"
+        ],
+        "onlyFull": [],
+        "ordinal": 6,
+        "recovered": [
+          "u29",
+          "u59"
+        ],
+        "scopes": [
+          "film_essay",
+          "film_research"
+        ]
+      },
+      {
+        "messages": 70,
+        "missing": [],
+        "neededParents": [
+          "academic_writing",
+          "journal_article"
+        ],
+        "onlyFull": [],
+        "ordinal": 7,
+        "recovered": [],
+        "scopes": [
+          "academic_writing",
+          "journal_article"
+        ]
+      },
+      {
+        "messages": 90,
+        "missing": [],
+        "neededParents": [
+          "conference_paper",
+          "journal_article"
+        ],
+        "onlyFull": [],
+        "ordinal": 8,
+        "recovered": [],
+        "scopes": [
+          "conference_paper",
+          "film_essay"
+        ]
+      }
+    ]
+  },
+  "B08": {
+    "audit": {
+      "allAvailable": 2144,
+      "atLeast90Percent": 0,
+      "emptyWalks": 8,
+      "neededMultiple": 2,
+      "plural": 6,
+      "requests": 28,
+      "unbound": 0
+    },
+    "probes": [
+      {
+        "messages": 102,
+        "missing": [],
+        "neededParents": [
+          "producer-application"
+        ],
+        "onlyFull": [],
+        "ordinal": 1,
+        "recovered": [],
+        "scopes": [
+          "producer-application"
+        ]
+      },
+      {
+        "messages": 98,
+        "missing": [],
+        "neededParents": [
+          "producer-application"
+        ],
+        "onlyFull": [],
+        "ordinal": 2,
+        "recovered": [],
+        "scopes": [
+          "producer-application"
+        ]
+      },
+      {
+        "messages": 100,
+        "missing": [],
+        "neededParents": [
+          "producer-application"
+        ],
+        "onlyFull": [],
+        "ordinal": 3,
+        "recovered": [],
+        "scopes": [
+          "producer-application"
+        ]
+      },
+      {
+        "messages": 24,
+        "missing": [],
+        "neededParents": [
+          "producer-application"
+        ],
+        "onlyFull": [],
+        "ordinal": 4,
+        "recovered": [],
+        "scopes": [
+          "island-media-projects"
+        ]
+      },
+      {
+        "messages": 106,
+        "missing": [],
+        "neededParents": [
+          "producer-application"
+        ],
+        "onlyFull": [],
+        "ordinal": 5,
+        "recovered": [],
+        "scopes": [
+          "producer-application"
+        ]
+      },
+      {
+        "messages": 112,
+        "missing": [],
+        "neededParents": [
+          "producer-application"
+        ],
+        "onlyFull": [],
+        "ordinal": 6,
+        "recovered": [],
+        "scopes": [
+          "producer-application"
+        ]
+      },
+      {
+        "messages": 62,
+        "missing": [
+          "u149"
+        ],
+        "neededParents": [
+          "island-media-offer",
+          "island-media-onboarding",
+          "producer-application"
+        ],
+        "onlyFull": [],
+        "ordinal": 7,
+        "recovered": [],
+        "scopes": [
+          "island-media-offer",
+          "island-media-onboarding"
+        ]
+      },
+      {
+        "messages": 44,
+        "missing": [],
+        "neededParents": [
+          "island-media-onboarding",
+          "island-media-projects"
+        ],
+        "onlyFull": [],
+        "ordinal": 8,
+        "recovered": [],
+        "scopes": [
+          "island-media-onboarding"
+        ]
+      }
+    ]
+  },
+  "B13": {
+    "audit": {
+      "allAvailable": 2480,
+      "atLeast90Percent": 0,
+      "emptyWalks": 6,
+      "neededMultiple": 2,
+      "plural": 9,
+      "requests": 28,
+      "unbound": 1
+    },
+    "probes": [
+      {
+        "messages": 62,
+        "missing": [],
+        "neededParents": [
+          "library-reading"
+        ],
+        "onlyFull": [],
+        "ordinal": 1,
+        "recovered": [],
+        "scopes": [
+          "library-reading",
+          "winter-reading"
+        ]
+      },
+      {
+        "messages": 74,
+        "missing": [],
+        "neededParents": [
+          "winter-reading"
+        ],
+        "onlyFull": [],
+        "ordinal": 2,
+        "recovered": [],
+        "scopes": [
+          "goodreads-challenge",
+          "winter-reading"
+        ]
+      },
+      {
+        "messages": 58,
+        "missing": [],
+        "neededParents": [
+          "winter-reading"
+        ],
+        "onlyFull": [],
+        "ordinal": 3,
+        "recovered": [],
+        "scopes": [
+          "winter-reading"
+        ]
+      },
+      {
+        "messages": 78,
+        "missing": [],
+        "neededParents": [
+          "winter-reading"
+        ],
+        "onlyFull": [],
+        "ordinal": 4,
+        "recovered": [],
+        "scopes": [
+          "outlander-reading",
+          "winter-reading"
+        ]
+      },
+      {
+        "messages": 70,
+        "missing": [],
+        "neededParents": [
+          "goodreads-challenge"
+        ],
+        "onlyFull": [],
+        "ordinal": 5,
+        "recovered": [],
+        "scopes": [
+          "goodreads-challenge",
+          "winter-reading"
+        ]
+      },
+      {
+        "messages": 28,
+        "missing": [],
+        "neededParents": [
+          "kelly-book-club"
+        ],
+        "onlyFull": [],
+        "ordinal": 6,
+        "recovered": [],
+        "scopes": [
+          "kelly-book-club"
+        ]
+      },
+      {
+        "messages": 52,
+        "missing": [],
+        "neededParents": [
+          "douglas-reading",
+          "expanse-reading"
+        ],
+        "onlyFull": [],
+        "ordinal": 7,
+        "recovered": [],
+        "scopes": [
+          "expanse-reading",
+          "goodreads-challenge"
+        ]
+      },
+      {
+        "messages": 44,
+        "missing": [],
+        "neededParents": [
+          "audible-membership",
+          "outlander-reading"
+        ],
+        "onlyFull": [],
+        "ordinal": 8,
+        "recovered": [],
+        "scopes": [
+          "audible-membership",
+          "outlander-reading"
+        ]
+      }
+    ]
+  },
+  "B17": {
+    "audit": {
+      "allAvailable": 2288,
+      "atLeast90Percent": 0,
+      "emptyWalks": 6,
+      "neededMultiple": 2,
+      "plural": 4,
+      "requests": 28,
+      "unbound": 1
+    },
+    "probes": [
+      {
+        "messages": 52,
+        "missing": [],
+        "neededParents": [
+          "work_life"
+        ],
+        "onlyFull": [],
+        "ordinal": 1,
+        "recovered": [],
+        "scopes": [
+          "work_life"
+        ]
+      },
+      {
+        "messages": 54,
+        "missing": [],
+        "neededParents": [
+          "creative_workshop"
+        ],
+        "onlyFull": [],
+        "ordinal": 2,
+        "recovered": [],
+        "scopes": [
+          "pilot"
+        ]
+      },
+      {
+        "messages": 72,
+        "missing": [],
+        "neededParents": [
+          "family"
+        ],
+        "onlyFull": [],
+        "ordinal": 3,
+        "recovered": [],
+        "scopes": [
+          "family",
+          "pilot"
+        ]
+      },
+      {
+        "messages": 54,
+        "missing": [],
+        "neededParents": [
+          "pilot"
+        ],
+        "onlyFull": [],
+        "ordinal": 4,
+        "recovered": [],
+        "scopes": [
+          "pilot"
+        ]
+      },
+      {
+        "messages": 108,
+        "missing": [],
+        "neededParents": [
+          "pilot",
+          "work_life"
+        ],
+        "onlyFull": [],
+        "ordinal": 5,
+        "recovered": [],
+        "scopes": [
+          "pilot",
+          "work_life"
+        ]
+      },
+      {
+        "messages": 112,
+        "missing": [],
+        "neededParents": [
+          "family",
+          "work_life"
+        ],
+        "onlyFull": [],
+        "ordinal": 6,
+        "recovered": [],
+        "scopes": [
+          "family",
+          "pilot",
+          "work_life"
+        ]
+      },
+      {
+        "messages": 68,
+        "missing": [],
+        "neededParents": [
+          "pilot"
+        ],
+        "onlyFull": [],
+        "ordinal": 7,
+        "recovered": [],
+        "scopes": [
+          "pilot"
+        ]
+      },
+      {
+        "messages": 52,
+        "missing": [],
+        "neededParents": [
+          "pilot"
+        ],
+        "onlyFull": [],
+        "ordinal": 8,
+        "recovered": [],
+        "scopes": [
+          "pilot"
+        ]
+      }
+    ]
+  },
+  "Bfiction19": {
+    "audit": {
+      "allAvailable": 78,
+      "atLeast90Percent": 0,
+      "emptyWalks": 7,
+      "neededMultiple": 1,
+      "plural": 0,
+      "requests": 8,
+      "unbound": 1
+    },
+    "probes": [
+      {
+        "messages": 10,
+        "missing": [],
+        "neededParents": [
+          "lane-observations"
+        ],
+        "onlyFull": [],
+        "ordinal": 1,
+        "recovered": [],
+        "scopes": [
+          "lane-observations"
+        ]
+      },
+      {
+        "messages": 9,
+        "missing": [],
+        "neededParents": [
+          "vehicle-sightings"
+        ],
+        "onlyFull": [],
+        "ordinal": 2,
+        "recovered": [],
+        "scopes": []
+      },
+      {
+        "messages": 10,
+        "missing": [],
+        "neededParents": [
+          "lane-observations"
+        ],
+        "onlyFull": [],
+        "ordinal": 3,
+        "recovered": [],
+        "scopes": [
+          "lane-observations"
+        ]
+      },
+      {
+        "messages": 11,
+        "missing": [],
+        "neededParents": [],
+        "onlyFull": [],
+        "ordinal": 4,
+        "recovered": [],
+        "scopes": [
+          "lane-observations"
+        ]
+      },
+      {
+        "messages": 9,
+        "missing": [],
+        "neededParents": [
+          "lane-observations"
+        ],
+        "onlyFull": [],
+        "ordinal": 5,
+        "recovered": [],
+        "scopes": [
+          "lane-observations"
+        ]
+      },
+      {
+        "messages": 10,
+        "missing": [],
+        "neededParents": [
+          "lane-observations"
+        ],
+        "onlyFull": [],
+        "ordinal": 6,
+        "recovered": [],
+        "scopes": [
+          "lane-observations"
+        ]
+      },
+      {
+        "messages": 10,
+        "missing": [],
+        "neededParents": [
+          "lane-observations",
+          "vehicle-sightings"
+        ],
+        "onlyFull": [],
+        "ordinal": 7,
+        "recovered": [],
+        "scopes": [
+          "lane-observations"
+        ]
+      },
+      {
+        "messages": 11,
+        "missing": [],
+        "neededParents": [],
+        "onlyFull": [],
+        "ordinal": 8,
+        "recovered": [],
+        "scopes": [
+          "lane-observations"
+        ]
+      }
+    ]
+  },
+  "Bfiction26": {
+    "audit": {
+      "allAvailable": 160,
+      "atLeast90Percent": 1,
+      "emptyWalks": 10,
+      "neededMultiple": 3,
+      "plural": 1,
+      "requests": 8,
+      "unbound": 0
+    },
+    "probes": [
+      {
+        "messages": 13,
+        "missing": [],
+        "neededParents": [
+          "lane-observations"
+        ],
+        "onlyFull": [],
+        "ordinal": 1,
+        "recovered": [],
+        "scopes": [
+          "lane-observations"
+        ]
+      },
+      {
+        "messages": 14,
+        "missing": [],
+        "neededParents": [
+          "vehicle-sightings"
+        ],
+        "onlyFull": [],
+        "ordinal": 2,
+        "recovered": [],
+        "scopes": [
+          "vehicle-sightings"
+        ]
+      },
+      {
+        "messages": 16,
+        "missing": [],
+        "neededParents": [
+          "lane-observations",
+          "vehicle-sightings"
+        ],
+        "onlyFull": [],
+        "ordinal": 3,
+        "recovered": [],
+        "scopes": [
+          "vehicle-sightings"
+        ]
+      },
+      {
+        "messages": 12,
+        "missing": [],
+        "neededParents": [
+          "vehicle-sightings"
+        ],
+        "onlyFull": [],
+        "ordinal": 4,
+        "recovered": [],
+        "scopes": [
+          "vehicle-sightings"
+        ]
+      },
+      {
+        "messages": 11,
+        "missing": [],
+        "neededParents": [
+          "lane-observations"
+        ],
+        "onlyFull": [],
+        "ordinal": 5,
+        "recovered": [],
+        "scopes": [
+          "lane-observations"
+        ]
+      },
+      {
+        "messages": 11,
+        "missing": [],
+        "neededParents": [
+          "lane-observations",
+          "vehicle-sightings"
+        ],
+        "onlyFull": [],
+        "ordinal": 6,
+        "recovered": [],
+        "scopes": [
+          "lane-observations"
+        ]
+      },
+      {
+        "messages": 19,
+        "missing": [],
+        "neededParents": [
+          "lane-observations",
+          "vehicle-sightings"
+        ],
+        "onlyFull": [],
+        "ordinal": 7,
+        "recovered": [],
+        "scopes": [
+          "lane-observations",
+          "vehicle-sightings"
+        ]
+      },
+      {
+        "messages": 14,
+        "missing": [],
+        "neededParents": [
+          "vehicle-sightings"
+        ],
+        "onlyFull": [],
+        "ordinal": 8,
+        "recovered": [],
+        "scopes": [
+          "vehicle-sightings"
+        ]
+      }
+    ]
+  }
+}

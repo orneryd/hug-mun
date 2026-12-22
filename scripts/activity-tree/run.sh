@@ -8,7 +8,7 @@ test "$(git -C "$STORY_DB" rev-parse HEAD^{tree})" = 7312dfb63eba3853fd43f4677fe
 git -C "$STORY_DB" diff --quiet HEAD --
 export NORNICDB_EXPERIMENTAL_GUIDED_TRAVERSAL_ENABLED=true NORNICDB_VECTOR_CPU_BRUTE_MAX_N=1000
 export GOWORK=off GOMAXPROCS=3 TREE_RUN=1
-extra=()
+extra=(01 02 08 13)
 if [[ ${MULTI_RUN:-} = 1 ]]; then extra=(01 02 07 08 13 17); fi
 labels="$STORY_GRADE"
 overlay="${TREE_OVERLAY:-}"
