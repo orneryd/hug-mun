@@ -57,6 +57,10 @@ func (p *dials) answer(c h.ActionContext, arm string) (row, error) {
 	case "ingest":
 		op = arm
 	case "search", "saga", "luna":
+	case "recheck":
+		if view != "both" {
+			return nil, errors.New("requires both views")
+		}
 	default:
 		return nil, errors.New("unknown arm")
 	}
@@ -78,6 +82,9 @@ func (p *dials) answer(c h.ActionContext, arm string) (row, error) {
 		if e := p.project(c, out, view); e != nil {
 			return nil, e
 		}
+	}
+	if arm == "recheck" {
+		return p.recheck(c, q, out)
 	}
 	if arm == "luna" {
 		out["instructions"] = instruction

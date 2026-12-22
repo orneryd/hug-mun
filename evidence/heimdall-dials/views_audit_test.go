@@ -19,40 +19,7 @@ func TestCapturedViews(t *testing.T) {
 	if root == "" {
 		t.Skip("requires private Bifrost captures")
 	}
-	check := func(ok bool, desc string) {
-		t.Helper()
-		if !ok {
-			t.Fatal(desc)
-		}
-	}
-	get := func(key string) row {
-		var w struct {
-			Choices []struct{ Message struct{ Content string } }
-		}
-		raw, e := os.ReadFile(key + ".http.json")
-		check(e == nil && json.Unmarshal(raw, &w) == nil && len(w.Choices) == 1, key)
-		b, e := os.ReadFile(key + ".json")
-		var d row
-		check(e == nil && w.Choices[0].Message.Content == string(b) && json.Unmarshal(b, &d) == nil, key)
-		return d
-	}
-	enc := func(v any) string {
-		b, e := json.Marshal(v)
-		check(e == nil, "encode")
-		var wire any
-		check(json.Unmarshal(b, &wire) == nil, "normalize")
-		b, e = json.Marshal(wire)
-		check(e == nil, "sort keys")
-		return string(b)
-	}
-	rows := func(v any) []row {
-		if v == nil {
-			return nil
-		}
-		var a []row
-		check(json.Unmarshal([]byte(enc(v.(row)["rows"])), &a) == nil, "rows")
-		return a
-	}
+	check, get, enc, rows := captureReader(t)
 	inspectReport := func(d row, key, view string, m map[string]int, clauseOnly bool) {
 		report := d["report"].(row)
 		shaped, e := show(rows(d["final"]), rows(d["annotations"]), view)
@@ -294,4 +261,43 @@ func TestCapturedViews(t *testing.T) {
 	target := os.Getenv("DIAL_RESULT")
 	body, err := json.MarshalIndent(row{"groups": groups, "hashes": hashes, "addressed": addressed}, "", "  ")
 	check(err == nil && target != "" && os.WriteFile(target, append(body, '\n'), 0600) == nil, "save")
+}
+
+func captureReader(t *testing.T) (func(bool, string), func(string) row, func(any) string, func(any) []row) {
+	check := func(ok bool, desc string) {
+		t.Helper()
+		if !ok {
+			t.Fatal(desc)
+		}
+	}
+	get := func(key string) row {
+		var w struct {
+			Choices []struct{ Message struct{ Content string } }
+		}
+		raw, e := os.ReadFile(key + ".http.json")
+		check(e == nil && json.Unmarshal(raw, &w) == nil && len(w.Choices) == 1, key)
+		b, e := os.ReadFile(key + ".json")
+		var d row
+		check(e == nil && w.Choices[0].Message.Content == string(b) && json.Unmarshal(b, &d) == nil, key)
+		return d
+	}
+	enc := func(v any) string {
+		b, e := json.Marshal(v)
+		check(e == nil, "encode")
+		var wire any
+		check(json.Unmarshal(b, &wire) == nil, "normalize")
+		b, e = json.Marshal(wire)
+		check(e == nil, "sort keys")
+		return string(b)
+	}
+	rows := func(v any) []row {
+		if v == nil {
+			return nil
+		}
+		var a []row
+		check(json.Unmarshal([]byte(enc(v.(row)["rows"])), &a) == nil, "rows")
+		return a
+	}
+
+	return check, get, enc, rows
 }

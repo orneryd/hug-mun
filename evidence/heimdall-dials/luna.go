@@ -44,6 +44,24 @@ func reserve(path string, size int) error {
 	}
 	return os.WriteFile(path, []byte(strconv.Itoa(used)), 0600)
 }
+
+// New citation-checked runs default to medium. Historical comparison arms
+// keep their recorded settings unless the caller explicitly overrides them.
+func readerSettings(prompt, setting string) (string, int, error) {
+	switch setting {
+	case "":
+		if prompt == verifyPrompt {
+			return "medium", 4096, nil
+		}
+		return "none", 768, nil
+	case "none":
+		return "none", 768, nil
+	case "medium":
+		return "medium", 4096, nil
+	default:
+		return "", 0, errors.New("unsupported effort")
+	}
+}
 func request(ctx context.Context, messages []row, prompt string) (string, row, error) {
 	key := os.Getenv("OPENAI_API_KEY")
 	if key == "" {
@@ -52,7 +70,11 @@ func request(ctx context.Context, messages []row, prompt string) (string, row, e
 	if key == "" {
 		return "", nil, errors.New("missing provider key")
 	}
-	payload, e := json.Marshal(row{"model": "gpt-6-luna", "input": messages, "instructions": prompt, "store": false, "max_output_tokens": 768, "service_tier": "default", "reasoning": row{"effort": "none"}})
+	effort, limit, e := readerSettings(prompt, os.Getenv("DIAL_REASONING"))
+	if e != nil {
+		return "", nil, e
+	}
+	payload, e := json.Marshal(row{"model": "gpt-6-luna", "input": messages, "instructions": prompt, "store": false, "max_output_tokens": limit, "service_tier": "default", "reasoning": row{"effort": effort}})
 	if e != nil {
 		return "", nil, e
 	}
@@ -62,7 +84,7 @@ func request(ctx context.Context, messages []row, prompt string) (string, row, e
 	}
 	req.Header.Set("Content-Type", "application/json")
 	req.Header.Set("Authorization", "Bearer "+key)
-	if e = reserve(os.Getenv("DIAL_LUNA_RESERVATION"), len(payload)); e != nil {
+	if e = reserve(os.Getenv("DIAL_LUNA_RESERVATION"), len(payload)+4*(limit-768)); e != nil {
 		return "", nil, e
 	}
 	client := http.Client{Timeout: 55 * time.Second, CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }}
@@ -77,18 +99,25 @@ func request(ctx context.Context, messages []row, prompt string) (string, row, e
 	var v struct {
 		Model, Status string
 		Usage         struct {
-			Input  int `json:"input_tokens"`
-			Output int `json:"output_tokens"`
+			Input   int `json:"input_tokens"`
+			Output  int `json:"output_tokens"`
+			Details struct {
+				Reasoning int `json:"reasoning_tokens"`
+			} `json:"output_tokens_details"`
 		}
 		Output []struct{ Content []struct{ Type, Text string } }
 	}
 	if e = json.NewDecoder(io.LimitReader(res.Body, 4<<20)).Decode(&v); e != nil {
 		return "", nil, e
 	}
+	usage := row{"model": v.Model, "status": v.Status, "input": v.Usage.Input, "output": v.Usage.Output, "effort": effort, "reasoning": v.Usage.Details.Reasoning}
+	if v.Status == "incomplete" {
+		return "", usage, nil
+	}
 	for _, o := range v.Output {
 		for _, x := range o.Content {
 			if x.Type == "output_text" && x.Text != "" {
-				return x.Text, row{"model": v.Model, "status": v.Status, "input": v.Usage.Input, "output": v.Usage.Output}, nil
+				return x.Text, usage, nil
 			}
 		}
 	}

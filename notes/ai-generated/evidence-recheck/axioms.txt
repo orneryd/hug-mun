@@ -1,0 +1,12 @@
+'Recheck.explicitEndpoints' does not depend on any axioms
+'Recheck.noAssumedYear' does not depend on any axioms
+'Recheck.repeatedID' depends on axioms: [propext, Quot.sound]
+'Recheck.sameRefsSameLocationCheck' depends on axioms: [propext, Quot.sound]
+'Recheck.preserve' depends on axioms: [propext]
+'Recheck.narrow' depends on axioms: [propext]
+'Recheck.everyCitation' does not depend on any axioms
+'Recheck.missingRefStopsAnswer' does not depend on any axioms
+'Recheck.changedStopsAnswer' does not depend on any axioms
+'Recheck.noBorrowing' does not depend on any axioms
+'Recheck.automatic' does not depend on any axioms
+'Recheck.bounded' depends on axioms: [propext]
