@@ -1,0 +1,7 @@
+stage,cap,direct,derived,requests,eligible,linked,guided,matches,activated,visible,competing,no_visible,with_path
+arrival,512,1,0,18,20,12,12,0,0,0,0,1,0
+arrival,1024,1,0,18,4,2,2,0,0,0,0,1,0
+final,512,1,0,18,36,20,20,0,0,0,0,1,0
+final,1024,1,0,18,12,10,10,0,0,0,0,1,0
+later31,512,1,0,18,36,20,20,0,0,0,0,1,0
+later31,1024,1,0,18,12,10,10,0,0,0,0,1,0

@@ -1,0 +1,6 @@
+arm,triggered,no_offer,fallback,purchased,guided,user,reply,reserved_bytes,added,removed,removed_users,protected,cost_delta
+early,230,0,188,42,2,22,20,50899,70,111,101,379,6156
+late_both,230,0,229,1,0,0,1,1184,1,0,0,379,1184
+reply_only,230,2,208,22,2,0,22,34675,32,67,59,379,6549
+blind,230,0,6,224,102,49,175,327829,409,536,441,379,78736
+no_vote,230,0,188,42,2,22,20,50899,70,111,101,379,6156

@@ -1,0 +1,6 @@
+arm,scored,added,purchased_hit,user_added,user_lost,lost,won,lost_sets,changed
+early,1733,1,1,0,0,0,0,0,41
+late_both,1733,0,0,0,0,0,0,0,1
+reply_only,1733,1,1,0,0,0,0,0,22
+blind,1733,0,0,0,1,1,0,1,197
+no_vote,1733,1,1,0,0,0,0,0,41

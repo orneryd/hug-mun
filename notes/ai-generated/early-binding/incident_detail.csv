@@ -1,0 +1,7 @@
+stage,cap,n,changed,ambiguous,opposed,cross_entity
+arrival,512,18,0,42,1,27
+arrival,1024,18,0,43,1,31
+final,512,18,0,36,0,29
+final,1024,18,0,38,0,40
+later31,512,18,0,36,0,29
+later31,1024,18,0,38,0,40

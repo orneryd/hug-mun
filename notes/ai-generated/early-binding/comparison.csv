@@ -1,0 +1,8 @@
+arm,scored,won,lost,won_with_reply,lost_with_reply,added_replies,lost_replies,added_reports,lost_reports,reserved_gains,orig_missed_replies
+tight,1733,1,0,1,0,3,2,0,0,3,1485
+targeted,1733,1,0,1,0,3,2,0,0,0,1485
+early,1733,1,0,1,0,4,2,0,0,1,1485
+late_both,1733,1,0,1,0,3,2,0,0,0,1485
+reply_only,1733,1,0,1,0,4,2,0,0,1,1485
+blind,1733,1,1,1,0,3,2,0,1,0,1485
+no_vote,1733,1,0,1,0,4,2,0,0,1,1485

@@ -1,0 +1,14 @@
+cap,arm,control,delta,low,high
+full,tight,conditional,1,0.0,3.0
+full,early,tight,0,0.0,0.0
+full,targeted,conditional,1,0.0,3.0
+full,early,targeted,0,0.0,0.0
+full,early,conditional,1,0.0,3.0
+full,late_both,conditional,1,0.0,3.0
+full,early,late_both,0,0.0,0.0
+full,reply_only,conditional,1,0.0,3.0
+full,early,reply_only,0,0.0,0.0
+full,blind,conditional,0,-3.0,3.0
+full,early,blind,1,0.0,3.0
+full,no_vote,conditional,1,0.0,3.0
+full,early,no_vote,0,0.0,0.0

@@ -1,0 +1,7 @@
+size,source,missing,reachable,affordable,no_question_action,no_source_action,same_verb,term_overlap,two_terms,affordable_same_verb,affordable_terms,affordable_two_terms,parent_is_visible_citation,offered,affordable_offered,selected
+all,both,2249,2127,808,2,2,1034,1824,1409,105,436,210,622,5,2,1
+all,reply,1484,1362,50,0,0,955,1429,1226,29,46,30,622,5,2,1
+all,user,765,765,758,2,2,79,395,183,76,390,180,0,0,0,0
+single,both,66,63,29,2,0,32,52,42,8,17,10,16,1,1,0
+single,reply,41,38,4,0,0,26,39,35,2,4,3,16,1,1,0
+single,user,25,25,25,2,0,6,13,7,6,13,7,0,0,0,0
