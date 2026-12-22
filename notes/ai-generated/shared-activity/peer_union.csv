@@ -1,0 +1,13 @@
+stage,arm,n,required,hits,other,size,early,early_full,early_missing
+arrival,activity,18,49,49,84,161,1,1,0
+arrival,broad,18,49,49,77,154,1,0,1
+arrival,near,18,49,49,84,161,1,0,1
+arrival,union,18,49,49,85,162,1,1,0
+final,activity,18,98,98,155,287,7,1,10
+final,broad,18,98,98,147,279,7,0,16
+final,near,18,98,98,155,287,7,0,11
+final,union,18,98,98,159,291,7,1,10
+later31,activity,18,98,98,155,287,7,1,10
+later31,broad,18,98,98,147,279,7,0,16
+later31,near,18,98,98,155,287,7,0,11
+later31,union,18,98,98,159,291,7,1,10

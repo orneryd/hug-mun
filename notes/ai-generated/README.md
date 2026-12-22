@@ -6,6 +6,8 @@ These working notes are separate from [TJ Sweet’s manuscript](../../archive/no
 
 ## Current experiments
 
+[Shared activities and nearby messages](shared-activity/README.md) · 22 December 2026 · Activities completed 1,730/1,733 lists, nearby groups 1,732. The exploratory union recovered every citation while reading 99.80% of messages.
+
 [Checking one event before stopping](event-completion/README.md) · 22 December 2026 · A complete action stream still missed two sources on one of 30 early exits. All 15 fictional exits omitted evidence.
 
 [Reading for unresolved event fields](progressive-fields/README.md) · 22 December 2026 · All 1,707 complete lists survived exhaustive reading. Stopping at the first candidate for every requested field would have lost 923.

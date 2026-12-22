@@ -12,6 +12,8 @@ The [original BibTeX](archive/nornicdb/docs/research/papers/persistence-semantic
 
 ## Experiments and assessment
 
+- [Shared activities and nearby messages](notes/ai-generated/shared-activity/methods.md), 22 December 2026. Junli Liang et al., [SentGraph, arXiv 2601.03014v1, p. 1](https://arxiv.org/pdf/2601.03014v1#page=1). Martin Pavlíček, Martin Kotyrba and Eva Volná, [When Does Structure Earn Its Cost?, arXiv 2612.21944v1, p. 1](https://arxiv.org/pdf/2612.21944v1#page=1). Both are preprints.
+
 - [Checking one event before stopping](notes/ai-generated/event-completion/methods.md), 22 December 2026. Song et al., [Event Nugget and Event Coreference Annotation, pp. 39–40](https://aclanthology.org/W16-1005.pdf#page=3), 2016 workshop proceedings. Ning, Wu and Roth, [A Multi-Axis Annotation Scheme for Event Temporal Relations, pp. 1–3](https://arxiv.org/pdf/1804.07828v1#page=3), arXiv preprint v1.
 
 - [Following a report to its responses](notes/ai-generated/reply-paths/README.md), 21 December 2026. Devarsh Gandhi et al., [Scalaris: A Scalable Enterprise Memory Architecture for Conversational AI Assistants, v1, p. 2](https://arxiv.org/pdf/2611.02612v1#page=2). Di Wu et al., [LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory, v1, p. 21](https://arxiv.org/pdf/2410.10813v1#page=21). Sewon Min et al., [Joint Passage Ranking for Diverse Multi-Answer Retrieval, v2, pp. 1–2](https://arxiv.org/pdf/2104.08445v2#page=1).

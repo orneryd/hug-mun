@@ -1,0 +1,6 @@
+step,total,action,instruction,example,reply,dependent
+bridge,47,36,31,17,11,1
+direct,2,1,2,2,1,0
+local,11,6,10,10,5,0
+missing,3,3,0,0,0,0
+near,59,44,39,25,15,1
