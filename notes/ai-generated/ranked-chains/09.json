@@ -1,0 +1,323 @@
+[
+  {
+    "id": 1,
+    "parts": [
+      "three essay opening styles I tried"
+    ],
+    "intents": [
+      "progress"
+    ],
+    "days": []
+  },
+  {
+    "id": 2,
+    "parts": [
+      "editing advice to cut draft from 1,200 to 900 words",
+      "two intermediate word count targets"
+    ],
+    "intents": [
+      "request"
+    ],
+    "days": []
+  },
+  {
+    "id": 3,
+    "parts": [
+      "metaphor added to the statement",
+      "two strands of my life it connects"
+    ],
+    "intents": [
+      "progress"
+    ],
+    "days": []
+  },
+  {
+    "id": 4,
+    "parts": [
+      "summer internship application destination and date",
+      "hoped-for response date"
+    ],
+    "intents": [
+      "occurrence",
+      "plan"
+    ],
+    "days": []
+  },
+  {
+    "id": 5,
+    "parts": [
+      "academic advisor's March draft review times and suggested conclusion theme",
+      "April practice interview schedule",
+      "advisor's May final draft praise"
+    ],
+    "intents": [
+      "occurrence",
+      "plan",
+      "progress"
+    ],
+    "days": []
+  },
+  {
+    "id": 6,
+    "parts": [
+      "April grant critique of transitions and documentary suggestion",
+      "planned length cut and May response to shorter draft",
+      "Canada Media Fund application lead time before deadline"
+    ],
+    "intents": [
+      "progress",
+      "deadline",
+      "occurrence"
+    ],
+    "days": []
+  },
+  {
+    "id": 7,
+    "parts": [
+      "original and revised master's start dates and reason for deferral",
+      "September freelance contract duration and extension's impact on earnings",
+      "two financial risks flagged for deferring study"
+    ],
+    "intents": [
+      "plan",
+      "progress",
+      "hypothetical"
+    ],
+    "days": []
+  },
+  {
+    "id": 8,
+    "parts": [
+      "reason for changing study visa destination",
+      "June consulate interview account versus later claim before flying",
+      "August practice interview appointment"
+    ],
+    "intents": [
+      "plan",
+      "occurrence",
+      "correction"
+    ],
+    "days": []
+  },
+  {
+    "id": 9,
+    "parts": [
+      "Shawn's storytelling techniques at Montserrat Media Hub meeting"
+    ],
+    "intents": [
+      "occurrence"
+    ],
+    "days": []
+  },
+  {
+    "id": 10,
+    "parts": [
+      "advanced storytelling workshop starting September 15 topics and skills"
+    ],
+    "intents": [
+      "other"
+    ],
+    "days": [
+      "09-15"
+    ]
+  },
+  {
+    "id": 11,
+    "parts": [
+      "meeting Bryan and receiving storytelling advice from him"
+    ],
+    "intents": [
+      "occurrence"
+    ],
+    "days": []
+  },
+  {
+    "id": 12,
+    "parts": [
+      "academic writing course enrollment",
+      "online classes taken through Coursera"
+    ],
+    "intents": [
+      "occurrence"
+    ],
+    "days": []
+  },
+  {
+    "id": 13,
+    "parts": [
+      "five personal statement refinements in order first mentioned"
+    ],
+    "intents": [
+      "progress"
+    ],
+    "days": []
+  },
+  {
+    "id": 14,
+    "parts": [
+      "five forms of family support in my personal statement in order first mentioned"
+    ],
+    "intents": [
+      "occurrence"
+    ],
+    "days": []
+  },
+  {
+    "id": 15,
+    "parts": [
+      "scholarship deadline",
+      "visa application date",
+      "university application date"
+    ],
+    "intents": [
+      "deadline",
+      "plan"
+    ],
+    "days": []
+  },
+  {
+    "id": 16,
+    "parts": [
+      "recommended writing and submission schedule",
+      "early completion ahead of each cutoff date"
+    ],
+    "intents": [
+      "request",
+      "deadline"
+    ],
+    "days": []
+  },
+  {
+    "id": 17,
+    "parts": [
+      "options for writing assistance"
+    ],
+    "intents": [
+      "request"
+    ],
+    "days": []
+  },
+  {
+    "id": 18,
+    "parts": [
+      "final submission due date"
+    ],
+    "intents": [
+      "deadline"
+    ],
+    "days": []
+  },
+  {
+    "id": 19,
+    "parts": [
+      "Professor Danielle Zoom draft review meeting join time"
+    ],
+    "intents": [
+      "plan"
+    ],
+    "days": []
+  },
+  {
+    "id": 20,
+    "parts": [
+      "scheduled immigration consultant session"
+    ],
+    "intents": [
+      "plan"
+    ],
+    "days": []
+  },
+  {
+    "id": 21,
+    "parts": [
+      "number of application types for my personal statement",
+      "roles or plans affecting visa application choice"
+    ],
+    "intents": [
+      "plan",
+      "hypothetical"
+    ],
+    "days": []
+  },
+  {
+    "id": 22,
+    "parts": [
+      "interactions with Kimberly and feedback on grant personal statement",
+      "impact on statement revisions and final quality"
+    ],
+    "intents": [
+      "progress",
+      "occurrence"
+    ],
+    "days": []
+  },
+  {
+    "id": 23,
+    "parts": [
+      "planning writing sessions for next week"
+    ],
+    "intents": [
+      "request",
+      "plan"
+    ],
+    "days": []
+  },
+  {
+    "id": 24,
+    "parts": [
+      "suggested writing locations for the next few hours"
+    ],
+    "intents": [
+      "request",
+      "plan"
+    ],
+    "days": []
+  },
+  {
+    "id": 25,
+    "parts": [
+      "changes to study abroad plans over time",
+      "study abroad preparation progress"
+    ],
+    "intents": [
+      "plan",
+      "progress"
+    ],
+    "days": []
+  },
+  {
+    "id": 26,
+    "parts": [
+      "mentors' and advisors' personal statement feedback",
+      "development of my statement over time"
+    ],
+    "intents": [
+      "progress",
+      "occurrence"
+    ],
+    "days": []
+  },
+  {
+    "id": 27,
+    "parts": [
+      "personal statement completion date",
+      "scholarship deadline"
+    ],
+    "intents": [
+      "plan",
+      "deadline"
+    ],
+    "days": []
+  },
+  {
+    "id": 28,
+    "parts": [
+      "draft review meeting date with Professor Danielle",
+      "mock interview date with Professor Danielle"
+    ],
+    "intents": [
+      "plan"
+    ],
+    "days": []
+  }
+]

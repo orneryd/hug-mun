@@ -1,0 +1,314 @@
+[
+  {
+    "id": 1,
+    "parts": [
+      "Textio replacements found for passive wording",
+      "date of count"
+    ],
+    "intents": [
+      "progress"
+    ],
+    "days": []
+  },
+  {
+    "id": 2,
+    "parts": [
+      "minimalist portfolio that stands out",
+      "two suggested ways visitors could reveal extra detail"
+    ],
+    "intents": [
+      "request"
+    ],
+    "days": []
+  },
+  {
+    "id": 3,
+    "parts": [
+      "daily walk scheduled on my calendar",
+      "two benefits I hoped to get from walking"
+    ],
+    "intents": [
+      "plan"
+    ],
+    "days": []
+  },
+  {
+    "id": 4,
+    "parts": [
+      "portfolio addition showing environmental commitment",
+      "project completion date"
+    ],
+    "intents": [
+      "plan",
+      "occurrence"
+    ],
+    "days": []
+  },
+  {
+    "id": 5,
+    "parts": [
+      "screening software job descriptions compared and match improvement",
+      "July keyword count",
+      "ranking gain mentioned during laptop purchase discussion"
+    ],
+    "intents": [
+      "progress"
+    ],
+    "days": []
+  },
+  {
+    "id": 6,
+    "parts": [
+      "Behance and September portfolio site launch project counts",
+      "three storytelling measures added in July",
+      "October traffic and change since August"
+    ],
+    "intents": [
+      "progress",
+      "occurrence"
+    ],
+    "days": []
+  },
+  {
+    "id": 7,
+    "parts": [
+      "March agreement limiting evening calls",
+      "May cutbacks during interview preparation",
+      "what I postponed for the July proposal and whether I submitted on time"
+    ],
+    "intents": [
+      "plan",
+      "occurrence",
+      "deadline"
+    ],
+    "days": []
+  },
+  {
+    "id": 8,
+    "parts": [
+      "November UK streaming interview compliance course progress by the 18th",
+      "suggested mock interview duration in second session and actual interview time and format",
+      "later conflicting claim about overseas interview preparation"
+    ],
+    "intents": [
+      "progress",
+      "plan",
+      "correction"
+    ],
+    "days": [
+      "11-18"
+    ]
+  },
+  {
+    "id": 9,
+    "parts": [
+      "Bryan's April 2024 LinkedIn profile update advice"
+    ],
+    "intents": [
+      "occurrence"
+    ],
+    "days": []
+  },
+  {
+    "id": 10,
+    "parts": [
+      "LinkedIn Learning ATS optimization course modules"
+    ],
+    "intents": [
+      "other"
+    ],
+    "days": []
+  },
+  {
+    "id": 11,
+    "parts": [
+      "enrollment in ATS optimization courses or training programs"
+    ],
+    "intents": [
+      "occurrence"
+    ],
+    "days": []
+  },
+  {
+    "id": 12,
+    "parts": [
+      "attendance at resume standards workshops or training",
+      "attendance at ATS optimization workshops or training"
+    ],
+    "intents": [
+      "occurrence"
+    ],
+    "days": []
+  },
+  {
+    "id": 13,
+    "parts": [
+      "six professional profile and resume improvements in order first mentioned"
+    ],
+    "intents": [
+      "progress"
+    ],
+    "days": []
+  },
+  {
+    "id": 14,
+    "parts": [
+      "five career development and relocation plans in order first mentioned"
+    ],
+    "intents": [
+      "progress",
+      "plan"
+    ],
+    "days": []
+  },
+  {
+    "id": 15,
+    "parts": [
+      "monthly subscription cost for my resume service"
+    ],
+    "intents": [
+      "other"
+    ],
+    "days": []
+  },
+  {
+    "id": 16,
+    "parts": [
+      "recommended placement of important terms across resume sections"
+    ],
+    "intents": [
+      "request"
+    ],
+    "days": []
+  },
+  {
+    "id": 17,
+    "parts": [
+      "organizing past jobs and work experience"
+    ],
+    "intents": [
+      "request"
+    ],
+    "days": []
+  },
+  {
+    "id": 18,
+    "parts": [
+      "resume design suggestions"
+    ],
+    "intents": [
+      "request"
+    ],
+    "days": []
+  },
+  {
+    "id": 19,
+    "parts": [
+      "recent executive producer interviews secured"
+    ],
+    "intents": [
+      "progress"
+    ],
+    "days": []
+  },
+  {
+    "id": 20,
+    "parts": [
+      "number of women mentees featured in my Caribbean media mentoring portfolio"
+    ],
+    "intents": [
+      "progress"
+    ],
+    "days": []
+  },
+  {
+    "id": 21,
+    "parts": [
+      "distinct areas of resume improvement",
+      "portfolio updates",
+      "salary negotiation improvements"
+    ],
+    "intents": [
+      "progress"
+    ],
+    "days": []
+  },
+  {
+    "id": 22,
+    "parts": [
+      "progress achievements and interview successes",
+      "sequence of resume updates for ATS compatibility and callbacks"
+    ],
+    "intents": [
+      "request",
+      "progress"
+    ],
+    "days": []
+  },
+  {
+    "id": 23,
+    "parts": [
+      "sample content suggestions for my portfolio update"
+    ],
+    "intents": [
+      "request"
+    ],
+    "days": []
+  },
+  {
+    "id": 24,
+    "parts": [
+      "UK job application formatting"
+    ],
+    "intents": [
+      "request"
+    ],
+    "days": []
+  },
+  {
+    "id": 25,
+    "parts": [
+      "resume improvements over time",
+      "changes to job application strategy"
+    ],
+    "intents": [
+      "progress"
+    ],
+    "days": []
+  },
+  {
+    "id": 26,
+    "parts": [
+      "recent months of resume development",
+      "job application strategy progress over those months"
+    ],
+    "intents": [
+      "progress"
+    ],
+    "days": []
+  },
+  {
+    "id": 27,
+    "parts": [
+      "film television and digital media resume tailoring deadline",
+      "target date to apply confidently for executive producer roles"
+    ],
+    "intents": [
+      "deadline",
+      "plan"
+    ],
+    "days": []
+  },
+  {
+    "id": 28,
+    "parts": [
+      "date I postponed my family reunion",
+      "planned promotion celebration with Linda"
+    ],
+    "intents": [
+      "occurrence",
+      "plan"
+    ],
+    "days": []
+  }
+]

@@ -1,0 +1,94 @@
+[
+  {
+    "id": 1,
+    "parts": [
+      "Birch accounts relaying someone else's original report",
+      "Depot accounts relaying someone else's original report",
+      "observed driving versus speculation"
+    ],
+    "intents": [
+      "occurrence"
+    ],
+    "days": []
+  },
+  {
+    "id": 2,
+    "parts": [
+      "white van sightings by observer and location",
+      "readable or unreadable tag details for each sighting"
+    ],
+    "intents": [
+      "occurrence"
+    ],
+    "days": []
+  },
+  {
+    "id": 3,
+    "parts": [
+      "green vehicle location reports timed only as two minutes earlier",
+      "plate fragments and driving comments"
+    ],
+    "intents": [
+      "occurrence"
+    ],
+    "days": []
+  },
+  {
+    "id": 4,
+    "parts": [
+      "Glass Bridge and Canal reports for 9:10",
+      "uncertainty over which car was weaving",
+      "uncertain colors or plate characters"
+    ],
+    "intents": [
+      "occurrence"
+    ],
+    "days": []
+  },
+  {
+    "id": 5,
+    "parts": [
+      "Old Mill blue hatchback plate details and time",
+      "East Gate blue hatchback plate details and time"
+    ],
+    "intents": [
+      "occurrence"
+    ],
+    "days": []
+  },
+  {
+    "id": 6,
+    "parts": [
+      "original green vehicle reports at Birch and Junction",
+      "original green vehicle reports at the Quay and Lake",
+      "first two or more plate characters and driving behavior with uncertainty"
+    ],
+    "intents": [
+      "occurrence"
+    ],
+    "days": []
+  },
+  {
+    "id": 7,
+    "parts": [
+      "Canal or Depot reports of plates ending in 49",
+      "vehicle color and reliability of each reading"
+    ],
+    "intents": [
+      "occurrence"
+    ],
+    "days": []
+  },
+  {
+    "id": 8,
+    "parts": [
+      "original Glass Bridge reports explicitly noting absent or unreadable plates",
+      "original Depot reports explicitly noting absent or unreadable plates",
+      "timing and vehicle appearance in each"
+    ],
+    "intents": [
+      "occurrence"
+    ],
+    "days": []
+  }
+]
