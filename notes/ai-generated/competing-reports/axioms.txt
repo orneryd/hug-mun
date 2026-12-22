@@ -1,0 +1,9 @@
+'Accounts.justified' depends on axioms: [propext, Quot.sound]
+'Accounts.unaffected' depends on axioms: [propext, Quot.sound]
+'Accounts.noSilentOverwrite' depends on axioms: [propext, Quot.sound]
+'Accounts.otherSpeaker' depends on axioms: [propext, Quot.sound]
+'Accounts.history' depends on axioms: [propext]
+'Accounts.cannotPickOne' does not depend on any axioms
+'Accounts.requiredPair' does not depend on any axioms
+'Accounts.ambiguous' depends on axioms: [propext]
+'Accounts.noEarlierMatch' depends on axioms: [propext, Quot.sound]

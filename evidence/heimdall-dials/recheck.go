@@ -104,6 +104,10 @@ func (p *dials) recheck(c h.ActionContext, q string, out row) (row, error) {
 	if _, e := sources(initial); e != nil {
 		return nil, e
 	}
+	compete := os.Getenv("DIAL_COMPETE") == "1"
+	if dir := os.Getenv("DIAL_ACCOUNT_REPEAT"); compete && dir != "" {
+		return p.repeatAccounts(c, q, out, dir)
+	}
 	first, e := askLuna(c, q, initial)
 	if e != nil {
 		return nil, e
@@ -134,6 +138,11 @@ func (p *dials) recheck(c h.ActionContext, q string, out row) (row, error) {
 			delete(v.Params, "terms")
 		}
 		out["extra"] = extra
+	}
+	if compete {
+		return p.compareAccounts(c, q, out, first, initial, expanded, trigger)
+	}
+	if trigger != "" {
 		if len(expanded) == len(initial) {
 			order = "shared"
 			control, e = askLuna(c, q, initial)

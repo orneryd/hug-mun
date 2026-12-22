@@ -101,6 +101,9 @@ func main() {
 	ctx := context.Background()
 	root, source, run := os.Args[1], os.Args[2], os.Args[3]
 	items, questions := input(source)
+	if os.Getenv("DIAL_WITNESSES") == "1" {
+		questions = []string{"What colors were reported near Birch for vehicles whose plate starts Q7? Is a single color certain?", "What color was reported near the Old Mill for a vehicle with a plate starting Q7?"}
+	}
 	control := os.Getenv("DIAL_STATUS_CONTROL")
 	if control != "" {
 		if control != "calibrated" && control != "quarantined" {

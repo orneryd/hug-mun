@@ -69,6 +69,7 @@ func (p *dials) ingest(c h.ActionContext) (*h.ActionResult, error) {
 	last := ""
 	seq := -1
 	var writes []row
+	histories := map[string][]account{}
 	for _, v := range items {
 		msg, ok := v.(row)
 		k := text(msg["key"])
@@ -128,6 +129,17 @@ func (p *dials) ingest(c h.ActionContext) (*h.ActionResult, error) {
 					return nil, fmt.Errorf("failed field write %s: %v", key, e)
 				}
 				writes = append(writes, row{"kind": "fields", "statement": attach, "params": params, "rows": records})
+			}
+			if os.Getenv("DIAL_COMPETE") == "1" {
+				if a, ok := identify(key, text(d["speaker"]), text(texts[i]), n); ok {
+					a = resolve(a, histories[a.Slot])
+					histories[a.Slot] = append(histories[a.Slot], a)
+					write, err := storeAccount(s, a, classify(histories[a.Slot]).State)
+					if err != nil {
+						return nil, err
+					}
+					writes = append(writes, write)
+				}
 			}
 			link := func(kind, stmt, left string, via []string) error {
 				params := row{"left": left, "right": key}
