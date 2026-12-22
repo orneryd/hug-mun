@@ -1,0 +1,16 @@
+stage,cap,arm,n,required,firm_hits,firm_extras,open_hits,open_extras,exact,exact_nonempty,undated,overflow,payload
+arrival,512,joint,18,42,20,0,22,22,10,6,10,0,12901
+arrival,1024,joint,18,42,20,0,22,22,10,6,15,0,13446
+final,512,joint,18,84,64,0,19,17,7,6,20,0,18432
+final,1024,joint,18,84,64,0,20,18,7,6,32,0,20066
+later31,512,joint,18,84,64,0,19,17,7,6,20,0,18432
+later31,1024,joint,18,84,64,0,20,18,7,6,32,0,20066
+arrival,open,open,18,42,20,0,22,22,10,6,17,0,17318
+arrival,open,directions,18,42,20,0,22,22,10,6,17,0,11275
+arrival,open,archive,18,42,20,0,22,22,10,6,17,0,22976
+final,open,open,18,84,64,0,20,18,7,6,34,0,30226
+final,open,directions,18,84,64,0,20,18,7,6,34,0,17426
+final,open,archive,18,84,64,0,20,18,7,6,34,0,40678
+later31,open,open,18,84,64,0,20,18,7,6,34,0,30226
+later31,open,directions,18,84,64,0,20,18,7,6,34,0,17426
+later31,open,archive,18,84,64,0,20,18,7,6,34,0,40678

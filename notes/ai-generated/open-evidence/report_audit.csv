@@ -1,0 +1,16 @@
+stage,cap,arm,views,withheld,ambiguous,opposed,cross_entity,context,cross_context
+arrival,512,joint,18,18,43,1,28,15,5
+arrival,1024,joint,18,18,43,1,31,15,5
+final,512,joint,18,18,36,0,29,19,3
+final,1024,joint,18,18,38,0,40,19,3
+later31,512,joint,18,18,36,0,29,19,3
+later31,1024,joint,18,18,38,0,40,19,3
+arrival,open,open,18,18,43,1,33,49,38
+arrival,open,directions,18,18,43,1,33,0,0
+arrival,open,archive,18,18,43,1,33,97,85
+final,open,open,18,18,38,0,42,110,92
+final,open,directions,18,18,38,0,42,0,0
+final,open,archive,18,18,38,0,42,206,186
+later31,open,open,18,18,38,0,42,110,92
+later31,open,directions,18,18,38,0,42,0,0
+later31,open,archive,18,18,38,0,42,206,186

@@ -6,6 +6,8 @@ These working notes are separate from [TJ Sweet’s manuscript](../../archive/no
 
 ## Current experiments
 
+[Unlimited evidence retrieval](open-evidence/README.md) · 21 December 2026 · Keeping earlier results and following links recovered 217 complete lists. 1,683/1,733 complete, with 1,130 whole histories across 2,000 requests.
+
 [Protecting connected evidence across two pages](joint-pages/README.md) · 21 December 2026 · Four more citations, no new complete lists. Relaxing timeline protection completed one ordering list in a secondary comparison.
 
 [Weighted agreement and displacement](weighted-paths/README.md) · 21 December 2026 · Selective protection lost one complete list. Strict retention preserved 1,466/1,733 and added two citations.
